@@ -1,0 +1,208 @@
+# Shared Module Standards & Repository Layout
+
+> **Scope**: Canonical cross-module engineering, mechanical, schematic, PCB layout, and front-panel standards governing all four **Standalone modules** (Kick Drum, Snare Drum, Hi-Hat, FM Drum) and informing the **Combined unit** design spec.  
+> **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).  
+> **Primary Inputs**: [Cross-Voice Schematic Audit](../research/cross-voice-schematic-audit.md), [SKiDL 3 KiCad 10 Schematic Generation](../research/skidl-kicad10-schematics.md), and [Define shared module standards and repository layout](https://github.com/domesticmouse/konstruct-8-rebuild/issues/4).
+
+---
+
+## 1. Repository Directory Layout
+
+```text
+konstruct-8-rebuild/
+├── pyproject.toml                       # Root Python 3.14 project (.venv, skidl, ruff)
+├── GLOSSARY.md                          # Canonical domain vocabulary
+├── docs/
+│   ├── standards/
+│   │   └── shared-module-standards.md   # This document
+│   ├── specs/
+│   │   ├── kick-drum.md                 # Reviewed Design spec per Voice
+│   │   ├── snare-drum.md
+│   │   ├── hi-hat.md
+│   │   ├── fm-drum.md
+│   │   └── combined-unit.md             # Architectural Design spec for Combined unit
+│   └── research/                        # Cross-voice audit & SKiDL KiCad 10 verification
+├── shared/                              # Reusable Python package (importable via pyproject.toml)
+│   ├── circuits/                        # Reusable SKiDL @subcircuit blocks & LCSC part templates
+│   ├── layout/                          # Shared pcbnew placement/routing/silkscreen helpers
+│   └── panel/                           # Shared panel/SVG import helpers & mechanical constants
+└── modules/
+    └── <voice>/                         # kick-drum | snare-drum | hi-hat | fm-drum
+        ├── circuit.py                   # SKiDL circuit -> .net, BOM XML, .kicad_sch
+        ├── layout.py                    # Staged pcbnew generator (--place-only / route / silk)
+        ├── placement.json               # Human-guided major component coordinates
+        ├── silk_layout.json             # Pinned board-local mm silkscreen & QR/URL markings
+        ├── panel_art/                   # front_silkscreen.svg, front_soldermask.svg, import_svgs_to_kicad.py
+        ├── kicad/                       # .net, .kicad_sch, .kicad_pcb, *_panel.kicad_pcb, panel_svg_spec.md
+        ├── production/                  # Gerbers, Excellon drills, JLCPCB BOM, CPL, panel zip
+        └── analysis/                    # ERC/DRC/analyzer JSON reports & 3D renders
+```
+
+---
+
+## 2. Design Spec Template
+
+Every **Voice** **Design spec** under `docs/specs/<voice>.md` (and `combined-unit.md`) uses these fixed top-level sections:
+
+```markdown
+# <Voice Name> — Design Spec
+
+## Summary & HP Target
+
+## Reference Schematic & Errata Resolution
+
+## Circuit Improvements
+
+## Component & SMD Strategy
+
+## Control Surface & I/O
+
+## Power & Rail Estimates
+
+## Verification Criteria
+```
+
+- **Summary & HP Target**: Core synthesis identity, target Eurorack width (even HP), and key deviations from the **Reference schematic**.
+- **Reference Schematic & Errata Resolution**: Source schematic/manual references and explicit disposition of every erratum, BOM discrepancy, or unused test point/proto pad.
+- **Circuit Improvements**: All electrical/usability improvements strictly bounded by the preservation envelope (preserving core analog topology and musical character).
+- **Component & SMD Strategy**: BOM mapping to the SMD baseline, explicitly flagging every analog-sensitive part (e.g., avalanche-noise transistors, binned `hFE` transistors, variable-`VDD` CMOS, film/C0G capacitors, precision resistors, trimmers) and its mitigation/fallback.
+- **Control Surface & I/O**: Complete jack, potentiometer, toggle, and LED manifest, tapers/substitutions, normalling, and native output levels.
+- **Power & Rail Estimates**: Estimated and worst-case `+12V` / `-12V` current draw (`mA`).
+- **Verification Criteria**: ERC, DRC, analyzer, CPL, Gerber, and analog/bench check criteria required before closing the build.
+
+---
+
+## 3. SKiDL & KiCad 10 `.kicad_sch` Conventions
+
+Follow the verified rules in [SKiDL 3 KiCad 10 Schematic Generation](../research/skidl-kicad10-schematics.md):
+
+1. **Hierarchical `@subcircuit` partitioning**: Group each **Voice** into logical `@subcircuit` blocks of ~5–15 parts (`power_input`, `trigger_accent`, voice-specific synthesis blocks, `output_stage`) connected by named `Net`s.
+2. **Schematic generation defaults**:
+   - Export with `generate_schematic(filepath=..., top_name=..., flatness=0.0, auto_stub=True, retries=5)`.
+   - Explicitly set `.stub = True` on negative rails (`-12V`) so `schematizer` pre-stubs them cleanly.
+   - **Never** pass `flatness > 0` (e.g., `flatness=1.0`) on a `@subcircuit` design (triggers dangling-wire disconnection on decoupling capacitors).
+   - Fall back to `mode="labels"` only if a dense sheet fails routing.
+3. **Export order & `.net` source of truth**:
+   - Always run `ERC()`, `generate_netlist()`, and `generate_xml()` **first**, before adding virtual `power:PWR_FLAG` symbols.
+   - Attach `Part("power", "PWR_FLAG")` to `+12V`, `-12V`, and `GND` only immediately prior to `generate_schematic()` so `PWR_FLAG` never breaks `generate_netlist()` or leaks into the BOM.
+   - Keep the SKiDL `.net` file as the authoritative source of truth for `pcbnew` layout and JLCPCB BOM export.
+4. **SKiDL scripting hygiene**:
+   - Configure `XDG_DATA_HOME`, `MPLCONFIGDIR`, `KICAD_SYMBOL_DIR`, `KICAD6..10_SYMBOL_DIR`, `KICAD10_FOOTPRINT_DIR`, and `os.chdir(Path(__file__).resolve().parent)` before importing `skidl`; execute outside the macOS sandbox when reading `/Applications/KiCad/...`.
+   - Use singular `value=[...]` (never `values=[...]`), explicit `tag="..."` on parts and `@subcircuit`s, and `import builtins; builtins.NC`.
+   - Store catalog/layout metadata (`LCSC`, `MPN`, `Manufacturer`, `Silkscreen`, `Notes`) in `part.fields[...]` rather than bare Python attributes.
+
+---
+
+## 4. Shared Power Entry & Protection (`±12V`)
+
+Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit`:
+
+- **Connector (`J_PWR` / `XP1`)**: Shrouded, keyed `2×5` (`2.54 mm`) Eurorack IDC box header mounted on `B.Cu`:
+  - Pins `1–2`: `-12V`
+  - Pins `3–8`: `GND`
+  - Pins `9–10`: `+12V`
+- **Mandatory `-12V` Silkscreen Clearance**: Reserve explicit keepout space alongside `J_PWR` on `B.SilkS` during Stage 1 placement for a prominent **`-12V` indicator strip** (`0.8 mm` bar) and **`-12V` / `RED STRIPE`** polarity callout so reverse-cable orientation is unmistakable behind the rack.
+- **Reverse-Polarity Protection**: Series SMD Schottky diodes (`SS14` / `B5819W`, JLCPCB Basic) in-line with `+12V` and `-12V`.
+- **Rail Filtering & Overcurrent**: Series `10Ω` (`1206`, `0.25 W`, JLCPCB Basic) resistors on both rails, preserving the **Reference schematic** RC low-pass filter and sacrificial-fuse behavior.
+- **Bulk & Local Decoupling**:
+  - Bulk reservoirs: **`47µF / 35V`** SMD aluminum electrolytic capacitors (upgraded from `16V` for `~3×` voltage derating) on `+12V` and `-12V`.
+  - Entry ceramics: `100nF` (`0805`, `50V`, X7R) at power entry on both rails.
+  - Per-IC decoupling: `100nF` (`0805`/`0603`, `50V`, X7R) adjacent to every IC `+12V` / `-12V` / `VDD` supply pin.
+
+---
+
+## 5. I/O Electrical Conventions, Op-Amps & LEDs
+
+### 5.1 Panel I/O & Protection
+
+| Signal | Standardized Label | Normalling (Switch Pin `TN`) | Input / Output Conditioning & Protection |
+| --- | --- | --- | --- |
+| **Trigger Input** | `TRIG` | `GND` (grounded when unpatched) | `100k` pull-down to `GND` → `10nF` / `39k` differentiator (`τ = 0.39 ms`) → `1N4148W` negative clamp → `TL072`/`TL074` comparator (`33k`/`100k` divider from `+12V`, `V_th ≈ 2.98V`). |
+| **Accent Input** | `ACC` | **`+12V` via `100k`** (never `GND`) | `1k` series resistor + dual-rail **`BAT54S`** clamp (`+12V`/`GND`) feeding the PNP accent shunt base. **Why never pull down to `GND`:** the PNP accent shunt (`BC858B`) conducts when its base is low (`0V` patched = soft/unaccented), so unpatched **must** hold the PNP cut off (`unpatched = full/accented`). Normalling `TN` to `+12V` via `100k` holds the base cleanly off without floating noise pickup when unpatched and disconnects immediately when a plug is inserted. |
+| **CV Inputs** | Per-**Voice** (`PITCH CV`, `TUNE CV`, `SNAPPY CV`, `DECAY CV`) | Preserve **Reference schematic** (`GND` vs. `NC`) | Upgrade all CV inputs to dual-rail **`BAT54S`** clamping (`+12V`/`GND`) + series current limiting (`1k` on direct/BJT-base paths; `100k` pot/summing impedance on op-amp paths). |
+| **Audio Output** | `OUT` | `NC` (unconnected) | `1k` series output protection resistor (`R_out`); native peak-to-peak levels and clipping character documented in each **Voice**'s **Design spec**. |
+
+### 5.2 Op-Amps (`TL072` vs. `TL074`)
+
+- Choose **`TL072` (`SOIC-8`)** vs. **`TL074` (`SOIC-14`)** per **Voice** as best fits circuit partitioning, analog isolation, and routing density (e.g., preserving `TL074` + `TL072` on FM Drum or selecting `TL072`/`TL074` mixes where appropriate).
+
+### 5.3 Panel LEDs
+
+- **Trigger / Accent Indicator**: Every **Standalone module** includes **one buffered `3 mm` THT diffused LED** (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill) tapped off `TRIG_PULSE` through a dedicated BJT buffer and `~30 ms` RC pulse stretcher so **zero load hits any timing/envelope capacitor**. The buffered pulse flashes visibly on every trigger and noticeably brighter on accented hits.
+- **Bipolar Red/Green Option (`Tayda A-1076`)**: Where negative-voltage or bipolar polarity indication is useful, use **Tayda `A-1076`** (Kento `3ARG4HWC` 2-pin anti-parallel bipolar Red/Green `3 mm` diffused LED, matching the `LED_THT:LED_D3.0mm` footprint and `3.2 mm` NPTH drill).
+
+---
+
+## 6. Mechanical Stack, SMD Baseline & HP Width Policy
+
+### 6.1 2-Layer Sandwich Geometry & HP Policy
+
+- **Front Panel**: `128.50 mm` (3U) height, Doepfer A-100 standard width with `5.50 × 3.20 mm` `NPTH` oval M3 mounting slots at `Y = 3.00 mm` and `Y = 125.50 mm`.
+- **Main PCB**: Centered **`108.00 mm`** height (`10.25 mm` top and bottom rail clearance behind `~7.5 mm` Eurorack rail lips), `~10.5 mm` board-to-panel standoff (`F.Cu` of main PCB to `B.Cu` of panel).
+- **HP Width Policy**: Voice-fitted even HP widths sized ergonomically for comfortable knob spacing (`~13–15 mm` knobs, `>= 18 mm` pot pitch) and bottom-band jack grouping (`>= 12.7 mm` jack pitch):
+  - Kick Drum: **10–12 HP**
+  - Snare Drum: **10 HP**
+  - Hi-Hat: **8–10 HP**
+  - FM Drum: **12 HP**
+  - Final HP width is locked in each **Voice**'s **Design spec**.
+
+### 6.2 Standardized `F.Cu` Panel Hardware
+
+| Component | Standard Part / MPN | KiCad Footprint | Bushing / Shaft Offset (`rot=0`) | Panel Drill | Keepout OD |
+| --- | --- | --- | --- | --- | --- |
+| **3.5mm Mono Jack** | QingPu `WQP-PJ398SM` | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` | `(0.00, +6.48 mm)` from Pad `S` | `6.2 mm` (PTH GND) | `9.5 mm` |
+| **9mm Vertical Pot** | Alpha `RV09AF-40` / Alps `RK09K` | `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical` | `(+2.50, -7.00 mm)` *(verify `fp_circle`)* | `7.2 mm` (PTH GND) | `11.0 mm` |
+| **Sub-Mini Toggle (`10-48`)** | Dailywell `2MS1` / Tayda `A-6087` | `Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1` | `(0.00, 0.00 mm)` | `5.2 mm` (PTH GND) | `8.2 mm` |
+| **3mm THT LED** | Standard `3 mm` or Tayda `A-1076` (2-pin R/G) | `LED_THT:LED_D3.0mm` | `(+1.27, 0.00 mm)` | `3.2 mm` (NPTH) | `4.0 mm` |
+
+- **Potentiometer Taper Substitution Rule**: If a scarce 9 mm vertical taper (`B1M`, `A500k`, `B250k`) lacks reliable stock, the **Voice**'s **Design spec** may authorize equivalent RC rescaling (e.g., scaling pot resistance down while scaling the paired timing capacitor up) to preserve the original time constants.
+
+### 6.3 `B.Cu` SMD Baseline & Analog-Sensitive Exceptions
+
+- **General Passives**: `0603` `1%` thick-film (or thin-film where `1%` precision is marked) resistors and `0603` X7R decoupling/non-critical capacitors; prefer JLCPCB Basic parts for single-sided `B.Cu` PCBA.
+- **Power Resistors**: `1206` `0.25 W` for `10Ω` rail series resistors.
+- **Audio, Filter & Timing Capacitors**:
+  - `<= 33 nF` (plus Hi-Hat `100 nF` oscillator caps if C0G-feasible): **`0805`/`1206` C0G/NP0 (`50V`, `5%`)** SMD MLCCs to eliminate Class-II DC-bias collapse, drift, and piezoelectric microphonics.
+  - `220 nF – 470 nF` DC-only envelope caps: `1206`/`1210` `50V` X7R (or THT `5.0 mm` film where noted in the **Design spec**).
+  - `1 µF` audio/envelope film capacitors: keep **THT `5.0 mm` box film** (e.g., WIMA MKS2 `50V/63V`) on `B.Cu`/`F.Cu` or document validated alternatives in the **Design spec**.
+- **Semiconductors**: `SOIC-8`/`SOIC-14` (`TL072`/`TL074`), `SOT-23` (`BC848B`/`BC858B` — explicit `B` bin MPNs), `SOD-323` (`1N4148W`), `SOT-23` (`BAT54S`), `SOD-123` (`B5819W`/`SS14`). Analog-sensitive parts (`VT2` Snare avalanche noise, `VT12` FM Drum VCA, `CD40106BM` Hi-Hat) receive explicit per-**Voice** mitigations/fallbacks in their **Design spec**.
+
+---
+
+## 7. Staged Interactive PCB Layout, Silkscreen Adaptation & Mandatory Markings
+
+Following and extending the workflow proven in `EnvelopeFollowerWithSkewLimiter`, every **Standalone module** `layout.py` implements a **three-stage interactive PCB workflow**:
+
+1. **Stage 1 — Placement (`--place-only` & `placement.json`)**:
+   - Place the `108.0 mm` board outline, `F.Cu` panel controls (aligned to front-panel ergonomics), and major `B.Cu` parts (`J_PWR` with reserved `B.SilkS` **`-12V` indicator strip** clearance, bulk electrolytics, ICs, THT film caps, trimmers, `5 × 5 mm` QR keepout, GitHub URL zone).
+   - Render top and bottom **mm-ruler previews** for human inspection and guidance **before** running trace routing.
+   - Support `--sync-placement` to pull manual KiCad GUI adjustments back into `placement.json`.
+2. **Stage 2 — Route & Pour (Full Build)**:
+   - Once major placement is approved, run automated trace routing, immediate `GND` stitching vias, `F.Cu`/`B.Cu` `GND` copper pours, and KiCad DRC (`--severity-all --refill-zones`), plus `analyze_pcb.py` and CPL DNP exclusion checks.
+3. **Stage 3 — Interactive Silkscreen Adaptation (`silk_layout.json`)**:
+   - Adopt the `EnvelopeFollowerWithSkewLimiter` `edit-silkscreen` pattern using board-local mm coordinates in `silk_layout.json`:
+     - `--silk-only`: fast (~1 s) in-place silkscreen restamp preserving copper, zones, and vias.
+     - `--sync-silk`: capture manual KiCad GUI label moves back into `silk_layout.json` before re-running generators.
+     - `--show-silk <REF>` and `--check-silk`: targeted inspection and strict tether/overlap/keepout checks (`silk_annotator.py --inspect`).
+     - Zoomed cropped and full-side **mm-ruler 3D previews** on `F.SilkS` and `B.SilkS`.
+
+### Mandatory Markings on BOTH Mainboard and Panel Back
+
+Every **Standalone module** must include both of the following markings on **both** its mainboard PCB and the back (`B.SilkS`) of its front panel:
+
+1. **`5.0 × 5.0 mm` Solid White JLCPCB QR Code Square** (`qr_rects` filled white silkscreen square with copper/via/track keepout beneath), replacing legacy `JLCJLCJLCJLC` text.
+2. **GitHub Repository URL**: `github.com/domesticmouse/konstruct-8-rebuild` (placed legibly on the mainboard silkscreen and mirrored on the panel `B.SilkS`).
+
+---
+
+## 8. Front Panel Artwork & Fabrication Convention
+
+All four **Standalone modules** standardize on the custom SVG faceplate pipeline from `EnvelopeFollowerWithSkewLimiter`:
+
+- **Blank-Front + Spec Generation**: Invoke `eurorack-panel` with `--blank-front` and `--spec-md kicad/panel_svg_spec.md` so the panel PCB starts with zero `F.SilkS` clutter while generating a 1:1 mm coordinate and keepout specification.
+- **Custom 1:1 mm Plain SVGs (`panel_art/`)**:
+  - `front_silkscreen.svg` → `F.SilkS` (unified `KONSTRUCT-8` series styling; module titles `KICK`, `SNARE`, `HI-HAT`, `FM DRUM`; `TRIG` / `ACC` / `OUT` I/O labels; dial ticks; polarity markers).
+  - `front_soldermask.svg` → `F.Mask` (exposed ENIG gold copper accents obeying `>= 0.60 mm` edge pullback and `>= 0.20 mm` `F.SilkS` clearance).
+  - Imported deterministically into `*_panel.kicad_pcb` at Scale `1.0` via `panel_art/import_svgs_to_kicad.py` (paths-only Plain SVG with `(0, 0) → (panel_w, 128.50)` registration frame, ungrouped and deleted before zone refill and DRC).
+- **Finish & Shielding**: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** surface finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes, tented `F.Mask` front over jack/pot/switch cutouts, and exposed `B.Mask` annular grounding rings on the rear.
+- **Back-Face Metadata (`B.SilkS`)**: Mirrored module title, revision + HP width, `github.com/domesticmouse/konstruct-8-rebuild`, and the `5.0 × 5.0 mm` solid white JLCPCB QR square, all clear of `B.Mask` pads, M3 slots, and edges.
