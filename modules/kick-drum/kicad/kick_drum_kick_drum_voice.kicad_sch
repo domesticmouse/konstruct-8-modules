@@ -1,0 +1,1655 @@
+(kicad_sch
+  (version 20250114)
+  (generator "schematizer")
+  (generator_version "0.2.0")
+  (uuid ce5b7324-25c3-5830-8bab-d25634ebaa79)
+  (paper "A4")
+  (title_block
+    (title "SKiDL-Generated Schematic - kick_drum_voice")
+    (date "2026-11-28")
+    (company "")
+    (comment 1 "Generated with SKiDL")
+    (comment 2 "")
+    (comment 3 "")
+    (comment 4 ""))
+  (lib_symbols
+    (symbol "Amplifier_Operational:TL074"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TL074"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "TL074_1_1"
+        (polyline
+          (pts
+            (xy -5.08 5.08)
+            (xy 5.08 0)
+            (xy -5.08 -5.08)
+            (xy -5.08 5.08))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin output line
+          (at 7.62 0 180)
+          (length 2.54)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 -2.54 0)
+          (length 2.54)
+          (name "-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "TL074_2_1"
+        (polyline
+          (pts
+            (xy -5.08 5.08)
+            (xy 5.08 0)
+            (xy -5.08 -5.08)
+            (xy -5.08 5.08))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 -2.54 0)
+          (length 2.54)
+          (name "-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 7.62 0 180)
+          (length 2.54)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "7"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "TL074_3_1"
+        (polyline
+          (pts
+            (xy -5.08 5.08)
+            (xy 5.08 0)
+            (xy -5.08 -5.08)
+            (xy -5.08 5.08))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin output line
+          (at 7.62 0 180)
+          (length 2.54)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "8"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 -2.54 0)
+          (length 2.54)
+          (name "-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "9"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "10"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "TL074_4_1"
+        (polyline
+          (pts
+            (xy -5.08 5.08)
+            (xy 5.08 0)
+            (xy -5.08 -5.08)
+            (xy -5.08 5.08))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (pin input line
+          (at -7.62 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "12"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -7.62 -2.54 0)
+          (length 2.54)
+          (name "-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "13"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin output line
+          (at 7.62 0 180)
+          (length 2.54)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "14"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "TL074_5_1"
+        (pin power_in line
+          (at -2.54 7.62 270)
+          (length 3.81)
+          (name "V+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -2.54 -7.62 90)
+          (length 3.81)
+          (name "V-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "11"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:C"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "C"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "power:+12V"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "+12V"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Power symbol creates a global label with name \"+12V\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "+12V_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+12V_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "power:-12V"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "-12V"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Power symbol creates a global label with name \"-12V\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "-12V_0_0"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (symbol "-12V_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 1.27)
+            (xy 0.762 1.27)
+            (xy 0 2.54)
+            (xy -0.762 1.27)
+            (xy 0 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline))))
+      (embedded_fonts no))
+    (symbol "power:GND"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "GND"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "GND_1_1"
+        (pin power_in line
+          (at 0 0 270)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no)))
+  (symbol
+    (lib_id "Amplifier_Operational:TL074")
+    (at 43.18 35.56 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid a435b3e6-0774-5296-bf4c-56a081263156)
+    (property "Reference" "U1"
+      (at 43.18 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "TL074H"
+      (at 43.18 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
+      (at 43.18 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C2878713"
+      (at 43.18 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "TL074HIDR"
+      (at 43.18 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Texas Instruments"
+      (at 43.18 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Extended"
+      (at 43.18 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
+      (at 43.18 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "3"
+      (uuid 74407c07-35bd-5b80-bb2d-ccc03a041cc0))
+    (pin "2"
+      (uuid 8c2ae169-c709-5dca-bb6d-364b6720daeb))
+    (pin "1"
+      (uuid 41e840d5-7662-52ae-ad65-974dc77d2919))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "U1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 35.56 33.02)
+      (xy 33.02 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d3420a86-3987-57df-aaa5-c0a5a78ee960))
+  (global_label "RES_TRIG_IN"
+    (shape bidirectional)
+    (at 33.02 33.02 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid cd91f556-814d-5de9-b37f-c431c165646f))
+  (wire
+    (pts
+      (xy 35.56 38.1)
+      (xy 33.02 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 858db653-1313-51db-be2e-90c148137f1a))
+  (global_label "RES_INV_IN"
+    (shape bidirectional)
+    (at 33.02 38.1 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 881f7a42-54d2-5c68-b0c0-3bb799a8976a))
+  (wire
+    (pts
+      (xy 50.8 35.56)
+      (xy 53.34 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 14a1226a-43d0-5d78-83e6-3d70bd21c710))
+  (global_label "RES_OUT"
+    (shape bidirectional)
+    (at 53.34 35.56 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 1d697002-eed6-5b84-9751-e7c3c1e2efd4))
+  (symbol
+    (lib_id "Amplifier_Operational:TL074")
+    (at 86.36 35.56 0)
+    (unit 2)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 2416c601-bc1c-5a08-864d-83f01352a71e)
+    (property "Reference" "U1"
+      (at 86.36 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "TL074H"
+      (at 86.36 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+      (at 86.36 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
+      (at 86.36 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
+      (at 86.36 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C2878713"
+      (at 86.36 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "TL074HIDR"
+      (at 86.36 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Texas Instruments"
+      (at 86.36 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Extended"
+      (at 86.36 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
+      (at 86.36 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "7"
+      (uuid 0b7d7e18-bc45-54da-bb0a-4ccbb8f9171d))
+    (pin "6"
+      (uuid d77a9488-3d59-540b-a9ee-d1700114abc9))
+    (pin "5"
+      (uuid 95c09c1e-3b46-51c6-9a51-c0968748ebd5))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "U1")
+          (unit 2)))))
+  (wire
+    (pts
+      (xy 93.98 35.56)
+      (xy 96.52 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid bcc3fb7b-8bd4-51b7-ac2f-031bda06966a))
+  (global_label "DECAY_FB_OUT"
+    (shape bidirectional)
+    (at 96.52 35.56 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid a7acfa36-07e2-5b3c-9140-fd5788ebf9dd))
+  (wire
+    (pts
+      (xy 78.74 38.1)
+      (xy 76.2 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 0b0b9efe-9152-5194-a025-0da14950538d))
+  (global_label "DECAY_INV_IN"
+    (shape bidirectional)
+    (at 76.2 38.1 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid b631dc79-7a37-548c-907d-0a1306695f84))
+  (wire
+    (pts
+      (xy 78.74 33.02)
+      (xy 76.2 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 06162e1d-f10a-5c4f-acc9-4561872a290d))
+  (symbol
+    (lib_id "power:GND")
+    (at 76.2 33.02 270.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 159dd195-38a0-5f7d-bf59-57cc36e45ebf)
+    (property "Reference" "#PWR001"
+      (at 76.2 31.750000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 76.2 29.210000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 76.2 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 76.2 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 4c771a5a-f01d-53dd-9757-61b247f363f0))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "#PWR001")
+          (unit 1)))))
+  (symbol
+    (lib_id "Amplifier_Operational:TL074")
+    (at 134.62 35.56 0)
+    (unit 3)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d1926b51-1424-5aca-b469-68cea6039a5a)
+    (property "Reference" "U1"
+      (at 134.62 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "TL074H"
+      (at 134.62 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+      (at 134.62 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
+      (at 134.62 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
+      (at 134.62 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C2878713"
+      (at 134.62 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "TL074HIDR"
+      (at 134.62 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Texas Instruments"
+      (at 134.62 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Extended"
+      (at 134.62 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
+      (at 134.62 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "9"
+      (uuid c31783a9-d84c-52b3-bbde-333ef9306346))
+    (pin "8"
+      (uuid 0fbdc613-5d65-50b2-849c-05b456c1dd8d))
+    (pin "10"
+      (uuid c93306aa-3fee-5a4e-8549-c8bebf1cb544))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "U1")
+          (unit 3)))))
+  (wire
+    (pts
+      (xy 127.0 38.1)
+      (xy 124.46 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 6e069598-8829-5ed3-9a75-02989c50e73f))
+  (global_label "DIST_INV_IN"
+    (shape bidirectional)
+    (at 124.46 38.1 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid c3265498-951d-5e0e-8483-a04023ff055e))
+  (wire
+    (pts
+      (xy 142.24 35.56)
+      (xy 144.78 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 8995830e-bc89-5181-8050-0a184f304e57))
+  (global_label "DIST_OUT"
+    (shape bidirectional)
+    (at 144.78 35.56 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 85781b37-e397-51a9-bcf6-ee480134c7bc))
+  (wire
+    (pts
+      (xy 127.0 33.02)
+      (xy 124.46 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid a0bd3986-a759-591d-91f5-2c379579bea1))
+  (global_label "TONE_OUT"
+    (shape bidirectional)
+    (at 124.46 33.02 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid 408c441f-c792-5470-a07b-f0cccf70b0e5))
+  (symbol
+    (lib_id "Amplifier_Operational:TL074")
+    (at 177.8 35.56 0)
+    (unit 4)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 12c24ced-7ac7-5c67-b77a-b5e54359482c)
+    (property "Reference" "U1"
+      (at 177.8 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "TL074H"
+      (at 177.8 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+      (at 177.8 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
+      (at 177.8 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
+      (at 177.8 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C2878713"
+      (at 177.8 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "TL074HIDR"
+      (at 177.8 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Texas Instruments"
+      (at 177.8 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Extended"
+      (at 177.8 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
+      (at 177.8 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "14"
+      (uuid 6d123bde-0d1f-5da4-b835-e9be70c5d81d))
+    (pin "13"
+      (uuid 22d5b841-37b8-5355-b0f3-15f9b2439959))
+    (pin "12"
+      (uuid 8625e4fb-6879-54c5-be06-8ccba2614f81))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "U1")
+          (unit 4)))))
+  (wire
+    (pts
+      (xy 185.42 35.56)
+      (xy 187.96 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 381b9a56-5dc9-5b33-9fb4-9878975dc2ca))
+  (global_label "TRIG_COMP_OUT"
+    (shape bidirectional)
+    (at 187.96 35.56 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 89389585-d387-5bf2-99f4-e0d48d0a21ba))
+  (wire
+    (pts
+      (xy 170.18 38.1)
+      (xy 167.64 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 90dfa9e7-e3f8-5b12-8cbf-5f23d63b5f9f))
+  (global_label "TRIG_THRESH"
+    (shape bidirectional)
+    (at 167.64 38.1 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid e53bbcb6-3167-5694-a417-33a8787649d3))
+  (wire
+    (pts
+      (xy 170.18 33.02)
+      (xy 167.64 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 375e190c-55e9-50ad-9237-e357c82c8729))
+  (global_label "TRIG_DIFF"
+    (shape bidirectional)
+    (at 167.64 33.02 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid cc9f6986-5ad1-5144-8592-87fe6d8e5903))
+  (symbol
+    (lib_id "Amplifier_Operational:TL074")
+    (at 208.28 43.18 0)
+    (unit 5)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid dadcce21-06b2-5097-b791-6de9072da1b1)
+    (property "Reference" "U1"
+      (at 208.28 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "TL074H"
+      (at 208.28 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
+      (at 208.28 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
+      (at 208.28 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
+      (at 208.28 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C2878713"
+      (at 208.28 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "TL074HIDR"
+      (at 208.28 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Texas Instruments"
+      (at 208.28 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Extended"
+      (at 208.28 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
+      (at 208.28 53.339999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "11"
+      (uuid c814bebc-e521-59bf-b64c-1ddb1caf51eb))
+    (pin "4"
+      (uuid 951d88ae-1bb8-571c-ae2a-713497fb8870))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "U1")
+          (unit 5)))))
+  (wire
+    (pts
+      (xy 205.74 50.8)
+      (xy 205.74 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 94d8960c-01a4-5e5c-8cce-6e1f190cf36a))
+  (symbol
+    (lib_id "power:-12V")
+    (at 205.74 53.34 180.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 0ea821cb-e0e4-52b7-941d-68f28728afe0)
+    (property "Reference" "#PWR002"
+      (at 205.74 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "-12V"
+      (at 205.74 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 205.74 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 205.74 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid d804ff3d-f068-58b9-8259-2d4145db4c74))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "#PWR002")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 205.74 35.56)
+      (xy 205.74 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 77d474bc-a274-58ee-a845-6e82fb72cc59))
+  (symbol
+    (lib_id "power:+12V")
+    (at 205.74 33.02 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid fc0ab66f-9585-51e6-87ea-a742f14ddfb9)
+    (property "Reference" "#PWR003"
+      (at 205.74 31.750000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+12V"
+      (at 205.74 29.210000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 205.74 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 205.74 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 356c4531-5988-5df0-bd9d-f8739695b53a))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "#PWR003")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 213.36 39.37 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid ece6da71-90f5-5442-b1e4-c5f3ebe9d67a)
+    (property "Reference" "C6"
+      (at 213.36 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100nF"
+      (at 213.36 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 213.36 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 213.36 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Unpolarized capacitor"
+      (at 213.36 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C14663"
+      (at 213.36 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB104"
+      (at 213.36 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "YAGEO"
+      (at 213.36 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 213.36 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 2d210c88-6ec8-5db8-a256-e7fee46cb1f4))
+    (pin "2"
+      (uuid 6c68d619-368a-5acd-a6eb-5f33c467f909))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "C6")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 213.36 35.56)
+      (xy 213.36 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid b1ed710e-ac50-5aca-bd8d-c9a9d825044c))
+  (symbol
+    (lib_id "power:+12V")
+    (at 213.36 33.02 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 028a56e8-c89e-527d-beda-da177dd5dc2e)
+    (property "Reference" "#PWR004"
+      (at 213.36 31.750000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+12V"
+      (at 213.36 29.210000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 213.36 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 213.36 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 97ec78e9-a026-563a-bd65-27f2c9129e15))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "#PWR004")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 213.36 43.18)
+      (xy 213.36 45.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 08261bea-5349-52d9-a69a-924bbde8e76d))
+  (symbol
+    (lib_id "power:GND")
+    (at 213.36 45.72 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid a4a6a32f-4880-508a-8b7d-a713ef24fba1)
+    (property "Reference" "#PWR005"
+      (at 213.36 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 213.36 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 213.36 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 213.36 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 2c868c4e-a1da-588a-ae5b-655aaf377d41))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "#PWR005")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 222.25 39.37 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 76db8b63-8f5e-527b-95ef-e7a70b9c871a)
+    (property "Reference" "C7"
+      (at 222.25 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100nF"
+      (at 222.25 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 222.25 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 222.25 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Unpolarized capacitor"
+      (at 222.25 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C14663"
+      (at 222.25 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "CC0603KRX7R9BB104"
+      (at 222.25 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "YAGEO"
+      (at 222.25 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 222.25 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid af18d727-5ad2-5e21-a384-4a9802771bdb))
+    (pin "2"
+      (uuid 13e8f88d-899d-5889-85cb-ee1b3bec06c1))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "C7")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 222.25 35.56)
+      (xy 222.25 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 9190c8a8-0b93-5cd3-bd38-71d5d7f5cdbc))
+  (symbol
+    (lib_id "power:-12V")
+    (at 222.25 33.02 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid c28f512b-9b21-5cef-a0b2-d05e3af8ff15)
+    (property "Reference" "#PWR006"
+      (at 222.25 31.750000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "-12V"
+      (at 222.25 29.210000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 222.25 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 222.25 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid e48b90ab-f5e8-5a65-b2d0-f47bb9483083))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "#PWR006")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 222.25 43.18)
+      (xy 222.25 45.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d133a5d1-fdc0-5344-9c8c-b5769f490527))
+  (symbol
+    (lib_id "power:GND")
+    (at 222.25 45.72 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid b8155670-d51c-5207-8653-2203f98b23d5)
+    (property "Reference" "#PWR007"
+      (at 222.25 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 222.25 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 222.25 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 222.25 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 9e94e913-1e7f-5c39-9590-26d62bcc6826))
+    (instances
+      (project "kick_drum"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/ce5b7324-25c3-5830-8bab-d25634ebaa79"
+          (reference "#PWR007")
+          (unit 1)))))
+  (embedded_fonts no))

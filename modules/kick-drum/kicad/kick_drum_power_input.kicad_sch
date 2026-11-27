@@ -1114,7 +1114,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 3579164d-2ec9-50ce-8991-280054eadd54)
-    (property "Reference" "#PWR017"
+    (property "Reference" "#PWR024"
       (at 31.75 33.019999999999996 0)
       (effects
         (font
@@ -1142,7 +1142,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR017")
+          (reference "#PWR024")
           (unit 1)))))
   (wire
     (pts
@@ -1162,7 +1162,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid fc098842-593d-5fab-aa39-5a01de56688f)
-    (property "Reference" "#PWR018"
+    (property "Reference" "#PWR025"
       (at 49.53 33.019999999999996 0)
       (effects
         (font
@@ -1190,7 +1190,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR018")
+          (reference "#PWR025")
           (unit 1)))))
   (wire
     (pts
@@ -1210,7 +1210,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 522a84ce-accd-58f7-9f16-da03b80fb537)
-    (property "Reference" "#PWR019"
+    (property "Reference" "#PWR026"
       (at 31.75 35.559999999999995 0)
       (effects
         (font
@@ -1238,7 +1238,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR019")
+          (reference "#PWR026")
           (unit 1)))))
   (wire
     (pts
@@ -1258,7 +1258,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 280943d1-c0dd-5792-8676-cf9601af8919)
-    (property "Reference" "#PWR020"
+    (property "Reference" "#PWR027"
       (at 49.53 35.559999999999995 0)
       (effects
         (font
@@ -1286,7 +1286,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR020")
+          (reference "#PWR027")
           (unit 1)))))
   (wire
     (pts
@@ -1306,7 +1306,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid b95dfa14-2ded-5792-9ccd-fdd473157cac)
-    (property "Reference" "#PWR021"
+    (property "Reference" "#PWR028"
       (at 31.75 38.099999999999994 0)
       (effects
         (font
@@ -1334,7 +1334,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR021")
+          (reference "#PWR028")
           (unit 1)))))
   (wire
     (pts
@@ -1354,7 +1354,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 04bf9044-47d0-5db6-a9ca-98c3e4515fed)
-    (property "Reference" "#PWR022"
+    (property "Reference" "#PWR029"
       (at 49.53 38.099999999999994 0)
       (effects
         (font
@@ -1382,7 +1382,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR022")
+          (reference "#PWR029")
           (unit 1)))))
   (wire
     (pts
@@ -1513,7 +1513,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 0f2d86f7-956e-50e8-8330-d5e6742093d5)
-    (property "Reference" "#PWR023"
+    (property "Reference" "#PWR030"
       (at 67.31 31.750000000000004 0)
       (effects
         (font
@@ -1541,7 +1541,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR023")
+          (reference "#PWR030")
           (unit 1)))))
   (wire
     (pts
@@ -1561,7 +1561,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid a74c1841-5028-5c30-a628-4a9a775b0508)
-    (property "Reference" "#PWR024"
+    (property "Reference" "#PWR031"
       (at 67.31 44.449999999999996 0)
       (effects
         (font
@@ -1589,7 +1589,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR024")
+          (reference "#PWR031")
           (unit 1)))))
   (symbol
     (lib_id "Device:C_Polarized")
@@ -1688,7 +1688,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid fa2eec59-69e6-5b9c-8c82-a0f86696964c)
-    (property "Reference" "#PWR025"
+    (property "Reference" "#PWR032"
       (at 76.2 31.750000000000004 0)
       (effects
         (font
@@ -1716,7 +1716,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR025")
+          (reference "#PWR032")
           (unit 1)))))
   (wire
     (pts
@@ -1736,7 +1736,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid c6f5bd99-4f2e-5bd1-90c2-90c35563b4b6)
-    (property "Reference" "#PWR026"
+    (property "Reference" "#PWR033"
       (at 76.2 44.449999999999996 0)
       (effects
         (font
@@ -1764,7 +1764,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR026")
+          (reference "#PWR033")
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
@@ -1857,7 +1857,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 207ed08e-b4d5-57db-bfdf-a9a5b844cfbe)
-    (property "Reference" "#PWR027"
+    (property "Reference" "#PWR034"
       (at 86.36 31.750000000000004 0)
       (effects
         (font
@@ -1885,7 +1885,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR027")
+          (reference "#PWR034")
           (unit 1)))))
   (wire
     (pts
@@ -1905,7 +1905,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 629cfa09-c31d-5cd1-8d00-b039718732c6)
-    (property "Reference" "#PWR028"
+    (property "Reference" "#PWR035"
       (at 86.36 44.449999999999996 0)
       (effects
         (font
@@ -1933,7 +1933,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR028")
+          (reference "#PWR035")
           (unit 1)))))
   (symbol
     (lib_id "Device:C")
@@ -2026,7 +2026,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid d0a8accf-50e2-53ae-bbd4-dee63bf295e6)
-    (property "Reference" "#PWR029"
+    (property "Reference" "#PWR036"
       (at 95.25 31.750000000000004 0)
       (effects
         (font
@@ -2054,7 +2054,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR029")
+          (reference "#PWR036")
           (unit 1)))))
   (wire
     (pts
@@ -2074,7 +2074,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 7ebb0433-2541-5139-bc4c-24b4700c5dcd)
-    (property "Reference" "#PWR030"
+    (property "Reference" "#PWR037"
       (at 95.25 44.449999999999996 0)
       (effects
         (font
@@ -2102,7 +2102,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR030")
+          (reference "#PWR037")
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
@@ -2217,7 +2217,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 6f8c835d-e328-5035-90a7-d00f7ba0cb8c)
-    (property "Reference" "#PWR031"
+    (property "Reference" "#PWR038"
       (at 102.87 53.339999999999996 0)
       (effects
         (font
@@ -2245,7 +2245,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR031")
+          (reference "#PWR038")
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
@@ -2360,7 +2360,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 4df95422-d363-5235-a0b2-c6e60e328f4b)
-    (property "Reference" "#PWR032"
+    (property "Reference" "#PWR039"
       (at 110.49 53.339999999999996 0)
       (effects
         (font
@@ -2388,7 +2388,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR032")
+          (reference "#PWR039")
           (unit 1)))))
   (symbol
     (lib_id "Device:D_Schottky")
@@ -2707,7 +2707,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid a8fbc5d5-0fc9-5b5b-b058-c7b257f13a25)
-    (property "Reference" "#PWR033"
+    (property "Reference" "#PWR040"
       (at 194.31 34.29 0)
       (effects
         (font
@@ -2735,7 +2735,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR033")
+          (reference "#PWR040")
           (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
@@ -2832,7 +2832,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 52bace91-93fa-50fb-b807-443994c84dff)
-    (property "Reference" "#PWR034"
+    (property "Reference" "#PWR041"
       (at 199.39 34.29 0)
       (effects
         (font
@@ -2860,7 +2860,7 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR034")
+          (reference "#PWR041")
           (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
@@ -2957,7 +2957,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 5196aef4-4119-55dc-9c97-ee6946a4998b)
-    (property "Reference" "#PWR035"
+    (property "Reference" "#PWR042"
       (at 204.47 34.29 0)
       (effects
         (font
@@ -2985,6 +2985,6 @@
     (instances
       (project "kick_drum"
         (path "/560c617e-afda-5450-8a5e-e0162f5024a8/921f5f26-9ebc-575a-a0b4-ce71a44a19e0"
-          (reference "#PWR035")
+          (reference "#PWR042")
           (unit 1)))))
   (embedded_fonts no))

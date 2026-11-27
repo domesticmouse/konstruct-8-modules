@@ -97,6 +97,9 @@ def export_module(
         flg = Part("power", "PWR_FLAG", tag=f"pwr_flag_{idx}_{rail.name}")
         rail += flg[1]
 
+    for stale_sch in out_dir.glob("*.kicad_sch"):
+        stale_sch.unlink()
+
     if sch_mode == "labels":
         generate_schematic(
             filepath=str(out_dir),

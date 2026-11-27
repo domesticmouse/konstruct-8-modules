@@ -2,7 +2,7 @@
   (version 20250114)
   (generator "schematizer")
   (generator_version "0.2.0")
-  (uuid a3a568c8-0339-5c6a-a478-fcd7aff4401f)
+  (uuid 5a6227b7-fdd6-56c7-83ab-f7bb25041317)
   (paper "A4")
   (title_block
     (title "SKiDL-Generated Schematic - led_indicator")
@@ -793,7 +793,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid cddaf1c6-2bdb-5253-9267-22e24cf303bf)
+    (uuid 6241c3ab-1851-5f5b-bed4-420f42bcc4ad)
     (property "Reference" "VT6"
       (at 36.83 43.18 0)
       (effects
@@ -855,14 +855,14 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 0dec2185-3351-55d3-b8d5-870a1a76d0ec))
+      (uuid c3ec3322-1ad6-5b22-8fd6-b5b6df441515))
     (pin "2"
-      (uuid bae31f79-880a-540b-bcfc-12fbcb81c3e0))
+      (uuid c4661309-95dd-5581-93a6-0299e90aed4a))
     (pin "3"
-      (uuid e983fff2-a8b3-5e81-a896-b21a13aeaac9))
+      (uuid 3f71d8e6-6d2f-51c7-845c-07fa1cc4b683))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "VT6")
           (unit 1)))))
   (wire
@@ -922,7 +922,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 67a0cc08-f2b3-52b8-82ca-127dc9f7453e)
+    (uuid 29e4c98d-3c94-5980-be12-6926c1a7123b)
     (property "Reference" "C14"
       (at 46.99 40.64 0)
       (effects
@@ -978,12 +978,12 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid b7cdd12d-ea0a-5111-b596-81a521852737))
+      (uuid 37c77036-5195-5e25-9cdf-c98f26c588a4))
     (pin "2"
-      (uuid 38340816-aaf7-58b7-b1fd-eb38d5481f80))
+      (uuid 1cccbb9c-1ef6-5af1-91fc-8fad777efb05))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "C14")
           (unit 1)))))
   (wire
@@ -1020,7 +1020,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid c9135cd2-d30f-5655-b7cf-001241eca128)
-    (property "Reference" "#PWR001"
+    (property "Reference" "#PWR008"
       (at 46.99 48.26 0)
       (effects
         (font
@@ -1047,8 +1047,8 @@
       (uuid 781cce8e-20ad-58d0-9d2c-d8e60a5fda7d))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
-          (reference "#PWR001")
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
+          (reference "#PWR008")
           (unit 1)))))
   (symbol
     (lib_id "Device:LED")
@@ -1059,7 +1059,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 66213a00-738d-5a40-9ad3-813431907f1d)
+    (uuid 1c19be57-2af9-5206-bc09-b46f5b604dd9)
     (property "Reference" "D_TRIG"
       (at 68.58 29.21 0)
       (effects
@@ -1103,12 +1103,12 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid b9f7ab5c-ce32-5224-a1ef-ec455dd6b235))
+      (uuid 321e2731-bd0b-5649-b5a9-230a38454680))
     (pin "2"
-      (uuid f82d7d25-604a-5715-8da4-e3a39f814fc0))
+      (uuid f7fa3346-a4d4-5613-b910-e5c0bd88871b))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "D_TRIG")
           (unit 1)))))
   (wire
@@ -1152,7 +1152,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 3485cf38-1ed5-59aa-ab0c-c814f3d9e45c)
+    (uuid c67ed407-0f57-5ab5-a100-cbc621028cdb)
     (property "Reference" "R35"
       (at 88.9 43.18 0)
       (effects
@@ -1208,12 +1208,12 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 3293d96b-4e8d-5512-b0a4-a1be4f6b73c5))
+      (uuid c864cef4-131b-5adc-b7bd-cc0ba2981959))
     (pin "2"
-      (uuid c177edbd-be0c-553f-9b10-72bf57932100))
+      (uuid 65cef68e-9ffe-526c-ab1b-87924452ea94))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "R35")
           (unit 1)))))
   (wire
@@ -1258,7 +1258,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 8f68729c-7d43-54f3-80dc-adfe8b372721)
+    (uuid 2aa919a2-b6de-507e-8b43-090a47092aa4)
     (property "Reference" "R36"
       (at 96.52 40.64 0)
       (effects
@@ -1314,12 +1314,12 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid d91ee0bf-70f8-5a75-8a99-8112039ba35a))
+      (uuid 1a156130-39cb-51cc-a6d2-9cccafca962b))
     (pin "2"
-      (uuid 9b60aa3f-9242-5bbb-860d-00d429680c5e))
+      (uuid 8115dcc0-eb5e-5d30-a54b-e01e51a56b80))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "R36")
           (unit 1)))))
   (wire
@@ -1356,7 +1356,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 8f5dbb78-4dd1-5c6f-99e2-e5bed405867f)
-    (property "Reference" "#PWR002"
+    (property "Reference" "#PWR009"
       (at 96.52 48.26 0)
       (effects
         (font
@@ -1383,8 +1383,8 @@
       (uuid 1533582d-027c-598c-91da-3babe9f4c3c3))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
-          (reference "#PWR002")
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
+          (reference "#PWR009")
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
@@ -1395,7 +1395,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 102a7770-06d8-5edf-ab08-99f1cd7ed7ce)
+    (uuid 3cf700ba-1bbc-556e-9421-a810345ed129)
     (property "Reference" "R37"
       (at 102.87 41.910000000000004 0)
       (effects
@@ -1451,12 +1451,12 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid e463565a-9438-5e67-a2e4-1b4179ec10ef))
+      (uuid f961ef47-d4b4-5a6a-bd50-1a0923233d6c))
     (pin "2"
-      (uuid 955b8e3f-1cbc-5d12-8e95-dd0a695557a9))
+      (uuid 626ad117-8b93-5cf8-90a0-e9ae664062f5))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "R37")
           (unit 1)))))
   (wire
@@ -1493,7 +1493,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid 5a7b5cb5-b87f-56e5-bc0f-28bc96a437b8)
-    (property "Reference" "#PWR003"
+    (property "Reference" "#PWR010"
       (at 102.87 49.529999999999994 0)
       (effects
         (font
@@ -1520,8 +1520,8 @@
       (uuid 1053ac7d-8caa-5199-ab84-82cad921df22))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
-          (reference "#PWR003")
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
+          (reference "#PWR010")
           (unit 1)))))
   (symbol
     (lib_id "Device:R")
@@ -1532,7 +1532,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 9d5ff166-e4e8-5bfa-a46e-72c25b393328)
+    (uuid 6fae4c3c-b32a-537b-b678-534a1276c494)
     (property "Reference" "R38"
       (at 110.49 41.910000000000004 0)
       (effects
@@ -1588,12 +1588,12 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 9df66040-340a-5297-a91e-2d0bcf53e42e))
+      (uuid 29251bfa-a06d-533b-9536-edb3d41d19f4))
     (pin "2"
-      (uuid 42a5ac6c-20d5-5005-bc34-ce60f442315e))
+      (uuid bcf0e0cc-8f61-52da-a297-1b6e17456ee8))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "R38")
           (unit 1)))))
   (wire
@@ -1630,7 +1630,7 @@
     (dnp no)
     (fields_autoplaced yes)
     (uuid df3637c8-68b8-5a69-ab4c-b3ab5c77f536)
-    (property "Reference" "#PWR004"
+    (property "Reference" "#PWR011"
       (at 110.49 49.529999999999994 0)
       (effects
         (font
@@ -1657,8 +1657,8 @@
       (uuid b6098bb4-cfa4-5542-9fdb-e9ecb41c90db))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
-          (reference "#PWR004")
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
+          (reference "#PWR011")
           (unit 1)))))
   (symbol
     (lib_id "Device:D")
@@ -1669,7 +1669,7 @@
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid e7067e3f-e264-5bef-b8b4-df68d01095f7)
+    (uuid 6b0ad5da-69fa-58ff-8470-a6dbd6031157)
     (property "Reference" "VD12"
       (at 129.54 29.21 0)
       (effects
@@ -1725,12 +1725,12 @@
           (size 1.27 1.27))
         (hide yes)))
     (pin "1"
-      (uuid 8bd8ea4b-554f-5045-a6c3-ca48e162b2b4))
+      (uuid 1db6d3a1-ba52-54f6-b39a-fe05a9e63c44))
     (pin "2"
-      (uuid 211185bf-fef2-5718-bd34-a1eda940b2c4))
+      (uuid 953f83fb-92ce-5eb7-b2d4-6fd40794de18))
     (instances
       (project "kick_drum"
-        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/a3a568c8-0339-5c6a-a478-fcd7aff4401f"
+        (path "/560c617e-afda-5450-8a5e-e0162f5024a8/5a6227b7-fdd6-56c7-83ab-f7bb25041317"
           (reference "VD12")
           (unit 1)))))
   (wire

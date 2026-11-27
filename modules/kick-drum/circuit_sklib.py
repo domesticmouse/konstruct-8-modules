@@ -7,62 +7,6 @@ circuit = SchLib(tool=SKIDL).add_parts(
     *[
         Part(
             **{
-                "name": "TL074",
-                "dest": TEMPLATE,
-                "tool": SKIDL,
-                "aliases": Alias({"TL074"}),
-                "ref_prefix": "U",
-                "fplist": ["", ""],
-                "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
-                "keywords": "quad opamp",
-                "description": "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14",
-                "datasheet": "http://www.ti.com/lit/ds/symlink/tl071.pdf",
-                "pins": [
-                    Pin(num="1", func=pin_types.OUTPUT, unit=1),
-                    Pin(num="2", name="-", func=pin_types.INPUT, unit=1),
-                    Pin(num="3", name="+", func=pin_types.INPUT, unit=1),
-                    Pin(num="5", name="+", func=pin_types.INPUT, unit=2),
-                    Pin(num="6", name="-", func=pin_types.INPUT, unit=2),
-                    Pin(num="7", func=pin_types.OUTPUT, unit=2),
-                    Pin(num="8", func=pin_types.OUTPUT, unit=3),
-                    Pin(num="9", name="-", func=pin_types.INPUT, unit=3),
-                    Pin(num="10", name="+", func=pin_types.INPUT, unit=3),
-                    Pin(num="12", name="+", func=pin_types.INPUT, unit=4),
-                    Pin(num="13", name="-", func=pin_types.INPUT, unit=4),
-                    Pin(num="14", func=pin_types.OUTPUT, unit=4),
-                    Pin(num="4", name="V+", func=pin_types.PWRIN, unit=5),
-                    Pin(num="11", name="V-", func=pin_types.PWRIN, unit=5),
-                ],
-                "unit_defs": [
-                    {"label": "uA", "num": 1, "pin_nums": ["3", "2", "1"]},
-                    {"label": "uB", "num": 2, "pin_nums": ["6", "7", "5"]},
-                    {"label": "uC", "num": 3, "pin_nums": ["8", "10", "9"]},
-                    {"label": "uD", "num": 4, "pin_nums": ["14", "13", "12"]},
-                    {"label": "uE", "num": 5, "pin_nums": ["11", "4"]},
-                ],
-            }
-        ),
-        Part(
-            **{
-                "name": "C",
-                "dest": TEMPLATE,
-                "tool": SKIDL,
-                "aliases": Alias({"C"}),
-                "ref_prefix": "C",
-                "fplist": [""],
-                "footprint": "Capacitor_SMD:C_0603_1608Metric",
-                "keywords": "cap capacitor",
-                "description": "Unpolarized capacitor",
-                "datasheet": "",
-                "pins": [
-                    Pin(num="1", func=pin_types.PASSIVE, unit=1),
-                    Pin(num="2", func=pin_types.PASSIVE, unit=1),
-                ],
-                "unit_defs": [],
-            }
-        ),
-        Part(
-            **{
                 "name": "Conn_02x05_Odd_Even",
                 "dest": TEMPLATE,
                 "tool": SKIDL,
@@ -147,6 +91,25 @@ circuit = SchLib(tool=SKIDL).add_parts(
         ),
         Part(
             **{
+                "name": "C",
+                "dest": TEMPLATE,
+                "tool": SKIDL,
+                "aliases": Alias({"C"}),
+                "ref_prefix": "C",
+                "fplist": [""],
+                "footprint": "Capacitor_SMD:C_0805_2012Metric",
+                "keywords": "cap capacitor",
+                "description": "Unpolarized capacitor",
+                "datasheet": "",
+                "pins": [
+                    Pin(num="1", func=pin_types.PASSIVE, unit=1),
+                    Pin(num="2", func=pin_types.PASSIVE, unit=1),
+                ],
+                "unit_defs": [],
+            }
+        ),
+        Part(
+            **{
                 "name": "TestPoint",
                 "dest": TEMPLATE,
                 "tool": SKIDL,
@@ -159,6 +122,43 @@ circuit = SchLib(tool=SKIDL).add_parts(
                 "datasheet": "",
                 "pins": [Pin(num="1", name="1", func=pin_types.PASSIVE, unit=1)],
                 "unit_defs": [],
+            }
+        ),
+        Part(
+            **{
+                "name": "TL074",
+                "dest": TEMPLATE,
+                "tool": SKIDL,
+                "aliases": Alias({"TL074"}),
+                "ref_prefix": "U",
+                "fplist": ["", ""],
+                "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+                "keywords": "quad opamp",
+                "description": "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14",
+                "datasheet": "http://www.ti.com/lit/ds/symlink/tl071.pdf",
+                "pins": [
+                    Pin(num="1", func=pin_types.OUTPUT, unit=1),
+                    Pin(num="2", name="-", func=pin_types.INPUT, unit=1),
+                    Pin(num="3", name="+", func=pin_types.INPUT, unit=1),
+                    Pin(num="5", name="+", func=pin_types.INPUT, unit=2),
+                    Pin(num="6", name="-", func=pin_types.INPUT, unit=2),
+                    Pin(num="7", func=pin_types.OUTPUT, unit=2),
+                    Pin(num="8", func=pin_types.OUTPUT, unit=3),
+                    Pin(num="9", name="-", func=pin_types.INPUT, unit=3),
+                    Pin(num="10", name="+", func=pin_types.INPUT, unit=3),
+                    Pin(num="12", name="+", func=pin_types.INPUT, unit=4),
+                    Pin(num="13", name="-", func=pin_types.INPUT, unit=4),
+                    Pin(num="14", func=pin_types.OUTPUT, unit=4),
+                    Pin(num="4", name="V+", func=pin_types.PWRIN, unit=5),
+                    Pin(num="11", name="V-", func=pin_types.PWRIN, unit=5),
+                ],
+                "unit_defs": [
+                    {"label": "uA", "num": 1, "pin_nums": ["3", "2", "1"]},
+                    {"label": "uB", "num": 2, "pin_nums": ["7", "6", "5"]},
+                    {"label": "uC", "num": 3, "pin_nums": ["10", "9", "8"]},
+                    {"label": "uD", "num": 4, "pin_nums": ["14", "13", "12"]},
+                    {"label": "uE", "num": 5, "pin_nums": ["11", "4"]},
+                ],
             }
         ),
         Part(
