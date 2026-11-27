@@ -4,7 +4,7 @@ import builtins
 import csv
 import os
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from skidl import ERC, Net, Part, generate_netlist, generate_schematic, generate_xml
@@ -70,8 +70,9 @@ def export_module(
     *,
     top_name: str | None = None,
     sch_mode: str = "labels",
+    schematic_builder: Callable[[Path, str], Path | None] | None = None,
 ) -> None:
-    """Run ERC, export netlist/BOMs cleanly, then attach PWR_FLAG and export KiCad 10 .kicad_sch."""
+    """Run ERC, export netlist/BOMs cleanly, then emit KiCad 10 `.kicad_sch`."""
     out_dir = Path(kicad_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     _ensure_kicad_project_files(out_dir, base_name)
@@ -93,12 +94,16 @@ def export_module(
     if "PWR_FLAG" in net_text or "PWR_FLAG" in xml_text:
         raise RuntimeError("PWR_FLAG leaked into .net or _bom.xml output.")
 
+    for stale_sch in out_dir.glob("*.kicad_sch"):
+        stale_sch.unlink()
+
+    if schematic_builder is not None:
+        schematic_builder(out_dir, base_name)
+        return
+
     for idx, rail in enumerate(power_rails):
         flg = Part("power", "PWR_FLAG", tag=f"pwr_flag_{idx}_{rail.name}")
         rail += flg[1]
-
-    for stale_sch in out_dir.glob("*.kicad_sch"):
-        stale_sch.unlink()
 
     if sch_mode == "labels":
         generate_schematic(

@@ -2,12 +2,12 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "11/28/2026 09:59 AM")
+    (date "11/28/2026 10:32 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/kick_drum_voice/led_indicator/")
-      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/")
+      (name "/kick_drum_voice/trigger_accent/")
+      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/77e54d86-0283-5818-8eeb-ac17a6949220/")
       (title_block
         (title)
         (company)
@@ -43,8 +43,8 @@
           (value ""))))
     (sheet
       (number 2)
-      (name "/kick_drum_voice/")
-      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/")
+      (name "/kick_drum_voice/tone_distortion_output/")
+      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/5f196963-85a7-538a-9313-b5094e730a46/")
       (title_block
         (title)
         (company)
@@ -80,8 +80,8 @@
           (value ""))))
     (sheet
       (number 3)
-      (name "/kick_drum_voice/pitch_envelope/")
-      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/d4ad6893-5a65-5a2c-bb5b-fb9ab370d35f/")
+      (name "/")
+      (tstamps "/")
       (title_block
         (title)
         (company)
@@ -154,6 +154,80 @@
           (value ""))))
     (sheet
       (number 5)
+      (name "/kick_drum_voice/pitch_envelope/")
+      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/d4ad6893-5a65-5a2c-bb5b-fb9ab370d35f/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 6)
+      (name "/kick_drum_voice/led_indicator/")
+      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 7)
       (name "/power_input/")
       (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
       (title_block
@@ -190,83 +264,9 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 6)
-      (name "/kick_drum_voice/trigger_accent/")
-      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/77e54d86-0283-5818-8eeb-ac17a6949220/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 7)
-      (name "/kick_drum_voice/tone_distortion_output/")
-      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/5f196963-85a7-538a-9313-b5094e730a46/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
       (number 8)
-      (name "/")
-      (tstamps "/")
+      (name "/kick_drum_voice/")
+      (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/")
       (title_block
         (title)
         (company)

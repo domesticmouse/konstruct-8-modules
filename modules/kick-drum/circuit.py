@@ -1,11 +1,17 @@
 """Standalone Kick Drum SKiDL entrypoint and KiCad 10 schematic generator."""
 
+import sys
 from pathlib import Path
 
 from shared.circuits.env import configure_skidl_env, register_footprint_paths
 
-configure_skidl_env(Path(__file__).resolve().parent)
+_MODULE_DIR = Path(__file__).resolve().parent
+if str(_MODULE_DIR) not in sys.path:
+    sys.path.insert(0, str(_MODULE_DIR))
 
+configure_skidl_env(_MODULE_DIR)
+
+from schematic import generate_kick_drum_schematic  # noqa: E402
 from skidl import Net  # noqa: E402
 
 from shared.circuits.blocks import power_input  # noqa: E402
@@ -33,4 +39,5 @@ if __name__ == "__main__":
         Path(__file__).resolve().parent / "kicad",
         "kick_drum",
         rails,
+        schematic_builder=generate_kick_drum_schematic,
     )
