@@ -1,0 +1,167 @@
+# Snare Drum — Design Spec
+
+> **Status**: Locked  
+> **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**) and [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md).  
+> **Wayfinder Ticket**: [Review improvements and lock design spec: Snare Drum](https://github.com/domesticmouse/konstruct-8-rebuild/issues/6)
+
+---
+
+## Summary & HP Target
+
+The Snare Drum **Standalone module** is an all-analog 3U Eurorack snare drum synthesizer rebuilding Moritz Klein × Erica Synths `EDUSNAR2.sch` (`v2.1`). It preserves the **Reference schematic**'s dual-component synthesis core—a tunable bridged-T drum-body resonator (`U2C`) with external inverting decay feedback loop (`U2D`) and attack pitch-transient/Tune CV modulation (`VT6`/`U1D`), paired with a reverse-breakdown avalanche white-noise generator (`VT2`/`U1A`), Roland 606/808 swing-type BJT noise VCA (`VT4`/`VD7`) with Snappy envelope & CV clamp (`C14`/`VT5`/`R5`), 2nd-order Sallen-Key high-pass filter (`U1B`, `f_c ≈ 3.40 kHz`, `Q ≈ 0.47`), and inverting output mixer (`U1C`)—while modernizing power protection, CV/accent clamping, avalanche-noise trim/fallback, `2× TL074H` op-amp consolidation, and panel ergonomics.
+
+- **Target Width**: **10 HP (`50.50 mm` × `128.50 mm` 3U panel; centered `~48.5 mm` × `108.0 mm` 2-layer sandwich PCB)**
+- **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`10 HP`), comfortably housing all 5 full-size potentiometers (`22.0 mm` column pitch, `21–22 mm` row pitch), the manual `TRIG` push-button (`SW1`), buffered Trigger/Accent LED (`D_TRIG`), and a clean `2 + 3` bottom jack bay (`14.5 mm` bottom jack pitch, since 5 jacks in one row would drop below the `12.7 mm` minimum pitch even at `12 HP`).
+
+---
+
+## Reference Schematic & Errata Resolution
+
+- **Primary Sources**: [`schematics/snare-drum.md`](../../schematics/snare-drum.md), [`schematics/snare-drum.pdf`](../../schematics/snare-drum.pdf) (`EDUSNAR2.sch` v2.1, 2024-04-08), `manuals/snare.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
+
+| Item / Discrepancy | Source Observation | Locked Disposition |
+| --- | --- | --- |
+| **`VT2` (`BC548`) reverse-breakdown avalanche noise (`C` = `NC`)** | `EDUSNAR2.sch` pulls `VT2.E` to `+12V` via `R15` (`100k`) with `VT2.B` grounded and `VT2.C` `NC`; `V_(BR)EBO` is only guaranteed `>= 6V`, creating SMD `BC848B` lot variance and zero-noise risk if `V_(BR)EBO > 11.5V`. | **Dual footprint + preamp trim**: Populate SMD `BC848B` (`SOT-23`) by default **plus** a parallel DNP `TO-92` 3-pin footprint (`VT2_THT`, `C`=`NC`) on `B.Cu` for THT `BC548`/`2N3904` fallback; replace fixed `R18` (`22k`) with `R18A` (`10k`) + `RV_NOISE` (`50k` `B.Cu` SMD trimmer, `~17.7×–101×` gain verified at `TP4`). |
+| **`VD8` (Attack envelope) tap point (audit correction)** | `cross-voice-schematic-audit.md` noted `VD8` tapped `DA3A.1` (`TRIG_COMP_OUT`), whereas `schematics/snare-drum.pdf` and `schematics/snare-drum.md` show `VD8.A` connected to `VT3.E` (`TRIG_PULSE`, accent-scaled). | **Preserve `EDUSNAR2.sch` (`TRIG_PULSE`)**: Connect `VD8.A` to `VT3.E` (`TRIG_PULSE`) per `schematics/snare-drum.pdf` and `schematics/snare-drum.md`. |
+| **`XS3.SW` (`SNAPPY CV`) normalling (audit correction)** | `EDUSNAR2.sch` leaves `XS3.SW` `NC` (unlike `XS2.SW` → `GND`); `manuals/snare.pdf` p. 25 explains `VT5` (`BC558` PNP) discharges `C14` fast via `R29` (`22k`) at `0V` CV and cuts off as CV rises. Pulling `XS3` to `GND` when unpatched would hold `VT5` on and cripple the unpatched `SNAPPY` knob range. | **Normal `XS3.TN` to `+12V` via `100k`**: Holds `VT5` cleanly cut off when unpatched for full stock `SNAPPY` range with zero floating-base noise pickup, disconnecting on plug insertion. |
+| **Attack envelope (`C18`) discharge path quirk** | `C18` (`470nF`) has no direct resistor to `GND`; it discharges through `R32` (`27k`) + `R31` (`47k`) into `DA2B.7` (`TUNE_CV_BUF_OUT`, sitting at `0V` when `TUNE CV` is unpatched). | **Preserved intact**: `C18` discharges via `R32` + `R31` into `U1D` (`TUNE_CV_BUF_OUT`) exactly as in `EDUSNAR2.sch`. |
+| **Explicit `,Film` capacitor markings (`C10–C13, C17, C19, C20`)** | `EDUSNAR2.sch` specifies `,Film` on 7 capacitors (`1µF ×1`, `33nF ×3`, `1nF ×2`, `10nF ×1`) and leaves `C14`/`C18` (`470nF`) unmarked. | **Tiered SMD/THT rule**: `0805` C0G/NP0 (`<= 10nF`), `1206` C0G/NP0 (`33nF`), **THT `5.0 mm` WIMA MKS2 `1µF` box film** (`C10`, `B.Cu`), and `1206` `50V` X7R for DC-only `C14`/`C18` (`470nF`). |
+| **Manual `snare.pdf` copy-paste typos (p. 42 & p. 54)** | `snare.pdf` p. 42 swaps `47µF` (`C6/C7`) with `0.1µF` (`C8/C9`), and p. 54 copy-pastes *"kick drum"* in the final test paragraph. | **Documented**: `EDUSNAR2.sch` netlist and this **Design spec** are authoritative. |
+
+---
+
+## Circuit Improvements
+
+All improvements remain strictly inside the preservation envelope—the bridged-T body (`U2C`/`C11`/`C13`/`R22`/`R1`/`R24`/`R25`), decay feedback (`U2D`/`R3`/`R28`/`R30`), pitch-transient & Tune CV summing (`VT6`/`C18`/`R2`/`U1D`), avalanche noise (`VT2`/`U1A`), swing-type BJT VCA (`VT4`/`VD7`/`C14`/`VT5`/`R5`), Sallen-Key HPF (`C17`/`C19`/`R35`/`R37`/`C20`), and inverting mixer (`U1C`/`R39`–`R42`) retain the voice's signature analog character.
+
+1. **Standardized `±12V` Power Entry (`J_PWR` / `XP1`)**:
+   - Shrouded, keyed `2×5` (`2.54 mm`) `B.Cu` IDC header with mandatory `B.SilkS` **`-12V` / `RED STRIPE`** keepout strip (`0.8 mm` bar).
+   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD1`, `VD2`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R9`, `R10`), upgraded **`47µF / 35V`** SMD aluminum electrolytic bulk caps (`C6`, `C7`), `100nF` entry decoupling (`C8`, `C9`), and local `100nF` decoupling at `U1` (`C2`, `C3`) and `U2` (`C4`, `C5`) pins 4 and 11.
+2. **Trigger Input (`XS4`) & Manual `TRIG` Push-Button (`SW1`)**:
+   - External `TRIG` jack (`XS4`, normalled `GND`) retains the stock `100k` pull-down (`R6`), `10nF` (`C1`) / `39k` (`R7`) differentiator (`τ = 0.39 ms`), `1N4148W` negative clamp (`VD3`), and `~2.98V` comparator threshold (`R8 = 33k`, `R11 = 100k` into `U2A`).
+   - Manual `TRIG` momentary button (`SW1`, Tayda `A-4812`) drives a **dedicated parallel differentiator and diode-OR** directly into `TRIG_DIFF` (`U2A.3`): `+12V` → `SW1` (NO) → `1k` current-limit (`R43`) → `100k` discharge pull-down (`R44` to `GND`) + `10nF` differentiator (`C1B`) → `1N4148W` negative recovery clamp (`VD10` to `GND`) → `1N4148W` OR diode (`VD11`, anode at `C1B`/`VD10`, cathode to `TRIG_DIFF`).
+   - **Why dedicated OR at `TRIG_DIFF`**: Adds **zero** diode drop to the external `TRIG` jack (preserving `3.3V` trigger margin), fires even if an external cable sits at `0V`, and holding `SW1` never blocks incoming external triggers.
+3. **`ACC` (`XS1`), `SNAPPY CV` (`XS3`) & `TUNE CV` (`XS2`) Input Hardening**:
+   - **`ACC` (`XS1`)**: Normal `XS1.TN` to **`+12V` via `100k` (`R45`)** and upgrade `VD4` to a **`BAT54S` (`SOT-23`) dual-rail Schottky clamp** (`+12V` / `GND`) after `R12` (`1k`). Holds `VT1` (`BC858B`) cleanly off when unpatched (**unpatched = full/accented punch**).
+   - **`SNAPPY CV` (`XS3`)**: Normal `XS3.TN` to **`+12V` via `100k` (`R46`)** and upgrade `VD6` to a **`BAT54S` (`SOT-23`) dual-rail Schottky clamp** (`+12V` / `GND`) after `R26` (`1k`). Holds `VT5` (`BC858B`) cleanly off when unpatched for full stock `SNAPPY` knob travel without floating noise pickup; `0V` patched shortens snare wires, and positive CV extends them.
+   - **`TUNE CV` (`XS2`)**: Keep `XS2.TN` normalled to **`GND`** and add a **`BAT54S` (`SOT-23`) dual-rail Schottky clamp** (`VD_TCV`) at `TUNE_CV_BUF_IN` (`U1D.12`) after `R36` (`1k`).
+4. **Avalanche Noise (`VT2`) Dual-Footprint & Adjustable Preamp Gain (`U1A`)**:
+   - Populate SMD **`BC848B` (`SOT-23`)** by default alongside a **parallel DNP `TO-92` 3-pin footprint (`VT2_THT`, `C`=`NC`)** on `B.Cu` for drop-in THT `BC548`/`2N3904` fallback if a reel exhibits weak or absent breakdown.
+   - Replace fixed `R18` (`22k`) with **`R18A` (`10k` `0603`) in series with `RV_NOISE` (`50k` `B.Cu` SMD trimmer)** (`A_v = 1 + 1M / (10k..60k) ≈ 17.7×–101×`; nominal `46.5×` at `12k` trim), allowing calibration at `TP4` (`NOISE_AMP_OUT`) without resistor swaps.
+5. **Op-Amp Consolidation (`2× TL074H`, `SOIC-14`) Utilizing All 8 Channels**:
+   - Consolidate `DA1`–`DA3` (`3× TL072`) into **`2× TL074H` (`SOIC-14`)**—matching Kick Drum's single op-amp BOM line (`TL074` pin-compatible fallback)—while isolating clean audio/CV (`U1`) from trigger/LED/body (`U2`):
+     - **`U1` (Clean Audio & CV)**:
+       - `U1A` (`pins 1–3`): Avalanche white-noise preamp (stock `DA1A`)
+       - `U1B` (`pins 5–7`): **Sallen-Key HPF unity-gain buffer** — replaces `VT7` (`BC548`) and `R38` (`22k` to `-12V`) while keeping `C17 = C19 = 1nF`, `R35 = 22k`, `R37 = 100k`, and `C20 = 10nF` (`f_c ≈ 3.40 kHz`, `Q ≈ 0.47`), eliminating `V_BE` offset and `-12V` static emitter bias current
+       - `U1C` (`pins 8–10`): Inverting output mixer (stock `DA1B`)
+       - `U1D` (`pins 12–14`): `TUNE CV` unity-gain buffer (stock `DA2B`)
+     - **`U2` (Trigger, LED & Body)**:
+       - `U2A` (`pins 1–3`): Trigger comparator (stock `DA3A`)
+       - `U2B` (`pins 5–7`): `D_TRIG` Trigger/Accent LED buffer/driver (see item 6)
+       - `U2C` (`pins 8–10`): Bridged-T drum body resonator (stock `DA3B`)
+       - `U2D` (`pins 12–14`): Decay feedback inverter (stock `DA2A`)
+6. **Buffered Trigger / Accent Panel LED (`D_TRIG` via `U2B`)**:
+   - Tap `TRIG_PULSE` (`VT3.E`) through `VD9` (`1N4148W`) into a `~33 ms` RC peak stretcher (`C_LED = 1µF` X7R || `R_LED_DIS = 33k` to `GND`) feeding `U2B` (`+` input, zero loading on `C14` or `C18`).
+   - Configure `U2B` for `2.5×` non-inverting gain (`R_LED_F = 15k`, `R_LED_G = 10k`) driving `D_TRIG` (`3 mm` diffused THT LED) through a `1k` series current-limit resistor (`R_LED`) to `GND`. Delivers `~1.2 mA` visible soft flash on unaccented hits (`~1.8V` pulse) and `~8.5 mA` bright flash on accented hits (`~5.8V` pulse), eliminating an extra discrete transistor while keeping LED current off `U1`.
+7. **Output Stage (`XS5`)**:
+   - Preserve `U1C` inverting summing mixer (`R39 = 10k` noise `-3.3×`, `R40 = 100k` body `-0.33×`, `R41 = 33k` feedback) and `R42 = 1k` series output protection (`XS5` `OUT`, `TN` `NC`). Native audio output is `~10 Vpp` centered at `0V` DC.
+
+---
+
+## Component & SMD Strategy
+
+- **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
+  - **Op-Amps (`U1`, `U2`)**: `2× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
+  - **NPN Transistors (`VT2`, `VT3`, `VT4`, `VT6`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
+  - **Avalanche Fallback (`VT2_THT`)**: Parallel DNP `TO-92` 3-pin footprint (`C`=`NC`) wired in parallel with `VT2` (`E` to `NOISE_RAW`, `B` to `GND`; excluded from SMD CPL).
+  - **PNP Transistors (`VT1`, `VT5`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
+  - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD1`, `VD2`; `BAT54S` (`SOT-23`) for `VD4`, `VD6`, `VD_TCV`; `1N4148W` (`SOD-323`) for `VD3`, `VD5`, `VD7`–`VD11`.
+- **Capacitors**:
+  - **Audio / VCA HF / HPF / Differentiator (`<= 10 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C1` (`10nF`), `C1B` (`10nF`), `C15` (`2.2nF`), `C16` (`2.2nF`), `C17` (`1nF`), `C19` (`1nF`), and `C20` (`10nF`).
+  - **Bridged-T Tank & VCA Coupling (`33 nF`)**: **`1206` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C11` (`33nF`), `C12` (`33nF`), and `C13` (`33nF`) — zero microphonics or DC-bias drift under full JLCPCB PCBA.
+  - **Avalanche Noise Preamp Coupling (`C10`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 50V/63V`)** mounted on `B.Cu` (eliminates microphonics ahead of `U1A`; marked `DNP` in JLCPCB CPL).
+  - **Envelope Timing (`C14`, `C18`)**: **`1206` `50V` X7R** SMD MLCCs for `C14` (`470nF` Snappy env) and `C18` (`470nF` Attack env) — DC-only paths (`0–5.5V` swing) with negligible bias loss on a `50V` `1206` dielectric.
+  - **Power Reservoirs (`C6`, `C7`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
+  - **Decoupling & LED Stretcher**: `0603`/`0805` `100nF 50V X7R` (`C2`–`C5`, `C8`, `C9`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
+- **Resistors & Trimmer**:
+  - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
+  - **Power Series (`R9`, `R10`)**: `1206` `10Ω` `0.25 W` SMD.
+  - **Noise Preamp Trimmer (`RV_NOISE`)**: `50k` SMD trimmer (`3×3 mm`, e.g., Bourns `TC33X-2-503E` or JLCPCB equivalent) on `B.Cu` in series with `R18A` (`10k`).
+- **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
+  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
+  - **Potentiometers (`R1`–`R5`)**: `5×` Alpha `RV09AF-40` 9 mm vertical pots preserving **all 5 original tapers** (`B1k`, `B5k`, `B250k`, `B100k`, `A100k`; `7.2 mm` PTH GND drill, `11.0 mm` keepout).
+  - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
+  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
+- **Test Points (`B.Cu`)**:
+  - `5×` `1.0 mm` SMD test pads: `TP1` (`TRIG_COMP_OUT`), `TP2` (`BODY_OUT`), `TP3` (`DECAY_FB_OUT`), `TP4` (`NOISE_AMP_OUT`), `TP5` (`GND`).
+
+---
+
+## Control Surface & I/O
+
+### Panel Manifest (12 Elements)
+
+| Ref | Panel Label | Hardware | Taper / Type | Normalling / Function |
+| --- | --- | --- | --- | --- |
+| `R1` | `TUNE` | 9 mm vertical pot | `B1k` | Base bridged-T body resonator pitch (`CW` = higher) |
+| `R3` | `DECAY` | 9 mm vertical pot | `B250k` | External body decay feedback (`CW` = longer) |
+| `R2` | `ATTACK` | 9 mm vertical pot | `B5k` | Body pitch-transient charge rate (`CW` = sharper attack) |
+| `R5` | `SNAPPY` | 9 mm vertical pot | `A100k` | Snare wire noise VCA level and decay |
+| `SW1` | `TRIG` | `12×12×7.3 mm` tact + cap (`A-4812`) | Momentary NO | Manual trigger audition button |
+| `D_TRIG` | *(LED)* | `3 mm` diffused THT LED | Unipolar | Trigger / Accent visual indicator (`~33 ms` buffered stretch) |
+| `R4` | `TUNE CV` | 9 mm vertical pot | `B100k` | Attenuator for `TUNE CV` input |
+| `XS2` | `TUNE CV` | `WQP-PJ398SM` jack | Input | Body pitch CV input; `TN` normalled to `GND` |
+| `XS3` | `SNAPPY CV` | `WQP-PJ398SM` jack | Input | Snappy decay CV floor (`0V` = short, `+CV` = long); `TN` normalled to **`+12V` via `100k`** |
+| `XS4` | `TRIG` | `WQP-PJ398SM` jack | Input | Trigger input; `TN` normalled to `GND` |
+| `XS1` | `ACC` | `WQP-PJ398SM` jack | Input | Accent gate (`0V` = soft, `+5V..+12V` = loud); `TN` normalled to **`+12V` via `100k`** |
+| `XS5` | `OUT` | `WQP-PJ398SM` jack | Output | Audio output (`1k` series impedance, `~10 Vpp`); `TN` `NC` |
+
+### 10 HP Panel Layout (`50.50 mm` × `128.50 mm`)
+
+Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `22.0 mm` pot column pitch, `21–22 mm` pot row pitch, and `14.5 mm` bottom jack pitch:
+
+- **Row 1 (Body)**: `TUNE` (`R1`, left) | `DECAY` (`R3`, right)
+- **Row 2 (Attack & Wires)**: `ATTACK` (`R2`, left) | `SNAPPY` (`R5`, right)
+- **Row 3 (Audition & CV Atten)**: `TRIG` button (`SW1`, left) | `D_TRIG` `3 mm` LED (center) | `TUNE CV` pot (`R4`, right)
+- **Row 4 (CV Jacks)**: `TUNE CV` (`XS2`, left) | `SNAPPY CV` (`XS3`, right)
+- **Row 5 (Core I/O Jacks, `14.5 mm` pitch)**: `TRIG` (`XS4`) | `ACC` (`XS1`) | `OUT` (`XS5`)
+
+### Panel Fabrication & Mandatory Markings
+
+- Generated via `eurorack-panel --blank-front --spec-md kicad/panel_svg_spec.md` + custom 1:1 mm `panel_art/` Plain SVGs (`front_silkscreen.svg` → `F.SilkS`, `front_soldermask.svg` → `F.Mask`).
+- Finish: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes.
+- **Mandatory markings on BOTH mainboard (`B.SilkS`) and front panel (`B.SilkS`)**:
+  - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
+  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `SNARE`, rev, and `10 HP` on panel `B.SilkS`).
+
+---
+
+## Power & Rail Estimates
+
+| Rail | Idle Draw | Peak Draw (`33 ms` Accented Trig + LED) | Worst-Case Budget |
+| --- | --- | --- | --- |
+| **`+12V`** | `~9 mA` | `~18 mA` | `28 mA` |
+| **`-12V`** | `~8 mA` | `~11 mA` | `16 mA` |
+
+*(Internal rails sit at `~±11.5V` after `SS14`/`B5819W` + `10Ω` series filtering.)*
+
+---
+
+## Verification Criteria
+
+### Automated Checks (Required Before Sign-Off)
+
+1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
+2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
+3. **BOM / CPL & Gerbers**: `C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, and `D_TRIG` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
+4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + round cap checked against panel cutout and standoff.
+5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
+
+### Bench Bring-Up Checks
+
+1. Verify `~±11.5V` internal rails at `U1` and `U2` pins 4 and 11 with zero abnormal heating on `R9`/`R10`.
+2. Probe `TP1` (`TRIG_COMP_OUT`): confirm clean `~±11V` swing on both external `3.3V` triggers (`XS4`) and manual `SW1` presses (both unpatched and with a cable holding `0V` at `XS4`), and confirm holding `SW1` does not block incoming triggers at `XS4`.
+3. Verify `ACC` (`XS1`): unpatched produces full punch + brighter `D_TRIG` flash; `0V` patched produces soft hit + dimmer flash; `+5V` patched restores full accented punch + brighter flash.
+4. Probe `TP4` (`NOISE_AMP_OUT`): verify SMD `VT2` (`BC848B`) avalanche breakdown produces wideband white noise and dial `RV_NOISE` to match stock `46.5×` / balanced snare wire level (falling back to `VT2_THT` only if SMD reel fails breakdown).
+5. Verify `SNAPPY CV` (`XS3`): unpatched retains full stock `SNAPPY` (`R5`) knob travel; `0V` patched shortens noise decay; positive CV lengthens snare wire sustain.
+6. Verify `U1B` Sallen-Key HPF (`C17`/`C19`/`R35`/`R37`/`C20`) delivers crisp `~3.4 kHz` snare sizzle with zero DC offset, verify `TUNE`, `TUNE CV`, `ATTACK`, `DECAY`, and `SNAPPY` across full travel, and confirm `~10 Vpp` audio centered at `0V` DC at `OUT` (`XS5`).
