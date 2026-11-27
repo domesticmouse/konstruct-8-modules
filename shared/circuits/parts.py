@@ -1,0 +1,416 @@
+"""Verified JLCPCB/LCSC and KiCad 10 part builders for Konstruct-8 modules."""
+
+from typing import NamedTuple
+
+from skidl import Part
+
+
+class CatalogSpec(NamedTuple):
+    """LCSC catalog metadata for a standard component value."""
+
+    lcsc: str
+    mpn: str
+    manufacturer: str
+    jlcpcb_class: str
+    notes: str = ""
+
+
+R_0603_CATALOG: dict[str, CatalogSpec] = {
+    "100R": CatalogSpec("C22775", "0603WAF1000T5E", "UNI-ROYAL", "Basic"),
+    "470R": CatalogSpec("C23179", "0603WAF4700T5E", "UNI-ROYAL", "Basic"),
+    "1k": CatalogSpec("C21190", "0603WAF1001T5E", "UNI-ROYAL", "Basic"),
+    "2k": CatalogSpec("C22975", "0603WAF2001T5E", "UNI-ROYAL", "Basic"),
+    "2.2k": CatalogSpec("C4190", "0603WAF2201T5E", "UNI-ROYAL", "Basic"),
+    "10k": CatalogSpec("C25804", "0603WAF1002T5E", "UNI-ROYAL", "Basic"),
+    "14k": CatalogSpec("C22803", "0603WAF1402T5E", "UNI-ROYAL", "Extended"),
+    "22k": CatalogSpec("C31850", "0603WAF2202T5E", "UNI-ROYAL", "Basic"),
+    "33k": CatalogSpec("C4216", "0603WAF3302T5E", "UNI-ROYAL", "Basic"),
+    "39k": CatalogSpec("C23153", "0603WAF3902T5E", "UNI-ROYAL", "Basic"),
+    "47k": CatalogSpec("C25819", "0603WAF4702T5E", "UNI-ROYAL", "Basic"),
+    "100k": CatalogSpec("C25803", "0603WAF1003T5E", "UNI-ROYAL", "Basic"),
+    "120k": CatalogSpec("C25808", "0603WAF1203T5E", "UNI-ROYAL", "Basic"),
+    "470k": CatalogSpec("C23178", "0603WAF4703T5E", "UNI-ROYAL", "Basic"),
+    "1M": CatalogSpec("C22935", "0603WAF1004T5E", "UNI-ROYAL", "Basic"),
+}
+
+R_1206_CATALOG: dict[str, CatalogSpec] = {
+    "10R": CatalogSpec("C17903", "1206W4F100JT5E", "UNI-ROYAL", "Basic", "0.25W sacrificial fuse"),
+}
+
+C_0603_X7R_CATALOG: dict[str, CatalogSpec] = {
+    "100nF": CatalogSpec("C14663", "CC0603KRX7R9BB104", "YAGEO", "Basic"),
+}
+
+C_0805_X7R_CATALOG: dict[str, CatalogSpec] = {
+    "100nF": CatalogSpec("C49678", "CC0805KRX7R9BB104", "YAGEO", "Basic"),
+    "1uF": CatalogSpec("C91185", "CC0805KKX7R9BB105", "YAGEO", "Extended"),
+}
+
+C_0805_C0G_CATALOG: dict[str, CatalogSpec] = {
+    "3.3nF": CatalogSpec("C113816", "CC0805JKNPO9BN332", "YAGEO", "Extended"),
+    "5.6nF": CatalogSpec("C576945", "CC0805JKNPO9BN562", "YAGEO", "Extended"),
+    "10nF": CatalogSpec("C237168", "0805N103J500CT", "Walsin", "Extended"),
+    "15nF": CatalogSpec("C97907", "GRM2195C1H153JA01D", "Murata", "Extended"),
+}
+
+
+def _apply_catalog(part: Part, spec: CatalogSpec, *, silkscreen: str = "") -> Part:
+    """Populate standard BOM and layout fields in `part.fields`."""
+    part.fields["LCSC"] = spec.lcsc
+    part.fields["MPN"] = spec.mpn
+    part.fields["Manufacturer"] = spec.manufacturer
+    part.fields["JLCPCB_Class"] = spec.jlcpcb_class
+    if silkscreen:
+        part.fields["Silkscreen"] = silkscreen
+    if spec.notes:
+        part.fields["Notes"] = spec.notes
+    return part
+
+
+def _make_resistor(
+    catalog: dict[str, CatalogSpec],
+    footprint: str,
+    value: str,
+    *,
+    ref: str,
+    tag: str = "",
+) -> Part:
+    """Instantiate an SMD thick-film resistor from a verified catalog."""
+    if value not in catalog:
+        raise KeyError(f"Unverified resistor value {value!r} for {footprint}")
+    part = Part("Device", "R", value=value, ref=ref, footprint=footprint, tag=tag or ref)
+    return _apply_catalog(part, catalog[value])
+
+
+def r_0603(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 0603 1% thick-film SMD resistor."""
+    return _make_resistor(R_0603_CATALOG, "Resistor_SMD:R_0603_1608Metric", value, ref=ref, tag=tag)
+
+
+def r_1206(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 1206 0.25W 1% thick-film SMD resistor."""
+    return _make_resistor(R_1206_CATALOG, "Resistor_SMD:R_1206_3216Metric", value, ref=ref, tag=tag)
+
+
+def c_0603_x7r(value: str = "100nF", *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 0603 50V X7R decoupling capacitor."""
+    if value not in C_0603_X7R_CATALOG:
+        raise KeyError(f"Unverified 0603 X7R value {value!r}")
+    part = Part(
+        "Device",
+        "C",
+        value=value,
+        ref=ref,
+        footprint="Capacitor_SMD:C_0603_1608Metric",
+        tag=tag or ref,
+    )
+    return _apply_catalog(part, C_0603_X7R_CATALOG[value])
+
+
+def c_0805_x7r(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 0805 50V X7R SMD capacitor."""
+    if value not in C_0805_X7R_CATALOG:
+        raise KeyError(f"Unverified 0805 X7R value {value!r}")
+    part = Part(
+        "Device",
+        "C",
+        value=value,
+        ref=ref,
+        footprint="Capacitor_SMD:C_0805_2012Metric",
+        tag=tag or ref,
+    )
+    return _apply_catalog(part, C_0805_X7R_CATALOG[value])
+
+
+def c_0805_c0g(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 0805 50V 5% C0G/NP0 audio/timing capacitor."""
+    if value not in C_0805_C0G_CATALOG:
+        raise KeyError(f"Unverified 0805 C0G value {value!r}")
+    part = Part(
+        "Device",
+        "C",
+        value=value,
+        ref=ref,
+        footprint="Capacitor_SMD:C_0805_2012Metric",
+        tag=tag or ref,
+    )
+    return _apply_catalog(part, C_0805_C0G_CATALOG[value])
+
+
+def c_elec_47u_35v(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a 47uF 35V SMD aluminum electrolytic bulk reservoir (D6.3xL5.4mm)."""
+    part = Part(
+        "Device",
+        "C_Polarized",
+        value="47uF/35V",
+        ref=ref,
+        footprint="Capacitor_SMD:CP_Elec_6.3x5.4",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C2836440",
+            "RVT47UF35V67RV0039",
+            "KNSCHA",
+            "Extended",
+            "Alt: RVT1V470M0605 (C970678)",
+        ),
+    )
+
+
+def c_film_wima(
+    value: str,
+    *,
+    ref: str,
+    footprint: str = "Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
+    mpn: str = "MKS2C032201B00",
+    tag: str = "",
+) -> Part:
+    """Instantiate a WIMA MKS2 5.0 mm THT box film capacitor (manual THT, excluded from CPL)."""
+    part = Part("Device", "C", value=value, ref=ref, footprint=footprint, tag=tag or ref)
+    part.fields["MPN"] = mpn
+    part.fields["Manufacturer"] = "WIMA"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.exclude_from_pos_files = True
+    return part
+
+
+def d_schottky_b5819w(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOD-123 B5819W 40V 1A Schottky diode."""
+    part = Part(
+        "Device",
+        "D_Schottky",
+        value="B5819W",
+        ref=ref,
+        footprint="Diode_SMD:D_SOD-123",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C8598",
+            "B5819W SL",
+            "Jiangsu Changjing",
+            "Basic",
+            "Alt: D_SOD-323 B5819WS (C22624)",
+        ),
+    )
+
+
+def d_1n4148w(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOD-323 1N4148WS fast switching diode."""
+    part = Part(
+        "Device",
+        "D",
+        value="1N4148WS",
+        ref=ref,
+        footprint="Diode_SMD:D_SOD-323",
+        tag=tag or ref,
+    )
+    return _apply_catalog(part, CatalogSpec("C2128", "1N4148WS", "Jiangsu Changjing", "Basic"))
+
+
+def d_bat54s(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOT-23 BAT54S dual series Schottky clamp."""
+    part = Part(
+        "Diode",
+        "BAT54S",
+        value="BAT54S",
+        ref=ref,
+        footprint="Package_TO_SOT_SMD:SOT-23",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C19726",
+            "BAT54SLT1G",
+            "onsemi",
+            "Extended",
+            "Alt: BAT54S,215 (C47546)",
+        ),
+    )
+
+
+def q_bc848b(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOT-23 BC848B NPN BJT (explicit B gain bin)."""
+    part = Part(
+        "Transistor_BJT",
+        "BC848",
+        value="BC848B",
+        ref=ref,
+        footprint="Package_TO_SOT_SMD:SOT-23",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec("C181142", "BC848B", "Guangdong Hottech", "Extended", "Explicit B gain bin"),
+    )
+
+
+def q_bc858b(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOT-23 BC858B PNP BJT (explicit B gain bin)."""
+    part = Part(
+        "Transistor_BJT",
+        "BC858",
+        value="BC858B",
+        ref=ref,
+        footprint="Package_TO_SOT_SMD:SOT-23",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec("C181148", "BC858B", "Guangdong Hottech", "Extended", "Explicit B gain bin"),
+    )
+
+
+def u_tl074h(*, ref: str = "U1", tag: str = "") -> Part:
+    """Instantiate a SOIC-14 TL074HIDR quad FET-input op-amp."""
+    part = Part(
+        "Amplifier_Operational",
+        "TL074",
+        value="TL074H",
+        ref=ref,
+        footprint="Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C2878713",
+            "TL074HIDR",
+            "Texas Instruments",
+            "Extended",
+            "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)",
+        ),
+    )
+
+
+def power_header_2x5(*, ref: str = "J_PWR", tag: str = "") -> Part:
+    """Instantiate a 2x5 2.54 mm shrouded Eurorack power header (manual THT on B.Cu)."""
+    part = Part(
+        "Connector_Generic",
+        "Conn_02x05_Odd_Even",
+        value="Eurorack_Power_2x5",
+        ref=ref,
+        footprint="Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical",
+        tag=tag or ref,
+    )
+    part.fields["LCSC"] = "C53207560"
+    part.fields["MPN"] = "IDC2.54-2*5PZ"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = "-12V / RED STRIPE"
+    part.exclude_from_pos_files = True
+    return part
+
+
+def jack_mono_switched(label: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a QingPu WQP-PJ398SM 3.5 mm switched mono jack (manual THT on F.Cu)."""
+    part = Part(
+        "Connector_Audio",
+        "AudioJack2_SwitchT",
+        value=label,
+        ref=ref,
+        footprint="Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "WQP-PJ398SM"
+    part.fields["Manufacturer"] = "QingPu"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.exclude_from_pos_files = True
+    return part
+
+
+def pot_9mm(value: str, label: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate an Alpha RV09AF-40 / Alps RK09K 9 mm vertical pot (manual THT on F.Cu)."""
+    part = Part(
+        "Device",
+        "R_Potentiometer",
+        value=value,
+        ref=ref,
+        footprint="Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = f"RV09AF-40-20K-{value}"
+    part.fields["Manufacturer"] = "Alpha"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.exclude_from_pos_files = True
+    return part
+
+
+def sw_toggle_spdt(label: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 10-48 sub-miniature SPDT vertical toggle switch (manual THT on F.Cu)."""
+    part = Part(
+        "Switch",
+        "SW_SPDT",
+        value=label,
+        ref=ref,
+        footprint="Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "2MS1T1B1M2QES"
+    part.fields["Manufacturer"] = "Dailywell"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.fields["Notes"] = "Tayda A-6087; 5.2 mm panel drill"
+    part.exclude_from_pos_files = True
+    return part
+
+
+def sw_tact_12mm(label: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 12x12x7.3 mm tactile push-button switch (manual THT on F.Cu)."""
+    part = Part(
+        "Switch",
+        "SW_Push",
+        value=label,
+        ref=ref,
+        footprint="Button_Switch_THT:SW_PUSH-12mm",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "A-4812"
+    part.fields["Manufacturer"] = "Tayda"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.fields["Notes"] = "Pair with snap-on round cap (A-4814/A-4819/A-4817)"
+    part.exclude_from_pos_files = True
+    return part
+
+
+def led_3mm(label: str, *, ref: str, value: str = "LED_3mm", tag: str = "") -> Part:
+    """Instantiate a 3 mm diffused THT LED (manual THT on F.Cu)."""
+    part = Part(
+        "Device",
+        "LED",
+        value=value,
+        ref=ref,
+        footprint="LED_THT:LED_D3.0mm",
+        tag=tag or ref,
+    )
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.exclude_from_pos_files = True
+    return part
+
+
+def test_point(signal_name: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a DNP B.Cu THT RH-5001 miniature oscilloscope loop test point."""
+    part = Part(
+        "Connector",
+        "TestPoint",
+        value=signal_name,
+        ref=ref,
+        footprint="TestPoint:TestPoint_Keystone_5000-5004_Miniature",
+        tag=tag or ref,
+    )
+    part.fields["LCSC"] = "C5199801"
+    part.fields["MPN"] = "RH-5001"
+    part.fields["Manufacturer"] = "Ronghe"
+    part.fields["JLCPCB_Class"] = "DNP THT"
+    part.fields["Silkscreen"] = signal_name
+    part.dnp = True
+    part.exclude_from_bom = True
+    part.exclude_from_pos_files = True
+    return part

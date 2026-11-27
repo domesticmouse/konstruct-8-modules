@@ -1,2 +1,13 @@
 # Ignore Claude skill adaptor
 .claude
+
+# Python & virtualenvs
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# SKiDL transient logs and backups
+*.log
+*.erc
+*.bak
