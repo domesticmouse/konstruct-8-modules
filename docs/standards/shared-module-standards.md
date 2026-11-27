@@ -145,7 +145,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
   - Snare Drum: **10 HP**
   - Hi-Hat: **8–10 HP**
   - FM Drum: **12 HP**
-  - Output Mixer 2: **10–12 HP** *(final HP width locked in its Design spec)*
+  - Output Mixer 2: **16 HP** *(locked in `docs/specs/output-mixer-2.md`; `10–12 HP` inside the 54 HP Combined unit)*
   - Final HP width is locked in each **Voice**'s / **Mixer**'s **Design spec**.
 
 ### 6.2 Standardized `F.Cu` Panel Hardware
@@ -214,7 +214,7 @@ All five **Standalone modules** standardize on the custom SVG faceplate pipeline
 
 - **Blank-Front + Spec Generation**: Invoke `eurorack-panel` with `--blank-front` and `--spec-md kicad/panel_svg_spec.md` so the panel PCB starts with zero `F.SilkS` clutter while generating a 1:1 mm coordinate and keepout specification.
 - **Custom 1:1 mm Plain SVGs (`panel_art/`)**:
-  - `front_silkscreen.svg` → `F.SilkS` (unified `KONSTRUCT-8` series styling; module titles `KICK`, `SNARE`, `HI-HAT`, `FM DRUM`, `MIXER` *(final panel title locked in its Design spec)*; `TRIG` / `ACC` / `OUT` I/O labels; dial ticks; polarity markers).
+  - `front_silkscreen.svg` → `F.SilkS` (unified `KONSTRUCT-8` series styling; module titles `KICK`, `SNARE`, `HI-HAT`, `FM DRUM`, `MIXER`; `TRIG` / `ACC` / `OUT` I/O labels; dial ticks; polarity markers).
   - `front_soldermask.svg` → `F.Mask` (exposed ENIG gold copper accents obeying `>= 0.60 mm` edge pullback and `>= 0.20 mm` `F.SilkS` clearance).
   - Imported deterministically into `*_panel.kicad_pcb` at Scale `1.0` via `panel_art/import_svgs_to_kicad.py` (paths-only Plain SVG with `(0, 0) → (panel_w, 128.50)` registration frame, ungrouped and deleted before zone refill and DRC).
 - **Finish & Shielding**: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** surface finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes, tented `F.Mask` front over jack/pot/switch cutouts, and exposed `B.Mask` annular grounding rings on the rear.
