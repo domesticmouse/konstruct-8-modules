@@ -1,0 +1,156 @@
+# Kick Drum — Design Spec
+
+> **Status**: Locked  
+> **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**) and [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md).  
+> **Wayfinder Ticket**: [Review improvements and lock design spec: Kick Drum](https://github.com/domesticmouse/konstruct-8-rebuild/issues/5)
+
+---
+
+## Summary & HP Target
+
+The Kick Drum **Standalone module** is an all-analog 3U Eurorack bass drum synthesizer rebuilding Moritz Klein × Erica Synths `EDUKICK2.sch` (`v2.0`). It preserves the **Reference schematic**'s signature synthesis core—a bridged-T bandpass resonator (`U1A`), external inverting decay feedback loop (`U1B`), transient pitch-sweep envelope (`VT2`–`VT5`) with beater-click differentiator (`C9`/`VD6`/`R23`), passive RC tone low-pass filter (`R6`/`C12`), and diode soft-clipping overdrive (`U1C`)—while modernizing power protection, CV/accent clamping, op-amp consolidation (`1× TL074H`), and panel usability.
+
+- **Target Width**: **12 HP (`60.60 mm` × `128.50 mm` 3U panel; centered `~58.6 mm` × `108.0 mm` 2-layer sandwich PCB)**
+- **Width Rationale**: Although the original EDU kit fit into 10 HP using slim trimmer-style shafts on secondary pots and tightly spaced vertical jacks, **12 HP** gives comfortable full-size playable knobs (`13–15 mm`) on all 7 potentiometers, a single clean bottom row of 4 jacks at `14.0 mm` pitch, and uncrowded panel space for the new `SWEEP` range toggle (`SW1`), manual `TRIG` push-button (`SW2`), and buffered Trigger/Accent LED (`D_TRIG`).
+
+---
+
+## Reference Schematic & Errata Resolution
+
+- **Primary Sources**: [`schematics/kick-drum.md`](../../schematics/kick-drum.md), [`schematics/kick-drum.pdf`](../../schematics/kick-drum.pdf) (`EDUKICK2.sch` v2.0, 2023-06-09), `manuals/KICKDRUM_MANUAL_5wVQsEK.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
+
+| Item / Discrepancy | Source Observation | Locked Disposition |
+| --- | --- | --- |
+| **`C8` dual-value annotation (`220nF/470nF`)** | `EDUKICK2.sch` labels `C8` as `220nF/470nF`; manual BOM (p. 3) and Ch. 6 (p. 21) specify `220nF (foil)`, with `470nF` noted as an optional longer-sweep alt. | **Resolved via front-panel `SW1` (`SWEEP`, `SHORT` / `LONG`)**: `C8A` (`220nF` film) is permanently in circuit; `SW1` switches `C8B` (`220nF` film) in parallel to `GND`, selecting `220nF` (`2.2–24 ms` stock RC range) or `440nF` (`4.4–48 ms` long tom/laser sweep) with zero open-circuit switching glitch. |
+| **Manual BOM omission of `C9` (`5.6nF`)** | Manual BOM (p. 3) lists 14 capacitors and omits `C9`, whereas `EDUKICK2.sch` includes `C9` (`5.6nF` beater-click differentiator) and manual p. 25 explicitly references it. | **Retain `C9` (`5.6nF`)**: Populated as `0805` C0G/NP0 (`50V`, `5%`) per `EDUKICK2.sch`. |
+| **Prototyping header & unused `TP*` designators** | `EDUKICK2.sch` skips `TP4`, `TP9`, `TP10` and includes 36 breadboard/rail proto pads (`TP5–TP8`, `TP11–TP42`). | **Strip breadboard grid; retain 5 `B.Cu` SMD test pads**: Keep `1.0 mm` pads `TP1` (`TRIG_COMP_OUT`), `TP2` (`RES_OUT`), `TP3` (`DECAY_FB_OUT`), `TP4` (`PITCH_ENV_CAP`), and `TP5` (`GND`). |
+| **Manual assembly appendix refdes typos (p. 49)** | Manual prose mislabels `10Ω` (`R14/R15`), `47µF` (`C1/C2`), `0.1µF` (`C3/C4`), and `VD1`. | **Documented**: `EDUKICK2.sch` netlist and this **Design spec** are authoritative. |
+| **Rotated `GND` symbols on PDF** | `XS1`/`XS3` show 90°-rotated `GND` symbols on KiCad PDF export. | **Clarified**: Electrically tied to `GND`; SKiDL schematic uses standard upright `GND` symbols. |
+
+---
+
+## Circuit Improvements
+
+All improvements stay strictly inside the preservation envelope—the bridged-T tank (`C10`/`C11`/`R25`/`R2`/`R27`), decay feedback loop (`U1B`/`R1`/`R28`–`R30`), pitch envelope & click (`VT3`–`VT5`/`C9`/`VD6`/`R23`), tone LPF (`R6`/`C12`), and soft-clip overdrive (`U1C`/`VD7`/`VD8`/`C13`) remain electrically faithful to `EDUKICK2.sch`.
+
+1. **Standardized `±12V` Power Entry (`J_PWR` / `XP1`)**:
+   - Shrouded, keyed `2×5` (`2.54 mm`) `B.Cu` IDC header with mandatory `B.SilkS` **`-12V` / `RED STRIPE`** keepout strip (`0.8 mm` bar).
+   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD1`, `VD2`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R14`, `R15`), upgraded **`47µF / 35V`** SMD aluminum electrolytic bulk caps (`C1`, `C2`), `100nF` entry decoupling (`C3`, `C4`), and `100nF` local decoupling at `U1` pins 4 and 11 (`C6`, `C7`).
+2. **Trigger Input (`XS1`) & Manual `TRIG` Push-Button (`SW2`)**:
+   - External `TRIG` jack (`XS1`, normalled `GND`) retains the stock `100k` pull-down (`R8`), `10nF` (`C5`) / `39k` (`R10`) differentiator (`τ = 0.39 ms`), `1N4148W` negative clamp (`VD9`), and `~2.98V` comparator threshold (`R9 = 33k`, `R11 = 100k`).
+   - Manual `TRIG` momentary button (`SW2`, Tayda `A-4812`) drives a **dedicated parallel differentiator and diode-OR** directly into `TRIG_DIFF` (`U1D.12`): `+12V` → `SW2` (NO) → `1k` current-limit (`R32`) → `100k` discharge pull-down (`R33` to `GND`) + `10nF` differentiator (`C5B`) → `1N4148W` negative recovery clamp (`VD10` to `GND`) → `1N4148W` OR diode (`VD11`, anode at `C5B`/`VD10`, cathode to `TRIG_DIFF`).
+   - **Why dedicated OR at `TRIG_DIFF`**: Adds **zero** diode drop to the external `TRIG` jack (so `3.3V` triggers still clear the `2.98V` threshold cleanly), fires even if an external cable is patched and sitting at `0V`, and holding `SW2` down never blocks incoming external triggers.
+3. **Accent (`XS2`) & Pitch CV (`XS3`) Input Hardening**:
+   - **`ACC` (`XS2`) normalling**: Normal `XS2.TN` to **`+12V` via `100k` (`R34`)** (never `GND`). Because PNP shunt `VT1` (`BC858B`) cuts off when its base is high, unpatched `ACC` holds `VT1` cleanly off (**unpatched = full/accented punch**) without floating noise pickup; patching `0V` turns `VT1` on (soft/unaccented hit), and patching `+5V`–`+12V` cuts `VT1` off again (accented hit).
+   - **Dual-rail `BAT54S` clamps**: Replace single negative `1N4148` clamps on `ACC` (`VD3`) and `PITCH CV` (`VD5`) with **`BAT54S` (`SOT-23`) dual-rail Schottky clamps** (`+12V` / `GND`) after `1k` series resistors (`R12`, `R20`). `PITCH CV` (`XS3.TN`) remains normalled to `GND`.
+4. **Buffered Trigger / Accent Panel LED (`D_TRIG`)**:
+   - Tap `TRIG_PULSE` (`VT2.E`) through a dedicated `BC848B` buffer (`VT6`) and `~30 ms` RC pulse stretcher (`10k` / `1µF` or `100k` / `330nF` + current-limit resistor to `D_TRIG` `3 mm` diffused THT LED) so **zero load** touches `C8` or the resonator excitation path. Flashes visibly on every hit and noticeably brighter on accented hits.
+5. **`SWEEP` Pitch-Envelope Range Switch (`SW1`)**:
+   - `SW1` (`10-48` SPDT `ON-ON` toggle, `Dailywell 2MS1` / Tayda `A-6087`) connects `C8B` (`220nF` film) in parallel with permanent `C8A` (`220nF` film) to `GND` (`SHORT = 220nF`, `LONG = 440nF`).
+6. **Op-Amp Consolidation (`1× TL074H`, `SOIC-14`)**:
+   - Consolidate `DA1` + `DA2` (`2× TL072`) into a single **`TL074H` (`SOIC-14`)**:
+     - `U1A` (`pins 1–3`): Bridged-T resonator (stock `DA1A`)
+     - `U1B` (`pins 5–7`): Decay feedback inverter (stock `DA1B`)
+     - `U1C` (`pins 8–10`): Soft-clipping overdrive (stock `DA2A`)
+     - `U1D` (`pins 12–14`): Trigger comparator (stock `DA2B`)
+   - Because comparator `U1D` drives a `100k` load (`~120 µA`) with `100nF` decoupling (`C6`/`C7`) directly at `U1` supply pins 4 and 11, switching transients do not meaningfully bleed into `U1A`. `TL074H` improves offset, quiescent draw, phase-reversal immunity, and retains pin-compatible `TL074` fallback.
+7. **Output Stage (`XS4`)**:
+   - Preserve `U1C` soft-clip (`R31 = 33k`, `R7 = A100k`, anti-parallel `VD7`/`VD8` `1N4148W`, `C13 = 3.3nF`) and `R26 = 1k` output series protection (`XS4` `OUT`, normalled `NC`). Native audio output is `~8–12 Vpp` depending on `DISTORTION` and `DECAY`, centered at `0V` DC.
+
+---
+
+## Component & SMD Strategy
+
+- **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
+  - **Op-Amp (`U1`)**: `1× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
+  - **NPN Transistors (`VT2`, `VT4`, `VT5`, `VT6`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
+  - **PNP Transistors (`VT1`, `VT3`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
+  - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD1`, `VD2`; `BAT54S` (`SOT-23`) for `VD3`, `VD5`; `1N4148W` (`SOD-323`) for `VD4`, `VD6`–`VD11`.
+- **Capacitors**:
+  - **Audio / Tank / Filter / Differentiator (`<= 15 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C5` (`10nF`), `C5B` (`10nF`), `C9` (`5.6nF`), `C10` (`15nF`), `C11` (`15nF`), `C12` (`15nF`), and `C13` (`3.3nF`) — eliminates DC-bias collapse and piezoelectric microphonics.
+  - **Pitch-Envelope Timing (`C8A`, `C8B`)**: **`2× 220nF` THT `5.0 mm` box film (`WIMA MKS2 220nF 50V/63V`)** mounted on `B.Cu` (shorter profile than shrouded `J_PWR`; prevents X7R DC-bias drift on the pitch-sweep curve; marked `DNP` in JLCPCB CPL).
+  - **Power Reservoirs (`C1`, `C2`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
+  - **Decoupling & Pulse Stretch**: `0603`/`0805` `100nF 50V X7R` (`C3`, `C4`, `C6`, `C7`) and `0805` `330nF`/`1µF` X7R for the non-critical LED pulse stretcher.
+- **Resistors**:
+  - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
+  - **Power Series (`R14`, `R15`)**: `1206` `10Ω` `0.25 W` SMD.
+- **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
+  - **Jacks (`XS1`–`XS4`)**: `4×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
+  - **Potentiometers (`R1`–`R7`)**: `7×` Alpha `RV09AF-40` 9 mm vertical pots preserving **all 7 original tapers** (`B1M`, `B250k`, `B100k ×2`, `B50k`, `B10k`, `A100k`; `7.2 mm` PTH GND drill, `11.0 mm` keepout). *Note: keeping `B1M` on `DECAY` (`R1 || R30 = 47k`) preserves the characteristic rapid-rise / smooth-near-oscillation feedback law.*
+  - **`SWEEP` Toggle (`SW1`)**: `1×` Tayda `A-6087` (`Dailywell 2MS1` `10-48` SPDT `ON-ON`, `5.2 mm` PTH GND drill, `8.2 mm` keepout).
+  - **Manual `TRIG` Push-Button (`SW2`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` black / `A-4819` red / `A-4817` white, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
+  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
+- **Test Points (`B.Cu`)**:
+  - `5×` `1.0 mm` SMD test pads: `TP1` (`TRIG_COMP_OUT`), `TP2` (`RES_OUT`), `TP3` (`DECAY_FB_OUT`), `TP4` (`PITCH_ENV_CAP`), `TP5` (`GND`).
+
+---
+
+## Control Surface & I/O
+
+### Panel Manifest (14 Elements)
+
+| Ref | Panel Label | Hardware | Taper / Type | Normalling / Function |
+| --- | --- | --- | --- | --- |
+| `R2` | `PITCH` | 9 mm vertical pot | `B250k` | Base bridged-T resonator pitch |
+| `R1` | `DECAY` | 9 mm vertical pot | `B1M` | External decay feedback (`CW` approaches self-oscillation) |
+| `R4` | `TUNE DEPTH` | 9 mm vertical pot | `B10k` | Pitch-sweep modulation depth |
+| `R5` | `TUNE DECAY` | 9 mm vertical pot | `B100k` | Pitch-envelope decay time |
+| `SW1` | `SWEEP` (`SHORT`/`LONG`) | `10-48` SPDT toggle (`A-6087`) | `ON-ON` | Switches `C8` between `220nF` (`SHORT`) and `440nF` (`LONG`) |
+| `R6` | `TONE` | 9 mm vertical pot | `B50k` | Passive RC low-pass filter (`CCW` dark, `CW` bright) |
+| `R7` | `DISTORTION` | 9 mm vertical pot | `A100k` | Soft-clipping overdrive gain (`1×–4×`) |
+| `SW2` | `TRIG` | `12×12×7.3 mm` tact + cap (`A-4812`) | Momentary NO | Manual trigger audition button |
+| `D_TRIG` | *(LED)* | `3 mm` diffused THT LED | Unipolar | Trigger / Accent visual indicator (`~30 ms` buffered stretch) |
+| `R3` | `PITCH CV` | 9 mm vertical pot | `B100k` | Attenuator for `PITCH CV` input |
+| `XS1` | `TRIG` | `WQP-PJ398SM` jack | Input | Trigger input; `TN` normalled to `GND` |
+| `XS2` | `ACC` | `WQP-PJ398SM` jack | Input | Accent gate (`0V` = soft, `+5V..+12V` = loud); `TN` normalled to **`+12V` via `100k`** |
+| `XS3` | `PITCH CV` | `WQP-PJ398SM` jack | Input | Pitch CV floor input; `TN` normalled to `GND` |
+| `XS4` | `OUT` | `WQP-PJ398SM` jack | Output | Audio output (`1k` series impedance); `TN` `NC` |
+
+### 12 HP Panel Layout (`60.60 mm` × `128.50 mm`)
+
+Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `~30 mm` pot column pitch and `~21–22 mm` vertical row pitch:
+
+- **Row 1 (Core Voice)**: `PITCH` (`R2`, left) | `DECAY` (`R1`, right)
+- **Row 2 (Pitch Sweep)**: `TUNE DEPTH` (`R4`, left) | `SWEEP` toggle (`SW1`, center-lower) | `TUNE DECAY` (`R5`, right)
+- **Row 3 (Tone & Drive)**: `TONE` (`R6`, left) | `DISTORTION` (`R7`, right)
+- **Row 4 (Trigger & CV)**: `TRIG` button (`SW2`, left) | `D_TRIG` `3 mm` LED (center-left) | `PITCH CV` pot (`R3`, right)
+- **Row 5 (Bottom Jacks, `14.0 mm` pitch)**: `TRIG` (`XS1`) | `ACC` (`XS2`) | `PITCH CV` (`XS3`) | `OUT` (`XS4`)
+
+### Panel Fabrication & Mandatory Markings
+
+- Generated via `eurorack-panel --blank-front --spec-md kicad/panel_svg_spec.md` + custom 1:1 mm `panel_art/` Plain SVGs (`front_silkscreen.svg` → `F.SilkS`, `front_soldermask.svg` → `F.Mask`).
+- Finish: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes.
+- **Mandatory markings on BOTH mainboard (`B.SilkS`) and front panel (`B.SilkS`)**:
+  - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
+  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `KICK`, rev, and `12 HP` on panel `B.SilkS`).
+
+---
+
+## Power & Rail Estimates
+
+| Rail | Idle Draw | Peak Draw (`30 ms` Trig + Accented LED) | Worst-Case Budget |
+| --- | --- | --- | --- |
+| **`+12V`** | `~6 mA` | `~15 mA` | `25 mA` |
+| **`-12V`** | `~5 mA` | `~8 mA` | `12 mA` |
+
+*(Internal rails sit at `~±11.5V` after `SS14`/`B5819W` + `10Ω` series filtering.)*
+
+---
+
+## Verification Criteria
+
+### Automated Checks (Required Before Sign-Off)
+
+1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
+2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
+3. **BOM / CPL & Gerbers**: `C8A`, `C8B`, `J_PWR`, `R1–R7`, `XS1–XS4`, `SW1`, `SW2`, and `D_TRIG` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
+4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + round cap checked against panel cutout and standoff.
+5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
+
+### Bench Bring-Up Checks
+
+1. Verify `~±11.5V` internal rails at `U1` pins 4 and 11 with zero abnormal heating on `R14`/`R15`.
+2. Probe `TP1`–`TP4`: confirm `TP1` comparator swings `~±11V` cleanly on both external `3.3V` triggers (`XS1`) and manual `SW2` presses (both unpatched and with a cable holding `0V` at `XS1`), and confirm holding `SW2` does not block incoming triggers at `XS1`.
+3. Verify `ACC` (`XS2`): unpatched produces full punch + brighter `D_TRIG` flash; `0V` patched produces soft hit + dimmer flash; `+5V` patched restores full accented punch + brighter flash.
+4. Verify `SW1` (`SWEEP`): `SHORT` (`220nF`) vs. `LONG` (`440nF`) doubles pitch-sweep length cleanly without clicks or envelope dropouts.
+5. Verify `PITCH`, `PITCH CV`, `TUNE DEPTH`, `TUNE DECAY`, `DECAY` (approaching self-oscillation near full CW), `TONE`, and `DISTORTION` across full travel, and confirm `0V` DC resting level at `OUT` (`XS4`).
