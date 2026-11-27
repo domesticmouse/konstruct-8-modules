@@ -20,10 +20,10 @@ Extract a complete, rebuild-ready Markdown circuit specification from a vector s
    ```bash
    python3 .agents/skills/describe-schematic-pdf/scripts/render_schematic_tiles.py tile <schematic.pdf> --out-dir /tmp/schematic_tiles
    ```
-   Defaults: `--cols 3 --rows 2 --scale 4.5 --overlap 35 --page 1`. Inspect every rendered tile visually (e.g., with `read_file`). Done when every region of the sheet—including the title block, schematic notes, power supply, and any board-to-board headers—has been read at tile resolution.
+   Defaults: `--cols 3 --rows 2 --scale 4.5 --overlap 35 --page 1`. The command prints JSON containing `page_size` and each tile's `pdf_rect` (`[x, y, w, h]` in upright bottom-left PDF coordinates), which you can use to derive `--rect` in Step 2. Inspect every rendered tile visually (e.g., with `read_file`). Done when every region of the sheet—including the title block, schematic notes, power supply, and any board-to-board headers—has been read at tile resolution. (If the schematic sits sideways or with footers inside a multi-page manual, use `extract-pdf-schematic` first to extract a clean, upright single-page PDF.)
 
 2. **Zoom-verify dense or ambiguous regions**
-   Whenever diode orientations (bridges, power Schottkys, clamping pairs), transistor emitter arrows, potentiometer `CW`/`CCW` markings, wire junctions vs crossings, or packed IC pins are uncertain, crop that region in PDF coordinates (origin bottom-left) at `12x`:
+   Whenever diode orientations (bridges, power Schottkys, clamping pairs), transistor emitter arrows, potentiometer `CW`/`CCW` markings, wire junctions vs crossings, or packed IC pins are uncertain, crop that region in upright PDF coordinates (origin bottom-left, matching `tile` JSON's `page_size` and `pdf_rect`) at `12x`:
    ```bash
    python3 .agents/skills/describe-schematic-pdf/scripts/render_schematic_tiles.py crop <schematic.pdf> --rect <x,y,w,h> --output /tmp/schematic_tiles/zoom.png --scale 12.0
    ```

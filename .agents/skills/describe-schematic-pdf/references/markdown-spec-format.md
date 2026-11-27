@@ -81,7 +81,7 @@ State the **Pin Naming Convention** upfront, then provide the table:
 | Diodes & LEDs (`VD*`, `D*`, `LED*`) | `.A` (anode), `.K` (cathode) |
 | BJTs (`VT*`, `Q*`) | `.B` (base), `.C` (collector), `.E` (emitter) |
 | FETs (`Q*` MOSFET/JFET) | `.G` (gate), `.D` (drain), `.S` (source) |
-| Potentiometers & Trimmers (`R*`) | `.CCW`, `.W` (wiper), `.CW` |
+| Potentiometers & Trimmers (`R*`, `RV*`, `VR*`) | `.CCW`, `.W` (wiper), `.CW` |
 | Switches (`SW*`) | `.1`, `.2`, `.3` (SPDT); `.1`–`.6` (DPDT); `.1`–`.2` (SPST) |
 | Mono switched jacks (`XS*`, `J*`) | `.T` (tip), `.S` (sleeve), `.SW` (normalled switch) |
 | Stereo TRS jacks (`XS*`, `J*`) | `.T` (tip), `.R` (ring), `.S` (sleeve) |

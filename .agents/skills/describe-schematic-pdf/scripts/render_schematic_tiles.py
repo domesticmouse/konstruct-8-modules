@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+import math
 import os
 import subprocess
 import sys
@@ -23,11 +25,18 @@ def _swift_env_and_cache() -> tuple[dict[str, str], str]:
     return env, swift_cache
 
 
-def run_swift(swift_code: str, args: list[str]) -> str:
+def run_swift(swift_code: str, payload: dict[str, object]) -> str:
     """Execute inline Swift via /usr/bin/swift using user-scoped temp caches."""
     env, swift_cache = _swift_env_and_cache()
-    cmd = ["swift", "-module-cache-path", swift_cache, "-e", swift_code, *args]
-    res = subprocess.run(cmd, check=False, capture_output=True, text=True, env=env)
+    cmd = ["swift", "-module-cache-path", swift_cache, "-e", swift_code]
+    res = subprocess.run(
+        cmd,
+        input=json.dumps(payload),
+        check=False,
+        capture_output=True,
+        text=True,
+        env=env,
+    )
     if res.returncode != 0:
         raise RuntimeError(
             f"swift failed ({res.returncode}): {res.stderr.strip() or res.stdout.strip()}"
@@ -40,24 +49,42 @@ def cmd_tile(args: argparse.Namespace) -> None:
     if not pdf_path.is_file():
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
 
+    if args.page < 1:
+        raise ValueError("--page must be >= 1")
+    if args.cols < 1 or args.rows < 1:
+        raise ValueError("--cols and --rows must be >= 1")
+    if not math.isfinite(args.scale) or args.scale <= 0:
+        raise ValueError("--scale must be a finite number > 0")
+    if not math.isfinite(args.overlap) or args.overlap < 0:
+        raise ValueError("--overlap must be a finite number >= 0")
+
+    stem = args.stem if args.stem is not None else pdf_path.stem
+    if not stem or Path(stem).name != stem or stem in {".", ".."}:
+        raise ValueError(f"Invalid --stem: {stem!r}")
+
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = args.stem or pdf_path.stem
 
     swift_code = r"""
 import Foundation
 import PDFKit
 import AppKit
 
-let args = CommandLine.arguments
-let pdfPath = args[1]
-let outDir = args[2]
-let stem = args[3]
-let pageNum = Int(args[4])!
-let cols = Int(args[5])!
-let rows = Int(args[6])!
-let scale = CGFloat(Double(args[7])!)
-let overlap = CGFloat(Double(args[8])!)
+let inputData = FileHandle.standardInput.readDataToEndOfFile()
+guard let payloadIn = try JSONSerialization.jsonObject(with: inputData) as? [String: Any],
+      let pdfPath = payloadIn["pdf"] as? String,
+      let outDir = payloadIn["out_dir"] as? String,
+      let stem = payloadIn["stem"] as? String,
+      let pageNum = payloadIn["page"] as? Int,
+      let cols = payloadIn["cols"] as? Int,
+      let rows = payloadIn["rows"] as? Int,
+      let scaleVal = (payloadIn["scale"] as? NSNumber)?.doubleValue,
+      let overlapVal = (payloadIn["overlap"] as? NSNumber)?.doubleValue else {
+    fputs("Invalid JSON payload on stdin\n", stderr)
+    exit(1)
+}
+let scale = CGFloat(scaleVal)
+let overlap = CGFloat(overlapVal)
 
 guard let doc = PDFDocument(url: URL(fileURLWithPath: pdfPath)) else {
     fputs("Failed to open PDF: \(pdfPath)\n", stderr)
@@ -70,52 +97,57 @@ guard pageNum >= 1 && pageNum <= pageCount, let page = doc.page(at: pageNum - 1)
 }
 
 let bounds = page.bounds(for: .mediaBox)
-let tileW = bounds.width / CGFloat(cols)
-let tileH = bounds.height / CGFloat(rows)
+let rot = ((page.rotation % 360) + 360) % 360
+let pageW = (rot == 90 || rot == 270) ? bounds.height : bounds.width
+let pageH = (rot == 90 || rot == 270) ? bounds.width : bounds.height
+let tileW = pageW / CGFloat(cols)
+let tileH = pageH / CGFloat(rows)
 var tiles: [[String: Any]] = []
 
 for r in 0..<rows {
     for c in 0..<cols {
-        let x0 = max(bounds.minX, bounds.minX + CGFloat(c) * tileW - overlap)
-        let x1 = min(bounds.maxX, bounds.minX + CGFloat(c + 1) * tileW + overlap)
-        let yTop = bounds.maxY - CGFloat(r) * tileH
-        let yBot = bounds.maxY - CGFloat(r + 1) * tileH
-        let y0 = max(bounds.minY, yBot - overlap)
-        let y1 = min(bounds.maxY, yTop + overlap)
-        let cropW = x1 - x0
-        let cropH = y1 - y0
-        let pxW = Int(ceil(cropW * scale))
-        let pxH = Int(ceil(cropH * scale))
+        try autoreleasepool {
+            let x0 = max(0, CGFloat(c) * tileW - overlap)
+            let x1 = min(pageW, CGFloat(c + 1) * tileW + overlap)
+            let yTop = pageH - CGFloat(r) * tileH
+            let yBot = pageH - CGFloat(r + 1) * tileH
+            let y0 = max(0, yBot - overlap)
+            let y1 = min(pageH, yTop + overlap)
+            let cropW = max(1e-3, x1 - x0)
+            let cropH = max(1e-3, y1 - y0)
+            let pxW = max(1, Int(ceil(cropW * scale)))
+            let pxH = max(1, Int(ceil(cropH * scale)))
 
-        guard let cs = CGColorSpace(name: CGColorSpace.sRGB),
-              let ctx = CGContext(
-                data: nil, width: pxW, height: pxH, bitsPerComponent: 8, bytesPerRow: 0,
-                space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-              ) else {
-            fputs("Failed to allocate CGContext\n", stderr)
-            exit(1)
-        }
-        ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
-        ctx.fill(CGRect(x: 0, y: 0, width: pxW, height: pxH))
-        ctx.scaleBy(x: scale, y: scale)
-        ctx.translateBy(x: -x0, y: -y0)
-        page.draw(with: .mediaBox, to: ctx)
+            guard let cs = CGColorSpace(name: CGColorSpace.sRGB),
+                  let ctx = CGContext(
+                    data: nil, width: pxW, height: pxH, bitsPerComponent: 8, bytesPerRow: 0,
+                    space: cs, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+                  ) else {
+                fputs("Failed to allocate CGContext\n", stderr)
+                exit(1)
+            }
+            ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+            ctx.fill(CGRect(x: 0, y: 0, width: pxW, height: pxH))
+            ctx.scaleBy(x: scale, y: scale)
+            ctx.translateBy(x: -x0, y: -y0)
+            page.draw(with: .mediaBox, to: ctx)
 
-        let outPath = "\(outDir)/\(stem)_r\(r)_c\(c).png"
-        guard let cgImg = ctx.makeImage(),
-              let png = NSBitmapImageRep(cgImage: cgImg).representation(using: .png, properties: [:]) else {
-            fputs("Failed to encode PNG\n", stderr)
-            exit(1)
+            let outPath = "\(outDir)/\(stem)_r\(r)_c\(c).png"
+            guard let cgImg = ctx.makeImage(),
+                  let png = NSBitmapImageRep(cgImage: cgImg).representation(using: .png, properties: [:]) else {
+                fputs("Failed to encode PNG\n", stderr)
+                exit(1)
+            }
+            try png.write(to: URL(fileURLWithPath: outPath))
+            tiles.append([
+                "row": r,
+                "col": c,
+                "pdf_rect": [Double(x0), Double(y0), Double(cropW), Double(cropH)],
+                "width_px": pxW,
+                "height_px": pxH,
+                "path": outPath,
+            ])
         }
-        try png.write(to: URL(fileURLWithPath: outPath))
-        tiles.append([
-            "row": r,
-            "col": c,
-            "pdf_rect": [Double(x0), Double(y0), Double(cropW), Double(cropH)],
-            "width_px": pxW,
-            "height_px": pxH,
-            "path": outPath,
-        ])
     }
 }
 
@@ -123,6 +155,8 @@ let payload: [String: Any] = [
     "pdf": pdfPath,
     "page": pageNum,
     "page_count": pageCount,
+    "rotation": rot,
+    "page_size": [Double(pageW), Double(pageH)],
     "mediabox": [Double(bounds.minX), Double(bounds.minY), Double(bounds.width), Double(bounds.height)],
     "scale": Double(scale),
     "tiles": tiles,
@@ -132,16 +166,16 @@ print(String(data: data, encoding: .utf8)!)
 """
     out = run_swift(
         swift_code,
-        [
-            str(pdf_path),
-            str(out_dir),
-            stem,
-            str(args.page),
-            str(args.cols),
-            str(args.rows),
-            str(args.scale),
-            str(args.overlap),
-        ],
+        {
+            "pdf": str(pdf_path),
+            "out_dir": str(out_dir),
+            "stem": stem,
+            "page": args.page,
+            "cols": args.cols,
+            "rows": args.rows,
+            "scale": args.scale,
+            "overlap": args.overlap,
+        },
     )
     print(out.strip())
 
@@ -151,10 +185,17 @@ def cmd_crop(args: argparse.Namespace) -> None:
     if not pdf_path.is_file():
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
 
+    if args.page < 1:
+        raise ValueError("--page must be >= 1")
+    if not math.isfinite(args.scale) or args.scale <= 0:
+        raise ValueError("--scale must be a finite number > 0")
+
     parts = [p.strip() for p in args.rect.split(",")]
     if len(parts) != 4:
         raise ValueError("--rect must be x,y,w,h in PDF points (origin bottom-left)")
     x, y, w, h = (float(v) for v in parts)
+    if not all(math.isfinite(v) for v in (x, y, w, h)):
+        raise ValueError("--rect values must be finite numbers")
     if w <= 0 or h <= 0:
         raise ValueError("Crop width and height must be positive")
 
@@ -166,15 +207,24 @@ import Foundation
 import PDFKit
 import AppKit
 
-let args = CommandLine.arguments
-let pdfPath = args[1]
-let outPath = args[2]
-let pageNum = Int(args[3])!
-let rx = CGFloat(Double(args[4])!)
-let ry = CGFloat(Double(args[5])!)
-let rw = CGFloat(Double(args[6])!)
-let rh = CGFloat(Double(args[7])!)
-let scale = CGFloat(Double(args[8])!)
+let inputData = FileHandle.standardInput.readDataToEndOfFile()
+guard let payloadIn = try JSONSerialization.jsonObject(with: inputData) as? [String: Any],
+      let pdfPath = payloadIn["pdf"] as? String,
+      let outPath = payloadIn["output"] as? String,
+      let pageNum = payloadIn["page"] as? Int,
+      let rxVal = (payloadIn["x"] as? NSNumber)?.doubleValue,
+      let ryVal = (payloadIn["y"] as? NSNumber)?.doubleValue,
+      let rwVal = (payloadIn["w"] as? NSNumber)?.doubleValue,
+      let rhVal = (payloadIn["h"] as? NSNumber)?.doubleValue,
+      let scaleVal = (payloadIn["scale"] as? NSNumber)?.doubleValue else {
+    fputs("Invalid JSON payload on stdin\n", stderr)
+    exit(1)
+}
+let rx = CGFloat(rxVal)
+let ry = CGFloat(ryVal)
+let rw = CGFloat(rwVal)
+let rh = CGFloat(rhVal)
+let scale = CGFloat(scaleVal)
 
 guard let doc = PDFDocument(url: URL(fileURLWithPath: pdfPath)) else {
     fputs("Failed to open PDF: \(pdfPath)\n", stderr)
@@ -186,8 +236,8 @@ guard pageNum >= 1 && pageNum <= pageCount, let page = doc.page(at: pageNum - 1)
     exit(1)
 }
 
-let pxW = Int(ceil(rw * scale))
-let pxH = Int(ceil(rh * scale))
+let pxW = max(1, Int(ceil(rw * scale)))
+let pxH = max(1, Int(ceil(rh * scale)))
 guard let cs = CGColorSpace(name: CGColorSpace.sRGB),
       let ctx = CGContext(
         data: nil, width: pxW, height: pxH, bitsPerComponent: 8, bytesPerRow: 0,
@@ -223,16 +273,16 @@ print(String(data: data, encoding: .utf8)!)
 """
     out = run_swift(
         swift_code,
-        [
-            str(pdf_path),
-            str(out_path),
-            str(args.page),
-            str(x),
-            str(y),
-            str(w),
-            str(h),
-            str(args.scale),
-        ],
+        {
+            "pdf": str(pdf_path),
+            "output": str(out_path),
+            "page": args.page,
+            "x": x,
+            "y": y,
+            "w": w,
+            "h": h,
+            "scale": args.scale,
+        },
     )
     print(out.strip())
 
@@ -242,14 +292,21 @@ def cmd_search_manual(args: argparse.Namespace) -> None:
     if not pdf_path.is_file():
         raise FileNotFoundError(f"PDF not found: {pdf_path}")
 
+    if args.max_per_term < 1:
+        raise ValueError("--max-per-term must be >= 1")
+
     swift_code = r"""
 import Foundation
 import PDFKit
 
-let args = CommandLine.arguments
-let pdfPath = args[1]
-let maxPerTerm = Int(args[2])!
-let terms = Array(args[3...])
+let inputData = FileHandle.standardInput.readDataToEndOfFile()
+guard let payloadIn = try JSONSerialization.jsonObject(with: inputData) as? [String: Any],
+      let pdfPath = payloadIn["pdf"] as? String,
+      let maxPerTerm = payloadIn["max_per_term"] as? Int,
+      let terms = payloadIn["terms"] as? [String] else {
+    fputs("Invalid JSON payload on stdin\n", stderr)
+    exit(1)
+}
 
 guard let doc = PDFDocument(url: URL(fileURLWithPath: pdfPath)) else {
     fputs("Failed to open PDF: \(pdfPath)\n", stderr)
@@ -270,7 +327,14 @@ for i in 0..<doc.pageCount {
     }
 }
 """
-    out = run_swift(swift_code, [str(pdf_path), str(args.max_per_term), *args.terms])
+    out = run_swift(
+        swift_code,
+        {
+            "pdf": str(pdf_path),
+            "max_per_term": args.max_per_term,
+            "terms": list(args.terms),
+        },
+    )
     print(out.strip())
 
 
@@ -303,7 +367,8 @@ def main() -> None:
     p_tile.set_defaults(func=cmd_tile)
 
     p_crop = sub.add_parser(
-        "crop", help="Render a zoomed crop in PDF coordinates (origin bottom-left)"
+        "crop",
+        help="Render a zoomed crop in upright PDF coordinates (origin bottom-left)",
     )
     p_crop.add_argument("pdf", help="Path to schematic PDF")
     p_crop.add_argument("--rect", required=True, help="Crop rect x,y,w,h in PDF points")
