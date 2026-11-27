@@ -145,7 +145,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
   - Snare Drum: **10 HP**
   - Hi-Hat: **8–10 HP**
   - FM Drum: **12 HP**
-  - Output Mixer 2: **16 HP** *(locked in `docs/specs/output-mixer-2.md`; `10–12 HP` inside the 54 HP Combined unit)*
+  - Output Mixer 2: **16 HP** *(locked in `docs/specs/output-mixer-2.md`; `~15–16 HP` dedicated bay inside the 54 HP Combined unit — see `docs/specs/combined-unit.md`)*
   - Final HP width is locked in each **Voice**'s / **Mixer**'s **Design spec**.
 
 ### 6.2 Standardized `F.Cu` Panel Hardware
