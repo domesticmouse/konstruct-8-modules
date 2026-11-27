@@ -5,9 +5,9 @@ Rebuilding the [MKI](https://www.youtube.com/@MoritzKlein0)
 
 ## Modules
 
-| Module | Manual | Schematic |
-| --- | --- | --- |
-| [EDU DIY Kick Drum](https://www.ericasynths.lv/edu-diy-kick-drum-2714/) | [Manual](manuals/KICKDRUM_MANUAL_5wVQsEK.pdf) | [Schematic (v2.0)](schematics/kick-drum.pdf) |
-| [EDU DIY Snare Drum](https://www.ericasynths.lv/edu-diy-snare-drum-2984/) | [Manual](manuals/snare.pdf) | [Schematic (v2.1)](schematics/snare-drum.pdf) |
-| [EDU DIY Hi-Hat](https://www.ericasynths.lv/edu-diy-hi-hat-2845/) | [Manual](manuals/HIHAT_MANUAL_1.pdf) | [Schematic (v2.1)](schematics/hi-hat.pdf) |
-| [EDU DIY FM Drum](https://www.ericasynths.lv/edu-diy-fm-drum-3458/) | [Manual](manuals/FM_DRUM_MANUAL_v2.pdf) | [Schematic (v2.0)](schematics/fm-drum.pdf) |
+| Module | Manual | Schematic | Circuit Description |
+| --- | --- | --- | --- |
+| [EDU DIY Kick Drum](https://www.ericasynths.lv/edu-diy-kick-drum-2714/) | [Manual](manuals/KICKDRUM_MANUAL_5wVQsEK.pdf) | [Schematic (v2.0)](schematics/kick-drum.pdf) | [Circuit Description](schematics/kick-drum.md) |
+| [EDU DIY Snare Drum](https://www.ericasynths.lv/edu-diy-snare-drum-2984/) | [Manual](manuals/snare.pdf) | [Schematic (v2.1)](schematics/snare-drum.pdf) | [Circuit Description](schematics/snare-drum.md) |
+| [EDU DIY Hi-Hat](https://www.ericasynths.lv/edu-diy-hi-hat-2845/) | [Manual](manuals/HIHAT_MANUAL_1.pdf) | [Schematic (v2.1)](schematics/hi-hat.pdf) | [Circuit Description](schematics/hi-hat.md) |
+| [EDU DIY FM Drum](https://www.ericasynths.lv/edu-diy-fm-drum-3458/) | [Manual](manuals/FM_DRUM_MANUAL_v2.pdf) | [Schematic (v2.0)](schematics/fm-drum.pdf) | [Circuit Description](schematics/fm-drum.md) |
