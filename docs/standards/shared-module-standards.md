@@ -1,7 +1,7 @@
 # Shared Module Standards & Repository Layout
 
-> **Scope**: Canonical cross-module engineering, mechanical, schematic, PCB layout, and front-panel standards governing all four **Standalone modules** (Kick Drum, Snare Drum, Hi-Hat, FM Drum) and informing the **Combined unit** design spec.  
-> **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).  
+> **Scope**: Canonical cross-module engineering, mechanical, schematic, PCB layout, and front-panel standards governing all five **Standalone modules** (the four **Voices** — Kick Drum, Snare Drum, Hi-Hat, FM Drum — plus the **Mixer**: Output Mixer 2) and informing the 54 HP **Combined unit** design spec.  
+> **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Mixer**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).  
 > **Primary Inputs**: [Cross-Voice Schematic Audit](../research/cross-voice-schematic-audit.md), [SKiDL 3 KiCad 10 Schematic Generation](../research/skidl-kicad10-schematics.md), and [Define shared module standards and repository layout](https://github.com/domesticmouse/konstruct-8-rebuild/issues/4).
 
 ---
@@ -16,10 +16,11 @@ konstruct-8-rebuild/
 │   ├── standards/
 │   │   └── shared-module-standards.md   # This document
 │   ├── specs/
-│   │   ├── kick-drum.md                 # Reviewed Design spec per Voice
+│   │   ├── kick-drum.md                 # Reviewed Design spec per Voice / Mixer
 │   │   ├── snare-drum.md
 │   │   ├── hi-hat.md
 │   │   ├── fm-drum.md
+│   │   ├── output-mixer-2.md
 │   │   └── combined-unit.md             # Architectural Design spec for Combined unit
 │   └── research/                        # Cross-voice audit & SKiDL KiCad 10 verification
 ├── shared/                              # Reusable Python package (importable via pyproject.toml)
@@ -27,7 +28,7 @@ konstruct-8-rebuild/
 │   ├── layout/                          # Shared pcbnew placement/routing/silkscreen helpers
 │   └── panel/                           # Shared panel/SVG import helpers & mechanical constants
 └── modules/
-    └── <voice>/                         # kick-drum | snare-drum | hi-hat | fm-drum
+    └── <module>/                        # kick-drum | snare-drum | hi-hat | fm-drum | output-mixer-2
         ├── circuit.py                   # SKiDL circuit -> .net, BOM XML, .kicad_sch
         ├── layout.py                    # Staged pcbnew generator (--place-only / route / silk)
         ├── placement.json               # Human-guided major component coordinates
@@ -42,7 +43,7 @@ konstruct-8-rebuild/
 
 ## 2. Design Spec Template
 
-Every **Voice** **Design spec** under `docs/specs/<voice>.md` (and `combined-unit.md`) uses these fixed top-level sections:
+Every **Voice** and **Mixer** **Design spec** under `docs/specs/<module>.md` (and `combined-unit.md`) uses these fixed top-level sections:
 
 ```markdown
 # <Voice Name> — Design Spec
@@ -144,7 +145,8 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
   - Snare Drum: **10 HP**
   - Hi-Hat: **8–10 HP**
   - FM Drum: **12 HP**
-  - Final HP width is locked in each **Voice**'s **Design spec**.
+  - Output Mixer 2: **10–12 HP** *(final HP width locked in its Design spec)*
+  - Final HP width is locked in each **Voice**'s / **Mixer**'s **Design spec**.
 
 ### 6.2 Standardized `F.Cu` Panel Hardware
 
@@ -208,11 +210,11 @@ Every **Standalone module** must include both of the following markings on **bot
 
 ## 8. Front Panel Artwork & Fabrication Convention
 
-All four **Standalone modules** standardize on the custom SVG faceplate pipeline from `EnvelopeFollowerWithSkewLimiter`:
+All five **Standalone modules** standardize on the custom SVG faceplate pipeline from `EnvelopeFollowerWithSkewLimiter`:
 
 - **Blank-Front + Spec Generation**: Invoke `eurorack-panel` with `--blank-front` and `--spec-md kicad/panel_svg_spec.md` so the panel PCB starts with zero `F.SilkS` clutter while generating a 1:1 mm coordinate and keepout specification.
 - **Custom 1:1 mm Plain SVGs (`panel_art/`)**:
-  - `front_silkscreen.svg` → `F.SilkS` (unified `KONSTRUCT-8` series styling; module titles `KICK`, `SNARE`, `HI-HAT`, `FM DRUM`; `TRIG` / `ACC` / `OUT` I/O labels; dial ticks; polarity markers).
+  - `front_silkscreen.svg` → `F.SilkS` (unified `KONSTRUCT-8` series styling; module titles `KICK`, `SNARE`, `HI-HAT`, `FM DRUM`, `MIXER` *(final panel title locked in its Design spec)*; `TRIG` / `ACC` / `OUT` I/O labels; dial ticks; polarity markers).
   - `front_soldermask.svg` → `F.Mask` (exposed ENIG gold copper accents obeying `>= 0.60 mm` edge pullback and `>= 0.20 mm` `F.SilkS` clearance).
   - Imported deterministically into `*_panel.kicad_pcb` at Scale `1.0` via `panel_art/import_svgs_to_kicad.py` (paths-only Plain SVG with `(0, 0) → (panel_w, 128.50)` registration frame, ungrouped and deleted before zone refill and DRC).
 - **Finish & Shielding**: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** surface finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes, tented `F.Mask` front over jack/pot/switch cutouts, and exposed `B.Mask` annular grounding rings on the rear.
