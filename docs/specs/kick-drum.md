@@ -23,7 +23,7 @@ The Kick Drum **Standalone module** is an all-analog 3U Eurorack bass drum synth
 | --- | --- | --- |
 | **`C8` dual-value annotation (`220nF/470nF`)** | `EDUKICK2.sch` labels `C8` as `220nF/470nF`; manual BOM (p. 3) and Ch. 6 (p. 21) specify `220nF (foil)`, with `470nF` noted as an optional longer-sweep alt. | **Resolved via front-panel `SW1` (`SWEEP`, `SHORT` / `LONG`)**: `C8A` (`220nF` film) is permanently in circuit; `SW1` switches `C8B` (`220nF` film) in parallel to `GND`, selecting `220nF` (`2.2–24 ms` stock RC range) or `440nF` (`4.4–48 ms` long tom/laser sweep) with zero open-circuit switching glitch. |
 | **Manual BOM omission of `C9` (`5.6nF`)** | Manual BOM (p. 3) lists 14 capacitors and omits `C9`, whereas `EDUKICK2.sch` includes `C9` (`5.6nF` beater-click differentiator) and manual p. 25 explicitly references it. | **Retain `C9` (`5.6nF`)**: Populated as `0805` C0G/NP0 (`50V`, `5%`) per `EDUKICK2.sch`. |
-| **Prototyping header & unused `TP*` designators** | `EDUKICK2.sch` skips `TP4`, `TP9`, `TP10` and includes 36 breadboard/rail proto pads (`TP5–TP8`, `TP11–TP42`). | **Strip breadboard grid; retain 5 `B.Cu` SMD test pads**: Keep `1.0 mm` pads `TP1` (`TRIG_COMP_OUT`), `TP2` (`RES_OUT`), `TP3` (`DECAY_FB_OUT`), `TP4` (`PITCH_ENV_CAP`), and `TP5` (`GND`). |
+| **Prototyping header & unused `TP*` designators** | `EDUKICK2.sch` skips `TP4`, `TP9`, `TP10` and includes 36 breadboard/rail proto pads (`TP5–TP8`, `TP11–TP42`). | **Strip breadboard grid; standardize `9×` `B.Cu` THT `RH-5001` loops**: Keep `TP1` (`TRIG_COMP_OUT`), `TP2` (`RES_OUT`), `TP3` (`DECAY_FB_OUT`), plus `TP4` (`PITCH_ENV`, buffered at `VT4.E`), `TP5` (`TRIG_PULSE`), `TP6` (`DIST_OUT`), `TP_P12` (`+12V`), `TP_N12` (`-12V`), and `TP_GND` (`GND`). |
 | **Manual assembly appendix refdes typos (p. 49)** | Manual prose mislabels `10Ω` (`R14/R15`), `47µF` (`C1/C2`), `0.1µF` (`C3/C4`), and `VD1`. | **Documented**: `EDUKICK2.sch` netlist and this **Design spec** are authoritative. |
 | **Rotated `GND` symbols on PDF** | `XS1`/`XS3` show 90°-rotated `GND` symbols on KiCad PDF export. | **Clarified**: Electrically tied to `GND`; SKiDL schematic uses standard upright `GND` symbols. |
 
@@ -80,8 +80,17 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
   - **`SWEEP` Toggle (`SW1`)**: `1×` Tayda `A-6087` (`Dailywell 2MS1` `10-48` SPDT `ON-ON`, `5.2 mm` PTH GND drill, `8.2 mm` keepout).
   - **Manual `TRIG` Push-Button (`SW2`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` black / `A-4819` red / `A-4817` white, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
   - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
-- **Test Points (`B.Cu`)**:
-  - `5×` `1.0 mm` SMD test pads: `TP1` (`TRIG_COMP_OUT`), `TP2` (`RES_OUT`), `TP3` (`DECAY_FB_OUT`), `TP4` (`PITCH_ENV_CAP`), `TP5` (`GND`).
+- **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
+  - `9×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801`, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
+    - `TP_P12` (`+12V` post-filter rail)
+    - `TP_N12` (`-12V` post-filter rail)
+    - `TP_GND` (`GND` scope ground clip)
+    - `TP1` (`TRIG_COMP_OUT` — `U1D` comparator output)
+    - `TP2` (`RES_OUT` — `U1A` bridged-T resonator output)
+    - `TP3` (`DECAY_FB_OUT` — `U1B` decay feedback inverter output)
+    - `TP4` (`PITCH_ENV` — `VT4.E` buffered pitch-sweep envelope; verifies `SW1` `SWEEP` / `TUNE DECAY` / `PITCH CV` without loading `C8A`/`C8B`)
+    - `TP5` (`TRIG_PULSE` — `VT2.E` accent-scaled trigger emitter follower; verifies `ACC` switching `~1.8V` vs. `~5.8V`)
+    - `TP6` (`DIST_OUT` — `U1C` overdrive output pre-`R26`; verifies `TONE` & `DISTORTION` clipping and `0V` DC offset)
 
 ---
 
@@ -143,14 +152,14 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `~30 mm` pot
 
 1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
 2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
-3. **BOM / CPL & Gerbers**: `C8A`, `C8B`, `J_PWR`, `R1–R7`, `XS1–XS4`, `SW1`, `SW2`, and `D_TRIG` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
+3. **BOM / CPL & Gerbers**: `C8A`, `C8B`, `J_PWR`, `R1–R7`, `XS1–XS4`, `SW1`, `SW2`, `D_TRIG`, and `TP1–TP6`, `TP_P12`, `TP_N12`, `TP_GND` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
 4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + round cap checked against panel cutout and standoff.
 5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
 
 ### Bench Bring-Up Checks
 
-1. Verify `~±11.5V` internal rails at `U1` pins 4 and 11 with zero abnormal heating on `R14`/`R15`.
-2. Probe `TP1`–`TP4`: confirm `TP1` comparator swings `~±11V` cleanly on both external `3.3V` triggers (`XS1`) and manual `SW2` presses (both unpatched and with a cable holding `0V` at `XS1`), and confirm holding `SW2` does not block incoming triggers at `XS1`.
+1. Verify `~±11.5V` internal rails at `TP_P12` and `TP_N12` (referenced to `TP_GND`) and at `U1` pins 4 and 11 with zero abnormal heating on `R14`/`R15`.
+2. Probe `TP1` (`TRIG_COMP_OUT`) and `TP5` (`TRIG_PULSE`): confirm `TP1` swings `~±11V` cleanly on both external `3.3V` triggers (`XS1`) and manual `SW2` presses (both unpatched and with a cable holding `0V` at `XS1`), confirm holding `SW2` does not block incoming triggers at `XS1`, and confirm `TP5` steps cleanly between unaccented (`~1.8V`) and accented (`~5.8V`) levels.
 3. Verify `ACC` (`XS2`): unpatched produces full punch + brighter `D_TRIG` flash; `0V` patched produces soft hit + dimmer flash; `+5V` patched restores full accented punch + brighter flash.
-4. Verify `SW1` (`SWEEP`): `SHORT` (`220nF`) vs. `LONG` (`440nF`) doubles pitch-sweep length cleanly without clicks or envelope dropouts.
-5. Verify `PITCH`, `PITCH CV`, `TUNE DEPTH`, `TUNE DECAY`, `DECAY` (approaching self-oscillation near full CW), `TONE`, and `DISTORTION` across full travel, and confirm `0V` DC resting level at `OUT` (`XS4`).
+4. Probe `TP4` (`PITCH_ENV`) and verify `SW1` (`SWEEP`): `SHORT` (`220nF`) vs. `LONG` (`440nF`) doubles pitch-sweep length cleanly without clicks or envelope dropouts.
+5. Probe `TP2` (`RES_OUT`), `TP3` (`DECAY_FB_OUT`), and `TP6` (`DIST_OUT`) while sweeping `PITCH`, `PITCH CV`, `TUNE DEPTH`, `TUNE DECAY`, `DECAY` (approaching self-oscillation near full CW), `TONE`, and `DISTORTION` across full travel, and confirm `0V` DC resting level at `TP6` and `OUT` (`XS4`).

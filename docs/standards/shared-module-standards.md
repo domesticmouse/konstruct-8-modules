@@ -167,6 +167,17 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
   - `1 µF` audio/envelope film capacitors: keep **THT `5.0 mm` box film** (e.g., WIMA MKS2 `50V/63V`) on `B.Cu`/`F.Cu` or document validated alternatives in the **Design spec**.
 - **Semiconductors**: `SOIC-8`/`SOIC-14` (`TL072`/`TL074`), `SOT-23` (`BC848B`/`BC858B` — explicit `B` bin MPNs), `SOD-323` (`1N4148W`), `SOT-23` (`BAT54S`), `SOD-123` (`B5819W`/`SS14`). Analog-sensitive parts (`VT2` Snare avalanche noise, `VT12` FM Drum VCA, `CD40106BM` Hi-Hat) receive explicit per-**Voice** mitigations/fallbacks in their **Design spec**.
 
+### 6.4 Test Points (`RH-5001` / Keystone `5001` THT Loops)
+
+- **Standard Part**: Ronghe **`RH-5001`** (LCSC **`C5199801`**, black nylon base + silver-plated phosphor bronze loop; direct Keystone `5001` form-fit-function equivalent; optional Keystone `5000–5004` color variants share the same footprint).
+- **KiCad Footprint**: `TestPoint:TestPoint_Keystone_5000-5004_Miniature` (`2.0 mm` circular pad, `1.0 mm` PTH drill, `2.80 mm` silk OD, `3.30 mm` courtyard OD, `~4.7 mm` height above PCB — clears `~9 mm` shrouded `J_PWR`).
+- **Mounting & CPL**: Mounted on **`B.Cu`** (rear-accessible in a powered Eurorack skiff for oscilloscope probe hooks) and marked **`DNP` / excluded from the JLCPCB SMD CPL** (THT; even left unstuffed, the `1.0 mm` PTH hole remains probeable).
+- **Placement & Silkscreen**: Because the `1.0 mm` PTH pad spans both copper layers, place every `RH-5001` footprint clear of `F.Cu` panel controls (jacks, pots, switches, LEDs) during Stage 1 placement. Label every test point on `B.SilkS` with its functional signal name (`+12V`, `-12V`, `GND`, `TRIG`, `BODY`, `NOISE`, etc.).
+- **Mandatory Baseline & Placement Sanity Rule**: Every **Standalone module** includes `RH-5001` loops on:
+  - **Power & Reference**: **`TP_P12`** (`+12V` post-filter rail), **`TP_N12`** (`-12V` post-filter rail), and **`TP_GND`** (`GND` dedicated scope ground-clip loop).
+  - **Shared Trigger / Accent Path**: **`TP1`** (`TRIG_COMP_OUT`) and **`TRIG_PULSE`** (accent-scaled trigger buffer output).
+  - **Voice-Specific Signal Nodes**: Preserve the **Reference schematic**'s `TP1`–`TPn` numbering for traceability and add `RH-5001` loops on low-impedance op-amp outputs, buffered envelopes, filter outputs, and calibration nodes wherever mechanically sane. **Avoid** placing test points directly on high-impedance sensitive nodes (such as bridged-T summing nodes `T_MID` / `*_INV_IN` or the raw `VT2` avalanche emitter) where a `10 MΩ / 15 pF` scope probe loads or detunes the circuit.
+
 ---
 
 ## 7. Staged Interactive PCB Layout, Silkscreen Adaptation & Mandatory Markings
@@ -174,7 +185,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 Following and extending the workflow proven in `EnvelopeFollowerWithSkewLimiter`, every **Standalone module** `layout.py` implements a **three-stage interactive PCB workflow**:
 
 1. **Stage 1 — Placement (`--place-only` & `placement.json`)**:
-   - Place the `108.0 mm` board outline, `F.Cu` panel controls (aligned to front-panel ergonomics), and major `B.Cu` parts (`J_PWR` with reserved `B.SilkS` **`-12V` indicator strip** clearance, bulk electrolytics, ICs, THT film caps, trimmers, `5 × 5 mm` QR keepout, GitHub URL zone).
+   - Place the `108.0 mm` board outline, `F.Cu` panel controls (aligned to front-panel ergonomics), and major `B.Cu` parts (`J_PWR` with reserved `B.SilkS` **`-12V` indicator strip** clearance, bulk electrolytics, ICs, THT film caps, trimmers, `B.Cu` THT `RH-5001` test points clear of `F.Cu` controls, `5 × 5 mm` QR keepout, GitHub URL zone).
    - Render top and bottom **mm-ruler previews** for human inspection and guidance **before** running trace routing.
    - Support `--sync-placement` to pull manual KiCad GUI adjustments back into `placement.json`.
 2. **Stage 2 — Route & Pour (Full Build)**:

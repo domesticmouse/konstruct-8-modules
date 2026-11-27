@@ -92,8 +92,18 @@ All improvements remain strictly inside the preservation envelope—the bridged-
   - **Potentiometers (`R1`–`R5`)**: `5×` Alpha `RV09AF-40` 9 mm vertical pots preserving **all 5 original tapers** (`B1k`, `B5k`, `B250k`, `B100k`, `A100k`; `7.2 mm` PTH GND drill, `11.0 mm` keepout).
   - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
   - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
-- **Test Points (`B.Cu`)**:
-  - `5×` `1.0 mm` SMD test pads: `TP1` (`TRIG_COMP_OUT`), `TP2` (`BODY_OUT`), `TP3` (`DECAY_FB_OUT`), `TP4` (`NOISE_AMP_OUT`), `TP5` (`GND`).
+- **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
+  - `10×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801`, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
+    - `TP_P12` (`+12V` post-filter rail)
+    - `TP_N12` (`-12V` post-filter rail)
+    - `TP_GND` (`GND` scope ground clip)
+    - `TP1` (`TRIG_COMP_OUT` — `U2A` comparator output)
+    - `TP2` (`BODY_OUT` — `U2C` bridged-T body resonator output)
+    - `TP3` (`DECAY_FB_OUT` — `U2D` decay feedback inverter output)
+    - `TP4` (`NOISE_AMP_OUT` — `U1A` avalanche noise preamp output, calibration point for `RV_NOISE`)
+    - `TP5` (`TRIG_PULSE` — `VT3.E` accent-scaled trigger emitter follower; verifies `ACC` switching `~1.8V` vs. `~5.8V`)
+    - `TP6` (`SNAPPY_ENV` — `C14` Snappy envelope node; verifies `SNAPPY CV` floor & `R5` discharge)
+    - `TP7` (`HPF_OUT` — `U1B` Sallen-Key HPF unity-buffer output pre-`C20`; verifies `~3.4 kHz` snare sizzle & `0V` DC bias)
 
 ---
 
@@ -153,15 +163,15 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `22.0 mm` po
 
 1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
 2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
-3. **BOM / CPL & Gerbers**: `C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, and `D_TRIG` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
+3. **BOM / CPL & Gerbers**: `C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, `D_TRIG`, and `TP1–TP7`, `TP_P12`, `TP_N12`, `TP_GND` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
 4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + round cap checked against panel cutout and standoff.
 5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
 
 ### Bench Bring-Up Checks
 
-1. Verify `~±11.5V` internal rails at `U1` and `U2` pins 4 and 11 with zero abnormal heating on `R9`/`R10`.
-2. Probe `TP1` (`TRIG_COMP_OUT`): confirm clean `~±11V` swing on both external `3.3V` triggers (`XS4`) and manual `SW1` presses (both unpatched and with a cable holding `0V` at `XS4`), and confirm holding `SW1` does not block incoming triggers at `XS4`.
+1. Verify `~±11.5V` internal rails at `TP_P12` and `TP_N12` (referenced to `TP_GND`) and at `U1`/`U2` pins 4 and 11 with zero abnormal heating on `R9`/`R10`.
+2. Probe `TP1` (`TRIG_COMP_OUT`) and `TP5` (`TRIG_PULSE`): confirm `TP1` swings `~±11V` cleanly on both external `3.3V` triggers (`XS4`) and manual `SW1` presses (both unpatched and with a cable holding `0V` at `XS4`), confirm holding `SW1` does not block incoming triggers at `XS4`, and confirm `TP5` steps cleanly between unaccented (`~1.8V`) and accented (`~5.8V`) levels.
 3. Verify `ACC` (`XS1`): unpatched produces full punch + brighter `D_TRIG` flash; `0V` patched produces soft hit + dimmer flash; `+5V` patched restores full accented punch + brighter flash.
 4. Probe `TP4` (`NOISE_AMP_OUT`): verify SMD `VT2` (`BC848B`) avalanche breakdown produces wideband white noise and dial `RV_NOISE` to match stock `46.5×` / balanced snare wire level (falling back to `VT2_THT` only if SMD reel fails breakdown).
-5. Verify `SNAPPY CV` (`XS3`): unpatched retains full stock `SNAPPY` (`R5`) knob travel; `0V` patched shortens noise decay; positive CV lengthens snare wire sustain.
-6. Verify `U1B` Sallen-Key HPF (`C17`/`C19`/`R35`/`R37`/`C20`) delivers crisp `~3.4 kHz` snare sizzle with zero DC offset, verify `TUNE`, `TUNE CV`, `ATTACK`, `DECAY`, and `SNAPPY` across full travel, and confirm `~10 Vpp` audio centered at `0V` DC at `OUT` (`XS5`).
+5. Probe `TP6` (`SNAPPY_ENV`) and verify `SNAPPY CV` (`XS3`): unpatched retains full stock `SNAPPY` (`R5`) knob travel; `0V` patched shortens noise decay; positive CV lengthens snare wire sustain.
+6. Probe `TP2` (`BODY_OUT`), `TP3` (`DECAY_FB_OUT`), and `TP7` (`HPF_OUT`) to verify `U1B` Sallen-Key HPF (`C17`/`C19`/`R35`/`R37`/`C20`) delivers crisp `~3.4 kHz` snare sizzle with zero DC offset, verify `TUNE`, `TUNE CV`, `ATTACK`, `DECAY`, and `SNAPPY` across full travel, and confirm `~10 Vpp` audio centered at `0V` DC at `OUT` (`XS5`).
