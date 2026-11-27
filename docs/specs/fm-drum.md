@@ -1,0 +1,175 @@
+# FM Drum — Design Spec
+
+> **Status**: Locked  
+> **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**) and [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md).  
+> **Wayfinder Ticket**: [Review improvements and lock design spec: FM Drum](https://github.com/domesticmouse/konstruct-8-rebuild/issues/8)
+
+---
+
+## Summary & HP Target
+
+The FM Drum **Standalone module** is an all-analog 3U Eurorack dual-VCO FM percussion synthesizer rebuilding Moritz Klein × Erica Synths `EDUFMD2.sch` (`v2.0`). It preserves the **Reference schematic**'s signature synthesis core—hard-synced modulator (`U1C`/`U1B`, `VT2`/`VT3`) and carrier (`U1D`/`U1A`, `VT7`/`VT8`) triangle-core VCOs with `SW1` (`FM` `ON`/`OFF`), shared unipolar `TUNE CV` floor (`VT1`/`VT5`) and pitch-sweep envelope (`C3`/`R4`/`R3`), dynamic diode-shaped sine shaper + attack click (`VT10`/`C17`/`VD13`–`VD16`/`R52`), XOR diode-bridge ring modulator (`VD8`/`VD10`–`VD12`/`VT9`) feeding a BJT emitter-follower Sallen-Key high-pass filter (`VT11`, `f_c ≈ 7.57 kHz`, `Q ≈ 0.22`), `SW2` (`SHAPE` `SINE`/`PULSE`) selector, and current-controlled `BC848B` transimpedance VCA (`VT12`/`U2D`) gated by the accented decay envelope (`C19`/`R6`/`VT13`)—while consolidating op-amps to `2× TL074H`, fixing the VCA DC-offset bug with a `U2B`/`U2C` bipolar `±DECAY_ENV_BUF` null, resolving manual-vs-schematic errata, and modernizing power, CV/accent clamping, manual auditioning, and panel ergonomics.
+
+- **Target Width**: **12 HP (`60.60 mm` × `128.50 mm` 3U panel; centered `~58.6 mm` × `108.0 mm` 2-layer sandwich PCB)**
+- **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`12 HP`) and completes a symmetrical `12 / 10 / 10 / 12` (`44 HP`) standalone quartet, housing all 15 panel elements across 5 rows (`30.6 mm` pot column pitch, `~18.6 mm` diagonal clearance to center-staggered `FM`/`SHAPE` toggles, `16–18 mm` Row 4 `TRIG` button + CV jacks, `16.0 mm` Row 5 `TRIG | ACC | OUT` bay, and `~6,329 mm²` `B.Cu` area for `~135` parts).
+
+---
+
+## Reference Schematic & Errata Resolution
+
+- **Primary Sources**: [`schematics/fm-drum.md`](../../schematics/fm-drum.md), [`schematics/fm-drum.pdf`](../../schematics/fm-drum.pdf) (`EDUFMD2.sch` v2.0, 2025-02-24), `manuals/FM_DRUM_MANUAL_v2.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
+
+| Item / Discrepancy | Source Observation | Locked Disposition |
+| --- | --- | --- |
+| **`!! MUST BE BC548B !!` on `VT12` (and all 8 NPNs)** | `EDUFMD2.sch` flags `!! MUST BE BC548B !!` on VCA transistor `VT12` and specifies `BC548B` for all 8 NPNs (`VT2, VT3, VT6–VT8, VT10–VT12`). | **Lock `VT12` (and all NPNs) to explicit `B` gain bin `BC848B` (`SOT-23`)**: Same silicon die as `BC548B` (`hFE = 200–450` @ `2 mA`); no `TO-92` fallback footprint needed. |
+| **VCA DC-offset flaw & `R61` (`2M` W205) unipolar workaround** | `FM_DRUM_MANUAL_v2.pdf` pp. 14–17, 72 notes `VT12`/`DA2B` produces an envelope-dependent DC offset whose polarity depends on the individual `TL072` (`DA2`); stock `R61` (`2M`) + `R56` (`1M`) on `+DECAY_ENV` only cancels **positive** offsets, forcing `TL072` chip-swapping or omitting `R61` when negative. | **Replace with `U2B`/`U2C` bipolar `±DECAY_ENV_BUF` offset null**: Buffer `DECAY_ENV` with `U2B`, invert with `U2C` (`-1×`), and span a standard **`100k` `B.Cu` SMD trimmer (`R61`)** across `+DECAY_ENV_BUF` and `-DECAY_ENV_BUF` into `R56` (`1M`) → `U2D.13` (`VCA_SUM`). Delivers symmetric `±10 µA` cancellation with zero idle DC offset, zero loading on `C19`, and zero chip-swapping. |
+| **Manual BOM vs. schematic resistor mismatch (`5k6` vs. `R22 = 3.3k`)** | `FM_DRUM_MANUAL_v2.pdf` p. 4 BOM lists `5k6 ×1` and zero `3.3k`, whereas `EDUFMD2.sch` specifies `R22 = 3.3k` in the accent shunt divider and zero `5.6k`. | **Lock `R22 = 3.3k` per `EDUFMD2.sch`**: Preserves the `~2.2V` unaccented vs. `~10.5V` accented (`~4.8:1`) trigger buffer step. |
+| **Manual BOM vs. schematic decoupling caps (`4×` vs. `6× 100nF`)** | `FM_DRUM_MANUAL_v2.pdf` p. 5 BOM lists `100 nF ×4` (15 caps total), whereas `EDUFMD2.sch` has `6× 0.1µF` (`C6/C7` entry, `C9/C10` `DA1E`, `C12/C13` `DA2C`). | **Retain all `6× 100nF` decoupling caps**: `C6/C7` at power entry, `C9/C10` at `U1` pins 4/11, and `C12/C13` at `U2` pins 4/11. |
+| **Precision `1%` VCO triangle-core resistors** | `EDUFMD2.sch` marks 8 resistors `1%` across both VCO cores (`R12, R13, R18` `100k 1%` + `R14` `51k 1%` on VCO2; `R32, R33, R39` `100k 1%` + `R36` `51k 1%` on VCO1). | **Populate as `0603` `1%` SMD**: Keep `100k` ×6 and `51k` ×2 (`51k` preserves intentional compensation for `VT2`/`VT7` `V_CE(sat)`). |
+| **Explicit `,Film` capacitors (`C2, C8, C11, C16–C19`) & `C3` (`470nF`)** | `EDUFMD2.sch` marks `,Film` on `C2` (`2.2nF`), `C8` (`330pF`), `C11`/`C16` (`470pF`), `C17` (`5.6nF`), `C18` (`15nF`), and `C19` (`1µF`), leaving `C3` (`470nF`) unmarked. | **Tiered C0G / X7R / WIMA rule**: `0805` `50V` `5%` C0G/NP0 for `<= 15 nF`, `1206` `50V` X7R for DC-only `C3` (`470nF`), and **THT `5.0 mm` WIMA MKS2 `1µF` box film** (`C19`, `B.Cu`). |
+| **Skipped designators `C14`, `C15` & rotated `GND` symbols on PDF** | `EDUFMD2.sch` skips `C14`/`C15` and renders 90°-rotated `GND` symbols on `R9` and `XS1`–`XS4`. | **Documented**: Preserve stock `C1–C13, C16–C19` numbering; SKiDL schematic uses standard upright `GND` symbols. |
+
+---
+
+## Circuit Improvements
+
+All improvements remain strictly within the preservation envelope—both hard-synced triangle-core VCOs (`SW1` `FM`), sine shaper + dynamic timbre + click (`VT10`/`VD13`–`VD16`/`C17`/`R52`), XOR diode-bridge ring modulator (`VD8`/`VD10`–`VD12`/`VT9`), `VT11` emitter-follower Sallen-Key HPF (`C11`/`C16` `470pF`, `C18` `15nF`, `f_c ≈ 7.57 kHz`), `SW2` (`SHAPE`), and the `BC848B` transimpedance VCA topology remain electrically faithful to `EDUFMD2.sch`.
+
+1. **Standardized `±12V` Power Entry (`J_PWR` / `XP1`)**:
+   - Shrouded, keyed `2×5` (`2.54 mm`) `B.Cu` IDC header with mandatory `B.SilkS` **`-12V` / `RED STRIPE`** keepout strip (`0.8 mm` bar).
+   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD7`, `VD9`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R34`, `R35`), upgraded **`47µF / 35V`** SMD aluminum electrolytic bulk caps (`C4`, `C5`), `100nF` entry decoupling (`C6`, `C7`), and local `100nF` decoupling at `U1` (`C9`, `C10`) and `U2` (`C12`, `C13`) pins 4 and 11.
+2. **Trigger Input (`XS1`) & Manual `TRIG` Push-Button (`SW3`)**:
+   - External `TRIG` jack (`XS1`, normalled `GND`) retains the stock `100k` pull-down (`R7`), `10nF` (`C1`) / `39k` (`R10`) differentiator (`τ = 0.39 ms`), `1N4148W` negative clamp (`VD1`), and `~2.98V` comparator threshold (`R8 = 100k`, `R9 = 33k` into `U2A`).
+   - Manual `TRIG` momentary button (`SW3`, Tayda `A-4812`) drives a **dedicated parallel differentiator and diode-OR** directly into `TRIG_DIFF` (`U2A.3`): `+12V` → `SW3` (NO) → `1k` current-limit (`R62`) → `100k` discharge pull-down (`R63` to `GND`) + `10nF` differentiator (`C1B`) → `1N4148W` negative recovery clamp (`VD21` to `GND`) → `1N4148W` OR diode (`VD22`, anode at `C1B`/`VD21`, cathode to `TRIG_DIFF`).
+   - **Why dedicated OR at `TRIG_DIFF`**: Adds **zero** diode drop to the external `TRIG` jack (preserving `3.3V` trigger margin), fires even if an external cable sits at `0V`, and holding `SW3` never blocks incoming external triggers.
+3. **`ACC` (`XS2`), `DECAY CV` (`XS4`) & `TUNE CV` (`XS3`) Input Hardening**:
+   - **`ACC` (`XS2`)**: Normal `XS2.TN` to **`+12V` via `100k` (`R64`)** and consolidate `VD4`/`VD19` into a **`BAT54S` (`SOT-23`) dual-rail Schottky clamp** (`VD_ACC`, `+12V` / `GND`) after `R15` (`1k`). Holds PNP shunt `VT4` (`BC858B`) cleanly off when unpatched (**unpatched = full/accented punch**, `~10.5V` `TRIG_ACC_PULSE`); `0V` patched turns `VT4` on (soft hit, `~2.2V`); `+5V..+12V` patched restores full accented punch.
+   - **`DECAY CV` (`XS4`)**: Keep `XS4.TN` normalled to **`GND`** (required for unpatched `DECAY` knob control via `VT13`) and consolidate `VD18`/`VD20` into a **`BAT54S` (`SOT-23`) dual-rail Schottky clamp** (`VD_DCV`, `+12V` / `GND`) after `R59` (`1k`).
+   - **`TUNE CV` (`XS3`)**: Keep `XS3.TN` normalled to **`GND`** and insert **`1k` series (`R65`) + `BAT54S` (`VD_TCV`, `+12V` / `GND`)** ahead of `R5` (`B100k`, `~1%` attenuation). Protects `VT1`/`VT5`'s grounded-collector PNP junctions against negative CV excursions while preserving the full `0V..+12V` unipolar pitch floor range.
+4. **Op-Amp Consolidation (`2× TL074H`, `SOIC-14`) Utilizing All 8 Channels**:
+   - Consolidate `DA1` (`TL074`) + `DA2` (`TL072`) into **`2× TL074H` (`SOIC-14`)**—putting all four **Voices** on one shared op-amp BOM line (`TL074` pin-compatible fallback):
+     - **`U1` (Dual Hard-Synced Triangle-Core VCOs — exact match to stock `DA1`)**:
+       - `U1A` (`pins 1–3`): VCO1 carrier Schmitt trigger (stock `DA1A`)
+       - `U1B` (`pins 5–7`): VCO2 modulator Schmitt trigger (stock `DA1B`)
+       - `U1C` (`pins 8–10`): VCO2 modulator integrator (stock `DA1C`)
+       - `U1D` (`pins 12–14`): VCO1 carrier integrator (stock `DA1D`)
+       - *Note*: `TL074H`'s rail-to-rail output (`~±11.3V` vs. classic `TL074` `~±10.2V`) widens triangle swing `~10%` (shifting base pitch `~10%` downward, well inside `TUNE 1`/`TUNE 2` range) while eliminating phase-reversal risk.
+     - **`U2` (Trigger, Bipolar Offset Null & VCA)**:
+       - `U2A` (`pins 1–3`): Trigger comparator (stock `DA2A`)
+       - `U2B` (`pins 5–7`): `DECAY_ENV` unity-gain buffer (`+DECAY_ENV_BUF`, zero loading on `C19`, feeds `TP7`)
+       - `U2C` (`pins 8–10`): `-1×` inverter (`R66 = R67 = 100k 1%`, generating `-DECAY_ENV_BUF`)
+       - `U2D` (`pins 12–14`): `VT12` VCA transimpedance output amp (stock `DA2B`, `R58 = 330k` feedback)
+5. **Bipolar Envelope-Tracking VCA DC-Offset Null (`R61`, `R56`, `VT12`, `U2D`)**:
+   - Replace stock unipolar `2M` W205 trimmer with a standard **`100k` `B.Cu` SMD trimmer (`R61`, e.g., Bourns `TC33X-2-104E`)** connected across `+DECAY_ENV_BUF` (`U2B.7`) and `-DECAY_ENV_BUF` (`U2C.8`), with its wiper feeding `R56` (`1M`) into `VCA_SUM` (`U2D.13`).
+   - Delivers symmetric `±10 µA` offset cancellation strictly proportional to `DECAY_ENV`, `0V` idle DC offset (both ends of `R61` sit at `0V` when `DECAY_ENV = 0V`), zero loading on `C19`, clean `0V` nulling for both positive and negative `U2D`/`VT12` offset polarities without swapping op-amps, and identical `VT12` (`BC848B`) VCA tone.
+6. **Buffered Trigger / Accent Panel LED (`D_TRIG` via `VT14`)**:
+   - Tap `TRIG_ACC_PULSE` (`VT6.E`, `~2.2V` unaccented / `~10.5V` accented) through `R_LED_CHG` (`100Ω`) and `VD_LED` (`1N4148W`) into a fast-charge / `~29 ms`-decay pulse stretcher (`C_LED = 1µF` `0805` `25V` X7R discharged through `R_LED_TOP = 10k` and `R_LED_BOT = 22k` divider to `GND`, `~0.655×` scaling, `τ_chg = 100 µs`).
+   - Drive `D_TRIG` (`3 mm` diffused THT LED) from `+12V` through `R_LED_C` (`220Ω`) into **`VT14` (`BC848B`) configured as an emitter-degenerated current sink** (`R_LED_E = 560Ω` to `GND`). Guarantees unsaturated active-region drive across any LED `V_F` (`1.9–3.0V`): `~1.0 mA` soft visible flash on unaccented hits (`~2.2V`) and `~10.4 mA` bright flash on accented hits (`~10.5V`), with zero loading on `C17` or `C19`.
+7. **Output Stage (`XS5`)**:
+   - Preserve `U2D` transimpedance VCA amp (`R58 = 330k` feedback) and `R60 = 1k` series output protection (`XS5` `OUT`, `TN` `NC`). Native audio output is centered at `0V` DC after `R61` nulling, `~8–12 Vpp` depending on `SHAPE` and `ACC`.
+
+---
+
+## Component & SMD Strategy
+
+- **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
+  - **Op-Amps (`U1`, `U2`)**: `2× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
+  - **NPN Transistors (`VT2`, `VT3`, `VT6`–`VT8`, `VT10`–`VT12`, `VT14`)**: `9×` **`BC848B`** (`SOT-23`, explicit `B` gain bin, e.g., Nexperia `BC848B,215` / ONSemi `BC848BLT1G`). *Explicitly flag `VT12` (`!! MUST BE BC548B !!` in `EDUFMD2.sch`): never substitute unbinned `BC848` or `C` bin.*
+  - **PNP Transistors (`VT1`, `VT4`, `VT5`, `VT9`, `VT13`)**: `5×` **`BC858B`** (`SOT-23`, explicit `B` gain bin).
+  - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD7`, `VD9`; `BAT54S` (`SOT-23`) for `VD_ACC`, `VD_DCV`, `VD_TCV`; `1N4148W` (`SOD-323`) for `VD1`–`VD3`, `VD5`, `VD6`, `VD8`, `VD10`–`VD17`, `VD21`, `VD22`, `VD_LED`.
+- **Capacitors**:
+  - **VCO Cores / HPF / Sine Shaper / Differentiators (`<= 15 nF`)**: **`0805` `50V` `5%` C0G/NP0** SMD MLCCs for `C8` (`330pF`), `C11` (`470pF`), `C16` (`470pF`), `C2` (`2.2nF`), `C17` (`5.6nF`), `C1` (`10nF`), `C1B` (`10nF`), and `C18` (`15nF`) — eliminates DC-bias collapse, drift, and piezoelectric microphonics.
+  - **Pitch-Sweep Envelope Timing (`C3`)**: **`1206` `50V` X7R** `470nF` SMD MLCC (DC-only path with negligible bias loss on `50V` `1206` dielectric).
+  - **Main VCA Decay Envelope (`C19`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 50V/63V`)** mounted on `B.Cu` (marked `DNP` in JLCPCB CPL).
+  - **Power Reservoirs (`C4`, `C5`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
+  - **Decoupling & LED Stretcher**: `0603`/`0805` `100nF 50V X7R` (`C6`, `C7`, `C9`, `C10`, `C12`, `C13`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
+- **Resistors & Trimmer**:
+  - **General & `1%` VCO Cores**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred, including VCO core `100k`/`51k`, `R22 = 3.3k`, and `U2C` `100k`/`100k`).
+  - **Power Series (`R34`, `R35`)**: `1206` `10Ω` `0.25 W` SMD.
+  - **VCA Offset Trimmer (`R61`)**: `100k` SMD trimmer (`3×3 mm`, e.g., Bourns `TC33X-2-104E` or JLCPCB equivalent) on `B.Cu`.
+- **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
+  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
+  - **Potentiometers (`R1`–`R6`)**: `6×` Alpha `RD901F-40` (metal round/spline shaft with M7×0.75 threaded bushing matching `7.2 mm` panel drill / `Potentiometer_Alps_RK09K_Single_Vertical`; `RV09AF-40` pin-compatible) preserving **all 6 original tapers**: `A100k ×2` (`R1`, `R2`), `B1M` (`R3`), `B250k` (`R4`), `B100k` (`R5`), and `A500k` (`R6`, verified in stock at Tayda as SKU `A-1661` `RD901F-40-15R1-A500K` and SKU `A-1876` `RV09AF-40-20K-A500K`).
+  - **Toggles (`SW1`, `SW2`)**: `2×` `10-48` SPDT `ON-ON` sub-miniature toggles (`Dailywell 2MS1` / Tayda `A-6087`, `5.2 mm` PTH GND drill, `8.2 mm` keepout).
+  - **Manual `TRIG` Push-Button (`SW3`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
+  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
+- **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
+  - **`15×` Ronghe `RH-5001` miniature loop test points** (`LCSC C5199801`, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls). *(Note: `TP3`, `TP8`, and `TP9` are designated as first optional cuts only if Stage 1 placement proves tight.)*
+    - **Power & Trigger (`5×`)**: `TP_P12` (`+12V` post-filter), `TP_N12` (`-12V` post-filter), `TP_GND` (`GND` scope clip), `TP_TRIG` (`TRIG_RAW`, `U2A.1`), `TP_ACC` (`TRIG_ACC_PULSE`, `VT6.E`).
+    - **Stock `TP1–TP9` (`9×`, preserving manual numbering)**: `TP1` (`PENV_CAP` `C3.1`), `TP2` (`VCO2_TRI` `U1C.8`), `TP3` (`VCO2_SQR` `U1B.7`), `TP4` (`VCO1_TRI` `U1D.14`), `TP5` (`SINE_OUT`), `TP6` (`HP_OUT` `C18.2`), `TP7` (`DECAY_ENV_BUF` — moved to **`U2B.7` buffered output** with zero loading on `C19`), `TP8` (`VCO1_SQR` `U1A.1`), `TP9` (`RM_OUT`).
+    - **VCA Calibration (`1×`)**: `TP_VCA` (`VCA_OUT`, `U2D.7` pre-`R60`, for `R61` `0V` DC-offset nulling).
+
+---
+
+## Control Surface & I/O
+
+### Panel Manifest (15 Elements)
+
+| Ref | Panel Label | Hardware | Taper / Type | Normalling / Function |
+| --- | --- | --- | --- | --- |
+| `R1` | `TUNE 1` | 9 mm vertical pot | `A100k` | Carrier VCO1 base pitch |
+| `R2` | `TUNE 2` | 9 mm vertical pot | `A100k` | Modulator VCO2 base pitch |
+| `SW1` | `FM` (`ON`/`OFF`) | `10-48` SPDT toggle (`A-6087`) | `ON-ON` | Connects or mutes VCO2 triangle linear FM into VCO1 |
+| `R3` | `TUNE DEPTH` | 9 mm vertical pot | `B1M` | Pitch-sweep envelope depth into VCO1 |
+| `R4` | `TUNE DECAY` | 9 mm vertical pot | `B250k` | Pitch-sweep envelope decay time |
+| `SW2` | `SHAPE` (`SINE`/`PULSE`) | `10-48` SPDT toggle (`A-6087`) | `ON-ON` | Selects sine-shaped VCO1 (`SINE`) or high-passed ring-mod (`PULSE`) |
+| `R5` | `TUNE CV` | 9 mm vertical pot | `B100k` | Attenuator for `TUNE CV` input |
+| `D_TRIG` | *(LED)* | `3 mm` diffused THT LED | Unipolar | Trigger / Accent visual indicator (`~29 ms` buffered current-sink stretch) |
+| `R6` | `DECAY` | 9 mm vertical pot | `A500k` | Amplitude VCA decay envelope time |
+| `SW3` | `TRIG` | `12×12×7.3 mm` tact + cap (`A-4812`) | Momentary NO | Manual trigger audition button |
+| `XS3` | `TUNE CV` | `WQP-PJ398SM` jack | Input | Shared unipolar Tune CV floor (`0..+12V`); `TN` normalled to `GND` |
+| `XS4` | `DECAY CV` | `WQP-PJ398SM` jack | Input | Decay CV clamp (`0V` = short, `+CV` = long); `TN` normalled to `GND` |
+| `XS1` | `TRIG` | `WQP-PJ398SM` jack | Input | Trigger input; `TN` normalled to `GND` |
+| `XS2` | `ACC` | `WQP-PJ398SM` jack | Input | Accent gate (`0V` = soft, `+5V..+12V` = loud); `TN` normalled to **`+12V` via `100k`** |
+| `XS5` | `OUT` | `WQP-PJ398SM` jack | Output | Audio output (`1k` series impedance, `~8–12 Vpp`, `0V` DC); `TN` `NC` |
+
+### 12 HP Panel Layout (`60.60 mm` × `128.50 mm`)
+
+Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `30.6 mm` pot column pitch (`~18.6 mm` diagonal clearance to center-staggered toggles):
+
+- **Row 1 (VCO Pitch)**: `TUNE 1` (`R1`, left) | `TUNE 2` (`R2`, right) — `FM` toggle (`SW1`) staggered center-lower between Rows 1–2
+- **Row 2 (Pitch Envelope)**: `TUNE DEPTH` (`R3`, left) | `TUNE DECAY` (`R4`, right) — `SHAPE` toggle (`SW2`) staggered center-lower between Rows 2–3
+- **Row 3 (CV, Status & Amp Decay)**: `TUNE CV` pot (`R5`, left) | `D_TRIG` `3 mm` LED (center) | `DECAY` (`R6`, right)
+- **Row 4 (Audition & CV Jacks, `16–18 mm` pitch)**: `TRIG` button (`SW3`, left) | `TUNE CV` (`XS3`, center) | `DECAY CV` (`XS4`, right)
+- **Row 5 (Core I/O Jacks, `16.0 mm` pitch)**: `TRIG` (`XS1`) | `ACC` (`XS2`) | `OUT` (`XS5`)
+
+### Panel Fabrication & Mandatory Markings
+
+- Generated via `eurorack-panel --blank-front --spec-md kicad/panel_svg_spec.md` + custom 1:1 mm `panel_art/` Plain SVGs (`front_silkscreen.svg` → `F.SilkS`, `front_soldermask.svg` → `F.Mask`).
+- Finish: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes.
+- **Mandatory markings on BOTH mainboard (`B.SilkS`) and front panel (`B.SilkS`)**:
+  - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
+  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `FM DRUM`, rev, and `12 HP` on panel `B.SilkS`).
+
+---
+
+## Power & Rail Estimates
+
+| Rail | Idle Draw | Peak Draw (`29 ms` Accented Trig + LED) | Worst-Case Budget |
+| --- | --- | --- | --- |
+| **`+12V`** | `~11 mA` | `~26 mA` | `38 mA` |
+| **`-12V`** | `~10 mA` | `~14 mA` | `22 mA` |
+
+*(Internal rails sit at `~±11.5V` after `SS14`/`B5819W` + `10Ω` series filtering.)*
+
+---
+
+## Verification Criteria
+
+### Automated Checks (Required Before Sign-Off)
+
+1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
+2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
+3. **BOM / CPL & Gerbers**: `C19`, `J_PWR`, `R1–R6`, `XS1–XS5`, `SW1–SW3`, `D_TRIG`, and all `15×` `TP*` (`TP_P12`, `TP_N12`, `TP_GND`, `TP_TRIG`, `TP_ACC`, `TP1–TP9`, `TP_VCA`) are cleanly marked `DNP` / excluded from the SMD CPL; all NPNs (explicitly `VT12`) specify `B`-bin `BC848B` MPNs; `analyze_gerbers.py` clean.
+4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + round cap checked against panel cutout and standoff.
+5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
+
+### Bench Bring-Up Checks
+
+1. Verify `~±11.5V` internal rails at `TP_P12` and `TP_N12` (referenced to `TP_GND`) and at `U1`/`U2` pins 4 and 11 with zero abnormal heating on `R34`/`R35`.
+2. Probe `TP_TRIG` (`TRIG_RAW`) and `TP_ACC` (`TRIG_ACC_PULSE`): confirm `TP_TRIG` swings `~±11V` cleanly on both external `3.3V` triggers (`XS1`) and manual `SW3` presses (both unpatched and with a cable holding `0V` at `XS1`), confirm holding `SW3` does not block incoming triggers at `XS1`, and confirm `TP_ACC` steps cleanly between unaccented (`~2.2V` + `~1.0 mA` dim `D_TRIG` flash) and accented (`~10.5V` + `~10.4 mA` bright `D_TRIG` flash) across unpatched, `0V`, and `+5V` `ACC` states.
+3. Probe `TP2` (`VCO2_TRI`), `TP3` (`VCO2_SQR`), `TP4` (`VCO1_TRI`), and `TP8` (`VCO1_SQR`): confirm symmetrical triangle waves, clean trigger-edge hard sync on both VCOs, `TUNE 1` / `TUNE 2` sweeps, and linear FM depth switching cleanly via `SW1` (`FM`).
+4. Probe `TP1` (`PENV_CAP`) while sweeping `TUNE DEPTH` (`R3`), `TUNE DECAY` (`R4`), and `0..+10V` `TUNE CV` (`XS3` / `R5`): confirm smooth pitch-sweep decay and protected unipolar CV floor.
+5. Probe `TP5` (`SINE_OUT`), `TP9` (`RM_OUT`), and `TP6` (`HP_OUT`) while toggling `SW2` (`SHAPE`): confirm dynamic harmonic saturation + click in `SINE` mode and `~7.57 kHz` high-passed metallic clang in `PULSE` mode.
+6. Probe `TP7` (`DECAY_ENV_BUF`, `+DECAY_ENV_BUF` at `U2B.7`) and verify `DECAY` (`R6`) / `DECAY CV` (`XS4`): confirm `0V` resting baseline and smooth `DECAY_ENV` elongation under positive `DECAY CV`.
+7. DC-couple an oscilloscope to `TP_VCA` (and `OUT` `XS5`), trigger repeatedly across both `SINE` and `PULSE` modes, and adjust `R61` (`100k` SMD trimmer) until the decaying envelope baseline sits cleanly centered at `0V` DC with zero positive or negative envelope thump.
