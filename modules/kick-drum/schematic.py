@@ -1,22 +1,16 @@
-"""Single-sheet A3 KiCad 10 schematic generator for the Kick Drum Standalone module.
-
-Follows the visual style and left-to-right analog signal flow of the EDU DIY Kick Drum
-reference schematic (`schematics/kick-drum.pdf` / `EDUKICK2.sch` v2.0) while accurately
-rendering all 90 components and 48 nets of `modules/kick-drum/circuit.py`.
-"""
+"""Deterministic KiCad 10 single-sheet A3 schematic generator for Kick Drum."""
 
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-_REPO_ROOT = Path(__file__).resolve().parents[2]
-_SKILL_SCRIPTS = _REPO_ROOT / ".agents" / "skills" / "kicad-schematic-layout" / "scripts"
-if str(_SKILL_SCRIPTS) not in sys.path:
-    sys.path.insert(0, str(_SKILL_SCRIPTS))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_DIR = REPO_ROOT / ".agents" / "skills" / "kicad-schematic-layout" / "scripts"
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
 
 from sch_builder import (  # noqa: E402
-    PartMetadata,
     SchematicBuilder,
     load_netlist_parts_metadata,
     load_skidl_parts_metadata,
@@ -24,1040 +18,1037 @@ from sch_builder import (  # noqa: E402
 )
 
 
-def build_kick_drum_schematic(
-    parts_meta: dict[str, PartMetadata],
-    *,
-    project_name: str = "kick_drum",
-) -> SchematicBuilder:
-    """Construct the complete A3 single-sheet Kick Drum schematic."""
-    sb = SchematicBuilder(
-        project_name,
-        parts_meta,
+def _place_zone_1_trigger_accent(b: SchematicBuilder) -> None:
+    """Zone 1: Trigger input, manual TRIG button, comparator, accent shunt, and VT2 buffer."""
+    b.section_box("1. TRIGGER INPUT, MANUAL TRIG & ACCENT", 17.78, 17.78, 152.40, 154.94)
+
+    # Upper branch: manual TRIG momentary switch SW2 -> differentiator -> diode-OR
+    b.place(
+        "SW2",
+        35.56,
+        40.64,
+        ref_offset=(0.0, -5.08),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.power("+12V", 25.40, 33.02, angle=0)
+    b.wire((25.40, 33.02), (25.40, 40.64), b.pin("SW2", "1"))
+
+    b.place(
+        "R32",
+        50.80,
+        40.64,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("SW2", "2"), b.pin("R32", "1"))
+
+    b.place("R33", 59.69, 50.80, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 59.69, 58.42, angle=0)
+    b.wire(b.pin("R32", "2"), (59.69, 40.64), b.pin("R33", "1"))
+    b.wire(b.pin("R33", "2"), (59.69, 58.42))
+
+    b.place(
+        "C5B",
+        68.58,
+        40.64,
+        angle=90,
+        ref_offset=(0.0, -4.445),
+        val_offset=(0.0, 4.445),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((59.69, 40.64), b.pin("C5B", "1"))
+
+    b.place("VD10", 77.47, 50.80, angle=270, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 77.47, 58.42, angle=0)
+    b.wire(b.pin("C5B", "2"), (77.47, 40.64), b.pin("VD10", "1"))
+    b.wire(b.pin("VD10", "2"), (77.47, 58.42))
+
+    b.place(
+        "VD11",
+        86.36,
+        40.64,
+        angle=180,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((77.47, 40.64), b.pin("VD11", "2"))
+
+    # Middle branch: external TRIG jack XS1 -> differentiator -> U1D comparator -> VT2
+    b.place(
+        "XS1",
+        27.94,
+        76.20,
+        angle=0,
+        ref_offset=(-1.27, -7.62),
+        val_offset=(-1.27, 7.62),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.power("GND", 38.10, 68.58, angle=0)
+    b.wire(b.pin("XS1", "S"), (35.56, 73.66), (35.56, 66.04), (38.10, 66.04), (38.10, 68.58))
+    b.power("GND", 35.56, 86.36, angle=0)
+    b.wire(b.pin("XS1", "TN"), (35.56, 78.74), (35.56, 86.36))
+
+    b.place("R8", 45.72, 86.36, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 45.72, 93.98, angle=0)
+    b.wire(b.pin("XS1", "T"), (45.72, 76.20), b.pin("R8", "1"))
+    b.wire(b.pin("R8", "2"), (45.72, 93.98))
+
+    b.place(
+        "C5",
+        54.61,
+        76.20,
+        angle=90,
+        ref_offset=(0.0, -4.445),
+        val_offset=(0.0, 4.445),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((45.72, 76.20), b.pin("C5", "1"))
+
+    b.place("R10", 64.77, 86.36, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 64.77, 93.98, angle=0)
+    b.wire(b.pin("C5", "2"), (64.77, 76.20), b.pin("R10", "1"))
+    b.wire(b.pin("R10", "2"), (64.77, 93.98))
+
+    b.place("VD9", 74.93, 86.36, angle=270, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 74.93, 93.98, angle=0)
+    b.wire((64.77, 76.20), (74.93, 76.20), b.pin("VD9", "1"))
+    b.wire(b.pin("VD9", "2"), (74.93, 93.98))
+
+    b.place(
+        "U1",
+        101.60,
+        76.20,
+        unit=4,
+        angle=0,
+        ref_offset=(0.0, -7.62),
+        val_offset=(0.0, 7.62),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((74.93, 76.20), (86.36, 76.20), (86.36, 73.66), b.pin("U1", "12", unit=4))
+    b.wire(b.pin("VD11", "1"), (91.44, 40.64), (91.44, 73.66))
+
+    # Comparator threshold divider R11 (+12V) / R9 (GND), offset right of U1D text
+    b.place("R11", 111.76, 101.60, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 111.76, 91.44, angle=0)
+    b.wire((111.76, 91.44), b.pin("R11", "1"))
+
+    b.place("R9", 111.76, 115.57, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 111.76, 123.19, angle=0)
+    b.wire(b.pin("R11", "2"), (111.76, 109.22), b.pin("R9", "1"))
+    b.wire(b.pin("R9", "2"), (111.76, 123.19))
+    b.wire((111.76, 109.22), (91.44, 109.22), (91.44, 78.74), b.pin("U1", "13", unit=4))
+
+    b.place("TP1", 111.76, 68.58, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.wire(b.pin("U1", "14", unit=4), (111.76, 76.20))
+    b.wire(b.pin("TP1", "1"), (111.76, 76.20))
+
+    b.place(
+        "R13",
+        118.11,
+        76.20,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((111.76, 76.20), b.pin("R13", "1"))
+
+    b.place("R17", 123.19, 91.44, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 123.19, 99.06, angle=0)
+    b.wire(b.pin("R13", "2"), (123.19, 76.20), b.pin("R17", "1"))
+    b.wire(b.pin("R17", "2"), (123.19, 99.06))
+
+    b.place(
+        "VT2",
+        130.81,
+        76.20,
+        angle=0,
+        ref_offset=(-1.27, -6.35),
+        val_offset=(-1.27, -3.81),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("+12V", 133.35, 66.04, angle=0)
+    b.wire((123.19, 76.20), b.pin("VT2", "1"))
+    b.wire(b.pin("VT2", "3"), (133.35, 66.04))
+
+    b.place("TP5", 137.16, 71.12, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.wire(b.pin("VT2", "2"), (133.35, 81.28), (137.16, 81.28), (151.13, 81.28))
+    b.wire(b.pin("TP5", "1"), (137.16, 81.28))
+    b.label("TRIG_PULSE", 151.13, 81.28, justify="right bottom")
+
+    # Lower branch: ACC jack XS2 -> R34 (+12V norm) / R12 -> BAT54S VD3 -> PNP VT1 -> R16
+    b.place(
+        "XS2",
+        27.94,
+        134.62,
+        mirror="x",
+        ref_offset=(-1.27, -7.62),
+        val_offset=(-1.27, 7.62),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.place(
+        "R34",
+        44.45,
+        121.92,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.power("+12V", 50.80, 114.30, angle=0)
+    b.wire(b.pin("XS2", "TN"), (35.56, 132.08), (35.56, 121.92), b.pin("R34", "1"))
+    b.wire(b.pin("R34", "2"), (50.80, 121.92), (50.80, 114.30))
+
+    b.power("GND", 35.56, 144.78, angle=0)
+    b.wire(b.pin("XS2", "S"), (35.56, 137.16), (35.56, 144.78))
+
+    b.place(
+        "R12",
+        44.45,
+        134.62,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("XS2", "T"), b.pin("R12", "1"))
+
+    b.place(
+        "VD3",
+        64.77,
+        134.62,
+        angle=90,
+        ref_offset=(2.54, -7.62),
+        val_offset=(2.54, -5.08),
+        ref_justify="left",
+        val_justify="left",
+    )
+    b.power("+12V", 64.77, 123.19, angle=0)
+    b.power("GND", 64.77, 146.05, angle=0)
+    b.wire(b.pin("VD3", "2"), (64.77, 123.19))
+    b.wire(b.pin("VD3", "1"), (64.77, 146.05))
+    b.wire(
+        b.pin("R12", "2"),
+        (50.80, 134.62),
+        (50.80, 151.13),
+        (69.85, 151.13),
+        b.pin("VD3", "3"),
+    )
+
+    b.place("VT1", 81.28, 134.62, mirror="x", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 83.82, 143.51, angle=0)
+    b.wire(b.pin("VD3", "3"), b.pin("VT1", "1"))
+    b.wire(b.pin("VT1", "3"), (83.82, 143.51))
+
+    b.place(
+        "R16",
+        97.79,
+        129.54,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("VT1", "2"), b.pin("R16", "1"))
+    b.wire(b.pin("R16", "2"), (125.73, 129.54), (125.73, 76.20))
+
+
+def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
+    """Zone 2: Pitch-sweep envelope, SWEEP range switch, Pitch CV clamp, and click transient."""
+    b.section_box("2. PITCH-SWEEP ENVELOPE, SWEEP RANGE & CLICK", 157.48, 17.78, 276.86, 154.94)
+
+    b.place(
+        "VD4",
+        175.26,
+        45.72,
+        angle=180,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((160.02, 45.72), b.pin("VD4", "2"))
+    b.label("TRIG_PULSE", 160.02, 45.72, justify="left bottom")
+
+    # PITCH_ENV_CAP bus across Y=45.72
+    b.place(
+        "C8A",
+        184.15,
+        60.96,
+        angle=0,
+        ref_offset=(-3.81, -1.27),
+        val_offset=(-3.81, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("GND", 184.15, 68.58, angle=0)
+    b.wire(b.pin("VD4", "1"), (184.15, 45.72), b.pin("C8A", "1"))
+    b.wire(b.pin("C8A", "2"), (184.15, 68.58))
+
+    b.place(
+        "SW1",
+        196.85,
+        58.42,
+        angle=180,
+        ref_offset=(0.0, -6.35),
+        val_offset=(0.0, 6.35),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((184.15, 45.72), (189.23, 45.72), (189.23, 55.88), b.pin("SW1", "3"))
+    b.wire(b.pin("SW1", "1"), (189.23, 60.96), (189.23, 68.58), (184.15, 68.58))
+
+    b.place("C8B", 205.74, 66.04, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 205.74, 73.66, angle=0)
+    b.wire(b.pin("SW1", "2"), (205.74, 58.42), b.pin("C8B", "1"))
+    b.wire(b.pin("C8B", "2"), (205.74, 73.66))
+
+    # Discharge path R18 -> R5 (TUNE DECAY) -> VT3 (BC858B)
+    b.place("R18", 217.17, 58.42, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.wire((189.23, 45.72), (217.17, 45.72), b.pin("R18", "1"))
+
+    b.place("R5", 217.17, 76.20, angle=0, ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
+    b.wire(b.pin("R18", "2"), b.pin("R5", "1"))
+    b.wire(b.pin("R5", "2"), (220.98, 83.82), (217.17, 83.82))
+    b.wire(b.pin("R5", "3"), (217.17, 83.82))
+
+    b.place("VT3", 214.63, 96.52, mirror="x", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 217.17, 105.41, angle=0)
+    b.wire((217.17, 83.82), b.pin("VT3", "2"))
+    b.wire(b.pin("VT3", "3"), (217.17, 105.41))
+
+    # PITCH CV jack XS3 -> R20 -> BAT54S VD5 -> R3 -> VT3.B
+    b.place(
+        "XS3",
+        167.64,
+        132.08,
+        angle=0,
+        ref_offset=(-1.27, -7.62),
+        val_offset=(-1.27, 7.62),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.power("GND", 177.80, 124.46, angle=0)
+    b.wire(
+        b.pin("XS3", "S"),
+        (175.26, 129.54),
+        (175.26, 121.92),
+        (177.80, 121.92),
+        (177.80, 124.46),
+    )
+    b.power("GND", 175.26, 142.24, angle=0)
+    b.wire(b.pin("XS3", "TN"), (175.26, 134.62), (175.26, 142.24))
+
+    b.place(
+        "R20",
+        184.15,
+        132.08,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("XS3", "T"), b.pin("R20", "1"))
+
+    b.place(
+        "VD5",
+        200.66,
+        132.08,
+        angle=90,
+        ref_offset=(2.54, -7.62),
+        val_offset=(2.54, -5.08),
+        ref_justify="left",
+        val_justify="left",
+    )
+    b.power("+12V", 200.66, 120.65, angle=0)
+    b.power("GND", 200.66, 143.51, angle=0)
+    b.wire(b.pin("VD5", "2"), (200.66, 120.65))
+    b.wire(b.pin("VD5", "1"), (200.66, 143.51))
+    b.wire(
+        b.pin("R20", "2"),
+        (190.50, 132.08),
+        (190.50, 148.59),
+        (208.28, 148.59),
+        (208.28, 132.08),
+    )
+    b.wire(b.pin("VD5", "3"), (208.28, 132.08))
+
+    b.place("R3", 220.98, 135.89, mirror="x", ref_offset=(3.81, -3.81), val_offset=(3.81, 3.81))
+    b.power("GND", 220.98, 143.51, angle=0)
+    b.wire((208.28, 132.08), b.pin("R3", "3"))
+    b.wire(b.pin("R3", "1"), (220.98, 143.51))
+    b.wire(
+        b.pin("R3", "2"),
+        (229.87, 135.89),
+        (229.87, 114.30),
+        (208.28, 114.30),
+        (208.28, 96.52),
+        b.pin("VT3", "1"),
+    )
+
+    # Envelope follower VT4 -> TP4 + Click transient + VT5 pitch shunt
+    b.place(
+        "VT4",
+        226.06,
+        45.72,
+        angle=0,
+        ref_offset=(-1.27, -6.35),
+        val_offset=(-1.27, -3.81),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("+12V", 228.60, 34.29, angle=0)
+    b.wire((217.17, 45.72), b.pin("VT4", "1"))
+    b.wire(b.pin("VT4", "3"), (228.60, 34.29))
+
+    b.place("TP4", 232.41, 50.80, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.wire(b.pin("VT4", "2"), (228.60, 58.42), (237.49, 58.42))
+    b.wire(b.pin("TP4", "1"), (232.41, 58.42))
+
+    # Click transient C9 -> VD6 -> R23 -> T_MID
+    b.place(
+        "C9",
+        246.38,
+        40.64,
+        angle=90,
+        ref_offset=(0.0, -4.445),
+        val_offset=(0.0, 4.445),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((237.49, 58.42), (237.49, 40.64), b.pin("C9", "1"))
+
+    b.place(
+        "VD6",
+        255.27,
+        50.80,
+        angle=90,
+        ref_offset=(2.54, -1.27),
+        val_offset=(2.54, 1.27),
+        ref_justify="left",
+        val_justify="left",
+    )
+    b.power("GND", 255.27, 58.42, angle=0)
+    b.wire(b.pin("C9", "2"), (255.27, 40.64), b.pin("VD6", "2"))
+    b.wire(b.pin("VD6", "1"), (255.27, 58.42))
+
+    b.place(
+        "R23",
+        264.16,
+        40.64,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((255.27, 40.64), b.pin("R23", "1"))
+    b.wire(b.pin("R23", "2"), (274.32, 40.64))
+    b.label("T_MID", 274.32, 40.64, justify="right bottom")
+
+    # Pitch shunt R19 -> VT5 -> R24 -> R4 (TUNE DEPTH)
+    b.place(
+        "R19",
+        242.57,
+        71.12,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((228.60, 58.42), (228.60, 71.12), b.pin("R19", "1"))
+
+    b.place("VT5", 259.08, 71.12, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.wire(b.pin("R19", "2"), b.pin("VT5", "1"))
+    b.wire(b.pin("VT5", "3"), (261.62, 60.96), (274.32, 60.96))
+    b.label("T_MID", 274.32, 60.96, justify="right bottom")
+
+    b.place("R24", 261.62, 85.09, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.wire(b.pin("VT5", "2"), b.pin("R24", "1"))
+
+    b.place(
+        "R4",
+        261.62,
+        101.60,
+        angle=0,
+        ref_offset=(-3.81, -1.27),
+        val_offset=(-3.81, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("GND", 261.62, 109.22, angle=0)
+    b.wire(b.pin("R24", "2"), (261.62, 93.98), b.pin("R4", "1"))
+    b.wire(b.pin("R4", "2"), (265.43, 93.98), (261.62, 93.98))
+    b.wire(b.pin("R4", "3"), (261.62, 109.22))
+
+
+def _place_zone_3_resonator_decay(b: SchematicBuilder) -> None:
+    """Zone 3: Bridged-T resonator tank (U1A) and inverting decay feedback loop (U1B)."""
+    b.section_box("3. BRIDGED-T RESONATOR & DECAY FEEDBACK", 281.94, 17.78, 403.86, 154.94)
+
+    # Upper half: Decay feedback inverter U1B
+    b.place(
+        "U1",
+        358.14,
+        58.42,
+        unit=2,
+        mirror="x",
+        ref_offset=(0.0, 6.35),
+        val_offset=(0.0, 8.89),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.power("GND", 346.71, 66.04, angle=0)
+    b.wire(b.pin("U1", "5", unit=2), (346.71, 60.96), (346.71, 66.04))
+
+    b.place(
+        "R29",
+        336.55,
+        55.88,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((320.04, 55.88), b.pin("R29", "1"))
+    b.label("RES_OUT", 320.04, 55.88, justify="left bottom")
+    b.wire(b.pin("R29", "2"), b.pin("U1", "6", unit=2))
+
+    b.place(
+        "R30",
+        358.14,
+        44.45,
+        angle=90,
+        ref_offset=(0.0, -2.54),
+        val_offset=(0.0, 2.54),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.place(
+        "R1",
+        358.14,
+        31.75,
+        angle=270,
+        ref_offset=(0.0, -5.715),
+        val_offset=(0.0, -3.175),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((345.44, 55.88), (345.44, 31.75), b.pin("R1", "3"))
+    b.wire(b.pin("R1", "2"), (351.79, 35.56), (351.79, 31.75))
+    b.wire((345.44, 44.45), b.pin("R30", "1"))
+
+    b.wire(b.pin("U1", "7", unit=2), (370.84, 58.42), (370.84, 31.75), b.pin("R1", "1"))
+    b.wire(b.pin("R30", "2"), (370.84, 44.45))
+
+    b.place("TP3", 375.92, 50.80, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.wire(b.pin("TP3", "1"), (375.92, 58.42), (370.84, 58.42))
+
+    b.place(
+        "R28",
+        386.08,
+        58.42,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((375.92, 58.42), b.pin("R28", "1"))
+    b.wire(b.pin("R28", "2"), (400.05, 58.42))
+    b.label("T_MID", 400.05, 58.42, justify="right bottom")
+
+    # Lower half: Trigger excitation divider + Bridged-T resonator U1A
+    b.place(
+        "R21",
+        304.80,
+        118.11,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((285.75, 118.11), b.pin("R21", "1"))
+    b.label("TRIG_PULSE", 285.75, 118.11, justify="left bottom")
+
+    b.place(
+        "R22",
+        314.96,
+        128.27,
+        angle=0,
+        ref_offset=(-2.54, -1.27),
+        val_offset=(-2.54, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("GND", 314.96, 135.89, angle=0)
+    b.wire(b.pin("R21", "2"), (314.96, 118.11), b.pin("R22", "1"))
+    b.wire(b.pin("R22", "2"), (314.96, 135.89))
+
+    b.place(
+        "U1",
+        358.14,
+        115.57,
+        unit=1,
+        mirror="x",
+        ref_offset=(0.0, 6.35),
+        val_offset=(0.0, 8.89),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((314.96, 118.11), b.pin("U1", "3", unit=1))
+
+    b.place(
+        "C10",
+        332.74,
+        96.52,
+        angle=90,
+        ref_offset=(0.0, -4.445),
+        val_offset=(0.0, 4.445),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.place(
+        "C11",
+        358.14,
+        96.52,
+        angle=90,
+        ref_offset=(0.0, -4.445),
+        val_offset=(0.0, 4.445),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.place(
+        "R25",
+        358.14,
+        76.20,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+
+    b.wire(b.pin("C10", "1"), (323.85, 96.52), (323.85, 76.20), b.pin("R25", "1"))
+    b.wire((323.85, 96.52), (323.85, 113.03), b.pin("U1", "2", unit=1))
+
+    b.wire(b.pin("U1", "1", unit=1), (375.92, 115.57), (375.92, 76.20), b.pin("R25", "2"))
+    b.wire(b.pin("C11", "2"), (375.92, 96.52))
+
+    b.place("TP2", 386.08, 107.95, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.wire((375.92, 115.57), (386.08, 115.57), (400.05, 115.57))
+    b.wire(b.pin("TP2", "1"), (386.08, 115.57))
+    b.label("RES_OUT", 400.05, 115.57, justify="right bottom")
+
+    # T_MID node between C10.2 and C11.1 -> T_MID label stub + PITCH pot R2 + R27
+    b.wire(b.pin("C10", "2"), b.pin("C11", "1"))
+    b.wire((345.44, 96.52), (345.44, 86.36), (336.55, 86.36))
+    b.label("T_MID", 336.55, 86.36, justify="left bottom")
+
+    b.place(
+        "R2",
+        337.82,
+        129.54,
+        angle=0,
+        ref_offset=(-3.81, -1.27),
+        val_offset=(-3.81, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.wire((342.90, 96.52), (342.90, 123.19), (337.82, 123.19), b.pin("R2", "1"))
+    b.wire(b.pin("R2", "2"), (341.63, 123.19), (337.82, 123.19))
+
+    b.place("R27", 337.82, 142.24, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 337.82, 149.86, angle=0)
+    b.wire(b.pin("R2", "3"), b.pin("R27", "1"))
+    b.wire(b.pin("R27", "2"), (337.82, 149.86))
+
+
+def _place_zone_4_tone_distortion(b: SchematicBuilder) -> None:
+    """Zone 4: Passive RC tone filter, soft-clipping overdrive (U1C), and OUT jack."""
+    b.section_box("4. TONE LPF, SOFT-CLIP OVERDRIVE & OUTPUT", 266.70, 160.02, 403.86, 241.30)
+
+    b.place(
+        "R6",
+        288.29,
+        213.36,
+        angle=90,
+        ref_offset=(0.0, -6.35),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((270.51, 213.36), b.pin("R6", "1"))
+    b.label("RES_OUT", 270.51, 213.36, justify="left bottom")
+
+    b.place(
+        "C12",
+        300.99,
+        226.06,
+        angle=0,
+        ref_offset=(-3.81, -1.27),
+        val_offset=(-3.81, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("GND", 300.99, 233.68, angle=0)
+    b.wire(b.pin("R6", "3"), (300.99, 213.36), b.pin("C12", "1"))
+    b.wire(b.pin("R6", "2"), (295.91, 209.55), (295.91, 213.36))
+    b.wire(b.pin("C12", "2"), (300.99, 233.68))
+
+    b.place(
+        "U1",
+        325.12,
+        210.82,
+        unit=3,
+        mirror="x",
+        ref_offset=(0.0, 6.35),
+        val_offset=(0.0, 8.89),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((300.99, 213.36), b.pin("U1", "10", unit=3))
+
+    b.place("R31", 309.88, 226.06, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 309.88, 233.68, angle=0)
+    b.wire(b.pin("R31", "1"), (309.88, 208.28), b.pin("U1", "9", unit=3))
+    b.wire(b.pin("R31", "2"), (309.88, 233.68))
+
+    # Feedback network above U1C
+    b.place("VD7", 327.66, 198.12, angle=180, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
+    b.place("VD8", 327.66, 190.50, angle=0, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
+    b.place("C13", 327.66, 182.88, angle=90, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
+    b.place(
+        "R7",
+        327.66,
+        173.99,
+        angle=90,
+        ref_offset=(-6.35, -1.27),
+        val_offset=(-6.35, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+
+    b.wire((313.69, 208.28), (313.69, 173.99), b.pin("R7", "1"))
+    b.wire((313.69, 182.88), b.pin("C13", "1"))
+    b.wire((313.69, 190.50), b.pin("VD8", "1"))
+    b.wire((313.69, 198.12), b.pin("VD7", "2"))
+
+    b.wire(b.pin("U1", "8", unit=3), (344.17, 210.82), (344.17, 173.99), b.pin("R7", "3"))
+    b.wire(b.pin("R7", "2"), (335.28, 170.18), (335.28, 173.99))
+    b.wire(b.pin("C13", "2"), (344.17, 182.88))
+    b.wire(b.pin("VD8", "2"), (344.17, 190.50))
+    b.wire(b.pin("VD7", "1"), (344.17, 198.12))
+
+    # Output TP6 -> R26 -> XS4
+    b.place("TP6", 351.79, 203.20, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.wire((344.17, 210.82), (351.79, 210.82))
+    b.wire(b.pin("TP6", "1"), (351.79, 210.82))
+
+    b.place(
+        "R26",
+        361.95,
+        210.82,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((351.79, 210.82), b.pin("R26", "1"))
+
+    b.place(
+        "XS4",
+        386.08,
+        210.82,
+        angle=180,
+        ref_offset=(1.27, -7.62),
+        val_offset=(1.27, 7.62),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("R26", "2"), b.pin("XS4", "T"))
+    b.no_connect(b.pin("XS4", "TN"))
+    b.power("GND", 377.19, 220.98, angle=0)
+    b.wire(b.pin("XS4", "S"), (377.19, 213.36), (377.19, 220.98))
+
+
+def _place_zone_5_power_supply(b: SchematicBuilder) -> None:
+    """Zone 5: +-12V Eurorack power header, reverse protection, decoupling, U1E, and rail TPs."""
+    b.section_box("5. POWER SUPPLY, DECOUPLING & RAIL TEST POINTS", 17.78, 160.02, 154.94, 276.86)
+
+    b.place(
+        "J_PWR",
+        30.48,
+        203.20,
+        mirror="x",
+        ref_offset=(0.0, -17.78),
+        val_offset=(0.0, -15.24),
+        ref_justify="center",
+        val_justify="center",
+    )
+
+    # +12V entry PWR_IN_POS (pins 9, 10)
+    b.wire(
+        b.pin("J_PWR", "9"), (25.40, 190.50), (44.45, 190.50), (44.45, 198.12), b.pin("J_PWR", "10")
+    )
+
+    # GND pins (3..8)
+    b.wire(b.pin("J_PWR", "7"), (21.59, 200.66), (21.59, 228.60))
+    b.wire(b.pin("J_PWR", "5"), (21.59, 203.20))
+    b.wire(b.pin("J_PWR", "3"), (21.59, 205.74))
+    b.wire(b.pin("J_PWR", "8"), (41.91, 200.66), (41.91, 223.52), (21.59, 223.52))
+    b.wire(b.pin("J_PWR", "6"), (41.91, 203.20))
+    b.wire(b.pin("J_PWR", "4"), (41.91, 205.74))
+    b.power("GND", 21.59, 228.60, angle=0)
+
+    # -12V entry PWR_IN_NEG (pins 1, 2)
+    b.wire(b.pin("J_PWR", "1"), (25.40, 215.90), (38.10, 215.90), b.pin("J_PWR", "2"))
+    b.wire((38.10, 215.90), (38.10, 232.41))
+
+    # +12V rail: VD1 -> R14 -> C1, C3, U1E.4, C6, +12V (with PWR_FLAG)
+    b.place(
+        "VD1",
+        54.61,
+        185.42,
+        angle=180,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((44.45, 190.50), (44.45, 185.42), b.pin("VD1", "2"))
+
+    b.place(
+        "R14",
+        69.85,
+        185.42,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("VD1", "1"), b.pin("R14", "1"))
+
+    b.place(
+        "C1",
+        83.82,
+        195.58,
+        angle=0,
+        ref_offset=(-3.81, -1.27),
+        val_offset=(-3.81, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("GND", 83.82, 203.20, angle=0)
+    b.wire(b.pin("R14", "2"), (83.82, 185.42), b.pin("C1", "1"))
+    b.wire(b.pin("C1", "2"), (83.82, 203.20))
+
+    b.place("C3", 96.52, 195.58, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 96.52, 203.20, angle=0)
+    b.wire((83.82, 185.42), (96.52, 185.42), b.pin("C3", "1"))
+    b.wire(b.pin("C3", "2"), (96.52, 203.20))
+
+    b.place(
+        "U1", 116.84, 210.82, unit=5, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27)
+    )
+    b.wire((96.52, 185.42), (114.30, 185.42), b.pin("U1", "4", unit=5))
+
+    b.place("C6", 129.54, 195.58, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 129.54, 203.20, angle=0)
+    b.wire((114.30, 185.42), (129.54, 185.42), b.pin("C6", "1"))
+    b.wire(b.pin("C6", "2"), (129.54, 203.20))
+
+    b.power("+12V", 144.78, 177.80, angle=0, pwr_flag=True, pwr_flag_offset=(5.08, 0.0))
+    b.wire((129.54, 185.42), (144.78, 185.42), (144.78, 177.80))
+
+    # -12V rail: VD2 -> R15 -> C2, C4, U1E.11, C7, -12V (with PWR_FLAG)
+    b.place(
+        "VD2",
+        54.61,
+        232.41,
+        angle=0,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((38.10, 232.41), b.pin("VD2", "1"))
+
+    b.place(
+        "R15",
+        69.85,
+        232.41,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("VD2", "2"), b.pin("R15", "1"))
+
+    b.place(
+        "C2",
+        83.82,
+        222.25,
+        angle=0,
+        ref_offset=(-3.81, -1.27),
+        val_offset=(-3.81, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("GND", 83.82, 214.63, angle=180)
+    b.wire(b.pin("R15", "2"), (83.82, 232.41), b.pin("C2", "2"))
+    b.wire(b.pin("C2", "1"), (83.82, 214.63))
+
+    b.place("C4", 96.52, 222.25, angle=180, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 96.52, 214.63, angle=180)
+    b.wire((83.82, 232.41), (96.52, 232.41), b.pin("C4", "1"))
+    b.wire(b.pin("C4", "2"), (96.52, 214.63))
+
+    b.wire((96.52, 232.41), (114.30, 232.41), b.pin("U1", "11", unit=5))
+
+    b.place("C7", 129.54, 222.25, angle=180, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 129.54, 214.63, angle=180)
+    b.wire((114.30, 232.41), (129.54, 232.41), b.pin("C7", "1"))
+    b.wire(b.pin("C7", "2"), (129.54, 214.63))
+
+    b.power("-12V", 144.78, 240.03, angle=180, pwr_flag=True, pwr_flag_offset=(5.08, 0.0))
+    b.wire((129.54, 232.41), (144.78, 232.41), (144.78, 240.03))
+
+    # Rail test points + GND PWR_FLAG
+    b.place("TP_P12", 35.56, 261.62, angle=180, ref_offset=(2.54, 1.27), val_offset=(2.54, 3.81))
+    b.power("+12V", 35.56, 254.00, angle=0)
+    b.wire((35.56, 254.00), b.pin("TP_P12", "1"))
+
+    b.place("TP_N12", 60.96, 256.54, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.power("-12V", 60.96, 264.16, angle=180)
+    b.wire(b.pin("TP_N12", "1"), (60.96, 264.16))
+
+    b.place("TP_GND", 86.36, 256.54, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+    b.power("GND", 86.36, 264.16, angle=0, pwr_flag=True, pwr_flag_offset=(5.08, 0.0))
+    b.wire(b.pin("TP_GND", "1"), (86.36, 264.16))
+
+
+def _place_zone_6_led_indicator(b: SchematicBuilder) -> None:
+    """Zone 6: Zero-load ~30 ms buffered Trigger/Accent LED indicator."""
+    b.section_box("6. BUFFERED TRIGGER / ACCENT LED", 160.02, 160.02, 261.62, 276.86)
+
+    b.place(
+        "R35",
+        184.15,
+        228.60,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((163.83, 228.60), b.pin("R35", "1"))
+    b.label("TRIG_PULSE", 163.83, 228.60, justify="left bottom")
+
+    b.place(
+        "VD12",
+        196.85,
+        228.60,
+        angle=180,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("R35", "2"), b.pin("VD12", "2"))
+
+    b.place(
+        "C14",
+        208.28,
+        241.30,
+        angle=0,
+        ref_offset=(-3.81, -1.27),
+        val_offset=(-3.81, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("GND", 208.28, 248.92, angle=0)
+    b.wire(b.pin("VD12", "1"), (208.28, 228.60), b.pin("C14", "1"))
+    b.wire(b.pin("C14", "2"), (208.28, 248.92))
+
+    b.place("R36", 219.71, 241.30, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 219.71, 248.92, angle=0)
+    b.wire((208.28, 228.60), (219.71, 228.60), b.pin("R36", "1"))
+    b.wire(b.pin("R36", "2"), (219.71, 248.92))
+
+    b.place("VT6", 237.49, 228.60, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.wire((219.71, 228.60), b.pin("VT6", "1"))
+
+    b.place("R37", 240.03, 242.57, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 240.03, 250.19, angle=0)
+    b.wire(b.pin("VT6", "2"), b.pin("R37", "1"))
+    b.wire(b.pin("R37", "2"), (240.03, 250.19))
+
+    b.place("D_TRIG", 240.03, 212.09, angle=90, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.wire(b.pin("VT6", "3"), b.pin("D_TRIG", "1"))
+
+    b.place("R38", 240.03, 195.58, angle=180, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 240.03, 184.15, angle=0)
+    b.wire(b.pin("D_TRIG", "2"), b.pin("R38", "1"))
+    b.wire(b.pin("R38", "2"), (240.03, 184.15))
+
+
+def build_kick_drum_schematic(out_dir: Path, base_name: str = "kick_drum") -> Path:
+    """Build and verify the single-sheet A3 KiCad 10 schematic for Kick Drum."""
+    parts_meta = load_skidl_parts_metadata()
+    if not parts_meta:
+        parts_meta = load_netlist_parts_metadata(out_dir / f"{base_name}.net")
+
+    b = SchematicBuilder(
+        project_name=base_name,
+        parts_meta=parts_meta,
         paper="A3",
-        title="KONSTRUCT-8 KICK DRUM",
-        date="2026-11-28",
+        title="Konstruct-8 Kick Drum",
         rev="v1.0",
-        company="github.com/domesticmouse/konstruct-8-rebuild",
+        company="Konstruct-8 Rebuild",
         comments={
-            1: (
-                "Modernized rebuild of Moritz Klein x Erica Synths EDU DIY Kick Drum"
-                " (EDUKICK2.sch v2.0)"
-            ),
-            2: "12 HP Eurorack Standalone Module | TL074H + BJT Pitch-Sweep + Bridged-T Resonator",
+            1: "Modernized Moritz Klein x Erica Synths EDU DIY Kick Drum (EDUKICK2 v2.0)",
+            2: "Single TL074H | SWEEP toggle | Manual TRIG | Buffered LED | BAT54S clamps",
         },
     )
 
-    # =========================================================================
-    # ZONE 1: Trigger Input, Manual TRIG Button, Comparator (U1D), Accent (VT1)
-    # =========================================================================
-    # External TRIG input -> differentiator -> U1D.12
-    sb.place(
-        "XS1",
-        25.4,
-        132.08,
-        angle=0,
-        ref_offset=(0, -7.62),
-        val_offset=(0, -5.08),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("R8", 38.1, 142.24, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "C5",
-        48.26,
-        132.08,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("R10", 58.42, 142.24, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("VD9", 68.58, 142.24, angle=270, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    _place_zone_1_trigger_accent(b)
+    _place_zone_2_pitch_envelope(b)
+    _place_zone_3_resonator_decay(b)
+    _place_zone_4_tone_distortion(b)
+    _place_zone_5_power_supply(b)
+    _place_zone_6_led_indicator(b)
 
-    # Manual TRIG push-button + dedicated differentiator + OR diode into TRIG_DIFF
-    sb.place(
-        "SW2",
-        38.1,
-        104.14,
-        angle=0,
-        ref_offset=(0, -6.35),
-        val_offset=(0, -3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R32",
-        50.8,
-        104.14,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R33",
-        58.42,
-        114.3,
-        angle=0,
-        ref_offset=(-2.54, -1.27),
-        val_offset=(-2.54, 1.27),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place(
-        "C5B",
-        68.58,
-        104.14,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "VD10",
-        76.2,
-        114.3,
-        angle=270,
-        ref_offset=(-2.54, -1.27),
-        val_offset=(-2.54, 1.27),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place(
-        "VD11",
-        83.82,
-        104.14,
-        angle=180,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Comparator U1D (pins 13 -, 12 +, 14 OUT) + threshold divider R9/R11
-    sb.place(
-        "U1",
-        101.6,
-        129.54,
-        mirror="x",
-        unit=4,
-        ref_offset=(-2.54, 7.62),
-        val_offset=(-2.54, 10.16),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R9",
-        83.82,
-        119.38,
-        angle=270,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R11",
-        104.14,
-        119.38,
-        angle=270,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "TP1",
-        114.3,
-        134.62,
-        angle=180,
-        ref_offset=(0, 5.08),
-        val_offset=(0, 7.62),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Accent input & PNP shunt VT1 -> Trigger follower VT2
-    sb.place(
-        "XS2",
-        63.5,
-        175.26,
-        angle=0,
-        ref_offset=(0, -7.62),
-        val_offset=(0, -5.08),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("R34", 76.2, 185.42, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "R12",
-        86.36,
-        175.26,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "VD3",
-        104.14,
-        175.26,
-        angle=90,
-        ref_offset=(-5.08, -5.08),
-        val_offset=(-5.08, -2.54),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place("VT1", 121.92, 175.26, mirror="x", ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
-    sb.place(
-        "R16",
-        124.46,
-        154.94,
-        angle=180,
-        ref_offset=(-2.54, -1.27),
-        val_offset=(-2.54, 1.27),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place(
-        "R13",
-        121.92,
-        129.54,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("R17", 132.08, 152.4, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("VT2", 142.24, 139.7, angle=0, ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
-    sb.place(
-        "TP5",
-        154.94,
-        157.48,
-        angle=180,
-        ref_offset=(0, 5.08),
-        val_offset=(0, 7.62),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Wire Zone 1
-    sb.wire(sb.pin("XS1", "T"), sb.pin("C5", 1))
-    sb.wire(sb.pin("R8", 1), (38.1, 132.08))
-    sb.power("GND", 38.1, 149.86)
-    sb.wire(sb.pin("R8", 2), (38.1, 149.86))
-    sb.wire_hv(sb.pin("XS1", "S"), (33.02, 134.62))
-    sb.wire(sb.pin("XS1", "TN"), (33.02, 134.62))
-    sb.power("GND", 33.02, 139.7)
-    sb.wire((33.02, 134.62), (33.02, 139.7))
-
-    sb.wire(sb.pin("C5", 2), sb.pin("U1", 12, unit=4))
-    sb.wire(sb.pin("R10", 1), (58.42, 132.08))
-    sb.power("GND", 58.42, 149.86)
-    sb.wire(sb.pin("R10", 2), (58.42, 149.86))
-    sb.wire(sb.pin("VD9", "K"), (68.58, 132.08))
-    sb.power("GND", 68.58, 149.86)
-    sb.wire(sb.pin("VD9", "A"), (68.58, 149.86))
-
-    sb.power("+12V", 27.94, 101.6)
-    sb.wire((27.94, 101.6), (27.94, 104.14), sb.pin("SW2", 1))
-    sb.wire(sb.pin("SW2", 2), sb.pin("R32", 1))
-    sb.wire(sb.pin("R32", 2), sb.pin("C5B", 1))
-    sb.wire(sb.pin("R33", 1), (58.42, 104.14))
-    sb.power("GND", 58.42, 121.92)
-    sb.wire(sb.pin("R33", 2), (58.42, 121.92))
-    sb.wire(sb.pin("C5B", 2), sb.pin("VD11", "A"))
-    sb.wire(sb.pin("VD10", "K"), (76.2, 104.14))
-    sb.power("GND", 76.2, 121.92)
-    sb.wire(sb.pin("VD10", "A"), (76.2, 121.92))
-    sb.wire_hv(sb.pin("VD11", "K"), (88.9, 132.08))
-
-    # Threshold divider R9 / R11 -> U1D.13
-    sb.wire(sb.pin("R9", 2), (80.01, 121.92), (76.2, 121.92))
-    sb.wire(sb.pin("R9", 1), sb.pin("R11", 2))
-    sb.power("+12V", 111.76, 116.84)
-    sb.wire(sb.pin("R11", 1), (111.76, 119.38), (111.76, 116.84))
-    sb.wire((93.98, 119.38), (93.98, 127.0))
-
-    # U1D output -> TP1, R13 -> TRIG_LEVEL
-    sb.wire(sb.pin("U1", 14, unit=4), sb.pin("R13", 1))
-    sb.wire(sb.pin("TP1", 1), (114.3, 129.54))
-    sb.wire(sb.pin("R13", 2), (132.08, 129.54), (132.08, 139.7), sb.pin("VT2", "B"))
-    sb.wire(sb.pin("R17", 1), (132.08, 139.7))
-    sb.power("GND", 132.08, 160.02)
-    sb.wire(sb.pin("R17", 2), (132.08, 160.02))
-
-    # Accent XS2 -> R12 -> VD3 -> VT1 -> R16 -> TRIG_LEVEL
-    sb.wire(sb.pin("XS2", "S"), (71.12, 172.72), (71.12, 162.56), (76.2, 162.56), (76.2, 165.1))
-    sb.power("GND", 76.2, 165.1)
-    sb.wire(sb.pin("XS2", "TN"), (76.2, 177.8), sb.pin("R34", 1))
-    sb.power("+12V", 76.2, 193.04, angle=180)
-    sb.wire(sb.pin("R34", 2), (76.2, 193.04))
-    sb.wire(sb.pin("XS2", "T"), sb.pin("R12", 1))
-    sb.wire(
-        sb.pin("R12", 2),
-        (93.98, 175.26),
-        (93.98, 185.42),
-        (114.3, 185.42),
-        (114.3, 175.26),
-        sb.pin("VT1", "B"),
-    )
-    sb.wire(sb.pin("VD3", "COM"), (114.3, 175.26))
-    sb.power("+12V", 104.14, 162.56)
-    sb.wire(sb.pin("VD3", "K"), (104.14, 162.56))
-    sb.power("GND", 104.14, 190.5)
-    sb.wire(sb.pin("VD3", "A"), (104.14, 190.5))
-    sb.wire_vh(sb.pin("VT1", "E"), sb.pin("R16", 1))
-    sb.wire_vh(sb.pin("R16", 2), (132.08, 139.7))
-    sb.power("GND", 124.46, 185.42)
-    sb.wire(sb.pin("VT1", "C"), (124.46, 185.42))
-
-    # VT2 collector & emitter -> TRIG_PULSE bus (Y = 152.4)
-    sb.power("+12V", 144.78, 129.54)
-    sb.wire(sb.pin("VT2", "C"), (144.78, 129.54))
-    sb.wire(sb.pin("VT2", "E"), (144.78, 152.4), (246.38, 152.4))
-    sb.wire(sb.pin("TP5", 1), (154.94, 152.4))
-
-    # =========================================================================
-    # ZONE 2: Pitch-Sweep Envelope, SWEEP Switch, PITCH CV, Click & Shunt
-    # =========================================================================
-    sb.place(
-        "VD4",
-        154.94,
-        53.34,
-        angle=180,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("C8A", 165.1, 66.04, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "SW1",
-        180.34,
-        66.04,
-        angle=180,
-        ref_offset=(0, -7.62),
-        val_offset=(0, -5.08),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("C8B", 187.96, 73.66, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-
-    sb.place("R18", 198.12, 63.5, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("R5", 198.12, 78.74, angle=0, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
-    sb.place(
-        "VT3",
-        200.66,
-        99.06,
-        angle=180,
-        ref_offset=(-5.08, -1.27),
-        val_offset=(-5.08, 1.27),
-        ref_justify="right",
-        val_justify="right",
-    )
-
-    # PITCH CV attenuator R3, BAT54S clamp VD5, R20, XS3 (placed below R4 for clean clearance)
-    sb.place("R3", 213.36, 99.06, angle=180, ref_offset=(5.08, -5.08), val_offset=(5.08, -2.54))
-    sb.place(
-        "VD5",
-        228.6,
-        119.38,
-        angle=90,
-        ref_offset=(-5.08, 2.54),
-        val_offset=(-5.08, 5.08),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place(
-        "R20",
-        241.3,
-        119.38,
-        angle=270,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "XS3",
-        254.0,
-        119.38,
-        mirror="y",
-        ref_offset=(0, -7.62),
-        val_offset=(0, -5.08),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Envelope buffer VT4 + TP4 + Click (C9, VD6, R23) + Pitch Shunt (R19, VT5, R24, R4)
-    sb.place("VT4", 215.9, 53.34, angle=0, ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
-    sb.place(
-        "TP4",
-        223.52,
-        68.58,
-        angle=180,
-        ref_offset=(0, 5.08),
-        val_offset=(0, 7.62),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    sb.place(
-        "C9",
-        231.14,
-        35.56,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("VD6", 241.3, 45.72, angle=90, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "R23",
-        254.0,
-        35.56,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    sb.place(
-        "R19",
-        238.76,
-        63.5,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "VT5",
-        254.0,
-        63.5,
-        angle=0,
-        ref_offset=(-3.81, 3.81),
-        val_offset=(-3.81, 6.35),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place("R24", 256.54, 76.2, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "R4",
-        256.54,
-        91.44,
-        angle=0,
-        ref_offset=(-5.08, -1.27),
-        val_offset=(-5.08, 1.27),
-        ref_justify="right",
-        val_justify="right",
-    )
-
-    # Wire Zone 2
-    sb.wire((149.86, 152.4), (149.86, 53.34), sb.pin("VD4", "A"))
-    sb.wire(sb.pin("VD4", "K"), (165.1, 53.34), sb.pin("VT4", "B"))
-    sb.wire(sb.pin("C8A", 1), (165.1, 53.34))
-    sb.power("GND", 165.1, 73.66)
-    sb.wire(sb.pin("C8A", 2), (165.1, 73.66))
-
-    # SWEEP toggle SW1 + C8B
-    sb.wire(sb.pin("SW1", 3), (175.26, 53.34))
-    sb.power("GND", 175.26, 73.66)
-    sb.wire(sb.pin("SW1", 1), (175.26, 73.66))
-    sb.wire_hv(sb.pin("SW1", 2), sb.pin("C8B", 1))
-    sb.power("GND", 187.96, 81.28)
-    sb.wire(sb.pin("C8B", 2), (187.96, 81.28))
-
-    # R18 -> R5 -> VT3 -> GND
-    sb.wire(sb.pin("R18", 1), (198.12, 53.34))
-    sb.wire(sb.pin("R18", 2), sb.pin("R5", 1))
-    sb.wire(sb.pin("R5", 2), (201.93, 82.55), (198.12, 82.55))
-    sb.wire(sb.pin("R5", 3), sb.pin("VT3", "E"))
-    sb.power("GND", 198.12, 109.22)
-    sb.wire(sb.pin("VT3", "C"), (198.12, 109.22))
-
-    # PITCH CV path
-    sb.wire(sb.pin("VT3", "B"), (209.55, 99.06))
-    sb.power("GND", 213.36, 109.22)
-    sb.wire(sb.pin("R3", 1), (213.36, 109.22))
-    sb.wire_hv(sb.pin("R3", 3), sb.pin("VD5", "COM"))
-    sb.wire(sb.pin("VD5", "COM"), sb.pin("R20", 2))
-    sb.power("+12V", 228.6, 109.22)
-    sb.wire(sb.pin("VD5", "K"), (228.6, 109.22))
-    sb.power("GND", 228.6, 129.54)
-    sb.wire(sb.pin("VD5", "A"), (228.6, 129.54))
-    sb.wire(sb.pin("R20", 1), sb.pin("XS3", "T"))
-    sb.wire_hv(sb.pin("XS3", "S"), (251.46, 121.92))
-    sb.wire(sb.pin("XS3", "TN"), (251.46, 121.92))
-    sb.power("GND", 251.46, 129.54)
-    sb.wire((251.46, 121.92), (251.46, 129.54))
-
-    # VT4 -> TP4, Click branch, Pitch Shunt branch
-    sb.power("+12V", 218.44, 43.18)
-    sb.wire(sb.pin("VT4", "C"), (218.44, 43.18))
-    sb.wire(sb.pin("VT4", "E"), (218.44, 63.5), sb.pin("R19", 1))
-    sb.wire(sb.pin("TP4", 1), (223.52, 63.5))
-    sb.wire((218.44, 63.5), (223.52, 63.5), (223.52, 35.56), sb.pin("C9", 1))
-    sb.wire(sb.pin("C9", 2), sb.pin("R23", 1))
-    sb.wire(sb.pin("VD6", "A"), (241.3, 35.56))
-    sb.power("GND", 241.3, 53.34)
-    sb.wire(sb.pin("VD6", "K"), (241.3, 53.34))
-    sb.wire(sb.pin("R23", 2), (284.48, 35.56))
-
-    # VT5 -> R24 -> R4 -> GND
-    sb.wire(sb.pin("R19", 2), sb.pin("VT5", "B"))
-    sb.wire(sb.pin("VT5", "C"), (256.54, 53.34), (284.48, 53.34))
-    sb.wire(sb.pin("VT5", "E"), sb.pin("R24", 1))
-    sb.wire(sb.pin("R24", 2), sb.pin("R4", 1))
-    sb.wire(sb.pin("R4", 2), (260.35, 87.63), (256.54, 87.63))
-    sb.power("GND", 256.54, 99.06)
-    sb.wire(sb.pin("R4", 3), (256.54, 99.06))
-
-    # =========================================================================
-    # ZONE 3: Bridged-T Resonator (U1A) & External Decay Feedback Loop (U1B)
-    # =========================================================================
-    sb.place(
-        "R21",
-        251.46,
-        152.4,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("R22", 261.62, 162.56, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "U1",
-        279.4,
-        149.86,
-        mirror="x",
-        unit=1,
-        ref_offset=(-1.27, 7.62),
-        val_offset=(-1.27, 10.16),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    sb.place(
-        "R25",
-        284.48,
-        129.54,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "C10",
-        274.32,
-        58.42,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "C11",
-        294.64,
-        58.42,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("R2", 284.48, 76.2, angle=0, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
-    sb.place("R27", 284.48, 91.44, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "TP2",
-        309.88,
-        154.94,
-        angle=180,
-        ref_offset=(0, 5.08),
-        val_offset=(0, 7.62),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Decay Inverter U1B + R29, R30, R1, TP3, R28
-    sb.place(
-        "R29",
-        317.5,
-        86.36,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "U1",
-        335.28,
-        88.9,
-        mirror="x",
-        unit=2,
-        ref_offset=(-1.27, 7.62),
-        val_offset=(-1.27, 10.16),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R30",
-        337.82,
-        68.58,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R1",
-        337.82,
-        53.34,
-        angle=270,
-        ref_offset=(-2.54, -3.81),
-        val_offset=(2.54, -3.81),
-        ref_justify="right",
-        val_justify="left",
-    )
-    sb.place("TP3", 349.25, 33.02, angle=0, ref_offset=(2.54, -2.54), val_offset=(2.54, 0))
-    sb.place(
-        "R28",
-        322.58,
-        35.56,
-        angle=270,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Wire Zone 3
-    sb.wire(sb.pin("R21", 1), (246.38, 152.4))
-    sb.wire(sb.pin("R21", 2), sb.pin("U1", 3, unit=1))
-    sb.wire(sb.pin("R22", 1), (261.62, 152.4))
-    sb.power("GND", 261.62, 170.18)
-    sb.wire(sb.pin("R22", 2), (261.62, 170.18))
-
-    # Bridged-T resonator nodes
-    sb.wire(sb.pin("U1", 2, unit=1), (264.16, 147.32), (264.16, 58.42), sb.pin("C10", 1))
-    sb.wire((264.16, 129.54), sb.pin("R25", 1))
-    sb.wire(sb.pin("R25", 2), (304.8, 129.54))
-    sb.wire(sb.pin("U1", 1, unit=1), (304.8, 149.86), (304.8, 58.42), sb.pin("C11", 2))
-    sb.wire(sb.pin("TP2", 1), (309.88, 149.86))
-    sb.wire((304.8, 149.86), (314.96, 149.86))
-
-    # T_MID junction column at X = 284.48
-    sb.wire(sb.pin("C10", 2), sb.pin("C11", 1))
-    sb.wire((284.48, 35.56), (284.48, 58.42), sb.pin("R2", 1))
-    sb.wire(sb.pin("R2", 2), (288.29, 72.39), (284.48, 72.39))
-    sb.wire(sb.pin("R2", 3), sb.pin("R27", 1))
-    sb.power("GND", 284.48, 99.06)
-    sb.wire(sb.pin("R27", 2), (284.48, 99.06))
-
-    # Decay Inverter U1B loop
-    sb.wire((304.8, 86.36), sb.pin("R29", 1))
-    sb.wire(sb.pin("R29", 2), sb.pin("U1", 6, unit=2))
-    sb.power("GND", 322.58, 96.52)
-    sb.wire(sb.pin("U1", 5, unit=2), (322.58, 91.44), (322.58, 96.52))
-    sb.wire((325.12, 86.36), (325.12, 53.34), sb.pin("R1", 3))
-    sb.wire((325.12, 68.58), sb.pin("R30", 1))
-    sb.wire(sb.pin("R1", 2), (334.01, 57.15), sb.pin("R1", 3))
-    sb.wire(sb.pin("R30", 2), (349.25, 68.58))
-    sb.wire(sb.pin("R1", 1), (349.25, 53.34))
-    sb.wire(sb.pin("U1", 7, unit=2), (349.25, 88.9), (349.25, 35.56), sb.pin("R28", 1))
-    sb.wire(sb.pin("TP3", 1), (349.25, 35.56))
-    sb.wire(sb.pin("R28", 2), (284.48, 35.56))
-
-    # =========================================================================
-    # ZONE 4: Tone LPF, Soft-Clip Overdrive (U1C), and Output (XS4)
-    # =========================================================================
-    sb.place(
-        "R6",
-        318.77,
-        152.4,
-        angle=90,
-        ref_offset=(-1.27, 3.81),
-        val_offset=(1.27, 3.81),
-        ref_justify="right",
-        val_justify="left",
-    )
-    sb.place("C12", 330.2, 162.56, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "U1",
-        358.14,
-        149.86,
-        mirror="x",
-        unit=3,
-        ref_offset=(-1.27, 7.62),
-        val_offset=(-1.27, 10.16),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Distortion feedback stack above U1C
-    sb.place(
-        "R31",
-        335.28,
-        134.62,
-        angle=270,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "VD7",
-        358.14,
-        134.62,
-        angle=180,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "VD8",
-        358.14,
-        124.46,
-        angle=0,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "C13",
-        358.14,
-        114.3,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R7",
-        358.14,
-        102.87,
-        angle=90,
-        ref_offset=(-1.27, -6.35),
-        val_offset=(1.27, -6.35),
-        ref_justify="right",
-        val_justify="left",
-    )
-
-    sb.place(
-        "TP6",
-        373.38,
-        154.94,
-        angle=180,
-        ref_offset=(0, 5.08),
-        val_offset=(0, 7.62),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R26",
-        381.0,
-        149.86,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "XS4",
-        393.7,
-        149.86,
-        mirror="y",
-        ref_offset=(0, -7.62),
-        val_offset=(0, -5.08),
-        ref_justify="center",
-        val_justify="center",
-    )
-
-    # Wire Zone 4
-    sb.wire((314.96, 149.86), (314.96, 152.4), sb.pin("R6", 1))
-    sb.wire(sb.pin("R6", 3), (330.2, 152.4), sb.pin("U1", 10, unit=3))
-    sb.wire(sb.pin("R6", 2), (318.77, 148.59), (322.58, 148.59), (322.58, 152.4))
-    sb.wire(sb.pin("C12", 1), (330.2, 152.4))
-    sb.power("GND", 330.2, 170.18)
-    sb.wire(sb.pin("C12", 2), (330.2, 170.18))
-
-    # U1C feedback stack
-    sb.power("GND", 327.66, 138.43)
-    sb.wire((327.66, 138.43), (327.66, 134.62), sb.pin("R31", 2))
-    sb.wire(sb.pin("R31", 1), (345.44, 134.62))
-    sb.wire(sb.pin("U1", 9, unit=3), (345.44, 147.32), (345.44, 102.87), sb.pin("R7", 1))
-    sb.wire((345.44, 134.62), sb.pin("VD7", "A"))
-    sb.wire((345.44, 124.46), sb.pin("VD8", "K"))
-    sb.wire((345.44, 114.3), sb.pin("C13", 1))
-
-    sb.wire(sb.pin("U1", 8, unit=3), (370.84, 149.86), (370.84, 102.87), sb.pin("R7", 3))
-    sb.wire(sb.pin("R7", 2), (358.14, 99.06), (361.95, 99.06), (361.95, 102.87))
-    sb.wire((370.84, 134.62), sb.pin("VD7", "K"))
-    sb.wire((370.84, 124.46), sb.pin("VD8", "A"))
-    sb.wire((370.84, 114.3), sb.pin("C13", 2))
-    sb.wire((370.84, 149.86), sb.pin("R26", 1))
-    sb.wire(sb.pin("TP6", 1), (373.38, 149.86))
-    sb.wire(sb.pin("R26", 2), sb.pin("XS4", "T"))
-    sb.wire_hv(sb.pin("XS4", "S"), (391.16, 152.4))
-    sb.power("GND", 391.16, 160.02)
-    sb.wire((391.16, 152.4), (391.16, 160.02))
-    sb.no_connect(sb.pin("XS4", "TN"))
-
-    # =========================================================================
-    # ZONE 5: Power Supply Entry (J_PWR), Decoupling, U1E Power, Rail Test Points
-    # =========================================================================
-    sb.place(
-        "J_PWR",
-        38.1,
-        241.3,
-        mirror="x",
-        ref_offset=(0, -15.24),
-        val_offset=(0, -12.7),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "VD1",
-        58.42,
-        233.68,
-        angle=180,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R14",
-        73.66,
-        233.68,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "C1",
-        91.44,
-        241.3,
-        angle=0,
-        ref_offset=(-3.81, -1.27),
-        val_offset=(-3.81, 1.27),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place("C3", 104.14, 241.3, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-
-    sb.place(
-        "VD2",
-        58.42,
-        261.62,
-        angle=0,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "R15",
-        73.66,
-        261.62,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "C2",
-        91.44,
-        254.0,
-        angle=0,
-        ref_offset=(-3.81, -1.27),
-        val_offset=(-3.81, 1.27),
-        ref_justify="right",
-        val_justify="right",
-    )
-    sb.place("C4", 104.14, 254.0, angle=180, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-
-    sb.place("TP_P12", 121.92, 231.14, angle=0, ref_offset=(2.54, -2.54), val_offset=(2.54, 0))
-    sb.place("TP_GND", 121.92, 245.11, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
-    sb.place("TP_N12", 121.92, 264.16, angle=180, ref_offset=(2.54, 1.27), val_offset=(2.54, 3.81))
-
-    # Op-amp U1E power unit + local decoupling caps C6, C7
-    sb.place("C6", 147.32, 241.3, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("C7", 147.32, 254.0, angle=180, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place(
-        "U1", 170.18, 247.65, angle=0, unit=5, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27)
-    )
-
-    # Wire Zone 5
-    # J_PWR +12V (pins 9, 10 at top)
-    sb.wire(
-        sb.pin("J_PWR", 9),
-        (29.21, 236.22),
-        (29.21, 231.14),
-        (49.53, 231.14),
-        (49.53, 236.22),
-        sb.pin("J_PWR", 10),
-    )
-    sb.wire((49.53, 233.68), sb.pin("VD1", "A"))
-    sb.wire(sb.pin("VD1", "K"), sb.pin("R14", 1))
-    sb.wire(sb.pin("R14", 2), (83.82, 233.68), (121.92, 233.68))
-    sb.wire((91.44, 233.68), sb.pin("C1", 1))
-    sb.wire((104.14, 233.68), sb.pin("C3", 1))
-    sb.wire((121.92, 233.68), sb.pin("TP_P12", 1))
-    sb.power("+12V", 114.3, 228.6, pwr_flag=True)
-    sb.wire((114.3, 228.6), (114.3, 233.68))
-
-    # J_PWR -12V (pins 1, 2 at bottom)
-    sb.wire(
-        sb.pin("J_PWR", 1),
-        (29.21, 246.38),
-        (29.21, 264.16),
-        (49.53, 264.16),
-        (49.53, 246.38),
-        sb.pin("J_PWR", 2),
-    )
-    sb.wire((49.53, 261.62), sb.pin("VD2", "K"))
-    sb.wire(sb.pin("VD2", "A"), sb.pin("R15", 1))
-    sb.wire(sb.pin("R15", 2), (83.82, 261.62), (121.92, 261.62))
-    sb.wire((91.44, 261.62), sb.pin("C2", 2))
-    sb.wire((104.14, 261.62), sb.pin("C4", 1))
-    sb.wire((121.92, 261.62), sb.pin("TP_N12", 1))
-    sb.power("-12V", 114.3, 266.7, angle=180, pwr_flag=True)
-    sb.wire((114.3, 266.7), (114.3, 261.62))
-
-    # J_PWR GND (pins 3..8 in middle)
-    sb.wire(sb.pin("J_PWR", 3), (30.48, 243.84), (30.48, 238.76), sb.pin("J_PWR", 7))
-    sb.wire(sb.pin("J_PWR", 5), (30.48, 241.3))
-    sb.wire(sb.pin("J_PWR", 4), (48.26, 243.84), (48.26, 238.76), sb.pin("J_PWR", 8))
-    sb.wire(sb.pin("J_PWR", 6), (48.26, 241.3))
-    sb.wire((30.48, 243.84), (30.48, 248.92), (48.26, 248.92), (48.26, 243.84))
-    sb.wire((48.26, 247.65), (121.92, 247.65))
-    sb.wire((91.44, 247.65), sb.pin("C1", 2))
-    sb.wire((91.44, 247.65), sb.pin("C2", 1))
-    sb.wire((104.14, 247.65), sb.pin("C3", 2))
-    sb.wire((104.14, 247.65), sb.pin("C4", 2))
-    sb.wire((121.92, 247.65), sb.pin("TP_GND", 1))
-    sb.power("GND", 132.08, 250.19, pwr_flag=True)
-    sb.wire((121.92, 247.65), (132.08, 247.65), (132.08, 250.19))
-
-    # U1E + C6, C7 local decoupling
-    sb.power("+12V", 147.32, 232.41)
-    sb.wire((147.32, 232.41), sb.pin("C6", 1))
-    sb.power("GND", 140.97, 252.73)
-    sb.wire((140.97, 252.73), (140.97, 247.65), (147.32, 247.65), sb.pin("C6", 2))
-    sb.wire((147.32, 247.65), sb.pin("C7", 2))
-    sb.power("-12V", 147.32, 262.89, angle=180)
-    sb.wire(sb.pin("C7", 1), (147.32, 262.89))
-
-    sb.power("+12V", 167.64, 236.22)
-    sb.wire(sb.pin("U1", 4, unit=5), (167.64, 236.22))
-    sb.power("-12V", 167.64, 259.08, angle=180)
-    sb.wire(sb.pin("U1", 11, unit=5), (167.64, 259.08))
-
-    # =========================================================================
-    # ZONE 6: Buffered Trigger / Accent LED Indicator
-    # =========================================================================
-    sb.place(
-        "R35",
-        210.82,
-        228.6,
-        angle=90,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place(
-        "VD12",
-        226.06,
-        228.6,
-        angle=180,
-        ref_offset=(0, -3.81),
-        val_offset=(0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    sb.place("C14", 236.22, 238.76, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("R36", 246.38, 238.76, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("VT6", 261.62, 228.6, angle=0, ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
-    sb.place("R37", 264.16, 241.3, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("D_TRIG", 264.16, 213.36, angle=90, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
-    sb.place("R38", 264.16, 198.12, angle=180, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-
-    # Wire Zone 6
-    sb.wire((200.66, 152.4), (200.66, 228.6), sb.pin("R35", 1))
-    sb.wire(sb.pin("R35", 2), sb.pin("VD12", "A"))
-    sb.wire(sb.pin("VD12", "K"), sb.pin("VT6", "B"))
-    sb.wire(sb.pin("C14", 1), (236.22, 228.6))
-    sb.power("GND", 236.22, 246.38)
-    sb.wire(sb.pin("C14", 2), (236.22, 246.38))
-    sb.wire(sb.pin("R36", 1), (246.38, 228.6))
-    sb.power("GND", 246.38, 246.38)
-    sb.wire(sb.pin("R36", 2), (246.38, 246.38))
-    sb.wire(sb.pin("VT6", "E"), sb.pin("R37", 1))
-    sb.power("GND", 264.16, 248.92)
-    sb.wire(sb.pin("R37", 2), (264.16, 248.92))
-    sb.wire(sb.pin("VT6", "C"), sb.pin("D_TRIG", "K"))
-    sb.wire(sb.pin("D_TRIG", "A"), sb.pin("R38", 1))
-    sb.power("+12V", 264.16, 190.5)
-    sb.wire(sb.pin("R38", 2), (264.16, 190.5))
-
-    # Section headings & panel control labels
-    sb.text("TRIGGER & ACCENT", 24.13, 91.44, size=1.778, bold=True)
-    sb.text("PITCH-SWEEP ENVELOPE & PITCH CV", 152.4, 24.13, size=1.778, bold=True)
-    sb.text("BRIDGED-T RESONATOR & DECAY", 269.24, 24.13, size=1.778, bold=True)
-    sb.text("TONE & OVERDRIVE", 335.28, 177.8, size=1.778, bold=True)
-    sb.text("POWER ENTRY", 24.13, 218.44, size=1.778, bold=True)
-    sb.text("TRIG LED", 205.74, 218.44, size=1.778, bold=True)
-
-    # Panel potentiometer function labels (matching reference schematic style)
-    sb.text("DECAY", 337.82, 46.99, size=1.27, justify="center")
-    sb.text("PITCH", 290.83, 80.01, size=1.27)
-    sb.text("PITCH CV", 218.44, 99.06, size=1.27)
-    sb.text("TUNE DEPTH", 251.46, 95.25, size=1.27, justify="right")
-    sb.text("TUNE DECAY", 204.47, 82.55, size=1.27)
-    sb.text("TONE", 318.77, 158.75, size=1.27, justify="center")
-    sb.text("DISTORTION", 358.14, 93.98, size=1.27, justify="center")
-
-    return sb
-
-
-def generate_kick_drum_schematic(out_dir: str | Path, base_name: str = "kick_drum") -> Path:
-    """Generate the single-sheet A3 KiCad 10 `.kicad_sch` for Kick Drum and verify it."""
-    target_dir = Path(out_dir).resolve()
-    net_path = target_dir / f"{base_name}.net"
-    parts_meta = (
-        load_netlist_parts_metadata(net_path) if net_path.exists() else load_skidl_parts_metadata()
-    )
-    sb = build_kick_drum_schematic(parts_meta, project_name=base_name)
-    sch_path = sb.write(target_dir / f"{base_name}.kicad_sch")
-    if net_path.exists():
-        verify_schematic(sch_path, net_path)
+    sch_path = out_dir / f"{base_name}.kicad_sch"
+    b.write(sch_path)
     return sch_path
 
 
 if __name__ == "__main__":
-    module_dir = Path(__file__).resolve().parent
-    kicad_dir = module_dir / "kicad"
-    generate_kick_drum_schematic(kicad_dir, "kick_drum")
+    kicad_dir = Path(__file__).resolve().parent / "kicad"
+    sch = build_kick_drum_schematic(kicad_dir, "kick_drum")
+    verify_schematic(sch, kicad_dir / "kick_drum.net")
