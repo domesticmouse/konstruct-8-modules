@@ -1,0 +1,82 @@
+"""Reusable KiCad 10 pcbnew layout, placement, routing, and preview helpers."""
+
+from __future__ import annotations
+
+from .bootstrap import FP_DIR, KICAD_CLI, KICAD_PYTHON, custom_fp_dirs, ensure_kicad_python
+from .netlist import parse_netlist, parse_schematic_unit1_uuids, parse_sexpr
+from .preview import render_board_previews
+
+try:
+    import pcbnew as _pcbnew  # noqa: F401
+except ModuleNotFoundError:
+    __all__ = [
+        "FP_DIR",
+        "KICAD_CLI",
+        "KICAD_PYTHON",
+        "custom_fp_dirs",
+        "ensure_kicad_python",
+        "parse_netlist",
+        "parse_schematic_unit1_uuids",
+        "parse_sexpr",
+        "render_board_previews",
+    ]
+else:
+    from .board import (
+        add_fiducials,
+        add_keepout_guides,
+        assign_nets,
+        create_base_board,
+        get_footprint_field,
+        load_footprint,
+        populate_footprints,
+    )
+    from .placement import (
+        load_placement,
+        placement_to_board_coords,
+        save_placement,
+        sync_placement_from_pcb,
+        validate_placement,
+    )
+    from .router import (
+        GridRouter,
+        add_track,
+        add_via,
+        extract_keepout_circles,
+        extract_pad_geometry,
+        pour_gnd_zones,
+        route_and_pour_board,
+    )
+    from .silk import apply_value_silkscreen, inspect_pcb_silkscreen
+
+    __all__ = [
+        "FP_DIR",
+        "GridRouter",
+        "KICAD_CLI",
+        "KICAD_PYTHON",
+        "add_fiducials",
+        "add_keepout_guides",
+        "add_track",
+        "add_via",
+        "apply_value_silkscreen",
+        "assign_nets",
+        "create_base_board",
+        "custom_fp_dirs",
+        "ensure_kicad_python",
+        "extract_keepout_circles",
+        "extract_pad_geometry",
+        "get_footprint_field",
+        "inspect_pcb_silkscreen",
+        "load_footprint",
+        "load_placement",
+        "parse_netlist",
+        "parse_schematic_unit1_uuids",
+        "parse_sexpr",
+        "placement_to_board_coords",
+        "populate_footprints",
+        "pour_gnd_zones",
+        "render_board_previews",
+        "route_and_pour_board",
+        "save_placement",
+        "sync_placement_from_pcb",
+        "validate_placement",
+    ]
