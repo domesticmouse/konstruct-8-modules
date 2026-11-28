@@ -1,8 +1,8 @@
-# combined-unit-C — Panel SVG Spec (Prototype)
+# combined-unit-C1-cockpit — Panel SVG Spec (Prototype)
 
 ```json
 {
-  "module": "combined-unit-C",
+  "module": "combined-unit-C1-cockpit",
   "hp": 54,
   "canvas": {
     "width_mm": 274.0,
