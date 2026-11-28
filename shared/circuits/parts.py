@@ -17,19 +17,29 @@ class CatalogSpec(NamedTuple):
 
 R_0603_CATALOG: dict[str, CatalogSpec] = {
     "100R": CatalogSpec("C22775", "0603WAF1000T5E", "UNI-ROYAL", "Basic"),
+    "330R": CatalogSpec(
+        "C105881",
+        "RC0603FR-07330RL",
+        "YAGEO",
+        "Extended",
+        "Alt: 0603WAF3300T5E (C23138, Basic)",
+    ),
     "470R": CatalogSpec("C23179", "0603WAF4700T5E", "UNI-ROYAL", "Basic"),
     "1k": CatalogSpec("C21190", "0603WAF1001T5E", "UNI-ROYAL", "Basic"),
     "2k": CatalogSpec("C22975", "0603WAF2001T5E", "UNI-ROYAL", "Basic"),
     "2.2k": CatalogSpec("C4190", "0603WAF2201T5E", "UNI-ROYAL", "Basic"),
     "10k": CatalogSpec("C25804", "0603WAF1002T5E", "UNI-ROYAL", "Basic"),
     "14k": CatalogSpec("C22803", "0603WAF1402T5E", "UNI-ROYAL", "Extended"),
+    "15k": CatalogSpec("C22809", "0603WAF1502T5E", "UNI-ROYAL", "Basic"),
     "22k": CatalogSpec("C31850", "0603WAF2202T5E", "UNI-ROYAL", "Basic"),
+    "27k": CatalogSpec("C22967", "0603WAF2702T5E", "UNI-ROYAL", "Basic"),
     "33k": CatalogSpec("C4216", "0603WAF3302T5E", "UNI-ROYAL", "Basic"),
     "39k": CatalogSpec("C23153", "0603WAF3902T5E", "UNI-ROYAL", "Basic"),
     "47k": CatalogSpec("C25819", "0603WAF4702T5E", "UNI-ROYAL", "Basic"),
     "100k": CatalogSpec("C25803", "0603WAF1003T5E", "UNI-ROYAL", "Basic"),
     "120k": CatalogSpec("C25808", "0603WAF1203T5E", "UNI-ROYAL", "Basic"),
     "470k": CatalogSpec("C23178", "0603WAF4703T5E", "UNI-ROYAL", "Basic"),
+    "910k": CatalogSpec("C23263", "0603WAF9103T5E", "UNI-ROYAL", "Extended"),
     "1M": CatalogSpec("C22935", "0603WAF1004T5E", "UNI-ROYAL", "Basic"),
 }
 
@@ -47,10 +57,36 @@ C_0805_X7R_CATALOG: dict[str, CatalogSpec] = {
 }
 
 C_0805_C0G_CATALOG: dict[str, CatalogSpec] = {
+    "1nF": CatalogSpec("C1791", "CL21C102JBCNNNC", "Samsung Electro-Mechanics", "Extended"),
+    "2.2nF": CatalogSpec("C28260", "CL21C222JBFNNNE", "Samsung Electro-Mechanics", "Basic"),
     "3.3nF": CatalogSpec("C113816", "CC0805JKNPO9BN332", "YAGEO", "Extended"),
     "5.6nF": CatalogSpec("C576945", "CC0805JKNPO9BN562", "YAGEO", "Extended"),
     "10nF": CatalogSpec("C237168", "0805N103J500CT", "Walsin", "Extended"),
     "15nF": CatalogSpec("C97907", "GRM2195C1H153JA01D", "Murata", "Extended"),
+}
+
+C_1206_C0G_CATALOG: dict[str, CatalogSpec] = {
+    "33nF": CatalogSpec("C97930", "GRM3195C1H333JA01D", "muRata", "Extended"),
+}
+
+C_1206_X7R_CATALOG: dict[str, CatalogSpec] = {
+    "470nF": CatalogSpec(
+        "C97963",
+        "GRM31MR71H474KA01L",
+        "muRata",
+        "Extended",
+        "Alt: 1206B474K500NT (C1871)",
+    ),
+}
+
+TRIMMER_3X3_CATALOG: dict[str, CatalogSpec] = {
+    "50k": CatalogSpec(
+        "C48997890",
+        "JER33X-1-54",
+        "JIERR",
+        "Extended",
+        "3x3 mm SMD cermet trimmer; TC33X-compatible pad layout",
+    ),
 }
 
 
@@ -135,6 +171,51 @@ def c_0805_c0g(value: str, *, ref: str, tag: str = "") -> Part:
         tag=tag or ref,
     )
     return _apply_catalog(part, C_0805_C0G_CATALOG[value])
+
+
+def c_1206_c0g(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 1206 50V 5% C0G/NP0 audio/timing capacitor."""
+    if value not in C_1206_C0G_CATALOG:
+        raise KeyError(f"Unverified 1206 C0G value {value!r}")
+    part = Part(
+        "Device",
+        "C",
+        value=value,
+        ref=ref,
+        footprint="Capacitor_SMD:C_1206_3216Metric",
+        tag=tag or ref,
+    )
+    return _apply_catalog(part, C_1206_C0G_CATALOG[value])
+
+
+def c_1206_x7r(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 1206 50V X7R DC envelope/timing capacitor."""
+    if value not in C_1206_X7R_CATALOG:
+        raise KeyError(f"Unverified 1206 X7R value {value!r}")
+    part = Part(
+        "Device",
+        "C",
+        value=value,
+        ref=ref,
+        footprint="Capacitor_SMD:C_1206_3216Metric",
+        tag=tag or ref,
+    )
+    return _apply_catalog(part, C_1206_X7R_CATALOG[value])
+
+
+def trimmer_smd_3x3(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 3x3 mm B.Cu SMD cermet trimmer potentiometer (TC33X footprint)."""
+    if value not in TRIMMER_3X3_CATALOG:
+        raise KeyError(f"Unverified 3x3 SMD trimmer value {value!r}")
+    part = Part(
+        "Device",
+        "R_Potentiometer_Trim",
+        value=value,
+        ref=ref,
+        footprint="Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical",
+        tag=tag or ref,
+    )
+    return _apply_catalog(part, TRIMMER_3X3_CATALOG[value])
 
 
 def c_elec_47u_35v(*, ref: str, tag: str = "") -> Part:
@@ -247,6 +328,26 @@ def q_bc848b(*, ref: str, tag: str = "") -> Part:
         part,
         CatalogSpec("C181142", "BC848B", "Guangdong Hottech", "Extended", "Explicit B gain bin"),
     )
+
+
+def q_bc548_tht_dnp(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a DNP TO-92 BC548B NPN BJT fallback (avalanche noise parallel site)."""
+    part = Part(
+        "Transistor_BJT",
+        "BC548",
+        value="BC548B",
+        ref=ref,
+        footprint="Package_TO_SOT_THT:TO-92_Inline",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "BC548B"
+    part.fields["Manufacturer"] = "onsemi"
+    part.fields["JLCPCB_Class"] = "DNP THT"
+    part.fields["Notes"] = "DNP TO-92 avalanche fallback in parallel with VT2 (C=NC)"
+    part.dnp = True
+    part.exclude_from_bom = True
+    part.exclude_from_pos_files = True
+    return part
 
 
 def q_bc858b(*, ref: str, tag: str = "") -> Part:
