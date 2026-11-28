@@ -1,6 +1,9 @@
 # Ignore Claude skill adaptor
 .claude
 
+# Ignore KiCad backups
+.history/
+
 # Python & virtualenvs
 .venv/
 __pycache__/
