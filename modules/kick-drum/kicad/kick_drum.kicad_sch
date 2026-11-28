@@ -1940,6 +1940,11 @@
     (color 0 0 0 0)
     (uuid 621136c0-0688-5d2e-8ba9-1a4f8e31fe35))
   (junction
+    (at 334.01 53.34)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 089553e5-1d3d-511b-85af-69420ca540d2))
+  (junction
     (at 349.25 53.34)
     (diameter 0)
     (color 0 0 0 0)
@@ -1970,6 +1975,16 @@
     (color 0 0 0 0)
     (uuid c27698e7-4447-5cc7-8c8f-4d8148211246))
   (junction
+    (at 284.48 72.39)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 3706a7c9-6638-55c7-9e16-8183ea2b2809))
+  (junction
+    (at 198.12 82.55)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 11755e2e-dec2-5124-8b83-b73ebfeeb04f))
+  (junction
     (at 304.8 86.36)
     (diameter 0)
     (color 0 0 0 0)
@@ -1979,6 +1994,16 @@
     (diameter 0)
     (color 0 0 0 0)
     (uuid 5cadfd3a-bde2-51c7-8ee7-47c6538a097b))
+  (junction
+    (at 256.54 87.63)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 09e01072-c408-5e2e-949a-0f49922f2dbe))
+  (junction
+    (at 361.95 102.87)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 7eeab8cd-323d-551b-91b5-de82409e030a))
   (junction
     (at 58.42 104.14)
     (diameter 0)
@@ -2000,15 +2025,20 @@
     (color 0 0 0 0)
     (uuid 8e6e502e-55ec-5174-9359-1c7aec5a0ad1))
   (junction
-    (at 76.2 119.38)
-    (diameter 0)
-    (color 0 0 0 0)
-    (uuid 7d3963d2-c75b-5a2c-8c9d-8d117d406eed))
-  (junction
     (at 93.98 119.38)
     (diameter 0)
     (color 0 0 0 0)
     (uuid e362b9a0-4086-529e-94c4-989ba027d250))
+  (junction
+    (at 233.68 119.38)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid f73f49e0-a302-5879-80a2-e8bdd8a0013d))
+  (junction
+    (at 76.2 121.92)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid cff294b9-5177-5e87-95b4-e66df908d8c0))
   (junction
     (at 251.46 121.92)
     (diameter 0)
@@ -2025,10 +2055,10 @@
     (color 0 0 0 0)
     (uuid a7b2b755-feaa-5976-9352-b0994a1829ce))
   (junction
-    (at 111.76 129.54)
+    (at 114.3 129.54)
     (diameter 0)
     (color 0 0 0 0)
-    (uuid 468be512-879b-54ab-b567-ea293b363db6))
+    (uuid 9de37746-2d4e-54a5-9faa-38517bfb956e))
   (junction
     (at 264.16 129.54)
     (diameter 0)
@@ -2119,6 +2149,11 @@
     (diameter 0)
     (color 0 0 0 0)
     (uuid f9f047eb-554c-5a96-b151-1e81b6bf1749))
+  (junction
+    (at 322.58 152.4)
+    (diameter 0)
+    (color 0 0 0 0)
+    (uuid 0d361534-8eee-5605-ab99-d1cbe41330a6))
   (junction
     (at 330.2 152.4)
     (diameter 0)
@@ -2276,6 +2311,10 @@
     (stroke (width 0) (type default))
     (uuid 6b367afb-6e80-5c8f-aff5-16f5a61a4527))
   (wire
+    (pts (xy 27.94 101.6) (xy 27.94 104.14))
+    (stroke (width 0) (type default))
+    (uuid 5a725eac-58af-55a9-a8fb-7b607b22c5a5))
+  (wire
     (pts (xy 27.94 104.14) (xy 33.02 104.14))
     (stroke (width 0) (type default))
     (uuid 6141ea8a-95b9-5ac7-b801-3808cfe99ab0))
@@ -2316,9 +2355,13 @@
     (stroke (width 0) (type default))
     (uuid e4542d5e-3837-5deb-8af8-4941deebe5b4))
   (wire
-    (pts (xy 76.2 119.38) (xy 80.01 119.38))
+    (pts (xy 80.01 119.38) (xy 80.01 121.92))
     (stroke (width 0) (type default))
-    (uuid 88ffce54-0aea-5900-ba9b-a96d901fefaf))
+    (uuid 9c2da64b-9f17-5f55-a03e-9743d8db5ed2))
+  (wire
+    (pts (xy 80.01 121.92) (xy 76.2 121.92))
+    (stroke (width 0) (type default))
+    (uuid 4c0f5d2a-ddcf-5ec5-bd14-8345e5d6e32f))
   (wire
     (pts (xy 87.63 119.38) (xy 100.33 119.38))
     (stroke (width 0) (type default))
@@ -2328,6 +2371,10 @@
     (stroke (width 0) (type default))
     (uuid f31063d4-0c08-5e08-969b-1befff8e0aa5))
   (wire
+    (pts (xy 111.76 119.38) (xy 111.76 116.84))
+    (stroke (width 0) (type default))
+    (uuid 36e2391c-967d-52f9-8c3c-965d49c0ef6c))
+  (wire
     (pts (xy 93.98 119.38) (xy 93.98 127))
     (stroke (width 0) (type default))
     (uuid 3fd97203-b702-51cf-be0d-5e4674c80258))
@@ -2336,9 +2383,9 @@
     (stroke (width 0) (type default))
     (uuid d8adf829-21ef-5ccb-9e19-2f67e1c3e4a5))
   (wire
-    (pts (xy 111.76 134.62) (xy 111.76 129.54))
+    (pts (xy 114.3 134.62) (xy 114.3 129.54))
     (stroke (width 0) (type default))
-    (uuid 6781dbf1-8edc-5d7b-a2b2-865806882c06))
+    (uuid a2910a4a-2d32-5abc-bd34-009eac62b0bc))
   (wire
     (pts (xy 125.73 129.54) (xy 132.08 129.54))
     (stroke (width 0) (type default))
@@ -2364,9 +2411,17 @@
     (stroke (width 0) (type default))
     (uuid 9fa8bbd9-90af-5bdd-971c-03742b59bdd6))
   (wire
-    (pts (xy 71.12 172.72) (xy 71.12 166.37))
+    (pts (xy 71.12 172.72) (xy 71.12 162.56))
     (stroke (width 0) (type default))
-    (uuid 3553ad58-b57d-5693-a692-1e4ee7fb6b11))
+    (uuid 16472f3a-80e1-5ae6-b61c-83f5e8012e4b))
+  (wire
+    (pts (xy 71.12 162.56) (xy 76.2 162.56))
+    (stroke (width 0) (type default))
+    (uuid 9683c064-0e43-5c1a-ab42-f71289e0d545))
+  (wire
+    (pts (xy 76.2 162.56) (xy 76.2 165.1))
+    (stroke (width 0) (type default))
+    (uuid 72511274-b631-53d5-8318-93f60292ac6a))
   (wire
     (pts (xy 68.58 177.8) (xy 76.2 177.8))
     (stroke (width 0) (type default))
@@ -2576,13 +2631,9 @@
     (stroke (width 0) (type default))
     (uuid c6cd7aa8-5cd8-5918-9bb2-6e395e409f7f))
   (wire
-    (pts (xy 212.09 68.58) (xy 212.09 63.5))
+    (pts (xy 223.52 68.58) (xy 223.52 63.5))
     (stroke (width 0) (type default))
-    (uuid 3acaf4bf-f661-5043-8e58-f34edd4efbe1))
-  (wire
-    (pts (xy 212.09 63.5) (xy 218.44 63.5))
-    (stroke (width 0) (type default))
-    (uuid 6da0ad36-eb94-5ad3-a23d-aa3759a7237f))
+    (uuid 169a075f-35c0-53d0-9cda-6d4e31e0042c))
   (wire
     (pts (xy 218.44 63.5) (xy 223.52 63.5))
     (stroke (width 0) (type default))
@@ -2819,6 +2870,10 @@
     (pts (xy 330.2 166.37) (xy 330.2 170.18))
     (stroke (width 0) (type default))
     (uuid a4ce671b-bd0a-5f3b-8436-8eca83cc5025))
+  (wire
+    (pts (xy 327.66 138.43) (xy 327.66 134.62))
+    (stroke (width 0) (type default))
+    (uuid efd6d145-6485-52f9-815f-21d94a6a6b1a))
   (wire
     (pts (xy 327.66 134.62) (xy 331.47 134.62))
     (stroke (width 0) (type default))
@@ -3218,9 +3273,9 @@
     (uuid 2ba10fbb-2ff5-5420-870d-4fd2e829e983))
   (text "TUNE DEPTH"
     (exclude_from_sim no)
-    (at 262.89 95.25 0)
-    (effects (font (size 1.27 1.27)) (justify left))
-    (uuid 444d84c7-e965-5c35-8fc5-939b85059019))
+    (at 251.46 95.25 0)
+    (effects (font (size 1.27 1.27)) (justify right))
+    (uuid 6819146a-559c-5c17-b852-4dc8145be7a4))
   (text "TUNE DECAY"
     (exclude_from_sim no)
     (at 204.47 82.55 0)
@@ -3244,7 +3299,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid f79c2227-0f06-5cba-bb07-27c661255930)
     (property "Reference" "XS1"
       (at 25.4 124.46 0)
@@ -3273,12 +3327,6 @@
     (property "Silkscreen" "TRIG"
       (at 25.4 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
-      (at 25.4 132.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-      (at 25.4 132.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "XS1"
       (at 25.4 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3300,7 +3348,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid c2a4a4b4-e926-5509-8b81-a252371ea0c3)
     (property "Reference" "R8"
       (at 40.64 140.97 0)
@@ -3329,12 +3376,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 38.1 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 38.1 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 38.1 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R8"
       (at 38.1 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3354,7 +3395,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid ee398bcf-2f7c-5dcd-a345-1b41d359ec0a)
     (property "Reference" "C5"
       (at 48.26 128.27 90)
@@ -3383,12 +3423,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 48.26 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 48.26 132.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 48.26 132.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C5"
       (at 48.26 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3408,7 +3442,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 3d33f988-a104-5675-a104-82ad40ab55a6)
     (property "Reference" "R10"
       (at 60.96 140.97 0)
@@ -3437,12 +3470,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 58.42 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 58.42 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 58.42 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R10"
       (at 58.42 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3462,7 +3489,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 95c90825-8412-53c0-84ac-490b98c3145c)
     (property "Reference" "VD9"
       (at 71.12 140.97 90)
@@ -3491,12 +3517,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 68.58 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 68.58 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 68.58 142.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD9"
       (at 68.58 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3516,13 +3536,12 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 6754d968-5197-5766-89d7-32f3fe47497e)
     (property "Reference" "SW2"
-      (at 38.1 99.06 0)
+      (at 38.1 97.79 0)
       (effects (font (size 1.27 1.27))))
     (property "Value" "TRIG"
-      (at 38.1 101.6 0)
+      (at 38.1 100.33 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" "Button_Switch_THT:SW_PUSH-12mm"
       (at 38.1 104.14 0)
@@ -3548,12 +3567,6 @@
     (property "Notes" "Pair with snap-on round cap (A-4814/A-4819/A-4817)"
       (at 38.1 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Push button switch, generic, two pins"
-      (at 38.1 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Button_Switch_THT:SW_PUSH-12mm"
-      (at 38.1 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "SW2"
       (at 38.1 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3573,7 +3586,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid eddf92b0-e06e-5e92-bb8f-74ac59c7c48e)
     (property "Reference" "R32"
       (at 50.8 100.33 90)
@@ -3602,12 +3614,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 50.8 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 50.8 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 50.8 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R32"
       (at 50.8 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3627,14 +3633,13 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 0cd646a7-57d6-594b-b508-78a0d5805421)
     (property "Reference" "R33"
-      (at 60.96 113.03 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 55.88 113.03 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "100k"
-      (at 60.96 115.57 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 55.88 115.57 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3656,12 +3661,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 58.42 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 58.42 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R33"
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3681,7 +3680,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 85548800-0354-589f-9725-399dcf8d25e6)
     (property "Reference" "C5B"
       (at 68.58 100.33 90)
@@ -3710,12 +3708,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 68.58 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 68.58 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 68.58 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C5B"
       (at 68.58 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3735,14 +3727,13 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 45e0f63f-8fc3-5e27-b297-413e38c7b2c6)
     (property "Reference" "VD10"
-      (at 78.74 113.03 90)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 73.66 113.03 90)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "1N4148WS"
-      (at 78.74 115.57 90)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 73.66 115.57 90)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "Diode_SMD:D_SOD-323"
       (at 76.2 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3764,12 +3755,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 76.2 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 76.2 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 76.2 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD10"
       (at 76.2 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3789,7 +3774,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 71cf8839-1a18-562e-8e6f-e5d76e5d42a0)
     (property "Reference" "VD11"
       (at 83.82 100.33 0)
@@ -3818,12 +3802,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 83.82 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 83.82 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 83.82 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD11"
       (at 83.82 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3844,13 +3822,12 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 3620515b-6bb9-5f84-b8a7-1316bcc1f3c7)
     (property "Reference" "U1"
-      (at 100.33 137.16 0)
+      (at 99.06 137.16 0)
       (effects (font (size 1.27 1.27))))
     (property "Value" "TL074H"
-      (at 100.33 139.7 0)
+      (at 99.06 139.7 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 101.6 129.54 0)
@@ -3876,15 +3853,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 101.6 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
-      (at 101.6 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-      (at 101.6 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-      (at 101.6 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "U1"
       (at 101.6 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3906,7 +3874,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 3089e783-48e4-5860-b069-9ae869d1d561)
     (property "Reference" "R9"
       (at 83.82 115.57 90)
@@ -3935,12 +3902,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 83.82 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 83.82 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 83.82 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R9"
       (at 83.82 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3960,7 +3921,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid c8a4b990-28d8-56ed-bc83-953cd421e18c)
     (property "Reference" "R11"
       (at 104.14 115.57 90)
@@ -3989,12 +3949,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 104.14 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 104.14 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 104.14 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R11"
       (at 104.14 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4008,55 +3962,48 @@
     (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "R11") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 111.76 134.62 180)
+    (at 114.3 134.62 180)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid bfd4c4e5-3598-548b-8531-21597116e984)
     (property "Reference" "TP1"
-      (at 111.76 139.7 0)
+      (at 114.3 139.7 0)
       (effects (font (size 1.27 1.27))))
     (property "Value" "TRIG_COMP_OUT"
-      (at 111.76 142.24 0)
+      (at 114.3 142.24 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C5199801"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "RH-5001"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Ronghe"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "DNP THT"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TRIG_COMP_OUT"
-      (at 111.76 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 111.76 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP1"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Line" "../../shared/circuits/parts.py:400"
-      (at 111.76 134.62 0)
+      (at 114.3 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 0a212138-87ad-5955-b136-cbed64a8d9e4))
@@ -4069,7 +4016,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid cde0692e-138e-5244-ac1e-9d1e9a184537)
     (property "Reference" "XS2"
       (at 63.5 167.64 0)
@@ -4098,12 +4044,6 @@
     (property "Silkscreen" "ACC"
       (at 63.5 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
-      (at 63.5 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-      (at 63.5 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "XS2"
       (at 63.5 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4125,7 +4065,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 3cfaec6c-3206-5d76-86e1-6e41741b2255)
     (property "Reference" "R34"
       (at 78.74 184.15 0)
@@ -4154,12 +4093,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 76.2 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 76.2 185.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 76.2 185.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R34"
       (at 76.2 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4179,7 +4112,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid efefa6f1-9410-54cd-abf2-ddd24d233b6a)
     (property "Reference" "R12"
       (at 86.36 171.45 90)
@@ -4208,12 +4140,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 86.36 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 86.36 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 86.36 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R12"
       (at 86.36 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4233,14 +4159,13 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid ef903976-3e6b-545a-8e7f-e8b2822e6fa6)
     (property "Reference" "VD3"
-      (at 110.49 171.45 90)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 99.06 170.18 90)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "BAT54S"
-      (at 110.49 173.99 90)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 99.06 172.72 90)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
       (at 104.14 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4265,15 +4190,6 @@
     (property "Notes" "Alt: BAT54S,215 (C47546)"
       (at 104.14 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323"
-      (at 104.14 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 104.14 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
-      (at 104.14 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD3"
       (at 104.14 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4296,13 +4212,12 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid c5c73022-31a5-5dd5-965b-7a866fd6427d)
     (property "Reference" "VT1"
-      (at 125.73 173.99 0)
+      (at 127 173.99 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "BC858B"
-      (at 125.73 176.53 0)
+      (at 127 176.53 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
       (at 121.92 175.26 0)
@@ -4328,15 +4243,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 121.92 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "0.1A Ic, 30V Vce, PNP Transistor, SOT-23"
-      (at 121.92 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 121.92 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/BC860-D.pdf"
-      (at 121.92 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VT1"
       (at 121.92 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4358,7 +4264,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 1389e7e9-b72f-50e4-8dd7-5372c340c283)
     (property "Reference" "R16"
       (at 121.92 153.67 0)
@@ -4387,12 +4292,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 124.46 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 124.46 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 124.46 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R16"
       (at 124.46 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4412,7 +4311,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 021a7ef8-7ac5-5f99-b2e3-1251a16c4af1)
     (property "Reference" "R13"
       (at 121.92 125.73 90)
@@ -4441,12 +4339,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 121.92 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 121.92 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 121.92 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R13"
       (at 121.92 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4466,7 +4358,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 788469c6-221c-54bf-b564-85a8f21beeaf)
     (property "Reference" "R17"
       (at 134.62 151.13 0)
@@ -4495,12 +4386,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 132.08 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 132.08 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 132.08 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R17"
       (at 132.08 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4520,13 +4405,12 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid ef82baef-5886-5844-9f51-09ec68f47f0a)
     (property "Reference" "VT2"
-      (at 146.05 138.43 0)
+      (at 147.32 138.43 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "BC848B"
-      (at 146.05 140.97 0)
+      (at 147.32 140.97 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
       (at 142.24 139.7 0)
@@ -4552,15 +4436,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 142.24 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "0.1A Ic, 30V Vce, NPN Transistor, SOT-23"
-      (at 142.24 139.7 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 142.24 139.7 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657"
-      (at 142.24 139.7 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VT2"
       (at 142.24 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4579,10 +4454,9 @@
     (at 154.94 157.48 180)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid 145e3c6d-9ccb-539a-8c5d-c0bf86e258a2)
     (property "Reference" "TP5"
       (at 154.94 162.56 0)
@@ -4614,12 +4488,6 @@
     (property "Silkscreen" "TRIG_PULSE"
       (at 154.94 157.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 154.94 157.48 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 154.94 157.48 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP5"
       (at 154.94 157.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -4635,7 +4503,7 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid ca14a092-f595-5f84-a337-91a56f4cdd26)
@@ -4663,7 +4531,7 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid 19214777-4424-559f-a9bd-137fa768d21f)
@@ -4691,7 +4559,7 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid 6e94e4e2-5a00-559a-9bf8-43bc1a00ab97)
@@ -4719,7 +4587,7 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid 5a2ba4b7-9777-5ce7-a1fd-3522996e4160)
@@ -4743,28 +4611,28 @@
     (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR004") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
-    (at 27.94 104.14 90)
+    (at 27.94 101.6 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 85c1a3ff-ad08-5c45-a343-a04bc4822f87)
+    (uuid 44e86cc2-c869-504f-84ab-be8092ea05cb)
     (property "Reference" "#PWR005"
-      (at 27.94 104.14 0)
+      (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
-      (at 24.13 104.14 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 27.94 97.79 0)
+      (effects (font (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 27.94 104.14 0)
+      (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 27.94 104.14 0)
+      (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 27.94 104.14 0)
+      (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid b61278ca-c94b-5eee-8dcc-8c92be35ee62))
@@ -4775,7 +4643,7 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid 31e97ba6-7839-57be-8239-c9bb4544e22e)
@@ -4803,7 +4671,7 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid 33490002-b854-5107-aa81-50bf5b3e331c)
@@ -4826,72 +4694,44 @@
       (uuid 5b8f733e-6561-5280-971a-baf0b987826d))
     (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR007") (unit 1)))))
   (symbol
-    (lib_id "power:GND")
-    (at 76.2 119.38 90)
+    (lib_id "power:+12V")
+    (at 111.76 116.84 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid ad3e6a3a-c3c3-571d-831c-f9cf985c1e09)
+    (uuid 81601bed-5916-5dd6-9c3f-cf0ec8722dbb)
     (property "Reference" "#PWR008"
-      (at 76.2 119.38 0)
+      (at 111.76 116.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Value" "GND"
-      (at 72.39 119.38 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+    (property "Value" "+12V"
+      (at 111.76 113.03 0)
+      (effects (font (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 76.2 119.38 0)
+      (at 111.76 116.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 76.2 119.38 0)
+      (at 111.76 116.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 76.2 119.38 0)
+      (at 111.76 116.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 42b89111-0e0e-583c-b800-99f866d93188))
     (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR008") (unit 1)))))
-  (symbol
-    (lib_id "power:+12V")
-    (at 111.76 119.38 270)
-    (unit 1)
-    (exclude_from_sim yes)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (uuid 201df4f0-15b2-5955-9d37-9caf9960327d)
-    (property "Reference" "#PWR009"
-      (at 111.76 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Value" "+12V"
-      (at 115.57 119.38 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" ""
-      (at 111.76 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" ""
-      (at 111.76 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" ""
-      (at 111.76 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1"
-      (uuid 1f6f9d81-5545-52a0-80d4-b9c21d805522))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR009") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 132.08 160.02 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 0157a2eb-0196-56ec-9625-464acd7814c3)
-    (property "Reference" "#PWR010"
+    (uuid fb62197b-15d1-53c7-ba16-67bf7e5986ad)
+    (property "Reference" "#PWR009"
       (at 132.08 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -4907,47 +4747,47 @@
       (at 132.08 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid ec524f80-8b50-52d8-b66f-4d0bded80a9a))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR010") (unit 1)))))
+      (uuid 1f6f9d81-5545-52a0-80d4-b9c21d805522))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR009") (unit 1)))))
   (symbol
     (lib_id "power:GND")
-    (at 71.12 166.37 0)
+    (at 76.2 165.1 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid a91c0752-eb8c-57b0-a495-579e0451dcd7)
-    (property "Reference" "#PWR011"
-      (at 71.12 166.37 0)
+    (uuid 03520576-16ac-567d-a0f3-c2d2c5bbbd79)
+    (property "Reference" "#PWR010"
+      (at 76.2 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
-      (at 71.12 170.18 0)
+      (at 76.2 168.91 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 71.12 166.37 0)
+      (at 76.2 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 71.12 166.37 0)
+      (at 76.2 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 71.12 166.37 0)
+      (at 76.2 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fd151e51-6ef5-5188-a869-855c5f7a89b9))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR011") (unit 1)))))
+      (uuid ec524f80-8b50-52d8-b66f-4d0bded80a9a))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR010") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
     (at 76.2 193.04 180)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid d5fd8e19-bc6d-52ba-b2b0-b43f511e02bf)
-    (property "Reference" "#PWR012"
+    (uuid cf7d297b-61e5-508f-b7db-059a56c388b2)
+    (property "Reference" "#PWR011"
       (at 76.2 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -4963,19 +4803,19 @@
       (at 76.2 193.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d98d8c49-d6c8-5ab3-9ed2-740cf73a6d93))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR012") (unit 1)))))
+      (uuid fd151e51-6ef5-5188-a869-855c5f7a89b9))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR011") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
     (at 104.14 162.56 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 0347ccf3-6a74-57c5-858a-ea4ebd4bb47e)
-    (property "Reference" "#PWR013"
+    (uuid 47d78fae-8938-5b22-923b-f2844b300088)
+    (property "Reference" "#PWR012"
       (at 104.14 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -4991,19 +4831,19 @@
       (at 104.14 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c960fc30-4707-511e-b13d-b4c7c02c7648))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR013") (unit 1)))))
+      (uuid d98d8c49-d6c8-5ab3-9ed2-740cf73a6d93))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR012") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 104.14 190.5 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid f040efb7-1933-5579-9cfa-ad99d2b48765)
-    (property "Reference" "#PWR014"
+    (uuid 611f9288-2514-5cba-a8de-16c0c6f3bb23)
+    (property "Reference" "#PWR013"
       (at 104.14 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5019,19 +4859,19 @@
       (at 104.14 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 2f5371c8-f84c-597d-9a76-f13f7eea55e4))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR014") (unit 1)))))
+      (uuid c960fc30-4707-511e-b13d-b4c7c02c7648))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR013") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 124.46 185.42 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 6f4a8e0a-3bc8-5e08-91a4-6b024c6cb7e5)
-    (property "Reference" "#PWR015"
+    (uuid 0509f934-71cc-589b-bdb6-24b21eaac86f)
+    (property "Reference" "#PWR014"
       (at 124.46 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5047,19 +4887,19 @@
       (at 124.46 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 178c0883-44b4-5848-ac62-73f9391876d2))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR015") (unit 1)))))
+      (uuid 2f5371c8-f84c-597d-9a76-f13f7eea55e4))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR014") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
     (at 144.78 129.54 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 299ce984-b4df-5cee-888f-443bda3c9d9f)
-    (property "Reference" "#PWR016"
+    (uuid ca9964ff-5e87-5227-b6f1-b5ae421736c5)
+    (property "Reference" "#PWR015"
       (at 144.78 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -5075,8 +4915,8 @@
       (at 144.78 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 636d599b-ba63-5df4-9083-9ebd74f803ac))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR016") (unit 1)))))
+      (uuid 178c0883-44b4-5848-ac62-73f9391876d2))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR015") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 154.94 53.34 180)
@@ -5085,7 +4925,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid b82e718a-003d-5f1b-b292-577ff425f524)
     (property "Reference" "VD4"
       (at 154.94 49.53 0)
@@ -5114,12 +4953,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 154.94 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 154.94 53.34 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 154.94 53.34 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD4"
       (at 154.94 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5139,7 +4972,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 7302e9df-7349-56dc-bc0e-e8899cf69c29)
     (property "Reference" "C8A"
       (at 167.64 64.77 0)
@@ -5165,12 +4997,6 @@
     (property "JLCPCB_Class" "Manual THT"
       (at 165.1 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 165.1 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
-      (at 165.1 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C8A"
       (at 165.1 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5190,13 +5016,12 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 981621fd-a53c-50f4-904a-76c4bcd951a2)
     (property "Reference" "SW1"
-      (at 180.34 59.69 0)
+      (at 180.34 58.42 0)
       (effects (font (size 1.27 1.27))))
     (property "Value" "SWEEP"
-      (at 180.34 72.39 0)
+      (at 180.34 60.96 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" "Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1"
       (at 180.34 66.04 0)
@@ -5222,12 +5047,6 @@
     (property "Notes" "Tayda A-6087; 5.2 mm panel drill"
       (at 180.34 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Switch, single pole double throw"
-      (at 180.34 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1"
-      (at 180.34 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "SW1"
       (at 180.34 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5249,7 +5068,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid de1de68e-3d48-55bf-96a2-c4c046000926)
     (property "Reference" "C8B"
       (at 190.5 72.39 0)
@@ -5275,12 +5093,6 @@
     (property "JLCPCB_Class" "Manual THT"
       (at 187.96 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 187.96 73.66 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_THT:C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
-      (at 187.96 73.66 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C8B"
       (at 187.96 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5300,7 +5112,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid ac5f4424-a79a-5125-ba74-086c4e057bbc)
     (property "Reference" "R18"
       (at 200.66 62.23 0)
@@ -5329,12 +5140,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 198.12 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 198.12 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 198.12 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R18"
       (at 198.12 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5354,7 +5159,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 344a59ce-c984-59a5-a1c3-d5239c350e0c)
     (property "Reference" "R5"
       (at 204.47 77.47 0)
@@ -5383,12 +5187,6 @@
     (property "Silkscreen" "TUNE DECAY"
       (at 198.12 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
-      (at 198.12 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
-      (at 198.12 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R5"
       (at 198.12 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5410,7 +5208,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 48997fbf-83e6-5ed3-a79b-9dbd6104328b)
     (property "Reference" "VT3"
       (at 195.58 97.79 0)
@@ -5442,15 +5239,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 200.66 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "0.1A Ic, 30V Vce, PNP Transistor, SOT-23"
-      (at 200.66 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 200.66 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://www.onsemi.com/pub/Collateral/BC860-D.pdf"
-      (at 200.66 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VT3"
       (at 200.66 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5472,7 +5260,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 6fbcaab8-feb4-5fb8-b64c-d10999f5dc3b)
     (property "Reference" "R3"
       (at 218.44 93.98 0)
@@ -5501,12 +5288,6 @@
     (property "Silkscreen" "PITCH CV"
       (at 213.36 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
-      (at 213.36 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
-      (at 213.36 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R3"
       (at 213.36 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5528,14 +5309,13 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 615ca3aa-9c9d-5539-b2aa-5159519513bb)
     (property "Reference" "VD5"
-      (at 234.95 115.57 90)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 223.52 121.92 90)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "BAT54S"
-      (at 234.95 118.11 90)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 223.52 124.46 90)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
       (at 228.6 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5560,15 +5340,6 @@
     (property "Notes" "Alt: BAT54S,215 (C47546)"
       (at 228.6 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323"
-      (at 228.6 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 228.6 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
-      (at 228.6 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD5"
       (at 228.6 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5590,7 +5361,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 168ea8a4-43c4-5cf3-abf7-2ba72e8611a2)
     (property "Reference" "R20"
       (at 241.3 115.57 90)
@@ -5619,12 +5389,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 241.3 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 241.3 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 241.3 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R20"
       (at 241.3 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5645,7 +5409,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 0073cd71-32e9-5322-9618-a198a046d658)
     (property "Reference" "XS3"
       (at 254 111.76 0)
@@ -5674,12 +5437,6 @@
     (property "Silkscreen" "PITCH CV"
       (at 254 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
-      (at 254 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-      (at 254 119.38 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "XS3"
       (at 254 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5701,13 +5458,12 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 02a0ba5f-9cb5-5f6d-a03e-44a5bd57aefb)
     (property "Reference" "VT4"
-      (at 219.71 52.07 0)
+      (at 220.98 52.07 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "BC848B"
-      (at 219.71 54.61 0)
+      (at 220.98 54.61 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
       (at 215.9 53.34 0)
@@ -5733,15 +5489,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 215.9 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "0.1A Ic, 30V Vce, NPN Transistor, SOT-23"
-      (at 215.9 53.34 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 215.9 53.34 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657"
-      (at 215.9 53.34 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VT4"
       (at 215.9 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5757,55 +5504,48 @@
     (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "VT4") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
-    (at 212.09 68.58 180)
+    (at 223.52 68.58 180)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid b1615c85-c5b7-5a94-b120-6a5614d24a1a)
     (property "Reference" "TP4"
-      (at 209.55 69.85 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 223.52 73.66 0)
+      (effects (font (size 1.27 1.27))))
     (property "Value" "PITCH_ENV"
-      (at 209.55 72.39 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 223.52 76.2 0)
+      (effects (font (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C5199801"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "RH-5001"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Ronghe"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "DNP THT"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "PITCH_ENV"
-      (at 212.09 68.58 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 212.09 68.58 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP4"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Line" "../../shared/circuits/parts.py:400"
-      (at 212.09 68.58 0)
+      (at 223.52 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 93a2354e-4000-59e7-ad18-c82ae7461d9d))
@@ -5818,7 +5558,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 285f5e67-d637-50ea-8231-0597ff6793f1)
     (property "Reference" "C9"
       (at 231.14 31.75 90)
@@ -5847,12 +5586,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 231.14 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 231.14 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 231.14 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C9"
       (at 231.14 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5872,7 +5605,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 33fcb2b0-2efd-5870-a9a1-eb9909e6d311)
     (property "Reference" "VD6"
       (at 243.84 44.45 90)
@@ -5901,12 +5633,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 241.3 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 241.3 45.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 241.3 45.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD6"
       (at 241.3 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5926,7 +5652,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 1cf9243f-93c4-55f6-be22-18b5ef0fad64)
     (property "Reference" "R23"
       (at 254 31.75 90)
@@ -5955,12 +5680,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 254 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 254 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 254 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R23"
       (at 254 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -5980,7 +5699,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 8b6c8f1e-e9c7-5827-8ccc-2d9f9a490dc3)
     (property "Reference" "R19"
       (at 238.76 59.69 90)
@@ -6009,12 +5727,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 238.76 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 238.76 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 238.76 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R19"
       (at 238.76 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6034,14 +5746,13 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid f453296f-6626-559c-8908-a0cbec3cff5e)
     (property "Reference" "VT5"
-      (at 257.81 62.23 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 250.19 67.31 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "BC848B"
-      (at 257.81 64.77 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 250.19 69.85 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
       (at 254 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6066,15 +5777,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 254 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "0.1A Ic, 30V Vce, NPN Transistor, SOT-23"
-      (at 254 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 254 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657"
-      (at 254 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VT5"
       (at 254 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6096,7 +5798,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 2bac8d03-82fc-584a-9419-a93be0f36f9c)
     (property "Reference" "R24"
       (at 259.08 74.93 0)
@@ -6125,12 +5826,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 256.54 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 256.54 76.2 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 256.54 76.2 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R24"
       (at 256.54 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6150,14 +5845,13 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 0c7ae483-1939-5c7b-8d64-c811680d0b28)
     (property "Reference" "R4"
-      (at 262.89 90.17 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 251.46 90.17 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "B10k"
-      (at 262.89 92.71 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 251.46 92.71 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
       (at 256.54 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6179,12 +5873,6 @@
     (property "Silkscreen" "TUNE DEPTH"
       (at 256.54 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
-      (at 256.54 91.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
-      (at 256.54 91.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R4"
       (at 256.54 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6204,11 +5892,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 1feb3186-4800-5b92-83c0-ef002dc402a6)
-    (property "Reference" "#PWR017"
+    (uuid 2724c9d7-5a95-59cf-ad11-f84879b4a72b)
+    (property "Reference" "#PWR016"
       (at 165.1 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6224,19 +5912,19 @@
       (at 165.1 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9c0a44ed-ae54-5c42-a32a-0dd47e0895bb))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR017") (unit 1)))))
+      (uuid 636d599b-ba63-5df4-9083-9ebd74f803ac))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR016") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 175.26 73.66 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 9311028e-64f1-539a-8da3-42a7240b59ff)
-    (property "Reference" "#PWR018"
+    (uuid ab350e5a-3be3-5570-891e-f3c5b1b4e110)
+    (property "Reference" "#PWR017"
       (at 175.26 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6252,19 +5940,19 @@
       (at 175.26 73.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c06274d3-2fee-5a47-bbef-be5b66e2b811))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR018") (unit 1)))))
+      (uuid 9c0a44ed-ae54-5c42-a32a-0dd47e0895bb))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR017") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 187.96 81.28 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 838495bd-16e8-5738-89d6-2d5e9947463e)
-    (property "Reference" "#PWR019"
+    (uuid 05ac0a69-584a-5ce5-afb7-ad1542fa593a)
+    (property "Reference" "#PWR018"
       (at 187.96 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6280,19 +5968,19 @@
       (at 187.96 81.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bcae635c-0dbd-589c-828a-43932fafdf6f))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR019") (unit 1)))))
+      (uuid c06274d3-2fee-5a47-bbef-be5b66e2b811))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR018") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 198.12 109.22 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 33de0fbe-9b3c-51f2-855d-2ff4c33aa54f)
-    (property "Reference" "#PWR020"
+    (uuid f9cc7a57-0f31-5167-9b9c-3744f0d462d3)
+    (property "Reference" "#PWR019"
       (at 198.12 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6308,19 +5996,19 @@
       (at 198.12 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 54c00c2d-02f3-5627-94f0-ef82c122b107))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR020") (unit 1)))))
+      (uuid bcae635c-0dbd-589c-828a-43932fafdf6f))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR019") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 213.36 109.22 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid face368f-fe04-55ff-8dd4-5aa57ab203ee)
-    (property "Reference" "#PWR021"
+    (uuid 22b9c430-5c9c-5227-ba28-5fdea898798a)
+    (property "Reference" "#PWR020"
       (at 213.36 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6336,19 +6024,19 @@
       (at 213.36 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b72654ce-8d5f-52b2-9e37-f959b44cd129))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR021") (unit 1)))))
+      (uuid 54c00c2d-02f3-5627-94f0-ef82c122b107))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR020") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
     (at 228.6 109.22 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid ac67084c-73a8-565c-a54c-aeea71cf5218)
-    (property "Reference" "#PWR022"
+    (uuid dba697bc-4646-56ce-87b9-5b490f168c09)
+    (property "Reference" "#PWR021"
       (at 228.6 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -6364,19 +6052,19 @@
       (at 228.6 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 06c7e612-0763-5798-ba11-7a6b9b225375))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR022") (unit 1)))))
+      (uuid b72654ce-8d5f-52b2-9e37-f959b44cd129))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR021") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 228.6 129.54 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid a5a9e942-8328-520e-b48e-3a227230d5cf)
-    (property "Reference" "#PWR023"
+    (uuid 0c8635ee-94f7-54e6-9eb5-975753a10cdd)
+    (property "Reference" "#PWR022"
       (at 228.6 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6392,19 +6080,19 @@
       (at 228.6 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 4403ec3f-a87e-549b-baa1-685428c129f9))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR023") (unit 1)))))
+      (uuid 06c7e612-0763-5798-ba11-7a6b9b225375))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR022") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 251.46 129.54 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b117bad4-9fff-5936-9a26-a1464119f53c)
-    (property "Reference" "#PWR024"
+    (uuid 34cd690e-aa28-5a74-abc3-83ac02237b5d)
+    (property "Reference" "#PWR023"
       (at 251.46 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6420,19 +6108,19 @@
       (at 251.46 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fb3c6a38-97b6-5bcb-a259-f9f41f6e378e))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR024") (unit 1)))))
+      (uuid 4403ec3f-a87e-549b-baa1-685428c129f9))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR023") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
     (at 218.44 43.18 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 366474c5-da6b-5ae4-8858-9ee90d8565bb)
-    (property "Reference" "#PWR025"
+    (uuid 890d32bb-bcd5-575f-a957-d2dcf646910d)
+    (property "Reference" "#PWR024"
       (at 218.44 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -6448,19 +6136,19 @@
       (at 218.44 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 6a306e01-08e0-5fc4-8066-db7a0236983a))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR025") (unit 1)))))
+      (uuid fb3c6a38-97b6-5bcb-a259-f9f41f6e378e))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR024") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 241.3 53.34 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid dcde6476-db99-5c15-9365-e634ba682f26)
-    (property "Reference" "#PWR026"
+    (uuid ff9ee88b-79c7-5aa4-83a5-ace5c4f9e3d8)
+    (property "Reference" "#PWR025"
       (at 241.3 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6476,19 +6164,19 @@
       (at 241.3 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR026") (unit 1)))))
+      (uuid 6a306e01-08e0-5fc4-8066-db7a0236983a))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR025") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 256.54 99.06 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 9d80b2b2-4b0b-57a5-a75a-b9edd17b4853)
-    (property "Reference" "#PWR027"
+    (uuid d1d64ca8-b051-57ce-b911-cfeccc6fa092)
+    (property "Reference" "#PWR026"
       (at 256.54 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6504,8 +6192,8 @@
       (at 256.54 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bce83719-9c10-55c2-8310-98689c287243))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR027") (unit 1)))))
+      (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR026") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 251.46 152.4 90)
@@ -6514,7 +6202,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 3e4314e8-f012-56d0-8278-f2c226045139)
     (property "Reference" "R21"
       (at 251.46 148.59 90)
@@ -6543,12 +6230,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 251.46 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 251.46 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 251.46 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R21"
       (at 251.46 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6568,7 +6249,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid efdad0a3-500a-5882-be6f-929641c3fffc)
     (property "Reference" "R22"
       (at 264.16 161.29 0)
@@ -6597,12 +6277,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 261.62 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 261.62 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 261.62 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R22"
       (at 261.62 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6623,7 +6297,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid d7229b8e-99cc-59f2-b1b9-aa53a9d1e1ec)
     (property "Reference" "U1"
       (at 278.13 157.48 0)
@@ -6655,15 +6328,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 279.4 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
-      (at 279.4 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-      (at 279.4 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-      (at 279.4 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "U1"
       (at 279.4 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6685,7 +6349,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid d3d13030-672c-5aae-b0d8-e7a8283fb019)
     (property "Reference" "R25"
       (at 284.48 125.73 90)
@@ -6714,12 +6377,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 284.48 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 284.48 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 284.48 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R25"
       (at 284.48 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6739,7 +6396,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 9897c340-0293-52cc-8f03-a604a6e0f780)
     (property "Reference" "C10"
       (at 274.32 54.61 90)
@@ -6768,12 +6424,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 274.32 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 274.32 58.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 274.32 58.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C10"
       (at 274.32 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6793,7 +6443,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 20d07a32-21fa-5c31-996a-b1cefa8b9f7c)
     (property "Reference" "C11"
       (at 294.64 54.61 90)
@@ -6822,12 +6471,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 294.64 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 294.64 58.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 294.64 58.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C11"
       (at 294.64 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6847,7 +6490,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid e5167d2d-522d-5a56-a98d-be70e85949ac)
     (property "Reference" "R2"
       (at 290.83 74.93 0)
@@ -6876,12 +6518,6 @@
     (property "Silkscreen" "PITCH"
       (at 284.48 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
-      (at 284.48 76.2 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
-      (at 284.48 76.2 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R2"
       (at 284.48 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6903,7 +6539,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid d5a47c8a-ea50-5d61-85ef-787eb4cdc8f8)
     (property "Reference" "R27"
       (at 287.02 90.17 0)
@@ -6932,12 +6567,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 284.48 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 284.48 91.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 284.48 91.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R27"
       (at 284.48 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -6954,10 +6583,9 @@
     (at 309.88 154.94 180)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid 21f0c3a7-1f8e-56d1-abb2-ffa67b774b8b)
     (property "Reference" "TP2"
       (at 309.88 160.02 0)
@@ -6989,12 +6617,6 @@
     (property "Silkscreen" "RES_OUT"
       (at 309.88 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 309.88 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 309.88 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP2"
       (at 309.88 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7012,7 +6634,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid c2be90a1-e4dc-56ad-9906-4ca3d7a59506)
     (property "Reference" "R29"
       (at 317.5 82.55 90)
@@ -7041,12 +6662,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 317.5 86.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 317.5 86.36 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 317.5 86.36 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R29"
       (at 317.5 86.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7067,7 +6682,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 7d6f092e-73fd-58cf-9504-7fbe07ff61ae)
     (property "Reference" "U1"
       (at 334.01 96.52 0)
@@ -7099,15 +6713,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 335.28 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
-      (at 335.28 88.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-      (at 335.28 88.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-      (at 335.28 88.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "U1"
       (at 335.28 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7129,7 +6734,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid b807c67d-29cf-5986-a840-13557e4e7a97)
     (property "Reference" "R30"
       (at 337.82 64.77 90)
@@ -7158,12 +6762,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 337.82 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 337.82 68.58 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 337.82 68.58 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R30"
       (at 337.82 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7183,7 +6781,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid aceb3b6c-f240-501b-a6ba-82155bf94b2a)
     (property "Reference" "R1"
       (at 335.28 49.53 90)
@@ -7212,12 +6809,6 @@
     (property "Silkscreen" "DECAY"
       (at 337.82 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
-      (at 337.82 53.34 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
-      (at 337.82 53.34 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R1"
       (at 337.82 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7236,10 +6827,9 @@
     (at 349.25 33.02 0)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid cec78fa2-921c-5cec-bdde-05a37e91d4c0)
     (property "Reference" "TP3"
       (at 351.79 30.48 0)
@@ -7271,12 +6861,6 @@
     (property "Silkscreen" "DECAY_FB_OUT"
       (at 349.25 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 349.25 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 349.25 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP3"
       (at 349.25 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7294,7 +6878,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 816fb9db-27fe-5757-965f-f0eeebcd289c)
     (property "Reference" "R28"
       (at 322.58 31.75 90)
@@ -7323,12 +6906,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 322.58 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 322.58 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 322.58 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R28"
       (at 322.58 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7346,11 +6923,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 459f45a3-f99e-523b-a2ae-3b2f47f885fd)
-    (property "Reference" "#PWR028"
+    (uuid a3bde6be-3cb1-5e19-ae12-480d33812890)
+    (property "Reference" "#PWR027"
       (at 261.62 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7366,19 +6943,19 @@
       (at 261.62 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR028") (unit 1)))))
+      (uuid bce83719-9c10-55c2-8310-98689c287243))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR027") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 284.48 99.06 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 9117ef4f-ed83-5773-b635-027e4b832628)
-    (property "Reference" "#PWR029"
+    (uuid 6affad66-ac13-5301-af93-245243864c08)
+    (property "Reference" "#PWR028"
       (at 284.48 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7394,19 +6971,19 @@
       (at 284.48 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8b163376-88be-522f-9572-39d7d309c379))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR029") (unit 1)))))
+      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR028") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 322.58 96.52 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 1782347c-bddc-5a1e-ab0a-7aa2a7cec309)
-    (property "Reference" "#PWR030"
+    (uuid a9cbfd7e-3fb4-5ca5-bb26-ee0016308902)
+    (property "Reference" "#PWR029"
       (at 322.58 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7422,8 +6999,8 @@
       (at 322.58 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR030") (unit 1)))))
+      (uuid 8b163376-88be-522f-9572-39d7d309c379))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR029") (unit 1)))))
   (symbol
     (lib_id "Device:R_Potentiometer")
     (at 318.77 152.4 90)
@@ -7432,7 +7009,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid b63fb444-35ae-5979-a68e-e7186f53b28c)
     (property "Reference" "R6"
       (at 317.5 156.21 90)
@@ -7461,12 +7037,6 @@
     (property "Silkscreen" "TONE"
       (at 318.77 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
-      (at 318.77 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
-      (at 318.77 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R6"
       (at 318.77 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7488,7 +7058,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 19a3a9cb-5e73-5f78-9865-d620fa5973d7)
     (property "Reference" "C12"
       (at 332.74 161.29 0)
@@ -7517,12 +7086,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 330.2 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 330.2 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 330.2 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C12"
       (at 330.2 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7543,7 +7106,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid c06f8c22-333d-5a6d-bd08-31af9315d53e)
     (property "Reference" "U1"
       (at 356.87 157.48 0)
@@ -7575,15 +7137,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 358.14 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
-      (at 358.14 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-      (at 358.14 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-      (at 358.14 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "U1"
       (at 358.14 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7605,7 +7158,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 5c4b0654-0c51-5349-9e59-bc93a189b522)
     (property "Reference" "R31"
       (at 335.28 130.81 90)
@@ -7634,12 +7186,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 335.28 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 335.28 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 335.28 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R31"
       (at 335.28 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7659,7 +7205,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid bd1597ed-a96a-58dd-938e-185bf3ccc81a)
     (property "Reference" "VD7"
       (at 358.14 130.81 0)
@@ -7688,12 +7233,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 358.14 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 358.14 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 358.14 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD7"
       (at 358.14 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7713,7 +7252,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 70b561dc-4b30-5615-b913-b65369efdcca)
     (property "Reference" "VD8"
       (at 358.14 120.65 0)
@@ -7742,12 +7280,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 358.14 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 358.14 124.46 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 358.14 124.46 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD8"
       (at 358.14 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7767,7 +7299,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 651a730d-3070-591c-8240-9e4ba4c9efd8)
     (property "Reference" "C13"
       (at 358.14 110.49 90)
@@ -7796,12 +7327,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 358.14 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 358.14 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 358.14 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C13"
       (at 358.14 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7821,7 +7346,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 3308c3a6-854a-5288-bdb3-995760593b3b)
     (property "Reference" "R7"
       (at 356.87 96.52 90)
@@ -7850,12 +7374,6 @@
     (property "Silkscreen" "DISTORTION"
       (at 358.14 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
-      (at 358.14 102.87 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
-      (at 358.14 102.87 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R7"
       (at 358.14 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7874,10 +7392,9 @@
     (at 373.38 154.94 180)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid 49179df6-6a6c-5e84-8d95-5a3347d55a3e)
     (property "Reference" "TP6"
       (at 373.38 160.02 0)
@@ -7909,12 +7426,6 @@
     (property "Silkscreen" "DIST_OUT"
       (at 373.38 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 373.38 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 373.38 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP6"
       (at 373.38 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7932,7 +7443,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 92f165d3-e036-59bf-86dd-39e42d86a245)
     (property "Reference" "R26"
       (at 381 146.05 90)
@@ -7961,12 +7471,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 381 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 381 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 381 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R26"
       (at 381 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7987,7 +7491,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 206ba296-193b-5274-aac9-b894a81bca1e)
     (property "Reference" "XS4"
       (at 393.7 142.24 0)
@@ -8016,12 +7519,6 @@
     (property "Silkscreen" "OUT"
       (at 393.7 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
-      (at 393.7 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
-      (at 393.7 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "XS4"
       (at 393.7 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8041,11 +7538,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid a29ec94e-d764-503f-979a-0b6f80ea7754)
-    (property "Reference" "#PWR031"
+    (uuid 7e4fbd66-268c-5b7e-b86e-62ced386edc1)
+    (property "Reference" "#PWR030"
       (at 330.2 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8061,47 +7558,47 @@
       (at 330.2 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR031") (unit 1)))))
+      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR030") (unit 1)))))
   (symbol
     (lib_id "power:GND")
-    (at 327.66 134.62 90)
+    (at 327.66 138.43 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid a9de8444-6da9-58e2-a2ab-6a3eecbec19d)
-    (property "Reference" "#PWR032"
-      (at 327.66 134.62 0)
+    (uuid d4af4fea-074d-5226-8fff-d9c4f7f99702)
+    (property "Reference" "#PWR031"
+      (at 327.66 138.43 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
-      (at 323.85 134.62 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 327.66 142.24 0)
+      (effects (font (size 1.27 1.27))))
     (property "Footprint" ""
-      (at 327.66 134.62 0)
+      (at 327.66 138.43 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
-      (at 327.66 134.62 0)
+      (at 327.66 138.43 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" ""
-      (at 327.66 134.62 0)
+      (at 327.66 138.43 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR032") (unit 1)))))
+      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR031") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 391.16 160.02 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 7067b1fa-5120-5dee-b429-daa5724fb26c)
-    (property "Reference" "#PWR033"
+    (uuid 836a2523-e085-50fe-8a57-aba59b6fdea7)
+    (property "Reference" "#PWR032"
       (at 391.16 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8117,8 +7614,8 @@
       (at 391.16 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR033") (unit 1)))))
+      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR032") (unit 1)))))
   (symbol
     (lib_id "Connector_Generic:Conn_02x05_Odd_Even")
     (at 38.1 241.3 0)
@@ -8128,7 +7625,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 7cbbac52-3f15-52b3-8d99-7ab7588e459b)
     (property "Reference" "J_PWR"
       (at 38.1 226.06 0)
@@ -8155,12 +7651,6 @@
       (at 38.1 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "-12V / RED STRIPE"
-      (at 38.1 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
-      (at 38.1 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
       (at 38.1 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "J_PWR"
@@ -8198,7 +7688,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid f85d8fb3-45bd-5f26-a398-9eb07b4e2667)
     (property "Reference" "VD1"
       (at 58.42 229.87 0)
@@ -8230,12 +7719,6 @@
     (property "Notes" "Alt: D_SOD-323 B5819WS (C22624)"
       (at 58.42 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Schottky diode"
-      (at 58.42 233.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-123"
-      (at 58.42 233.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD1"
       (at 58.42 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8255,7 +7738,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid bf893cd7-0d8b-5db9-997d-f99630ab27ad)
     (property "Reference" "R14"
       (at 73.66 229.87 90)
@@ -8287,12 +7769,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 73.66 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 73.66 233.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-      (at 73.66 233.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R14"
       (at 73.66 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8312,7 +7788,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid a6ff996a-7645-58a6-842f-adcb14af143f)
     (property "Reference" "C1"
       (at 87.63 240.03 0)
@@ -8344,12 +7819,6 @@
     (property "Notes" "Alt: RVT1V470M0605 (C970678)"
       (at 91.44 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Polarized capacitor"
-      (at 91.44 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
-      (at 91.44 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C1"
       (at 91.44 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8369,7 +7838,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid b3eeb432-5531-5a97-b77d-367b847f8192)
     (property "Reference" "C3"
       (at 106.68 240.03 0)
@@ -8398,12 +7866,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 104.14 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 104.14 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 104.14 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C3"
       (at 104.14 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8423,7 +7885,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 6890d152-b966-5b5d-8e5f-0e6f5c090789)
     (property "Reference" "VD2"
       (at 58.42 257.81 0)
@@ -8455,12 +7916,6 @@
     (property "Notes" "Alt: D_SOD-323 B5819WS (C22624)"
       (at 58.42 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Schottky diode"
-      (at 58.42 261.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-123"
-      (at 58.42 261.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD2"
       (at 58.42 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8480,7 +7935,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 77f6eb02-ce84-562e-86d5-84c6f2d504bf)
     (property "Reference" "R15"
       (at 73.66 257.81 90)
@@ -8512,12 +7966,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 73.66 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 73.66 261.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-      (at 73.66 261.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R15"
       (at 73.66 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8537,7 +7985,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid fa4dc74f-98ce-50ce-a7ef-1ccbf2561ffb)
     (property "Reference" "C2"
       (at 87.63 252.73 0)
@@ -8569,12 +8016,6 @@
     (property "Notes" "Alt: RVT1V470M0605 (C970678)"
       (at 91.44 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Polarized capacitor"
-      (at 91.44 254 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
-      (at 91.44 254 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C2"
       (at 91.44 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8594,7 +8035,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 323d950c-f735-5d3c-bf20-34638d448666)
     (property "Reference" "C4"
       (at 106.68 252.73 0)
@@ -8623,12 +8063,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 104.14 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 104.14 254 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 104.14 254 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C4"
       (at 104.14 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8645,10 +8079,9 @@
     (at 121.92 231.14 0)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid ee65674d-f88b-5d44-91dc-95cb4395118e)
     (property "Reference" "TP_P12"
       (at 124.46 228.6 0)
@@ -8680,12 +8113,6 @@
     (property "Silkscreen" "+12V"
       (at 121.92 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 121.92 231.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 121.92 231.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP_P12"
       (at 121.92 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8700,10 +8127,9 @@
     (at 121.92 245.11 0)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid 11dbcc62-7cf6-5180-af12-226d793b63a6)
     (property "Reference" "TP_GND"
       (at 124.46 241.3 0)
@@ -8735,12 +8161,6 @@
     (property "Silkscreen" "GND"
       (at 121.92 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 121.92 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 121.92 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP_GND"
       (at 121.92 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8755,10 +8175,9 @@
     (at 121.92 264.16 180)
     (unit 1)
     (exclude_from_sim no)
-    (in_bom yes)
+    (in_bom no)
     (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
+    (dnp yes)
     (uuid 08b5ea91-fe36-57b3-9c7e-5d2636b69629)
     (property "Reference" "TP_N12"
       (at 124.46 265.43 0)
@@ -8790,12 +8209,6 @@
     (property "Silkscreen" "-12V"
       (at 121.92 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "test point"
-      (at 121.92 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
-      (at 121.92 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "TP_N12"
       (at 121.92 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8813,7 +8226,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 0383a5d2-f417-5ac0-a0e0-a9af6ce1eea3)
     (property "Reference" "C6"
       (at 149.86 240.03 0)
@@ -8842,12 +8254,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 147.32 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 147.32 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 147.32 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C6"
       (at 147.32 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8867,7 +8273,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid cc3d19b9-776c-5e84-8d96-79bdffa91e6d)
     (property "Reference" "C7"
       (at 149.86 252.73 0)
@@ -8896,12 +8301,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 147.32 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 147.32 254 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-      (at 147.32 254 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C7"
       (at 147.32 254 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8921,7 +8320,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 593c3219-f489-5c2b-8a04-398df839fd54)
     (property "Reference" "U1"
       (at 172.72 246.38 0)
@@ -8953,15 +8351,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 170.18 247.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14"
-      (at 170.18 247.65 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-      (at 170.18 247.65 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/tl071.pdf"
-      (at 170.18 247.65 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "U1"
       (at 170.18 247.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -8979,11 +8368,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 661e74e5-e488-5aa4-b99b-9dd106759764)
-    (property "Reference" "#PWR034"
+    (uuid 715bdab3-3be6-5c5b-a5a9-09b8bdecb72a)
+    (property "Reference" "#PWR033"
       (at 114.3 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -8999,15 +8388,15 @@
       (at 114.3 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR034") (unit 1)))))
+      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR033") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 114.3 228.6 0)
     (unit 1)
     (exclude_from_sim yes)
-    (in_bom yes)
-    (on_board yes)
+    (in_bom no)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid c9a096b4-e16e-54a1-8c3c-886f7d76d996)
@@ -9035,11 +8424,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 4fcea8d7-136f-54d6-9468-4bc1095875d8)
-    (property "Reference" "#PWR035"
+    (uuid 00f5cace-eddd-51bc-a562-9c49ac5d106b)
+    (property "Reference" "#PWR034"
       (at 114.3 266.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -9055,15 +8444,15 @@
       (at 114.3 266.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR035") (unit 1)))))
+      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR034") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 114.3 266.7 180)
     (unit 1)
     (exclude_from_sim yes)
-    (in_bom yes)
-    (on_board yes)
+    (in_bom no)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid 34cbee8b-5ce0-524c-a6b3-4a91a9b36629)
@@ -9091,11 +8480,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 16bf33f6-9c25-572d-b6e3-b7e4911c0e33)
-    (property "Reference" "#PWR036"
+    (uuid 4399dd77-1519-599a-a5ec-0fcfca39bf2e)
+    (property "Reference" "#PWR035"
       (at 132.08 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9111,15 +8500,15 @@
       (at 132.08 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR036") (unit 1)))))
+      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR035") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 132.08 250.19 0)
     (unit 1)
     (exclude_from_sim yes)
-    (in_bom yes)
-    (on_board yes)
+    (in_bom no)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
     (uuid cd077617-a430-5688-bc17-e0a5373a365d)
@@ -9147,11 +8536,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 698fb2f9-3b87-59c3-859a-c6bed8958ccc)
-    (property "Reference" "#PWR037"
+    (uuid ebe3d9f1-e3a1-54cb-b79e-65b770a60e1d)
+    (property "Reference" "#PWR036"
       (at 147.32 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -9167,19 +8556,19 @@
       (at 147.32 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR037") (unit 1)))))
+      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR036") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 140.97 252.73 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 0e5b098f-7045-5b26-8b0a-bafbb95f99ea)
-    (property "Reference" "#PWR038"
+    (uuid 8cbb4707-aeb4-53ef-b65a-56b1c6a0a2d7)
+    (property "Reference" "#PWR037"
       (at 140.97 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9195,19 +8584,19 @@
       (at 140.97 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR038") (unit 1)))))
+      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR037") (unit 1)))))
   (symbol
     (lib_id "power:-12V")
     (at 147.32 262.89 180)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b4673833-ec7e-5263-8282-48e0e98e4a14)
-    (property "Reference" "#PWR039"
+    (uuid 9519a918-b0f9-50fc-9dfb-2f46b2cfb63e)
+    (property "Reference" "#PWR038"
       (at 147.32 262.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -9223,19 +8612,19 @@
       (at 147.32 262.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR039") (unit 1)))))
+      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR038") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
     (at 167.64 236.22 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b11b4977-8c46-524a-a9b6-ae8b0d40697a)
-    (property "Reference" "#PWR040"
+    (uuid e24a8473-cd3e-5e9b-90c6-be60d635638f)
+    (property "Reference" "#PWR039"
       (at 167.64 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -9251,19 +8640,19 @@
       (at 167.64 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR040") (unit 1)))))
+      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR039") (unit 1)))))
   (symbol
     (lib_id "power:-12V")
     (at 167.64 259.08 180)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 028fe214-016a-529c-84e5-50259a928896)
-    (property "Reference" "#PWR041"
+    (uuid 4a4c9859-7a41-515a-92f7-cfc19a79d23a)
+    (property "Reference" "#PWR040"
       (at 167.64 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -9279,8 +8668,8 @@
       (at 167.64 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR041") (unit 1)))))
+      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR040") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 210.82 228.6 90)
@@ -9289,7 +8678,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 90ec2905-e569-565a-8f18-c51debe69b0b)
     (property "Reference" "R35"
       (at 210.82 224.79 90)
@@ -9318,12 +8706,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 210.82 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 210.82 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 210.82 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R35"
       (at 210.82 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9343,7 +8725,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 25001b10-837f-5fbd-b313-996c8241c93c)
     (property "Reference" "VD12"
       (at 226.06 224.79 0)
@@ -9372,12 +8753,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 226.06 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
-      (at 226.06 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Diode_SMD:D_SOD-323"
-      (at 226.06 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD12"
       (at 226.06 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9397,7 +8772,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 452236c6-ddfe-576e-a0b9-dc2d0dc93ebf)
     (property "Reference" "C14"
       (at 238.76 237.49 0)
@@ -9426,12 +8800,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 236.22 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Unpolarized capacitor"
-      (at 236.22 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-      (at 236.22 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "C14"
       (at 236.22 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9451,7 +8819,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 56ce64a5-591a-5ed9-a15d-75e11c6b52ac)
     (property "Reference" "R36"
       (at 248.92 237.49 0)
@@ -9480,12 +8847,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 246.38 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 246.38 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 246.38 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R36"
       (at 246.38 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9505,13 +8866,12 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 20a7cc71-c3c3-52f9-a4c6-c22f619bd427)
     (property "Reference" "VT6"
-      (at 265.43 227.33 0)
+      (at 266.7 227.33 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "BC848B"
-      (at 265.43 229.87 0)
+      (at 266.7 229.87 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
       (at 261.62 228.6 0)
@@ -9537,15 +8897,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 261.62 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "0.1A Ic, 30V Vce, NPN Transistor, SOT-23"
-      (at 261.62 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-      (at 261.62 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657"
-      (at 261.62 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VT6"
       (at 261.62 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9567,7 +8918,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid 15d05a91-325c-5e73-b78c-a98721666696)
     (property "Reference" "R37"
       (at 266.7 240.03 0)
@@ -9596,12 +8946,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 264.16 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 264.16 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 264.16 241.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R37"
       (at 264.16 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9621,7 +8965,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid edde4632-7def-510d-8479-0193c862ee2c)
     (property "Reference" "D_TRIG"
       (at 267.97 212.09 90)
@@ -9644,12 +8987,6 @@
     (property "Silkscreen" "TRIG"
       (at 264.16 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Light emitting diode"
-      (at 264.16 213.36 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "LED_THT:LED_D3.0mm"
-      (at 264.16 213.36 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "D_TRIG"
       (at 264.16 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9669,7 +9006,6 @@
     (in_bom yes)
     (on_board yes)
     (dnp no)
-    (fields_autoplaced yes)
     (uuid c86b0def-c0fd-5e22-860b-86f18b054e80)
     (property "Reference" "R38"
       (at 266.7 196.85 0)
@@ -9698,12 +9034,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 264.16 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Resistor"
-      (at 264.16 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-      (at 264.16 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "R38"
       (at 264.16 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -9721,11 +9051,11 @@
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 3a826ff9-af28-529c-95bd-3ab7397d5942)
-    (property "Reference" "#PWR042"
+    (uuid b7c69715-e43e-565d-9a95-9e12992b9cd8)
+    (property "Reference" "#PWR041"
       (at 236.22 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9741,19 +9071,19 @@
       (at 236.22 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR042") (unit 1)))))
+      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR041") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 246.38 246.38 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid b352fb93-eb36-5cd7-a929-422c83c3d468)
-    (property "Reference" "#PWR043"
+    (uuid 15f71a4d-7226-57e3-b357-e158fd721b01)
+    (property "Reference" "#PWR042"
       (at 246.38 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9769,19 +9099,19 @@
       (at 246.38 246.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR043") (unit 1)))))
+      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR042") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 264.16 248.92 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid e3301dc4-d065-5095-87b3-adb54964f337)
-    (property "Reference" "#PWR044"
+    (uuid c9104ff3-8c15-5b88-9b0a-b5ffe9017e79)
+    (property "Reference" "#PWR043"
       (at 264.16 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9797,19 +9127,19 @@
       (at 264.16 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR044") (unit 1)))))
+      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR043") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
     (at 264.16 190.5 0)
     (unit 1)
     (exclude_from_sim yes)
     (in_bom no)
-    (on_board yes)
+    (on_board no)
     (dnp no)
     (fields_autoplaced yes)
-    (uuid 6853320d-703b-50b9-901d-adbaa72b532a)
-    (property "Reference" "#PWR045"
+    (uuid 47f4ce43-c699-59a4-afdb-cc377f1e53e8)
+    (property "Reference" "#PWR044"
       (at 264.16 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -9825,8 +9155,8 @@
       (at 264.16 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
-    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR045") (unit 1)))))
+      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
+    (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR044") (unit 1)))))
   (sheet_instances
     (path "/" (page "1")))
   (embedded_fonts no))

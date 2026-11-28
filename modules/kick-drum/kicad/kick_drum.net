@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "11/28/2026 10:32 AM")
+    (date "11/28/2026 11:26 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -80,43 +80,6 @@
           (value ""))))
     (sheet
       (number 3)
-      (name "/")
-      (tstamps "/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 4)
       (name "/kick_drum_voice/resonator_decay/")
       (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/034d68fc-f449-500d-8733-46d8ed07fec7/")
       (title_block
@@ -153,9 +116,46 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 5)
+      (number 4)
       (name "/kick_drum_voice/pitch_envelope/")
       (tstamps "/05cd7686-84c1-5bed-99e3-5862a9be2537/d4ad6893-5a65-5a2c-bb5b-fb9ab370d35f/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 5)
+      (name "/")
+      (tstamps "/")
       (title_block
         (title)
         (company)

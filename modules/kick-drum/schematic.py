@@ -11,10 +11,11 @@ import sys
 from pathlib import Path
 
 _REPO_ROOT = Path(__file__).resolve().parents[2]
-if str(_REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(_REPO_ROOT))
+_SKILL_SCRIPTS = _REPO_ROOT / ".agents" / "skills" / "kicad-schematic-layout" / "scripts"
+if str(_SKILL_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(_SKILL_SCRIPTS))
 
-from shared.circuits.sch_builder import (  # noqa: E402
+from sch_builder import (  # noqa: E402
     PartMetadata,
     SchematicBuilder,
     load_netlist_parts_metadata,
@@ -80,8 +81,8 @@ def build_kick_drum_schematic(
         38.1,
         104.14,
         angle=0,
-        ref_offset=(0, -5.08),
-        val_offset=(0, -2.54),
+        ref_offset=(0, -6.35),
+        val_offset=(0, -3.81),
         ref_justify="center",
         val_justify="center",
     )
@@ -95,7 +96,16 @@ def build_kick_drum_schematic(
         ref_justify="center",
         val_justify="center",
     )
-    sb.place("R33", 58.42, 114.3, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    sb.place(
+        "R33",
+        58.42,
+        114.3,
+        angle=0,
+        ref_offset=(-2.54, -1.27),
+        val_offset=(-2.54, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
     sb.place(
         "C5B",
         68.58,
@@ -106,7 +116,16 @@ def build_kick_drum_schematic(
         ref_justify="center",
         val_justify="center",
     )
-    sb.place("VD10", 76.2, 114.3, angle=270, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    sb.place(
+        "VD10",
+        76.2,
+        114.3,
+        angle=270,
+        ref_offset=(-2.54, -1.27),
+        val_offset=(-2.54, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
     sb.place(
         "VD11",
         83.82,
@@ -125,8 +144,8 @@ def build_kick_drum_schematic(
         129.54,
         mirror="x",
         unit=4,
-        ref_offset=(-1.27, 7.62),
-        val_offset=(-1.27, 10.16),
+        ref_offset=(-2.54, 7.62),
+        val_offset=(-2.54, 10.16),
         ref_justify="center",
         val_justify="center",
     )
@@ -152,7 +171,7 @@ def build_kick_drum_schematic(
     )
     sb.place(
         "TP1",
-        111.76,
+        114.3,
         134.62,
         angle=180,
         ref_offset=(0, 5.08),
@@ -183,8 +202,17 @@ def build_kick_drum_schematic(
         ref_justify="center",
         val_justify="center",
     )
-    sb.place("VD3", 104.14, 175.26, angle=90, ref_offset=(6.35, -3.81), val_offset=(6.35, -1.27))
-    sb.place("VT1", 121.92, 175.26, mirror="x", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    sb.place(
+        "VD3",
+        104.14,
+        175.26,
+        angle=90,
+        ref_offset=(-5.08, -5.08),
+        val_offset=(-5.08, -2.54),
+        ref_justify="right",
+        val_justify="right",
+    )
+    sb.place("VT1", 121.92, 175.26, mirror="x", ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
     sb.place(
         "R16",
         124.46,
@@ -206,7 +234,7 @@ def build_kick_drum_schematic(
         val_justify="center",
     )
     sb.place("R17", 132.08, 152.4, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("VT2", 142.24, 139.7, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    sb.place("VT2", 142.24, 139.7, angle=0, ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
     sb.place(
         "TP5",
         154.94,
@@ -236,8 +264,8 @@ def build_kick_drum_schematic(
     sb.power("GND", 68.58, 149.86)
     sb.wire(sb.pin("VD9", "A"), (68.58, 149.86))
 
-    sb.power("+12V", 27.94, 104.14, angle=90, val_offset=(-3.81, 0), val_justify="right")
-    sb.wire((27.94, 104.14), sb.pin("SW2", 1))
+    sb.power("+12V", 27.94, 101.6)
+    sb.wire((27.94, 101.6), (27.94, 104.14), sb.pin("SW2", 1))
     sb.wire(sb.pin("SW2", 2), sb.pin("R32", 1))
     sb.wire(sb.pin("R32", 2), sb.pin("C5B", 1))
     sb.wire(sb.pin("R33", 1), (58.42, 104.14))
@@ -250,24 +278,23 @@ def build_kick_drum_schematic(
     sb.wire_hv(sb.pin("VD11", "K"), (88.9, 132.08))
 
     # Threshold divider R9 / R11 -> U1D.13
-    sb.power("GND", 76.2, 119.38, angle=90, val_offset=(-3.81, 0), val_justify="right")
-    sb.wire((76.2, 119.38), sb.pin("R9", 2))
+    sb.wire(sb.pin("R9", 2), (80.01, 121.92), (76.2, 121.92))
     sb.wire(sb.pin("R9", 1), sb.pin("R11", 2))
-    sb.power("+12V", 111.76, 119.38, angle=270, val_offset=(3.81, 0), val_justify="left")
-    sb.wire(sb.pin("R11", 1), (111.76, 119.38))
+    sb.power("+12V", 111.76, 116.84)
+    sb.wire(sb.pin("R11", 1), (111.76, 119.38), (111.76, 116.84))
     sb.wire((93.98, 119.38), (93.98, 127.0))
 
     # U1D output -> TP1, R13 -> TRIG_LEVEL
     sb.wire(sb.pin("U1", 14, unit=4), sb.pin("R13", 1))
-    sb.wire(sb.pin("TP1", 1), (111.76, 129.54))
+    sb.wire(sb.pin("TP1", 1), (114.3, 129.54))
     sb.wire(sb.pin("R13", 2), (132.08, 129.54), (132.08, 139.7), sb.pin("VT2", "B"))
     sb.wire(sb.pin("R17", 1), (132.08, 139.7))
     sb.power("GND", 132.08, 160.02)
     sb.wire(sb.pin("R17", 2), (132.08, 160.02))
 
     # Accent XS2 -> R12 -> VD3 -> VT1 -> R16 -> TRIG_LEVEL
-    sb.wire(sb.pin("XS2", "S"), (71.12, 172.72), (71.12, 166.37))
-    sb.power("GND", 71.12, 166.37)
+    sb.wire(sb.pin("XS2", "S"), (71.12, 172.72), (71.12, 162.56), (76.2, 162.56), (76.2, 165.1))
+    sb.power("GND", 76.2, 165.1)
     sb.wire(sb.pin("XS2", "TN"), (76.2, 177.8), sb.pin("R34", 1))
     sb.power("+12V", 76.2, 193.04, angle=180)
     sb.wire(sb.pin("R34", 2), (76.2, 193.04))
@@ -315,8 +342,8 @@ def build_kick_drum_schematic(
         180.34,
         66.04,
         angle=180,
-        ref_offset=(0, -6.35),
-        val_offset=(0, 6.35),
+        ref_offset=(0, -7.62),
+        val_offset=(0, -5.08),
         ref_justify="center",
         val_justify="center",
     )
@@ -337,7 +364,16 @@ def build_kick_drum_schematic(
 
     # PITCH CV attenuator R3, BAT54S clamp VD5, R20, XS3 (placed below R4 for clean clearance)
     sb.place("R3", 213.36, 99.06, angle=180, ref_offset=(5.08, -5.08), val_offset=(5.08, -2.54))
-    sb.place("VD5", 228.6, 119.38, angle=90, ref_offset=(6.35, -3.81), val_offset=(6.35, -1.27))
+    sb.place(
+        "VD5",
+        228.6,
+        119.38,
+        angle=90,
+        ref_offset=(-5.08, 2.54),
+        val_offset=(-5.08, 5.08),
+        ref_justify="right",
+        val_justify="right",
+    )
     sb.place(
         "R20",
         241.3,
@@ -360,16 +396,16 @@ def build_kick_drum_schematic(
     )
 
     # Envelope buffer VT4 + TP4 + Click (C9, VD6, R23) + Pitch Shunt (R19, VT5, R24, R4)
-    sb.place("VT4", 215.9, 53.34, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    sb.place("VT4", 215.9, 53.34, angle=0, ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
     sb.place(
         "TP4",
-        212.09,
+        223.52,
         68.58,
         angle=180,
-        ref_offset=(-2.54, 1.27),
-        val_offset=(-2.54, 3.81),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(0, 5.08),
+        val_offset=(0, 7.62),
+        ref_justify="center",
+        val_justify="center",
     )
 
     sb.place(
@@ -404,9 +440,27 @@ def build_kick_drum_schematic(
         ref_justify="center",
         val_justify="center",
     )
-    sb.place("VT5", 254.0, 63.5, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    sb.place(
+        "VT5",
+        254.0,
+        63.5,
+        angle=0,
+        ref_offset=(-3.81, 3.81),
+        val_offset=(-3.81, 6.35),
+        ref_justify="right",
+        val_justify="right",
+    )
     sb.place("R24", 256.54, 76.2, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("R4", 256.54, 91.44, angle=0, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
+    sb.place(
+        "R4",
+        256.54,
+        91.44,
+        angle=0,
+        ref_offset=(-5.08, -1.27),
+        val_offset=(-5.08, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
 
     # Wire Zone 2
     sb.wire((149.86, 152.4), (149.86, 53.34), sb.pin("VD4", "A"))
@@ -451,7 +505,7 @@ def build_kick_drum_schematic(
     sb.power("+12V", 218.44, 43.18)
     sb.wire(sb.pin("VT4", "C"), (218.44, 43.18))
     sb.wire(sb.pin("VT4", "E"), (218.44, 63.5), sb.pin("R19", 1))
-    sb.wire(sb.pin("TP4", 1), (212.09, 63.5), (218.44, 63.5))
+    sb.wire(sb.pin("TP4", 1), (223.52, 63.5))
     sb.wire((218.44, 63.5), (223.52, 63.5), (223.52, 35.56), sb.pin("C9", 1))
     sb.wire(sb.pin("C9", 2), sb.pin("R23", 1))
     sb.wire(sb.pin("VD6", "A"), (241.3, 35.56))
@@ -746,8 +800,8 @@ def build_kick_drum_schematic(
     sb.wire(sb.pin("C12", 2), (330.2, 170.18))
 
     # U1C feedback stack
-    sb.power("GND", 327.66, 134.62, angle=90, val_offset=(-3.81, 0), val_justify="right")
-    sb.wire((327.66, 134.62), sb.pin("R31", 2))
+    sb.power("GND", 327.66, 138.43)
+    sb.wire((327.66, 138.43), (327.66, 134.62), sb.pin("R31", 2))
     sb.wire(sb.pin("R31", 1), (345.44, 134.62))
     sb.wire(sb.pin("U1", 9, unit=3), (345.44, 147.32), (345.44, 102.87), sb.pin("R7", 1))
     sb.wire((345.44, 134.62), sb.pin("VD7", "A"))
@@ -946,7 +1000,7 @@ def build_kick_drum_schematic(
     )
     sb.place("C14", 236.22, 238.76, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
     sb.place("R36", 246.38, 238.76, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    sb.place("VT6", 261.62, 228.6, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    sb.place("VT6", 261.62, 228.6, angle=0, ref_offset=(5.08, -1.27), val_offset=(5.08, 1.27))
     sb.place("R37", 264.16, 241.3, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
     sb.place("D_TRIG", 264.16, 213.36, angle=90, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
     sb.place("R38", 264.16, 198.12, angle=180, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
@@ -981,7 +1035,7 @@ def build_kick_drum_schematic(
     sb.text("DECAY", 337.82, 46.99, size=1.27, justify="center")
     sb.text("PITCH", 290.83, 80.01, size=1.27)
     sb.text("PITCH CV", 218.44, 99.06, size=1.27)
-    sb.text("TUNE DEPTH", 262.89, 95.25, size=1.27)
+    sb.text("TUNE DEPTH", 251.46, 95.25, size=1.27, justify="right")
     sb.text("TUNE DECAY", 204.47, 82.55, size=1.27)
     sb.text("TONE", 318.77, 158.75, size=1.27, justify="center")
     sb.text("DISTORTION", 358.14, 93.98, size=1.27, justify="center")
