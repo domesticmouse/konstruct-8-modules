@@ -1,0 +1,863 @@
+(kicad_sch
+  (version 20251024)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid 11dffb01-870d-52b3-beb7-19c82546351d)
+  (paper "A3")
+  (title_block
+    (title "Konstruct-8 Combined Unit (54 HP) — System Architecture")
+    (rev "v1.0")
+    (company "Konstruct-8 Rebuild")
+    (comment 1 "Konstruct-8 54 HP Combined Unit (Kick + Snare + Hi-Hat + FM Drum + Output Mixer 2)")
+    (comment 2 "SS34 + 6x Star Rails | 8x TL074H + OPA1688IDR + CD40106BM | 73 Panel I/O"))
+  (lib_symbols
+    (symbol "Device:R"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (in_pos_files yes)
+      (duplicate_pin_numbers_are_jumpers no)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects (font (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27))))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27))))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27))))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27))))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects (font (size 1.27 1.27))))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke (width 0.254) (type default))
+          (fill (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name ""
+            (effects (font (size 1.27 1.27))))
+          (number "1"
+            (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name ""
+            (effects (font (size 1.27 1.27))))
+          (number "2"
+            (effects (font (size 1.27 1.27))))))
+      (embedded_fonts no)))
+  (wire
+    (pts (xy 86.36 38.1) (xy 91.44 38.1))
+    (stroke (width 0) (type default))
+    (uuid 285f6e9a-7fd8-5f35-876b-8f9dfb205423))
+  (wire
+    (pts (xy 86.36 48.26) (xy 91.44 48.26))
+    (stroke (width 0) (type default))
+    (uuid 3bfc1cf6-ef97-5359-85d3-f74009af294b))
+  (wire
+    (pts (xy 86.36 71.12) (xy 91.44 71.12))
+    (stroke (width 0) (type default))
+    (uuid c476469a-988e-5ab7-b293-678bff186de0))
+  (wire
+    (pts (xy 86.36 81.28) (xy 91.44 81.28))
+    (stroke (width 0) (type default))
+    (uuid d60da24d-1113-5370-a6d3-f728d4b9c08f))
+  (wire
+    (pts (xy 86.36 104.14) (xy 91.44 104.14))
+    (stroke (width 0) (type default))
+    (uuid bc18f113-33b9-57a4-89a9-c1c3168b6f5b))
+  (wire
+    (pts (xy 86.36 114.3) (xy 91.44 114.3))
+    (stroke (width 0) (type default))
+    (uuid a774d0ea-aa76-5d4b-ac61-f4299162f710))
+  (wire
+    (pts (xy 86.36 137.16) (xy 91.44 137.16))
+    (stroke (width 0) (type default))
+    (uuid 7f2bf98c-68e4-5e86-a873-74438129ba59))
+  (wire
+    (pts (xy 86.36 147.32) (xy 91.44 147.32))
+    (stroke (width 0) (type default))
+    (uuid 89d28924-420d-5497-bea3-e2eb1d5a9cd1))
+  (wire
+    (pts (xy 86.36 172.72) (xy 91.44 172.72))
+    (stroke (width 0) (type default))
+    (uuid 564fd795-70f5-57c5-b3a3-7e83d6f5295c))
+  (wire
+    (pts (xy 86.36 182.88) (xy 91.44 182.88))
+    (stroke (width 0) (type default))
+    (uuid d2efac7f-306e-5333-9010-a1a52fb1e7f0))
+  (wire
+    (pts (xy 86.36 203.2) (xy 91.44 203.2))
+    (stroke (width 0) (type default))
+    (uuid 04268683-3f5a-553e-8718-8e48ada0a849))
+  (wire
+    (pts (xy 86.36 213.36) (xy 91.44 213.36))
+    (stroke (width 0) (type default))
+    (uuid d0f5e517-80ce-5e86-973a-ba0da3303060))
+  (wire
+    (pts (xy 134.62 35.56) (xy 139.7 35.56))
+    (stroke (width 0) (type default))
+    (uuid 3f6f25de-4798-5f10-9dff-ac26eeb061a8))
+  (wire
+    (pts (xy 134.62 45.72) (xy 139.7 45.72))
+    (stroke (width 0) (type default))
+    (uuid 53a15e83-7b47-5c96-abd3-657a74a1394f))
+  (wire
+    (pts (xy 134.62 93.98) (xy 139.7 93.98))
+    (stroke (width 0) (type default))
+    (uuid 8a9f3830-7e3c-526c-824f-e805ab0811e2))
+  (wire
+    (pts (xy 134.62 104.14) (xy 139.7 104.14))
+    (stroke (width 0) (type default))
+    (uuid 3a3da879-a5d9-5436-b57a-f30c0524e7df))
+  (wire
+    (pts (xy 134.62 152.4) (xy 139.7 152.4))
+    (stroke (width 0) (type default))
+    (uuid b527bc81-b56d-568a-8f06-7983721e8fb4))
+  (wire
+    (pts (xy 134.62 162.56) (xy 139.7 162.56))
+    (stroke (width 0) (type default))
+    (uuid bff288bc-ebb2-5c36-aad3-c998ece96907))
+  (wire
+    (pts (xy 134.62 210.82) (xy 139.7 210.82))
+    (stroke (width 0) (type default))
+    (uuid 1f1f45a3-19ce-50ed-826b-6ae8395d42f4))
+  (wire
+    (pts (xy 134.62 220.98) (xy 139.7 220.98))
+    (stroke (width 0) (type default))
+    (uuid e3ae96d8-2009-5052-a242-81ac331dc27c))
+  (wire
+    (pts (xy 299.72 147.32) (xy 304.8 147.32))
+    (stroke (width 0) (type default))
+    (uuid 77394882-e725-55c1-9224-1da41f5fdda0))
+  (wire
+    (pts (xy 299.72 157.48) (xy 304.8 157.48))
+    (stroke (width 0) (type default))
+    (uuid 689f096a-4d23-5b54-ab1f-37e0489990f3))
+  (wire
+    (pts (xy 299.72 172.72) (xy 304.8 172.72))
+    (stroke (width 0) (type default))
+    (uuid b407770f-4207-5ee6-b53b-994be38e0fb2))
+  (wire
+    (pts (xy 299.72 182.88) (xy 304.8 182.88))
+    (stroke (width 0) (type default))
+    (uuid 8e43f6c2-5d15-5d9b-881f-a389b666c863))
+  (wire
+    (pts (xy 215.9 58.42) (xy 226.06 58.42))
+    (stroke (width 0) (type default))
+    (uuid 11f68f1f-635b-5f11-944d-838a384e9b8c))
+  (wire
+    (pts (xy 226.06 58.42) (xy 226.06 77.47))
+    (stroke (width 0) (type default))
+    (uuid 45559501-2ae4-5b19-9fb9-55c808a179e0))
+  (wire
+    (pts (xy 226.06 77.47) (xy 119.38 77.47))
+    (stroke (width 0) (type default))
+    (uuid cf8b471f-6223-5e72-a397-5d96410d3a85))
+  (wire
+    (pts (xy 119.38 77.47) (xy 119.38 116.84))
+    (stroke (width 0) (type default))
+    (uuid d90654ca-df73-559e-8c4b-7a4b79a13018))
+  (wire
+    (pts (xy 119.38 116.84) (xy 139.7 116.84))
+    (stroke (width 0) (type default))
+    (uuid 1957af72-fa38-5d4d-8d8d-77c64274a711))
+  (wire
+    (pts (xy 215.9 116.84) (xy 226.06 116.84))
+    (stroke (width 0) (type default))
+    (uuid 8cfbaf49-4338-5ee5-a43c-d9dd01c1f438))
+  (wire
+    (pts (xy 226.06 116.84) (xy 226.06 135.89))
+    (stroke (width 0) (type default))
+    (uuid bb7b5c7e-7ba9-5a75-8d71-49b1f05246a7))
+  (wire
+    (pts (xy 226.06 135.89) (xy 119.38 135.89))
+    (stroke (width 0) (type default))
+    (uuid bcd69e8d-e48c-5682-8a3c-ddd4960ba624))
+  (wire
+    (pts (xy 119.38 135.89) (xy 119.38 175.26))
+    (stroke (width 0) (type default))
+    (uuid eefa78c8-913f-59d2-b576-f770c3eb5723))
+  (wire
+    (pts (xy 119.38 175.26) (xy 139.7 175.26))
+    (stroke (width 0) (type default))
+    (uuid 8c0af875-495f-58d8-9192-bb638a3cefa5))
+  (wire
+    (pts (xy 215.9 175.26) (xy 226.06 175.26))
+    (stroke (width 0) (type default))
+    (uuid e894761b-92cb-5a66-ab44-f80adde0dcad))
+  (wire
+    (pts (xy 226.06 175.26) (xy 226.06 194.31))
+    (stroke (width 0) (type default))
+    (uuid c53717b1-79cb-5646-9d2c-f6e84a28bbcb))
+  (wire
+    (pts (xy 226.06 194.31) (xy 119.38 194.31))
+    (stroke (width 0) (type default))
+    (uuid 058c09d0-1089-5d42-917f-8172629014ed))
+  (wire
+    (pts (xy 119.38 194.31) (xy 119.38 231.14))
+    (stroke (width 0) (type default))
+    (uuid eac16278-c527-58e1-bc75-80225e842817))
+  (wire
+    (pts (xy 119.38 231.14) (xy 139.7 231.14))
+    (stroke (width 0) (type default))
+    (uuid 95b09895-2801-5957-9831-aae47d00e9af))
+  (wire
+    (pts (xy 215.9 35.56) (xy 250.19 35.56))
+    (stroke (width 0) (type default))
+    (uuid 6b21d168-a357-5b59-a3cf-25dd1a43db6b))
+  (wire
+    (pts (xy 257.81 35.56) (xy 284.48 35.56))
+    (stroke (width 0) (type default))
+    (uuid 04cfab2e-45a5-5d30-8dfc-482f0dfdcb78))
+  (wire
+    (pts (xy 284.48 35.56) (xy 284.48 50.8))
+    (stroke (width 0) (type default))
+    (uuid 9af0f82f-13ef-533b-9a27-e1c8965c5712))
+  (wire
+    (pts (xy 284.48 50.8) (xy 304.8 50.8))
+    (stroke (width 0) (type default))
+    (uuid 9464909f-c984-5dc0-87bf-a0098a345244))
+  (wire
+    (pts (xy 215.9 93.98) (xy 250.19 93.98))
+    (stroke (width 0) (type default))
+    (uuid c432fbde-6a04-5f9f-9525-e0472a3cd8d8))
+  (wire
+    (pts (xy 257.81 93.98) (xy 279.4 93.98))
+    (stroke (width 0) (type default))
+    (uuid 681a9b34-3db9-5d6c-9e46-9e1cd9188f35))
+  (wire
+    (pts (xy 279.4 93.98) (xy 279.4 76.2))
+    (stroke (width 0) (type default))
+    (uuid b5d5726f-7fb0-500f-96e9-1cf7ef9e9143))
+  (wire
+    (pts (xy 279.4 76.2) (xy 304.8 76.2))
+    (stroke (width 0) (type default))
+    (uuid 6055c043-5113-51cc-ad72-70bbd7b4d037))
+  (wire
+    (pts (xy 215.9 152.4) (xy 250.19 152.4))
+    (stroke (width 0) (type default))
+    (uuid b455cb97-19da-5583-882b-432eef9f1600))
+  (wire
+    (pts (xy 257.81 152.4) (xy 279.4 152.4))
+    (stroke (width 0) (type default))
+    (uuid 9598e056-72ac-5a2a-9de5-84f45fe801fd))
+  (wire
+    (pts (xy 279.4 152.4) (xy 279.4 101.6))
+    (stroke (width 0) (type default))
+    (uuid 5c40ec9b-567f-549a-b403-b11c1cd1554a))
+  (wire
+    (pts (xy 279.4 101.6) (xy 304.8 101.6))
+    (stroke (width 0) (type default))
+    (uuid f5988b18-05db-593a-b5ad-183a34deb4c0))
+  (wire
+    (pts (xy 215.9 210.82) (xy 250.19 210.82))
+    (stroke (width 0) (type default))
+    (uuid 57e326bf-e558-50da-b18f-0881d007838f))
+  (wire
+    (pts (xy 257.81 210.82) (xy 284.48 210.82))
+    (stroke (width 0) (type default))
+    (uuid db9be925-ef7f-5cd9-99e2-a865994802e5))
+  (wire
+    (pts (xy 284.48 210.82) (xy 284.48 127))
+    (stroke (width 0) (type default))
+    (uuid 8f725c55-4c2c-5317-a6eb-18bdbf9699b8))
+  (wire
+    (pts (xy 284.48 127) (xy 304.8 127))
+    (stroke (width 0) (type default))
+    (uuid 4a5dc8c3-06a4-5ff5-859f-6384bd857570))
+  (rectangle
+    (start 15.24 15.24)
+    (end 403.86 246.38)
+    (stroke (width 0.2) (type dash) (color 90 100 120 1))
+    (fill (type none))
+    (uuid b2c3bdde-9788-5860-92af-10f69066a6b1))
+  (text "54 HP COMBINED UNIT — HIERARCHICAL ARCHITECTURE, STAR RAILS & SEMI-MODULAR PATCHBAY"
+    (exclude_from_sim no)
+    (at 17.78 19.05 0)
+    (effects (font (size 1.6 1.6) (bold yes)) (justify left))
+    (uuid f0c582ef-8dac-568d-892f-141e0bff138c))
+  (label "+12V_KICK"
+    (at 91.44 38.1 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid f849215f-fc37-511e-b88d-82c161b42ee7))
+  (label "-12V_KICK"
+    (at 91.44 48.26 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 62c0cc93-ea25-57f9-9bae-ff12d2c3a8a4))
+  (label "+12V_SNARE"
+    (at 91.44 71.12 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 8c1e9bfc-2120-5c7d-be9b-75b6b5576c02))
+  (label "-12V_SNARE"
+    (at 91.44 81.28 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 30e78d33-c63c-51a3-8605-52eb984913a0))
+  (label "+12V_HHAT"
+    (at 91.44 104.14 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid e4f123a1-514d-52ab-a908-3aa9c2257736))
+  (label "-12V_HHAT"
+    (at 91.44 114.3 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid d70a43b3-41e4-548b-b835-ba0970b3dd42))
+  (label "+12V_FM"
+    (at 91.44 137.16 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 3ef71744-bce7-58be-8362-978c38ee4103))
+  (label "-12V_FM"
+    (at 91.44 147.32 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid e3c8ef13-23c1-50fd-bdd1-bcbef5e027b8))
+  (label "+12V_MIX"
+    (at 91.44 172.72 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid bd42d845-3f68-5c72-a82c-baf9b12ab948))
+  (label "-12V_MIX"
+    (at 91.44 182.88 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid d24390d1-d588-5360-8d57-c760b39f010c))
+  (label "+12V_HP"
+    (at 91.44 203.2 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 35fe5d88-f855-5b2a-8b13-48941ec97277))
+  (label "-12V_HP"
+    (at 91.44 213.36 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid ef6f5ab2-91a1-5150-9be4-8992659ad953))
+  (label "+12V_KICK"
+    (at 134.62 35.56 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 6c59089f-d43f-5c88-a96a-164f445d1955))
+  (label "-12V_KICK"
+    (at 134.62 45.72 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 98090506-9783-59f1-9b86-586902743439))
+  (label "+12V_SNARE"
+    (at 134.62 93.98 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid a9fa2750-8bd7-5720-aa99-1b86a51d7690))
+  (label "-12V_SNARE"
+    (at 134.62 104.14 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 7ea43286-2e35-5b55-8411-16293b85a9b8))
+  (label "+12V_HHAT"
+    (at 134.62 152.4 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid be0cadc9-5a80-549b-927f-bc752b1b4c5e))
+  (label "-12V_HHAT"
+    (at 134.62 162.56 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid bc735d16-8fcf-5f68-9dd1-bb9d8b3f1c17))
+  (label "+12V_FM"
+    (at 134.62 210.82 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 80d6d3e8-dc7a-554b-912d-903db8d1784c))
+  (label "-12V_FM"
+    (at 134.62 220.98 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 7585ca2a-307e-52a6-98b1-9064aac6f667))
+  (label "+12V_MIX"
+    (at 299.72 147.32 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid c4e8e7d7-98d3-5b2a-9043-2af456113fd9))
+  (label "-12V_MIX"
+    (at 299.72 157.48 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid d3ea23c9-3671-5473-81b2-78457f4bc96c))
+  (label "+12V_HP"
+    (at 299.72 172.72 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid ee41f4e3-2fd1-5dde-af3b-d1ae4e7a8883))
+  (label "-12V_HP"
+    (at 299.72 182.88 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 86592ea4-01c1-5ca1-b7aa-c9112178c11e))
+  (symbol
+    (lib_id "Device:R")
+    (at 254 35.56 90)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid d8f23048-f1db-5389-9033-d57b464667fe)
+    (property "Reference" "R_NORM1"
+      (at 254 31.75 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 254 39.37 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 254 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "~"
+      (at 254 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor"
+      (at 254 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C21190"
+      (at 254 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "0603WAF1001T5E"
+      (at 254 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 254 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 254 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 256f5254-c560-56aa-aab1-ab9a953defe0))
+    (pin "2"
+      (uuid 3bfb1ba1-db0b-5f6c-b4e4-425f5c87b9fa))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (reference "R_NORM1") (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 254 93.98 90)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 3f81d279-38f0-5f2b-b6e1-c4a97c8ac3b1)
+    (property "Reference" "R_NORM2"
+      (at 254 90.17 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 254 97.79 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 254 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "~"
+      (at 254 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor"
+      (at 254 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C21190"
+      (at 254 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "0603WAF1001T5E"
+      (at 254 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 254 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 254 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid b2495b0d-4501-5d6f-a99e-ed3134011ad7))
+    (pin "2"
+      (uuid ed1c0429-86c6-55e8-a48a-9e855f90841c))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (reference "R_NORM2") (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 254 152.4 90)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid 50c6d19d-7b36-5543-ac46-83e4a326c721)
+    (property "Reference" "R_NORM3"
+      (at 254 148.59 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 254 156.21 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 254 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "~"
+      (at 254 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor"
+      (at 254 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C21190"
+      (at 254 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "0603WAF1001T5E"
+      (at 254 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 254 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 254 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 92eb4376-534e-570a-b640-3d26bea29d63))
+    (pin "2"
+      (uuid dba68fb0-af3d-5a25-a69c-33d9324030ec))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (reference "R_NORM3") (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 254 210.82 90)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid bfc938c7-99b9-5d3f-b475-ac71b3e40593)
+    (property "Reference" "R_NORM4"
+      (at 254 207.01 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Value" "1k"
+      (at 254 214.63 270)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 254 210.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "~"
+      (at 254 210.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "Resistor"
+      (at 254 210.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "LCSC" "C21190"
+      (at 254 210.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "0603WAF1001T5E"
+      (at 254 210.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 254 210.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 254 210.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 13676cb2-1f63-560e-b6de-ee53e75eceb6))
+    (pin "2"
+      (uuid 65964f5a-4e40-5ac0-94e9-b24b331860f6))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (reference "R_NORM4") (unit 1)))))
+  (sheet
+    (at 20.32 25.4)
+    (size 66.04 213.36)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid a28bf7f5-4d22-5013-af12-2d901df57335)
+    (property "Sheetname" "Power & Star Rails"
+      (at 20.32 24.13 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "combined_power.kicad_sch"
+      (at 20.32 240.03 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "+12V_KICK" passive
+      (at 86.36 38.1 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 84e77ed8-0669-50f2-b61c-e839700de381))
+    (pin "-12V_KICK" passive
+      (at 86.36 48.26 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 84bb0d3e-b075-5041-b92b-45e37bac51ea))
+    (pin "+12V_SNARE" passive
+      (at 86.36 71.12 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid b03b6a58-9e19-5eee-b938-e6f62d89b230))
+    (pin "-12V_SNARE" passive
+      (at 86.36 81.28 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 32805694-2b73-55d0-8c3f-25b7351a18ec))
+    (pin "+12V_HHAT" passive
+      (at 86.36 104.14 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 1b94a54b-f38e-535e-97b6-6e6e309088f7))
+    (pin "-12V_HHAT" passive
+      (at 86.36 114.3 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid f708f720-55c6-5f27-84ee-98e43ec1125a))
+    (pin "+12V_FM" passive
+      (at 86.36 137.16 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid f7194f79-ad26-568c-a6f7-1c5a03a7a2cc))
+    (pin "-12V_FM" passive
+      (at 86.36 147.32 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 9e842f60-c63d-57e3-af14-fa32415279b7))
+    (pin "+12V_MIX" passive
+      (at 86.36 172.72 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid f686519b-993c-5736-80f3-f25911ba8ceb))
+    (pin "-12V_MIX" passive
+      (at 86.36 182.88 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid ad599264-f87f-5f69-8ff0-0f1dd89a1165))
+    (pin "+12V_HP" passive
+      (at 86.36 203.2 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 3fc49fe0-07b7-5a02-8904-17bcf249760d))
+    (pin "-12V_HP" passive
+      (at 86.36 213.36 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid cee79554-f520-5f17-bd95-f980682f2d09))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (page "2")))))
+  (sheet
+    (at 139.7 25.4)
+    (size 76.2 45.72)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid cf17fc4a-67ce-5c1d-aa90-61c7af4c2335)
+    (property "Sheetname" "Kick Drum"
+      (at 139.7 24.13 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "combined_kick.kicad_sch"
+      (at 139.7 72.39 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "+12V_KICK" passive
+      (at 139.7 35.56 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid daaa961f-b92a-5370-8cb6-e3ade694726b))
+    (pin "-12V_KICK" passive
+      (at 139.7 45.72 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 5cbae169-e5a7-5b09-8f44-8132a1db3336))
+    (pin "KICK_PRE_OUT" output
+      (at 215.9 35.56 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 34eb7777-1adb-5236-82bf-bc13e130c674))
+    (pin "KICK_ACC_T" output
+      (at 215.9 58.42 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid d30e0cce-f915-5bdc-a34b-72f119a9051e))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (page "3")))))
+  (sheet
+    (at 139.7 83.82)
+    (size 76.2 45.72)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 0afcdc06-6276-54a8-8f08-ab2424ebc6bb)
+    (property "Sheetname" "Snare Drum"
+      (at 139.7 82.55 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "combined_snare.kicad_sch"
+      (at 139.7 130.81 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "+12V_SNARE" passive
+      (at 139.7 93.98 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 2725c0a0-991c-52de-abd8-cea5b02d5e28))
+    (pin "-12V_SNARE" passive
+      (at 139.7 104.14 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid f1fa42f1-8b49-5756-8179-f40ce0acdb9e))
+    (pin "ACC_NORM_IN" input
+      (at 139.7 116.84 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 598d7fdb-5773-5a9e-a932-d93f573162a3))
+    (pin "SNARE_PRE_OUT" output
+      (at 215.9 93.98 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 7c29c5fc-7348-53fe-84f1-f359591ab6ee))
+    (pin "SNARE_ACC_T" output
+      (at 215.9 116.84 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 4f7f2176-30e1-5afd-bec7-1c94832f9fc2))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (page "4")))))
+  (sheet
+    (at 139.7 142.24)
+    (size 76.2 45.72)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 03a85db1-d70b-5b74-af87-9bf01bd51121)
+    (property "Sheetname" "Hi-Hat"
+      (at 139.7 140.97 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "combined_hi_hat.kicad_sch"
+      (at 139.7 189.23 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "+12V_HHAT" passive
+      (at 139.7 152.4 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 545b97cd-bd13-5388-8b36-295e337fd236))
+    (pin "-12V_HHAT" passive
+      (at 139.7 162.56 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 54cdf7ce-2e43-5ffc-8590-1c60b2445f28))
+    (pin "ACC_NORM_IN" input
+      (at 139.7 175.26 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid b455aad4-e0ea-5d0f-aed3-9de46c609ae7))
+    (pin "HHAT_PRE_OUT" output
+      (at 215.9 152.4 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 4448f816-9286-548f-bd36-a7f976306a8b))
+    (pin "HHAT_ACC_T" output
+      (at 215.9 175.26 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 9c772355-9178-510f-8e4a-985e07276b32))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (page "5")))))
+  (sheet
+    (at 139.7 200.66)
+    (size 76.2 40.64)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 3bc82a5e-7f5e-5d71-b0e2-44b7d3e469b7)
+    (property "Sheetname" "FM Drum"
+      (at 139.7 199.39 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "combined_fm_drum.kicad_sch"
+      (at 139.7 242.57 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "+12V_FM" passive
+      (at 139.7 210.82 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 7cb2d0ba-d03f-5fb8-8131-4d31371a6916))
+    (pin "-12V_FM" passive
+      (at 139.7 220.98 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 60ac4c54-5550-5b41-840d-26cf51e02ce7))
+    (pin "ACC_NORM_IN" input
+      (at 139.7 231.14 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 6740836a-955a-5cc0-b0f3-47def26a484f))
+    (pin "FM_PRE_OUT" output
+      (at 215.9 210.82 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 8dd4b9d0-b182-5a0a-b929-0a80cf16d88e))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (page "6")))))
+  (sheet
+    (at 304.8 35.56)
+    (size 88.9 162.56)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 215a72bc-0a55-509a-a811-930c74e13b4a)
+    (property "Sheetname" "Output Mixer 2"
+      (at 304.8 34.29 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "combined_mixer.kicad_sch"
+      (at 304.8 199.39 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "IN1_NORM" input
+      (at 304.8 50.8 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid d1374382-4ff0-5d4b-a3ab-c340945319ef))
+    (pin "IN2_NORM" input
+      (at 304.8 76.2 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid d0247e96-6f8b-5899-a458-63d34f033470))
+    (pin "IN3_NORM" input
+      (at 304.8 101.6 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 3d6b3015-2d7e-5d75-a94d-62965072d58d))
+    (pin "IN4_NORM" input
+      (at 304.8 127 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 42f07a15-5342-5687-bd89-37961b1a233c))
+    (pin "+12V_MIX" passive
+      (at 304.8 147.32 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid a89230f7-ee20-540c-a1a8-11ab06fd3d05))
+    (pin "-12V_MIX" passive
+      (at 304.8 157.48 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid e7a88c01-5b8c-5634-a052-0105d37f2d13))
+    (pin "+12V_HP" passive
+      (at 304.8 172.72 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 2db13b36-addf-55be-9d92-9910ab9a1fec))
+    (pin "-12V_HP" passive
+      (at 304.8 182.88 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 983df80e-b5c6-553a-aaef-42943701fbe9))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d" (page "7")))))
+  (sheet_instances
+    (path "/" (page "1")))
+  (embedded_fonts no))

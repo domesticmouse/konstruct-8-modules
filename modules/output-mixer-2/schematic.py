@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -18,7 +19,11 @@ from sch_builder import (  # noqa: E402
 )
 
 
-def _place_zone_1_inputs(b: SchematicBuilder) -> None:
+def _place_zone_1_inputs(
+    b: SchematicBuilder,
+    *,
+    in_norm_labels: Sequence[str] | None = None,
+) -> None:
     """Zone 1: Channels 1-4 (XS1-XS4, R1-R8, R14-R21) and Return FX (XS7, R9, R13)."""
     b.section_box(
         "1. INPUTS 1-4, RETURN FX & LEVEL / SEND POTS",
@@ -48,8 +53,24 @@ def _place_zone_1_inputs(b: SchematicBuilder) -> None:
         # S=(29.21, sy-2.54), T=(29.21, sy), TN=(29.21, sy+2.54)
         b.power("GND", 33.02, round(sy - 5.08, 4), angle=180)
         b.wire(b.pin(xs_ref, "S"), (33.02, round(sy - 2.54, 4)), (33.02, round(sy - 5.08, 4)))
-        b.power("GND", 33.02, round(sy + 5.08, 4), angle=0)
-        b.wire(b.pin(xs_ref, "TN"), (33.02, round(sy + 2.54, 4)), (33.02, round(sy + 5.08, 4)))
+        if in_norm_labels is None:
+            b.power("GND", 33.02, round(sy + 5.08, 4), angle=0)
+            b.wire(b.pin(xs_ref, "TN"), (33.02, round(sy + 2.54, 4)), (33.02, round(sy + 5.08, 4)))
+        else:
+            b.wire(
+                b.pin(xs_ref, "TN"),
+                (33.02, round(sy + 2.54, 4)),
+                (33.02, round(sy + 11.43, 4)),
+                (26.67, round(sy + 11.43, 4)),
+            )
+            b.hierarchical_label(
+                in_norm_labels[_ch - 1],
+                26.67,
+                round(sy + 11.43, 4),
+                shape="input",
+                angle=180,
+                justify="right",
+            )
 
         # Level pot (mirror="x": 3=CW top at sy, 1=CCW bot at sy+7.62, 2=W right)
         pot_y = round(sy + 3.81, 4)
@@ -197,16 +218,17 @@ def _place_zone_2_summers_aux(b: SchematicBuilder) -> None:
     b.wire((175.26, 49.53), (175.26, 34.29), b.pin("R22", "1"))
     b.wire(b.pin("R22", "2"), (200.66, 34.29), (200.66, 52.07), b.pin("U1", "1", unit=1))
 
-    b.place(
-        "TP1",
-        209.55,
-        44.45,
-        angle=0,
-        ref_offset=(2.54, -2.54),
-        val_offset=(2.54, 0.0),
-    )
-    b.wire((200.66, 52.07), (209.55, 52.07), b.pin("TP1", "1"))
-    b.wire((209.55, 52.07), (226.06, 52.07))
+    b.wire((200.66, 52.07), (209.55, 52.07), (226.06, 52.07))
+    if getattr(b, "has_part", lambda _r: True)("TP1"):
+        b.place(
+            "TP1",
+            209.55,
+            44.45,
+            angle=0,
+            ref_offset=(2.54, -2.54),
+            val_offset=(2.54, 0.0),
+        )
+        b.wire((209.55, 52.07), b.pin("TP1", "1"))
     b.label("DRIVE_CCW", 226.06, 52.07, justify="right bottom")
 
     # Bottom: Pre-Fader Aux Send (U1B -> R25 -> U1C -> TP_SEND -> R29 -> XS6)
@@ -279,15 +301,17 @@ def _place_zone_2_summers_aux(b: SchematicBuilder) -> None:
     b.wire((207.01, 118.11), (207.01, 102.87), b.pin("R26", "1"))
     b.wire(b.pin("R26", "2"), (231.14, 102.87), (231.14, 120.65), b.pin("U1", "8", unit=3))
 
-    b.place(
-        "TP_SEND",
-        236.22,
-        113.03,
-        angle=0,
-        ref_offset=(2.54, -2.54),
-        val_offset=(2.54, 0.0),
-    )
-    b.wire((231.14, 120.65), (236.22, 120.65), b.pin("TP_SEND", "1"))
+    b.wire((231.14, 120.65), (236.22, 120.65))
+    if getattr(b, "has_part", lambda _r: True)("TP_SEND"):
+        b.place(
+            "TP_SEND",
+            236.22,
+            113.03,
+            angle=0,
+            ref_offset=(2.54, -2.54),
+            val_offset=(2.54, 0.0),
+        )
+        b.wire((236.22, 120.65), b.pin("TP_SEND", "1"))
 
     b.place(
         "R29",
@@ -408,15 +432,17 @@ def _place_zone_3_overdrive(b: SchematicBuilder) -> None:
     b.wire(b.pin("R27", "2"), (327.66, 77.47))
     b.wire(b.pin("R28", "2"), (350.52, 59.69), (350.52, 43.18), b.pin("U1", "14", unit=4))
 
-    b.place(
-        "TP2",
-        355.60,
-        35.56,
-        angle=0,
-        ref_offset=(2.54, -2.54),
-        val_offset=(2.54, 0.0),
-    )
-    b.wire((350.52, 43.18), (355.60, 43.18), b.pin("TP2", "1"))
+    b.wire((350.52, 43.18), (355.60, 43.18))
+    if getattr(b, "has_part", lambda _r: True)("TP2"):
+        b.place(
+            "TP2",
+            355.60,
+            35.56,
+            angle=0,
+            ref_offset=(2.54, -2.54),
+            val_offset=(2.54, 0.0),
+        )
+        b.wire((355.60, 43.18), b.pin("TP2", "1"))
 
     # DRIVE pot R10 (mirror="x": 3=CW top, 1=CCW bot, 2=W right) -> U2D buffer
     b.place(
@@ -453,15 +479,17 @@ def _place_zone_3_overdrive(b: SchematicBuilder) -> None:
         b.pin("U2", "14", unit=4),
     )
 
-    b.place(
-        "TP_INS",
-        381.00,
-        88.90,
-        angle=0,
-        ref_offset=(2.54, -2.54),
-        val_offset=(2.54, 0.0),
-    )
-    b.wire((377.19, 96.52), (381.00, 96.52), b.pin("TP_INS", "1"))
+    b.wire((377.19, 96.52), (381.00, 96.52))
+    if getattr(b, "has_part", lambda _r: True)("TP_INS"):
+        b.place(
+            "TP_INS",
+            381.00,
+            88.90,
+            angle=0,
+            ref_offset=(2.54, -2.54),
+            val_offset=(2.54, 0.0),
+        )
+        b.wire((381.00, 96.52), b.pin("TP_INS", "1"))
     b.wire((381.00, 96.52), (402.59, 96.52))
     b.label("INSERT_FX_IN_NORM", 402.59, 96.52, justify="right bottom")
 
@@ -879,16 +907,17 @@ def _place_zone_5_insert_led(b: SchematicBuilder) -> None:
         b.pin("U2", "7", unit=2),
     )
 
-    b.place(
-        "TP_POST",
-        274.32,
-        213.36,
-        angle=0,
-        ref_offset=(2.54, -2.54),
-        val_offset=(2.54, 0.0),
-    )
-    b.wire((270.51, 220.98), (274.32, 220.98), b.pin("TP_POST", "1"))
-    b.wire((274.32, 220.98), (289.56, 220.98))
+    b.wire((270.51, 220.98), (274.32, 220.98), (289.56, 220.98))
+    if getattr(b, "has_part", lambda _r: True)("TP_POST"):
+        b.place(
+            "TP_POST",
+            274.32,
+            213.36,
+            angle=0,
+            ref_offset=(2.54, -2.54),
+            val_offset=(2.54, 0.0),
+        )
+        b.wire((274.32, 220.98), b.pin("TP_POST", "1"))
     b.label("POST_INS_BUF", 289.56, 220.98, justify="right bottom")
 
     # Bottom row: Repurposed U2A Signal LED follower -> R_LED -> D_SIG (Tayda A-1076)

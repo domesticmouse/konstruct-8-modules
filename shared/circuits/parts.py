@@ -297,6 +297,28 @@ def c_elec_47u_35v(*, ref: str, tag: str = "") -> Part:
     )
 
 
+def c_elec_100u_35v(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a 100uF 35V SMD aluminum electrolytic bulk reservoir (D6.3xL7.7mm)."""
+    part = Part(
+        "Device",
+        "C_Polarized",
+        value="100uF/35V",
+        ref=ref,
+        footprint="Capacitor_SMD:CP_Elec_6.3x7.7",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C2836437",
+            "RVE100UF35V67RV0072",
+            "KNSCHA",
+            "Extended",
+            "D6.3xL7.7mm 230mA ripple; Alt: RVT100UF35V67RV0034 (C2836442)",
+        ),
+    )
+
+
 def c_film_wima(
     value: str,
     *,
@@ -332,6 +354,28 @@ def d_schottky_b5819w(*, ref: str, tag: str = "") -> Part:
             "Jiangsu Changjing",
             "Basic",
             "Alt: D_SOD-323 B5819WS (C22624)",
+        ),
+    )
+
+
+def d_schottky_ss34(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SMA SS34 40V 3A Schottky diode."""
+    part = Part(
+        "Device",
+        "D_Schottky",
+        value="SS34",
+        ref=ref,
+        footprint="Diode_SMD:D_SMA",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C8678",
+            "SS34",
+            "MDD(Microdiode Semiconductor)",
+            "Basic",
+            "3A 40V SMA reverse-polarity Schottky",
         ),
     )
 

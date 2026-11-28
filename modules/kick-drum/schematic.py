@@ -18,7 +18,11 @@ from sch_builder import (  # noqa: E402
 )
 
 
-def _place_zone_1_trigger_accent(b: SchematicBuilder) -> None:
+def _place_zone_1_trigger_accent(
+    b: SchematicBuilder,
+    *,
+    acc_tip_label: str | None = None,
+) -> None:
     """Zone 1: Trigger input, manual TRIG button, comparator, accent shunt, and VT2 buffer."""
     b.section_box("1. TRIGGER INPUT, MANUAL TRIG & ACCENT", 17.78, 17.78, 152.40, 154.94)
 
@@ -149,9 +153,10 @@ def _place_zone_1_trigger_accent(b: SchematicBuilder) -> None:
     b.wire(b.pin("R9", "2"), (111.76, 123.19))
     b.wire((111.76, 109.22), (91.44, 109.22), (91.44, 78.74), b.pin("U1", "13", unit=4))
 
-    b.place("TP1", 111.76, 68.58, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire(b.pin("U1", "14", unit=4), (111.76, 76.20))
-    b.wire(b.pin("TP1", "1"), (111.76, 76.20))
+    if getattr(b, "has_part", lambda _r: True)("TP1"):
+        b.place("TP1", 111.76, 68.58, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP1", "1"), (111.76, 76.20))
 
     b.place(
         "R13",
@@ -184,9 +189,10 @@ def _place_zone_1_trigger_accent(b: SchematicBuilder) -> None:
     b.wire((123.19, 76.20), b.pin("VT2", "1"))
     b.wire(b.pin("VT2", "3"), (133.35, 66.04))
 
-    b.place("TP5", 137.16, 71.12, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire(b.pin("VT2", "2"), (133.35, 81.28), (137.16, 81.28), (151.13, 81.28))
-    b.wire(b.pin("TP5", "1"), (137.16, 81.28))
+    if getattr(b, "has_part", lambda _r: True)("TP5"):
+        b.place("TP5", 137.16, 71.12, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP5", "1"), (137.16, 81.28))
     b.label("TRIG_PULSE", 151.13, 81.28, justify="right bottom")
 
     # Lower branch: ACC jack XS2 -> R34 (+12V norm) / R12 -> BAT54S VD3 -> PNP VT1 -> R16
@@ -228,6 +234,9 @@ def _place_zone_1_trigger_accent(b: SchematicBuilder) -> None:
         val_justify="center",
     )
     b.wire(b.pin("XS2", "T"), b.pin("R12", "1"))
+    if acc_tip_label is not None:
+        b.wire((38.10, 134.62), (38.10, 152.40), (72.39, 152.40))
+        b.hierarchical_label(acc_tip_label, 72.39, 152.40, shape="output", angle=0, justify="left")
 
     b.place(
         "VD3",
@@ -419,9 +428,10 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
     b.wire((217.17, 45.72), b.pin("VT4", "1"))
     b.wire(b.pin("VT4", "3"), (228.60, 34.29))
 
-    b.place("TP4", 232.41, 50.80, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire(b.pin("VT4", "2"), (228.60, 58.42), (237.49, 58.42))
-    b.wire(b.pin("TP4", "1"), (232.41, 58.42))
+    if getattr(b, "has_part", lambda _r: True)("TP4"):
+        b.place("TP4", 232.41, 50.80, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP4", "1"), (232.41, 58.42))
 
     # Click transient C9 -> VD6 -> R23 -> T_MID
     b.place(
@@ -561,8 +571,10 @@ def _place_zone_3_resonator_decay(b: SchematicBuilder) -> None:
     b.wire(b.pin("U1", "7", unit=2), (370.84, 58.42), (370.84, 31.75), b.pin("R1", "1"))
     b.wire(b.pin("R30", "2"), (370.84, 44.45))
 
-    b.place("TP3", 375.92, 50.80, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
-    b.wire(b.pin("TP3", "1"), (375.92, 58.42), (370.84, 58.42))
+    b.wire((370.84, 58.42), (375.92, 58.42))
+    if getattr(b, "has_part", lambda _r: True)("TP3"):
+        b.place("TP3", 375.92, 50.80, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP3", "1"), (375.92, 58.42))
 
     b.place(
         "R28",
@@ -656,9 +668,10 @@ def _place_zone_3_resonator_decay(b: SchematicBuilder) -> None:
     b.wire(b.pin("U1", "1", unit=1), (375.92, 115.57), (375.92, 76.20), b.pin("R25", "2"))
     b.wire(b.pin("C11", "2"), (375.92, 96.52))
 
-    b.place("TP2", 386.08, 107.95, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire((375.92, 115.57), (386.08, 115.57), (400.05, 115.57))
-    b.wire(b.pin("TP2", "1"), (386.08, 115.57))
+    if getattr(b, "has_part", lambda _r: True)("TP2"):
+        b.place("TP2", 386.08, 107.95, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP2", "1"), (386.08, 115.57))
     b.label("RES_OUT", 400.05, 115.57, justify="right bottom")
 
     # T_MID node between C10.2 and C11.1 -> T_MID label stub + PITCH pot R2 + R27
@@ -685,7 +698,11 @@ def _place_zone_3_resonator_decay(b: SchematicBuilder) -> None:
     b.wire(b.pin("R27", "2"), (337.82, 149.86))
 
 
-def _place_zone_4_tone_distortion(b: SchematicBuilder) -> None:
+def _place_zone_4_tone_distortion(
+    b: SchematicBuilder,
+    *,
+    audio_out_label: str | None = None,
+) -> None:
     """Zone 4: Passive RC tone filter, soft-clipping overdrive (U1C), and OUT jack."""
     b.section_box("4. TONE LPF, SOFT-CLIP OVERDRIVE & OUTPUT", 266.70, 160.02, 403.86, 241.30)
 
@@ -762,9 +779,15 @@ def _place_zone_4_tone_distortion(b: SchematicBuilder) -> None:
     b.wire(b.pin("VD7", "1"), (344.17, 198.12))
 
     # Output TP6 -> R26 -> XS4
-    b.place("TP6", 351.79, 203.20, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire((344.17, 210.82), (351.79, 210.82))
-    b.wire(b.pin("TP6", "1"), (351.79, 210.82))
+    if getattr(b, "has_part", lambda _r: True)("TP6"):
+        b.place("TP6", 351.79, 203.20, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP6", "1"), (351.79, 210.82))
+    if audio_out_label is not None:
+        b.wire((351.79, 210.82), (351.79, 231.14), (359.41, 231.14))
+        b.hierarchical_label(
+            audio_out_label, 359.41, 231.14, shape="output", angle=0, justify="left"
+        )
 
     b.place(
         "R26",

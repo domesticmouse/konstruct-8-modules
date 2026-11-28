@@ -214,8 +214,10 @@ def _place_zone_1_tune_and_oscillators(b: SchematicBuilder) -> None:
     b.wire(b.pin("VT1", "2"), (137.16, 62.23), b.pin("C8", "1"))
     b.wire(b.pin("C8", "2"), (137.16, 82.55))
 
-    b.place("TP5", 137.16, 99.06, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
-    b.wire((137.16, 62.23), (144.78, 62.23), (144.78, 109.22), (137.16, 109.22), b.pin("TP5", "1"))
+    b.wire((137.16, 62.23), (144.78, 62.23), (144.78, 109.22))
+    if getattr(b, "has_part", lambda _r: True)("TP5"):
+        b.place("TP5", 137.16, 99.06, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire((144.78, 109.22), (137.16, 109.22), b.pin("TP5", "1"))
     b.wire((144.78, 109.22), (144.78, 118.11), (124.46, 118.11))
     b.label("DD1_VDD", 124.46, 118.11, justify="left bottom")
 
@@ -314,7 +316,11 @@ def _place_zone_1_tune_and_oscillators(b: SchematicBuilder) -> None:
     b.wire(b.pin("R20", "2"), (213.36, 139.70))
 
 
-def _place_zone_2_bpf_vca_hpf(b: SchematicBuilder) -> None:
+def _place_zone_2_bpf_vca_hpf(
+    b: SchematicBuilder,
+    *,
+    audio_out_label: str | None = None,
+) -> None:
     """Zone 2: Active MFB bandpass filter (U1A), BJT VCA (C16/VT2/VD6), Sallen-Key HPF (U1C)."""
     b.section_box(
         "2. ACTIVE BANDPASS FILTER, BJT VCA & SALLEN-KEY HPF OUTPUT",
@@ -422,9 +428,10 @@ def _place_zone_2_bpf_vca_hpf(b: SchematicBuilder) -> None:
     b.wire((342.90, 39.37), (349.25, 39.37), b.pin("R29", "1"))
     b.wire(b.pin("R29", "2"), (349.25, 55.88))
 
-    b.place("TP2", 331.47, 57.15, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire((322.58, 64.77), (331.47, 64.77), (345.44, 64.77))
-    b.wire(b.pin("TP2", "1"), (331.47, 64.77))
+    if getattr(b, "has_part", lambda _r: True)("TP2"):
+        b.place("TP2", 331.47, 57.15, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP2", "1"), (331.47, 64.77))
     b.label("BP_OUT", 345.44, 64.77, justify="right bottom")
 
     # Bottom half: BP_OUT -> C16 -> VT2 VCA -> VD6 -> TP3 -> C23/C24 HPF (U1C) -> TP7 -> R47 -> XS5
@@ -499,8 +506,10 @@ def _place_zone_2_bpf_vca_hpf(b: SchematicBuilder) -> None:
     )
     b.wire((289.56, 106.68), b.pin("VD6", "1"))
 
-    b.place("TP3", 307.34, 96.52, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
-    b.wire(b.pin("VD6", "2"), (307.34, 106.68), (307.34, 96.52))
+    b.wire(b.pin("VD6", "2"), (307.34, 106.68))
+    if getattr(b, "has_part", lambda _r: True)("TP3"):
+        b.place("TP3", 307.34, 96.52, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire((307.34, 106.68), (307.34, 96.52))
     b.wire((307.34, 106.68), (307.34, 120.65), (299.72, 120.65))
     b.label("VCA_OUT", 299.72, 120.65, justify="left bottom")
 
@@ -585,8 +594,15 @@ def _place_zone_2_bpf_vca_hpf(b: SchematicBuilder) -> None:
     b.wire((345.44, 121.92), b.pin("R45", "1"))
     b.wire(b.pin("R45", "2"), (363.22, 121.92), (363.22, 109.22))
 
-    b.place("TP7", 367.03, 99.06, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
-    b.wire((363.22, 109.22), (367.03, 109.22), (367.03, 99.06))
+    b.wire((363.22, 109.22), (367.03, 109.22))
+    if getattr(b, "has_part", lambda _r: True)("TP7"):
+        b.place("TP7", 367.03, 99.06, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire((367.03, 109.22), (367.03, 99.06))
+    if audio_out_label is not None:
+        b.wire((367.03, 109.22), (367.03, 132.08), (374.65, 132.08))
+        b.hierarchical_label(
+            audio_out_label, 374.65, 132.08, shape="output", angle=0, justify="left"
+        )
 
     b.place(
         "R47",
@@ -616,7 +632,12 @@ def _place_zone_2_bpf_vca_hpf(b: SchematicBuilder) -> None:
     b.wire(b.pin("XS5", "S"), (386.08, 111.76), (386.08, 120.65))
 
 
-def _place_zone_3_trigger_accent_led(b: SchematicBuilder) -> None:
+def _place_zone_3_trigger_accent_led(
+    b: SchematicBuilder,
+    *,
+    acc_norm_label: str | None = None,
+    acc_tip_label: str | None = None,
+) -> None:
     """Zone 3: External/manual TRIG, U1D comparator, ACC shunt, VT4 buffer, and VT7 LED sink."""
     b.section_box(
         "3. TRIGGER, MANUAL TRIG, ACCENT & LED DRIVER",
@@ -753,9 +774,10 @@ def _place_zone_3_trigger_accent_led(b: SchematicBuilder) -> None:
     b.wire(b.pin("R31", "2"), (107.95, 233.68))
     b.wire((107.95, 220.98), (88.90, 220.98), (88.90, 200.66), b.pin("U1", "13", unit=4))
 
-    b.place("TP1", 109.22, 190.50, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire(b.pin("U1", "14", unit=4), (109.22, 198.12))
-    b.wire(b.pin("TP1", "1"), (109.22, 198.12))
+    if getattr(b, "has_part", lambda _r: True)("TP1"):
+        b.place("TP1", 109.22, 190.50, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP1", "1"), (109.22, 198.12))
 
     b.place(
         "R35",
@@ -788,9 +810,10 @@ def _place_zone_3_trigger_accent_led(b: SchematicBuilder) -> None:
     b.wire((124.46, 198.12), b.pin("VT4", "1"))
     b.wire(b.pin("VT4", "3"), (134.62, 187.96))
 
-    b.place("TP4", 139.70, 194.31, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire(b.pin("VT4", "2"), (134.62, 203.20), (139.70, 203.20), (153.67, 203.20))
-    b.wire(b.pin("TP4", "1"), (139.70, 203.20))
+    if getattr(b, "has_part", lambda _r: True)("TP4"):
+        b.place("TP4", 139.70, 194.31, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP4", "1"), (139.70, 203.20))
     b.label("TRIG_PULSE", 153.67, 203.20, justify="right bottom")
 
     # ACC jack XS1 -> R50 (+12V norm) / R34 -> BAT54S VD5 -> PNP VT3 -> R37 -> TRIG_LEVEL
@@ -804,19 +827,30 @@ def _place_zone_3_trigger_accent_led(b: SchematicBuilder) -> None:
         ref_justify="center",
         val_justify="center",
     )
-    b.place(
-        "R50",
-        44.45,
-        227.33,
-        angle=90,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.power("+12V", 50.80, 219.71, angle=0)
-    b.wire(b.pin("XS1", "TN"), (35.56, 236.22), (35.56, 227.33), b.pin("R50", "1"))
-    b.wire(b.pin("R50", "2"), (50.80, 227.33), (50.80, 219.71))
+    if getattr(b, "has_part", lambda _r: True)("R50"):
+        b.place(
+            "R50",
+            44.45,
+            227.33,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.power("+12V", 50.80, 219.71, angle=0)
+        b.wire(b.pin("XS1", "TN"), (35.56, 236.22), (35.56, 227.33), b.pin("R50", "1"))
+        b.wire(b.pin("R50", "2"), (50.80, 227.33), (50.80, 219.71))
+    else:
+        b.wire(b.pin("XS1", "TN"), (35.56, 236.22), (35.56, 227.33), (44.45, 227.33))
+        b.hierarchical_label(
+            acc_norm_label or "ACC_NORM_IN",
+            44.45,
+            227.33,
+            shape="input",
+            angle=0,
+            justify="left",
+        )
 
     b.power("GND", 35.56, 248.92, angle=0)
     b.wire(b.pin("XS1", "S"), (35.56, 241.30), (35.56, 248.92))
@@ -832,6 +866,9 @@ def _place_zone_3_trigger_accent_led(b: SchematicBuilder) -> None:
         val_justify="center",
     )
     b.wire(b.pin("XS1", "T"), b.pin("R34", "1"))
+    if acc_tip_label is not None:
+        b.wire((38.10, 238.76), (38.10, 259.08), (72.39, 259.08))
+        b.hierarchical_label(acc_tip_label, 72.39, 259.08, shape="output", angle=0, justify="left")
 
     b.place(
         "VD5",
@@ -1049,9 +1086,10 @@ def _place_zone_4_decay_envelope(b: SchematicBuilder) -> None:
     b.wire((198.12, 172.72), b.pin("VT6", "1"))
     b.wire(b.pin("VT6", "3"), (229.87, 162.56))
 
-    b.place("TP6", 236.22, 168.91, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
     b.wire(b.pin("VT6", "2"), (229.87, 177.80), (236.22, 177.80), (255.27, 177.80))
-    b.wire(b.pin("TP6", "1"), (236.22, 177.80))
+    if getattr(b, "has_part", lambda _r: True)("TP6"):
+        b.place("TP6", 236.22, 168.91, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP6", "1"), (236.22, 177.80))
 
     b.place(
         "R42",
