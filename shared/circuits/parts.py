@@ -16,7 +16,9 @@ class CatalogSpec(NamedTuple):
 
 
 R_0603_CATALOG: dict[str, CatalogSpec] = {
+    "47R": CatalogSpec("C23182", "0603WAF470JT5E", "UNI-ROYAL", "Basic"),
     "100R": CatalogSpec("C22775", "0603WAF1000T5E", "UNI-ROYAL", "Basic"),
+    "220R": CatalogSpec("C22962", "0603WAF2200T5E", "UNI-ROYAL", "Basic"),
     "330R": CatalogSpec(
         "C105881",
         "RC0603FR-07330RL",
@@ -25,14 +27,17 @@ R_0603_CATALOG: dict[str, CatalogSpec] = {
         "Alt: 0603WAF3300T5E (C23138, Basic)",
     ),
     "470R": CatalogSpec("C23179", "0603WAF4700T5E", "UNI-ROYAL", "Basic"),
+    "560R": CatalogSpec("C23204", "0603WAF5600T5E", "UNI-ROYAL", "Basic"),
     "680R": CatalogSpec("C23228", "0603WAF6800T5E", "UNI-ROYAL", "Basic"),
     "1k": CatalogSpec("C21190", "0603WAF1001T5E", "UNI-ROYAL", "Basic"),
     "2k": CatalogSpec("C22975", "0603WAF2001T5E", "UNI-ROYAL", "Basic"),
     "2.2k": CatalogSpec("C4190", "0603WAF2201T5E", "UNI-ROYAL", "Basic"),
+    "3.3k": CatalogSpec("C22978", "0603WAF3301T5E", "UNI-ROYAL", "Basic"),
     "4.7k": CatalogSpec("C23162", "0603WAF4701T5E", "UNI-ROYAL", "Basic"),
     "10k": CatalogSpec("C25804", "0603WAF1002T5E", "UNI-ROYAL", "Basic"),
     "14k": CatalogSpec("C22803", "0603WAF1402T5E", "UNI-ROYAL", "Extended"),
     "15k": CatalogSpec("C22809", "0603WAF1502T5E", "UNI-ROYAL", "Basic"),
+    "18k": CatalogSpec("C25810", "0603WAF1802T5E", "UNI-ROYAL", "Basic"),
     "22k": CatalogSpec("C31850", "0603WAF2202T5E", "UNI-ROYAL", "Basic"),
     "27k": CatalogSpec("C22967", "0603WAF2702T5E", "UNI-ROYAL", "Basic"),
     "33k": CatalogSpec("C4216", "0603WAF3302T5E", "UNI-ROYAL", "Basic"),
@@ -44,6 +49,7 @@ R_0603_CATALOG: dict[str, CatalogSpec] = {
     "82k": CatalogSpec("C23254", "0603WAF8202T5E", "UNI-ROYAL", "Basic"),
     "100k": CatalogSpec("C25803", "0603WAF1003T5E", "UNI-ROYAL", "Basic"),
     "120k": CatalogSpec("C25808", "0603WAF1203T5E", "UNI-ROYAL", "Basic"),
+    "200k": CatalogSpec("C25811", "0603WAF2003T5E", "UNI-ROYAL", "Basic"),
     "330k": CatalogSpec("C23137", "0603WAF3303T5E", "UNI-ROYAL", "Basic"),
     "470k": CatalogSpec("C23178", "0603WAF4703T5E", "UNI-ROYAL", "Basic"),
     "820k": CatalogSpec(
@@ -74,6 +80,7 @@ C_0805_X7R_CATALOG: dict[str, CatalogSpec] = {
 C_0805_C0G_CATALOG: dict[str, CatalogSpec] = {
     "100pF": CatalogSpec("C62768", "CC0805JRNPO9BN101", "YAGEO", "Extended"),
     "330pF": CatalogSpec("C107116", "CC0805JRNPO9BN331", "YAGEO", "Extended"),
+    "470pF": CatalogSpec("C62771", "CC0805JRNPO9BN471", "YAGEO", "Extended"),
     "1nF": CatalogSpec("C1791", "CL21C102JBCNNNC", "Samsung Electro-Mechanics", "Extended"),
     "2.2nF": CatalogSpec("C28260", "CL21C222JBFNNNE", "Samsung Electro-Mechanics", "Basic"),
     "3.3nF": CatalogSpec("C113816", "CC0805JKNPO9BN332", "YAGEO", "Extended"),
@@ -110,6 +117,13 @@ TRIMMER_3X3_CATALOG: dict[str, CatalogSpec] = {
         "JIERR",
         "Extended",
         "3x3 mm SMD cermet trimmer; TC33X-compatible pad layout",
+    ),
+    "100k": CatalogSpec(
+        "C719186",
+        "TC33X-2-104E",
+        "BOURNS",
+        "Extended",
+        "3x3 mm SMD cermet trimmer; Bourns TC33X",
     ),
 }
 

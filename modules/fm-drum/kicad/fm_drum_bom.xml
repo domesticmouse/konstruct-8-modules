@@ -1,0 +1,2283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="D">
+  <design>
+    <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/fm-drum/circuit.py</source>
+    <date>11/28/2026 08:04 PM</date>
+    <tool>SKiDL (3.0.0)</tool>
+  </design>
+  <components>
+    <comp ref="J_PWR">
+      <value>"Eurorack_Power_2x5"</value>
+      <footprint>Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical</footprint>
+      <fields>
+        (field (name "LCSC") "C53207560")
+        (field (name "MPN") "IDC2.54-2*5PZ")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "-12V / RED STRIPE")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym" part=""Conn_02x05_Odd_Even""/>
+    </comp>
+    <comp ref="VD7">
+      <value>"B5819W"</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        (field (name "LCSC") "C8598")
+        (field (name "MPN") "B5819W SL")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+        (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D_Schottky""/>
+    </comp>
+    <comp ref="R34">
+      <value>"10R"</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C17903")
+        (field (name "MPN") "1206W4F100JT5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+        (field (name "Notes") "0.25W sacrificial fuse")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD9">
+      <value>"B5819W"</value>
+      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <fields>
+        (field (name "LCSC") "C8598")
+        (field (name "MPN") "B5819W SL")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+        (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D_Schottky""/>
+    </comp>
+    <comp ref="R35">
+      <value>"10R"</value>
+      <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C17903")
+        (field (name "MPN") "1206W4F100JT5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+        (field (name "Notes") "0.25W sacrificial fuse")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="C4">
+      <value>"47uF/35V"</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.4</footprint>
+      <fields>
+        (field (name "LCSC") "C2836440")
+        (field (name "MPN") "RVT47UF35V67RV0039")
+        (field (name "Manufacturer") "KNSCHA")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+    </comp>
+    <comp ref="C5">
+      <value>"47uF/35V"</value>
+      <footprint>Capacitor_SMD:CP_Elec_6.3x5.4</footprint>
+      <fields>
+        (field (name "LCSC") "C2836440")
+        (field (name "MPN") "RVT47UF35V67RV0039")
+        (field (name "Manufacturer") "KNSCHA")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+    </comp>
+    <comp ref="C6">
+      <value>"100nF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C49678")
+        (field (name "MPN") "CC0805KRX7R9BB104")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="C7">
+      <value>"100nF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C49678")
+        (field (name "MPN") "CC0805KRX7R9BB104")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="TP_P12">
+      <value>"+12V"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "+12V")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="TP_N12">
+      <value>"-12V"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "-12V")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="TP_GND">
+      <value>"GND"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "GND")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="U1">
+      <value>"TL074H"</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <fields>
+        (field (name "LCSC") "C2878713")
+        (field (name "MPN") "TL074HIDR")
+        (field (name "Manufacturer") "Texas Instruments")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym" part=""TL074""/>
+    </comp>
+    <comp ref="C9">
+      <value>"100nF"</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C14663")
+        (field (name "MPN") "CC0603KRX7R9BB104")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="C10">
+      <value>"100nF"</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C14663")
+        (field (name "MPN") "CC0603KRX7R9BB104")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="U2">
+      <value>"TL074H"</value>
+      <footprint>Package_SO:SOIC-14_3.9x8.7mm_P1.27mm</footprint>
+      <fields>
+        (field (name "LCSC") "C2878713")
+        (field (name "MPN") "TL074HIDR")
+        (field (name "Manufacturer") "Texas Instruments")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym" part=""TL074""/>
+    </comp>
+    <comp ref="C12">
+      <value>"100nF"</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C14663")
+        (field (name "MPN") "CC0603KRX7R9BB104")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="C13">
+      <value>"100nF"</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C14663")
+        (field (name "MPN") "CC0603KRX7R9BB104")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="XS1">
+      <value>"TRIG"</value>
+      <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
+      <fields>
+        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "Manufacturer") "QingPu")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TRIG")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+    </comp>
+    <comp ref="R7">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="C1">
+      <value>"10nF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C237168")
+        (field (name "MPN") "0805N103J500CT")
+        (field (name "Manufacturer") "Walsin")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="R10">
+      <value>"39k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23153")
+        (field (name "MPN") "0603WAF3902T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD1">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="SW3">
+      <value>"TRIG"</value>
+      <footprint>Button_Switch_THT:SW_PUSH-12mm</footprint>
+      <fields>
+        (field (name "MPN") "A-4812")
+        (field (name "Manufacturer") "Tayda")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TRIG")
+        (field (name "Notes") "Pair with snap-on round cap (A-4814/A-4819/A-4817)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym" part=""SW_Push""/>
+    </comp>
+    <comp ref="R62">
+      <value>"1k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C21190")
+        (field (name "MPN") "0603WAF1001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R63">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="C1B">
+      <value>"10nF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C237168")
+        (field (name "MPN") "0805N103J500CT")
+        (field (name "Manufacturer") "Walsin")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="VD21">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="VD22">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="R8">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R9">
+      <value>"33k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C4216")
+        (field (name "MPN") "0603WAF3302T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP_TRIG">
+      <value>"TRIG_RAW"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "TRIG_RAW")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="XS2">
+      <value>"ACC"</value>
+      <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
+      <fields>
+        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "Manufacturer") "QingPu")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "ACC")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+    </comp>
+    <comp ref="R15">
+      <value>"1k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C21190")
+        (field (name "MPN") "0603WAF1001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD_ACC">
+      <value>"BAT54S"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C19726")
+        (field (name "MPN") "BAT54SLT1G")
+        (field (name "Manufacturer") "onsemi")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Alt: BAT54S,215 (C47546)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym" part=""BAT54S""/>
+    </comp>
+    <comp ref="VT4">
+      <value>"BC858B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181148")
+        (field (name "MPN") "BC858B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC858""/>
+    </comp>
+    <comp ref="R22">
+      <value>"3.3k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22978")
+        (field (name "MPN") "0603WAF3301T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R64">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R20">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT6">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R27">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP_ACC">
+      <value>"TRIG_ACC_PULSE"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "TRIG_ACC_PULSE")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="R_LED_CHG">
+      <value>"100R"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22775")
+        (field (name "MPN") "0603WAF1000T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD_LED">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="C_LED">
+      <value>"1uF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C91185")
+        (field (name "MPN") "CC0805KKX7R9BB105")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="R_LED_TOP">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R_LED_BOT">
+      <value>"22k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C31850")
+        (field (name "MPN") "0603WAF2202T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT14">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R_LED_E">
+      <value>"560R"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23204")
+        (field (name "MPN") "0603WAF5600T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R_LED_C">
+      <value>"220R"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22962")
+        (field (name "MPN") "0603WAF2200T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="D_TRIG">
+      <value>"LED_3mm"</value>
+      <footprint>LED_THT:LED_D3.0mm</footprint>
+      <fields>
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TRIG")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""LED""/>
+    </comp>
+    <comp ref="XS3">
+      <value>"TUNE CV"</value>
+      <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
+      <fields>
+        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "Manufacturer") "QingPu")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TUNE CV")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+    </comp>
+    <comp ref="R65">
+      <value>"1k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C21190")
+        (field (name "MPN") "0603WAF1001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD_TCV">
+      <value>"BAT54S"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C19726")
+        (field (name "MPN") "BAT54SLT1G")
+        (field (name "Manufacturer") "onsemi")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Alt: BAT54S,215 (C47546)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym" part=""BAT54S""/>
+    </comp>
+    <comp ref="R5">
+      <value>"B100k"</value>
+      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <fields>
+        (field (name "MPN") "RV09AF-40-20K-B100k")
+        (field (name "Manufacturer") "Alpha")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TUNE CV")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+    </comp>
+    <comp ref="VD2">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="R16">
+      <value>"1M"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22935")
+        (field (name "MPN") "0603WAF1004T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT1">
+      <value>"BC858B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181148")
+        (field (name "MPN") "BC858B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC858""/>
+    </comp>
+    <comp ref="VT5">
+      <value>"BC858B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181148")
+        (field (name "MPN") "BC858B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC858""/>
+    </comp>
+    <comp ref="R2">
+      <value>"A100k"</value>
+      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <fields>
+        (field (name "MPN") "RV09AF-40-20K-A100k")
+        (field (name "Manufacturer") "Alpha")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TUNE 2")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+    </comp>
+    <comp ref="R23">
+      <value>"33k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C4216")
+        (field (name "MPN") "0603WAF3302T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R1">
+      <value>"A100k"</value>
+      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <fields>
+        (field (name "MPN") "RV09AF-40-20K-A100k")
+        (field (name "Manufacturer") "Alpha")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TUNE 1")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+    </comp>
+    <comp ref="R28">
+      <value>"33k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C4216")
+        (field (name "MPN") "0603WAF3302T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R19">
+      <value>"470R"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23179")
+        (field (name "MPN") "0603WAF4700T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD3">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="C3">
+      <value>"470nF"</value>
+      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C97963")
+        (field (name "MPN") "GRM31MR71H474KA01L")
+        (field (name "Manufacturer") "muRata")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Alt: 1206B474K500NT (C1871)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="R4">
+      <value>"B250k"</value>
+      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <fields>
+        (field (name "MPN") "RV09AF-40-20K-B250k")
+        (field (name "Manufacturer") "Alpha")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TUNE DECAY")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+    </comp>
+    <comp ref="R25">
+      <value>"1k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C21190")
+        (field (name "MPN") "0603WAF1001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD5">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="R3">
+      <value>"B1M"</value>
+      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <fields>
+        (field (name "MPN") "RV09AF-40-20K-B1M")
+        (field (name "Manufacturer") "Alpha")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "TUNE DEPTH")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+    </comp>
+    <comp ref="R30">
+      <value>"47k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25819")
+        (field (name "MPN") "0603WAF4702T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP1">
+      <value>"PENV_CAP"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "PENV_CAP")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="R12">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R13">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R18">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R14">
+      <value>"51k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23196")
+        (field (name "MPN") "0603WAF5102T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="C2">
+      <value>"2.2nF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C28260")
+        (field (name "MPN") "CL21C222JBFNNNE")
+        (field (name "Manufacturer") "Samsung Electro-Mechanics")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="VT2">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R17">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R11">
+      <value>"1M"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22935")
+        (field (name "MPN") "0603WAF1004T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT3">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R21">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R24">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R26">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP2">
+      <value>"VCO2_TRI"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "VCO2_TRI")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="TP3">
+      <value>"VCO2_SQR"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "VCO2_SQR")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="SW1">
+      <value>"FM"</value>
+      <footprint>Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1</footprint>
+      <fields>
+        (field (name "MPN") "2MS1T1B1M2QES")
+        (field (name "Manufacturer") "Dailywell")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "FM")
+        (field (name "Notes") "Tayda A-6087; 5.2 mm panel drill")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym" part=""SW_SPDT""/>
+    </comp>
+    <comp ref="R29">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD6">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="R32">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R33">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R39">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R36">
+      <value>"51k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23196")
+        (field (name "MPN") "0603WAF5102T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="C8">
+      <value>"330pF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C107116")
+        (field (name "MPN") "CC0805JRNPO9BN331")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="VT7">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R37">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R31">
+      <value>"1M"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22935")
+        (field (name "MPN") "0603WAF1004T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT8">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R40">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R42">
+      <value>"68k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23231")
+        (field (name "MPN") "0603WAF6802T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R43">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP4">
+      <value>"VCO1_TRI"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "VCO1_TRI")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="TP8">
+      <value>"VCO1_SQR"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "VCO1_SQR")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="R44">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R45">
+      <value>"2k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22975")
+        (field (name "MPN") "0603WAF2001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT10">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R47">
+      <value>"470k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23178")
+        (field (name "MPN") "0603WAF4703T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="C17">
+      <value>"5.6nF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C576945")
+        (field (name "MPN") "CC0805JKNPO9BN562")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="VD13">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="VD14">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="VD15">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="VD16">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="R52">
+      <value>"39k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23153")
+        (field (name "MPN") "0603WAF3902T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP5">
+      <value>"SINE_OUT"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "SINE_OUT")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="VD8">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="VD10">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="VD11">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="VD12">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="R38">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT9">
+      <value>"BC858B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181148")
+        (field (name "MPN") "BC858B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC858""/>
+    </comp>
+    <comp ref="R41">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP9">
+      <value>"RM_OUT"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "RM_OUT")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="C11">
+      <value>"470pF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C62771")
+        (field (name "MPN") "CC0805JRNPO9BN471")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="C16">
+      <value>"470pF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C62771")
+        (field (name "MPN") "CC0805JRNPO9BN471")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="R46">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R48">
+      <value>"200k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25811")
+        (field (name "MPN") "0603WAF2003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT11">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R49">
+      <value>"10k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25804")
+        (field (name "MPN") "0603WAF1002T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="C18">
+      <value>"15nF"</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C97907")
+        (field (name "MPN") "GRM2195C1H153JA01D")
+        (field (name "Manufacturer") "Murata")
+        (field (name "JLCPCB_Class") "Extended")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="R50">
+      <value>"18k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25810")
+        (field (name "MPN") "0603WAF1802T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="TP6">
+      <value>"HP_OUT"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "HP_OUT")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="VD17">
+      <value>"1N4148WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
+      <fields>
+        (field (name "LCSC") "C2128")
+        (field (name "MPN") "1N4148WS")
+        (field (name "Manufacturer") "Jiangsu Changjing")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+    </comp>
+    <comp ref="C19">
+      <value>"1uF"</value>
+      <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2</footprint>
+      <fields>
+        (field (name "MPN") "MKS2C041001F00")
+        (field (name "Manufacturer") "WIMA")
+        (field (name "JLCPCB_Class") "Manual THT")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+    </comp>
+    <comp ref="R6">
+      <value>"A500k"</value>
+      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <fields>
+        (field (name "MPN") "RV09AF-40-20K-A500k")
+        (field (name "Manufacturer") "Alpha")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "DECAY")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+    </comp>
+    <comp ref="R55">
+      <value>"470k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23178")
+        (field (name "MPN") "0603WAF4703T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R57">
+      <value>"4.7k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23162")
+        (field (name "MPN") "0603WAF4701T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT13">
+      <value>"BC858B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181148")
+        (field (name "MPN") "BC858B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Explicit B gain bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC858""/>
+    </comp>
+    <comp ref="XS4">
+      <value>"DECAY CV"</value>
+      <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
+      <fields>
+        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "Manufacturer") "QingPu")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "DECAY CV")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+    </comp>
+    <comp ref="R59">
+      <value>"1k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C21190")
+        (field (name "MPN") "0603WAF1001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VD_DCV">
+      <value>"BAT54S"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C19726")
+        (field (name "MPN") "BAT54SLT1G")
+        (field (name "Manufacturer") "onsemi")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "Alt: BAT54S,215 (C47546)")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym" part=""BAT54S""/>
+    </comp>
+    <comp ref="TP7">
+      <value>"DECAY_ENV_BUF"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "DECAY_ENV_BUF")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+    <comp ref="R66">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R67">
+      <value>"100k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C25803")
+        (field (name "MPN") "0603WAF1003T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R61">
+      <value>"100k"</value>
+      <footprint>Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical</footprint>
+      <fields>
+        (field (name "LCSC") "C719186")
+        (field (name "MPN") "TC33X-2-104E")
+        (field (name "Manufacturer") "BOURNS")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "3x3 mm SMD cermet trimmer; Bourns TC33X")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_Trim""/>
+    </comp>
+    <comp ref="R56">
+      <value>"1M"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22935")
+        (field (name "MPN") "0603WAF1004T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="SW2">
+      <value>"SHAPE"</value>
+      <footprint>Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1</footprint>
+      <fields>
+        (field (name "MPN") "2MS1T1B1M2QES")
+        (field (name "Manufacturer") "Dailywell")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "SHAPE")
+        (field (name "Notes") "Tayda A-6087; 5.2 mm panel drill")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym" part=""SW_SPDT""/>
+    </comp>
+    <comp ref="R51">
+      <value>"2k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C22975")
+        (field (name "MPN") "0603WAF2001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R53">
+      <value>"47R"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23182")
+        (field (name "MPN") "0603WAF470JT5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R54">
+      <value>"470k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23178")
+        (field (name "MPN") "0603WAF4703T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="VT12">
+      <value>"BC848B"</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23</footprint>
+      <fields>
+        (field (name "LCSC") "C181142")
+        (field (name "MPN") "BC848B")
+        (field (name "Manufacturer") "Guangdong Hottech")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "!! MUST BE BC848B !! Explicit B gain bin (hFE 200-450 @ 2mA); never substitute unbinned BC848 or C bin")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+    </comp>
+    <comp ref="R58">
+      <value>"330k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C23137")
+        (field (name "MPN") "0603WAF3303T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="R60">
+      <value>"1k"</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <fields>
+        (field (name "LCSC") "C21190")
+        (field (name "MPN") "0603WAF1001T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+    </comp>
+    <comp ref="XS5">
+      <value>"OUT"</value>
+      <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
+      <fields>
+        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "Manufacturer") "QingPu")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "OUT")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+    </comp>
+    <comp ref="TP_VCA">
+      <value>"VCA_OUT"</value>
+      <footprint>TestPoint:TestPoint_Keystone_5000-5004_Miniature</footprint>
+      <fields>
+        (field (name "LCSC") "C5199801")
+        (field (name "MPN") "RH-5001")
+        (field (name "Manufacturer") "Ronghe")
+        (field (name "JLCPCB_Class") "DNP THT")
+        (field (name "Silkscreen") "VCA_OUT")
+      </fields>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+    </comp>
+  </components>
+  <nets>
+    <net code="0" name="+12V">
+      <node ref="R64" pin="2"/>
+      <node ref="SW3" pin="1"/>
+      <node ref="VD_DCV" pin="2"/>
+      <node ref="U1" pin="4"/>
+      <node ref="VD_TCV" pin="2"/>
+      <node ref="R_LED_C" pin="1"/>
+      <node ref="U2" pin="4"/>
+      <node ref="VT6" pin="3"/>
+      <node ref="C6" pin="1"/>
+      <node ref="C9" pin="1"/>
+      <node ref="R8" pin="1"/>
+      <node ref="C12" pin="1"/>
+      <node ref="R2" pin="3"/>
+      <node ref="TP_P12" pin="1"/>
+      <node ref="R34" pin="2"/>
+      <node ref="R23" pin="1"/>
+      <node ref="VD_ACC" pin="2"/>
+      <node ref="C4" pin="1"/>
+      <node ref="VT11" pin="3"/>
+    </net>
+    <net code="1" name="-12V">
+      <node ref="C5" pin="2"/>
+      <node ref="R35" pin="2"/>
+      <node ref="C7" pin="1"/>
+      <node ref="C10" pin="1"/>
+      <node ref="U2" pin="11"/>
+      <node ref="R49" pin="2"/>
+      <node ref="TP_N12" pin="1"/>
+      <node ref="R16" pin="2"/>
+      <node ref="C13" pin="1"/>
+      <node ref="R41" pin="2"/>
+      <node ref="U1" pin="11"/>
+    </net>
+    <net code="2" name="GND">
+      <node ref="J_PWR" pin="7"/>
+      <node ref="C4" pin="2"/>
+      <node ref="TP_GND" pin="1"/>
+      <node ref="U2" pin="10"/>
+      <node ref="R9" pin="2"/>
+      <node ref="VT1" pin="3"/>
+      <node ref="C13" pin="2"/>
+      <node ref="J_PWR" pin="8"/>
+      <node ref="C5" pin="1"/>
+      <node ref="U2" pin="12"/>
+      <node ref="R39" pin="2"/>
+      <node ref="R42" pin="1"/>
+      <node ref="VD_DCV" pin="1"/>
+      <node ref="VD15" pin="2"/>
+      <node ref="XS1" pin="TN"/>
+      <node ref="XS2" pin="S"/>
+      <node ref="C_LED" pin="2"/>
+      <node ref="VD_TCV" pin="1"/>
+      <node ref="C3" pin="2"/>
+      <node ref="C19" pin="2"/>
+      <node ref="R_LED_E" pin="2"/>
+      <node ref="VD21" pin="2"/>
+      <node ref="VT5" pin="3"/>
+      <node ref="VD1" pin="2"/>
+      <node ref="VT2" pin="2"/>
+      <node ref="VT13" pin="3"/>
+      <node ref="R7" pin="2"/>
+      <node ref="C10" pin="2"/>
+      <node ref="C17" pin="2"/>
+      <node ref="R48" pin="2"/>
+      <node ref="J_PWR" pin="3"/>
+      <node ref="XS4" pin="S"/>
+      <node ref="VT4" pin="3"/>
+      <node ref="J_PWR" pin="4"/>
+      <node ref="R24" pin="1"/>
+      <node ref="XS3" pin="S"/>
+      <node ref="R18" pin="2"/>
+      <node ref="C6" pin="2"/>
+      <node ref="C9" pin="2"/>
+      <node ref="R27" pin="2"/>
+      <node ref="R_LED_BOT" pin="2"/>
+      <node ref="R53" pin="2"/>
+      <node ref="VD_ACC" pin="1"/>
+      <node ref="J_PWR" pin="5"/>
+      <node ref="XS4" pin="TN"/>
+      <node ref="C12" pin="2"/>
+      <node ref="R63" pin="2"/>
+      <node ref="R25" pin="2"/>
+      <node ref="VT7" pin="2"/>
+      <node ref="VD14" pin="1"/>
+      <node ref="R55" pin="2"/>
+      <node ref="XS5" pin="S"/>
+      <node ref="J_PWR" pin="6"/>
+      <node ref="R10" pin="2"/>
+      <node ref="XS3" pin="TN"/>
+      <node ref="C7" pin="2"/>
+      <node ref="SW1" pin="3"/>
+      <node ref="R5" pin="1"/>
+      <node ref="XS1" pin="S"/>
+    </net>
+    <net code="3" name="PWR_IN_POS">
+      <node ref="J_PWR" pin="9"/>
+      <node ref="VD7" pin="2"/>
+      <node ref="J_PWR" pin="10"/>
+    </net>
+    <net code="4" name="PWR_PROT_POS">
+      <node ref="VD7" pin="1"/>
+      <node ref="R34" pin="1"/>
+    </net>
+    <net code="5" name="PWR_IN_NEG">
+      <node ref="J_PWR" pin="1"/>
+      <node ref="VD9" pin="1"/>
+      <node ref="J_PWR" pin="2"/>
+    </net>
+    <net code="6" name="PWR_PROT_NEG">
+      <node ref="VD9" pin="2"/>
+      <node ref="R35" pin="1"/>
+    </net>
+    <net code="7" name="TRIG_DIFF">
+      <node ref="VD1" pin="1"/>
+      <node ref="R10" pin="1"/>
+      <node ref="U2" pin="3"/>
+      <node ref="VD22" pin="1"/>
+      <node ref="C1" pin="2"/>
+    </net>
+    <net code="8" name="TRIG_THRESH">
+      <node ref="U2" pin="2"/>
+      <node ref="R9" pin="1"/>
+      <node ref="R8" pin="2"/>
+    </net>
+    <net code="9" name="TRIG_RAW">
+      <node ref="R19" pin="2"/>
+      <node ref="R31" pin="1"/>
+      <node ref="R20" pin="1"/>
+      <node ref="U2" pin="1"/>
+      <node ref="R11" pin="1"/>
+      <node ref="TP_TRIG" pin="1"/>
+      <node ref="VD16" pin="2"/>
+    </net>
+    <net code="10" name="TRIG_ACC_PULSE">
+      <node ref="VD17" pin="2"/>
+      <node ref="TP_ACC" pin="1"/>
+      <node ref="R27" pin="1"/>
+      <node ref="VT6" pin="2"/>
+      <node ref="R_LED_CHG" pin="1"/>
+      <node ref="VD13" pin="2"/>
+    </net>
+    <net code="11" name="TUNE2_WIPER">
+      <node ref="R13" pin="1"/>
+      <node ref="R12" pin="1"/>
+      <node ref="R2" pin="2"/>
+    </net>
+    <net code="12" name="VCO1_PITCH_SUM">
+      <node ref="R29" pin="2"/>
+      <node ref="R30" pin="2"/>
+      <node ref="R28" pin="2"/>
+      <node ref="VD6" pin="2"/>
+    </net>
+    <net code="13" name="VCO2_INT_INV">
+      <node ref="C2" pin="1"/>
+      <node ref="U1" pin="9"/>
+      <node ref="R14" pin="1"/>
+      <node ref="VT3" pin="3"/>
+      <node ref="R12" pin="2"/>
+    </net>
+    <net code="14" name="VCO2_INT_POS">
+      <node ref="R18" pin="1"/>
+      <node ref="R13" pin="2"/>
+      <node ref="U1" pin="10"/>
+    </net>
+    <net code="15" name="VCO2_TRI">
+      <node ref="R21" pin="2"/>
+      <node ref="TP2" pin="1"/>
+      <node ref="C2" pin="2"/>
+      <node ref="U1" pin="8"/>
+      <node ref="U1" pin="6"/>
+      <node ref="SW1" pin="1"/>
+    </net>
+    <net code="16" name="VCO2_SCHMITT_POS">
+      <node ref="U1" pin="5"/>
+      <node ref="R26" pin="1"/>
+      <node ref="R24" pin="2"/>
+    </net>
+    <net code="17" name="VCO2_SQR">
+      <node ref="TP3" pin="1"/>
+      <node ref="R26" pin="2"/>
+      <node ref="U1" pin="7"/>
+      <node ref="VD11" pin="1"/>
+      <node ref="VD8" pin="2"/>
+      <node ref="R17" pin="2"/>
+    </net>
+    <net code="18" name="VCO1_INT_INV">
+      <node ref="R36" pin="1"/>
+      <node ref="VT8" pin="3"/>
+      <node ref="U1" pin="13"/>
+      <node ref="R32" pin="2"/>
+      <node ref="C8" pin="1"/>
+    </net>
+    <net code="19" name="VCO1_INT_POS">
+      <node ref="R39" pin="1"/>
+      <node ref="U1" pin="12"/>
+      <node ref="R33" pin="2"/>
+    </net>
+    <net code="20" name="VCO1_TRI">
+      <node ref="U1" pin="14"/>
+      <node ref="R40" pin="2"/>
+      <node ref="R45" pin="1"/>
+      <node ref="R44" pin="1"/>
+      <node ref="U1" pin="2"/>
+      <node ref="C8" pin="2"/>
+      <node ref="TP4" pin="1"/>
+    </net>
+    <net code="21" name="VCO1_SCHMITT_POS">
+      <node ref="U1" pin="3"/>
+      <node ref="R42" pin="2"/>
+      <node ref="R43" pin="1"/>
+    </net>
+    <net code="22" name="VCO1_SQR">
+      <node ref="R43" pin="2"/>
+      <node ref="VD12" pin="1"/>
+      <node ref="R37" pin="2"/>
+      <node ref="VD10" pin="2"/>
+      <node ref="U1" pin="1"/>
+      <node ref="TP8" pin="1"/>
+    </net>
+    <net code="23" name="SINE_OUT">
+      <node ref="SW2" pin="1"/>
+      <node ref="TP5" pin="1"/>
+      <node ref="VD15" pin="1"/>
+      <node ref="VT10" pin="2"/>
+      <node ref="R52" pin="2"/>
+      <node ref="R44" pin="2"/>
+      <node ref="VD14" pin="2"/>
+    </net>
+    <net code="24" name="PULSE_OUT">
+      <node ref="SW2" pin="3"/>
+      <node ref="R50" pin="1"/>
+    </net>
+    <net code="25" name="DECAY_ENV">
+      <node ref="R6" pin="1"/>
+      <node ref="C19" pin="1"/>
+      <node ref="VD17" pin="1"/>
+      <node ref="U2" pin="5"/>
+      <node ref="R54" pin="2"/>
+    </net>
+    <net code="26" name="DECAY_ENV_BUF">
+      <node ref="U2" pin="6"/>
+      <node ref="R66" pin="1"/>
+      <node ref="U2" pin="7"/>
+      <node ref="R61" pin="1"/>
+      <node ref="TP7" pin="1"/>
+    </net>
+    <net code="27" name="DECAY_INV_SUM">
+      <node ref="U2" pin="9"/>
+      <node ref="R67" pin="1"/>
+      <node ref="R66" pin="2"/>
+    </net>
+    <net code="28" name="DECAY_ENV_INV">
+      <node ref="R67" pin="2"/>
+      <node ref="U2" pin="8"/>
+      <node ref="R61" pin="3"/>
+    </net>
+    <net code="29" name="VCA_SUM">
+      <node ref="U2" pin="13"/>
+      <node ref="R56" pin="1"/>
+      <node ref="VT12" pin="2"/>
+      <node ref="R58" pin="1"/>
+    </net>
+    <net code="30" name="VCA_OUT">
+      <node ref="TP_VCA" pin="1"/>
+      <node ref="R60" pin="1"/>
+      <node ref="R58" pin="2"/>
+      <node ref="U2" pin="14"/>
+    </net>
+    <net code="31" name="TRIG_IN">
+      <node ref="C1" pin="1"/>
+      <node ref="R7" pin="1"/>
+      <node ref="XS1" pin="T"/>
+    </net>
+    <net code="32" name="ACC_IN">
+      <node ref="R15" pin="1"/>
+      <node ref="XS2" pin="T"/>
+    </net>
+    <net code="33" name="ACC_BASE">
+      <node ref="VT4" pin="1"/>
+      <node ref="R15" pin="2"/>
+      <node ref="VD_ACC" pin="3"/>
+    </net>
+    <net code="34" name="ACC_EMIT">
+      <node ref="VT4" pin="2"/>
+      <node ref="R22" pin="1"/>
+    </net>
+    <net code="35" name="TRIG_LEVEL">
+      <node ref="R20" pin="2"/>
+      <node ref="VT6" pin="1"/>
+      <node ref="R22" pin="2"/>
+    </net>
+    <net code="36" name="SW3_OUT">
+      <node ref="SW3" pin="2"/>
+      <node ref="R62" pin="1"/>
+    </net>
+    <net code="37" name="SW3_LIM">
+      <node ref="C1B" pin="1"/>
+      <node ref="R63" pin="1"/>
+      <node ref="R62" pin="2"/>
+    </net>
+    <net code="38" name="SW3_DIFF">
+      <node ref="VD21" pin="1"/>
+      <node ref="C1B" pin="2"/>
+      <node ref="VD22" pin="2"/>
+    </net>
+    <net code="39" name="ACC_NORM">
+      <node ref="R64" pin="1"/>
+      <node ref="XS2" pin="TN"/>
+    </net>
+    <net code="40" name="LED_CHG">
+      <node ref="VD_LED" pin="2"/>
+      <node ref="R_LED_CHG" pin="2"/>
+    </net>
+    <net code="41" name="LED_ENV">
+      <node ref="C_LED" pin="1"/>
+      <node ref="VD_LED" pin="1"/>
+      <node ref="R_LED_TOP" pin="1"/>
+    </net>
+    <net code="42" name="LED_BASE">
+      <node ref="VT14" pin="1"/>
+      <node ref="R_LED_BOT" pin="1"/>
+      <node ref="R_LED_TOP" pin="2"/>
+    </net>
+    <net code="43" name="LED_EMIT">
+      <node ref="R_LED_E" pin="1"/>
+      <node ref="VT14" pin="2"/>
+    </net>
+    <net code="44" name="LED_CATH">
+      <node ref="VT14" pin="3"/>
+      <node ref="D_TRIG" pin="1"/>
+    </net>
+    <net code="45" name="LED_ANODE">
+      <node ref="D_TRIG" pin="2"/>
+      <node ref="R_LED_C" pin="2"/>
+    </net>
+    <net code="46" name="TUNE_CV_IN">
+      <node ref="R65" pin="1"/>
+      <node ref="XS3" pin="T"/>
+    </net>
+    <net code="47" name="TUNE_CV_CLAMP">
+      <node ref="VD_TCV" pin="3"/>
+      <node ref="R5" pin="3"/>
+      <node ref="R65" pin="2"/>
+    </net>
+    <net code="48" name="TUNE_CV_WIPER">
+      <node ref="VD2" pin="2"/>
+      <node ref="R5" pin="2"/>
+    </net>
+    <net code="49" name="CV_FLOOR">
+      <node ref="VD2" pin="1"/>
+      <node ref="VT5" pin="1"/>
+      <node ref="VT1" pin="1"/>
+      <node ref="R16" pin="1"/>
+    </net>
+    <net code="50" name="TUNE2_BOT">
+      <node ref="VT1" pin="2"/>
+      <node ref="R2" pin="1"/>
+    </net>
+    <net code="51" name="TUNE1_TOP">
+      <node ref="R1" pin="3"/>
+      <node ref="R23" pin="2"/>
+    </net>
+    <net code="52" name="TUNE1_BOT">
+      <node ref="VT5" pin="2"/>
+      <node ref="R1" pin="1"/>
+    </net>
+    <net code="53" name="TUNE1_WIPER">
+      <node ref="R1" pin="2"/>
+      <node ref="R28" pin="1"/>
+    </net>
+    <net code="54" name="PENV_CHG">
+      <node ref="VD3" pin="2"/>
+      <node ref="R19" pin="1"/>
+    </net>
+    <net code="55" name="PENV_CAP">
+      <node ref="TP1" pin="1"/>
+      <node ref="VD5" pin="2"/>
+      <node ref="R4" pin="1"/>
+      <node ref="C3" pin="1"/>
+      <node ref="VD3" pin="1"/>
+    </net>
+    <net code="56" name="PENV_DECAY_BOT">
+      <node ref="R25" pin="1"/>
+      <node ref="R4" pin="3"/>
+      <node ref="R4" pin="2"/>
+    </net>
+    <net code="57" name="PENV_DEPTH_IN">
+      <node ref="R3" pin="1"/>
+      <node ref="VD5" pin="1"/>
+      <node ref="R3" pin="2"/>
+    </net>
+    <net code="58" name="PENV_DEPTH_OUT">
+      <node ref="R30" pin="1"/>
+      <node ref="R3" pin="3"/>
+    </net>
+    <net code="59" name="VCO2_SW_COL">
+      <node ref="VT2" pin="3"/>
+      <node ref="R14" pin="2"/>
+    </net>
+    <net code="60" name="VCO2_SW_BASE">
+      <node ref="VT2" pin="1"/>
+      <node ref="R17" pin="1"/>
+    </net>
+    <net code="61" name="VCO2_SYNC_B">
+      <node ref="VT3" pin="1"/>
+      <node ref="R11" pin="2"/>
+    </net>
+    <net code="62" name="VCO2_SYNC_E">
+      <node ref="R21" pin="1"/>
+      <node ref="VT3" pin="2"/>
+    </net>
+    <net code="63" name="FM_SW_OUT">
+      <node ref="R29" pin="1"/>
+      <node ref="SW1" pin="2"/>
+    </net>
+    <net code="64" name="VCO1_PITCH_POS">
+      <node ref="VD6" pin="1"/>
+      <node ref="R33" pin="1"/>
+      <node ref="R32" pin="1"/>
+    </net>
+    <net code="65" name="VCO1_SW_COL">
+      <node ref="VT7" pin="3"/>
+      <node ref="R36" pin="2"/>
+    </net>
+    <net code="66" name="VCO1_SW_BASE">
+      <node ref="R37" pin="1"/>
+      <node ref="VT7" pin="1"/>
+    </net>
+    <net code="67" name="VCO1_SYNC_B">
+      <node ref="VT8" pin="1"/>
+      <node ref="R31" pin="2"/>
+    </net>
+    <net code="68" name="VCO1_SYNC_E">
+      <node ref="R40" pin="1"/>
+      <node ref="VT8" pin="2"/>
+    </net>
+    <net code="69" name="TIMBRE_COL">
+      <node ref="VT10" pin="3"/>
+      <node ref="R45" pin="2"/>
+    </net>
+    <net code="70" name="TIMBRE_BASE">
+      <node ref="R47" pin="1"/>
+      <node ref="VT10" pin="1"/>
+    </net>
+    <net code="71" name="TIMBRE_ENV">
+      <node ref="C17" pin="1"/>
+      <node ref="R47" pin="2"/>
+      <node ref="VD13" pin="1"/>
+    </net>
+    <net code="72" name="CLICK_R_IN">
+      <node ref="VD16" pin="1"/>
+      <node ref="R52" pin="1"/>
+    </net>
+    <net code="73" name="RM_TOP">
+      <node ref="VT9" pin="2"/>
+      <node ref="VD10" pin="1"/>
+      <node ref="VD8" pin="1"/>
+    </net>
+    <net code="74" name="RM_BOT">
+      <node ref="R38" pin="1"/>
+      <node ref="VD12" pin="2"/>
+      <node ref="VD11" pin="2"/>
+    </net>
+    <net code="75" name="RM_BASE">
+      <node ref="VT9" pin="1"/>
+      <node ref="R38" pin="2"/>
+    </net>
+    <net code="76" name="RM_OUT">
+      <node ref="VT9" pin="3"/>
+      <node ref="C11" pin="1"/>
+      <node ref="TP9" pin="1"/>
+      <node ref="R41" pin="1"/>
+    </net>
+    <net code="77" name="HP_MID">
+      <node ref="R46" pin="1"/>
+      <node ref="C16" pin="1"/>
+      <node ref="C11" pin="2"/>
+    </net>
+    <net code="78" name="HP_BASE">
+      <node ref="C16" pin="2"/>
+      <node ref="VT11" pin="1"/>
+      <node ref="R48" pin="1"/>
+    </net>
+    <net code="79" name="HP_EMIT">
+      <node ref="R46" pin="2"/>
+      <node ref="C18" pin="1"/>
+      <node ref="R49" pin="1"/>
+      <node ref="VT11" pin="2"/>
+    </net>
+    <net code="80" name="HP_OUT">
+      <node ref="R50" pin="2"/>
+      <node ref="C18" pin="2"/>
+      <node ref="TP6" pin="1"/>
+    </net>
+    <net code="81" name="DECAY_DISCH">
+      <node ref="R6" pin="2"/>
+      <node ref="R57" pin="1"/>
+      <node ref="R55" pin="1"/>
+      <node ref="R6" pin="3"/>
+    </net>
+    <net code="82" name="DECAY_EMIT">
+      <node ref="VT13" pin="2"/>
+      <node ref="R57" pin="2"/>
+    </net>
+    <net code="83" name="DECAY_CV_IN">
+      <node ref="R59" pin="1"/>
+      <node ref="XS4" pin="T"/>
+    </net>
+    <net code="84" name="DECAY_CV_BASE">
+      <node ref="VD_DCV" pin="3"/>
+      <node ref="VT13" pin="1"/>
+      <node ref="R59" pin="2"/>
+    </net>
+    <net code="85" name="VCA_TRIM_WIPER">
+      <node ref="R56" pin="2"/>
+      <node ref="R61" pin="2"/>
+    </net>
+    <net code="86" name="SHAPE_OUT">
+      <node ref="SW2" pin="2"/>
+      <node ref="R51" pin="1"/>
+    </net>
+    <net code="87" name="VCA_IN">
+      <node ref="R53" pin="1"/>
+      <node ref="R51" pin="2"/>
+      <node ref="VT12" pin="3"/>
+    </net>
+    <net code="88" name="VCA_BASE">
+      <node ref="VT12" pin="1"/>
+      <node ref="R54" pin="1"/>
+    </net>
+    <net code="89" name="AUDIO_OUT">
+      <node ref="R60" pin="2"/>
+      <node ref="XS5" pin="T"/>
+    </net>
+  </nets>
+</export>
