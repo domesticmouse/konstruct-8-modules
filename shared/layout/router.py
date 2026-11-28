@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import heapq
 import math
+from collections.abc import Sequence
 
 import pcbnew
 
@@ -169,17 +170,24 @@ class GridRouter:
         gy0 = max(0, math.floor((y0 - margin - self.y0) / self.step))
         gy1 = min(self.ny - 1, math.ceil((y1 + margin - self.y0) / self.step))
         arr = self.pad_net[layer]
+        r2 = margin * margin
         for gy in range(gy0, gy1 + 1):
+            py = self.y0 + gy * self.step
+            dy = max(0.0, y0 - py, py - y1)
+            dy2 = dy * dy
             row = gy * self.nx
             for gx in range(gx0, gx1 + 1):
-                cur = arr[row + gx]
-                if cur == -1:
-                    arr[row + gx] = net_code
-                elif cur != net_code:
-                    arr[row + gx] = -2
+                px = self.x0 + gx * self.step
+                dx = max(0.0, x0 - px, px - x1)
+                if dx * dx + dy2 <= r2:
+                    cur = arr[row + gx]
+                    if cur == -1:
+                        arr[row + gx] = net_code
+                    elif cur != net_code:
+                        arr[row + gx] = -2
 
     def mark_smd_via_block(
-        self, x0: float, y0: float, x1: float, y1: float, margin: float = 0.02
+        self, x0: float, y0: float, x1: float, y1: float, margin: float = 0.32
     ) -> None:
         """Block exact grid coordinates inside an SMD pad from receiving vias (prevents VP-001)."""
         for gy in range(self.ny):
@@ -266,8 +274,10 @@ class GridRouter:
         idx = gy * self.nx + gx
         if self.via_block[idx] or self.smd_via_block[idx]:
             return False
-        for dy in (-1, 0, 1):
-            for dx in (-1, 0, 1):
+        for dy in (-2, -1, 0, 1, 2):
+            for dx in (-2, -1, 0, 1, 2):
+                if dx * dx + dy * dy > 4:
+                    continue
                 nx_i, ny_i = gx + dx, gy + dy
                 if nx_i < 0 or nx_i >= self.nx or ny_i < 0 or ny_i >= self.ny:
                     return False
@@ -281,6 +291,21 @@ class GridRouter:
                     pnet = self.pad_net[layer][nidx]
                     if pnet != -1 and pnet != net_code:
                         return False
+        return True
+
+    def line_passable(
+        self, layer: int, gx0: int, gy0: int, gx1: int, gy1: int, net_code: int
+    ) -> bool:
+        """Check whether every grid cell along a straight line is passable."""
+        steps = max(abs(gx1 - gx0), abs(gy1 - gy0))
+        if steps == 0:
+            return self.is_passable(layer, gx0, gy0, net_code)
+        for step_i in range(1, steps + 1):
+            t = step_i / steps
+            ix = round(gx0 + (gx1 - gx0) * t)
+            iy = round(gy0 + (gy1 - gy0) * t)
+            if not self.is_passable(layer, ix, iy, net_code):
+                return False
         return True
 
     def route(
@@ -479,7 +504,7 @@ def pour_gnd_zones(
     board.BuildConnectivity()
 
 
-def route_and_pour_board(
+def _attempt_route(
     board: pcbnew.BOARD,
     footprints: dict[str, pcbnew.FOOTPRINT],
     net_items: dict[str, pcbnew.NETINFO_ITEM],
@@ -488,21 +513,15 @@ def route_and_pour_board(
     x1: float,
     y1: float,
     *,
-    qr_rects: list[tuple[int, float, float, float, float]] = (),
-    power_nets: tuple[str, ...] = (
-        "+12V",
-        "-12V",
-        "PWR_IN_POS",
-        "PWR_IN_NEG",
-        "PWR_PROT_POS",
-        "PWR_PROT_NEG",
-    ),
-    power_width: float = 0.35,
-    signal_width: float = 0.25,
-    edge_clearance: float = 0.40,
-    clearance: float = 0.20,
-) -> None:
-    """Route all non-GND nets with DFM rules, stitch GND vias, and pour F.Cu/B.Cu GND zones."""
+    qr_rects: Sequence[tuple[int, float, float, float, float]],
+    power_nets: tuple[str, ...],
+    power_width: float,
+    signal_width: float,
+    edge_clearance: float,
+    clearance: float,
+    promoted_nets: list[str],
+) -> tuple[GridRouter, str | None, str]:
+    """Run one full routing attempt; return (router, failed_net_name, error_msg)."""
     router = GridRouter(
         x0,
         y0,
@@ -529,7 +548,7 @@ def route_and_pour_board(
             nname = pad.GetNetname()
             cx, cy, px0, py0, px1, py1, layers = extract_pad_geometry(pad)
             is_tht = (0 in layers) and (1 in layers)
-            margin = (0.45 if is_tht else 0.35) if nname else (0.45 if is_tht else 0.25)
+            margin = (0.45 if is_tht else 0.325) if nname else (0.45 if is_tht else 0.25)
             for layer in layers:
                 router.mark_pad_box(layer, px0, py0, px1, py1, margin, ncode)
             if is_tht:
@@ -544,12 +563,96 @@ def route_and_pour_board(
                         1, cx, cy, max(px1 - px0, py1 - py0) * 0.5 + 0.3, block_via=True
                     )
             else:
-                router.mark_smd_via_block(px0, py0, px1, py1, margin=0.02)
+                router.mark_smd_via_block(px0, py0, px1, py1, margin=0.32)
                 if nname == "GND" and 1 in layers:
                     gnd_smd_pads.append((ncode, cx, cy))
 
             if nname and nname != "GND":
                 net_pads.setdefault(nname, []).append((ref, pad.GetNumber(), cx, cy, layers))
+
+    # Reserve outward escape stubs for dense multi-pin SMD ICs (>= 8 pads)
+    # and pre-route adjacent SMD decoupling caps to matching IC power pins.
+    ic_pads: list[tuple[str, pcbnew.PAD, float, float, float, float, float, float]] = []
+    pre_routed_pairs: dict[str, list[tuple[tuple[int, int], tuple[int, int]]]] = {}
+    decoupling_caps = [
+        (ref, fp)
+        for ref, fp in footprints.items()
+        if ref.startswith("C")
+        and len(list(fp.Pads())) == 2
+        and all(
+            not ((0 in extract_pad_geometry(p)[6]) and (1 in extract_pad_geometry(p)[6]))
+            for p in fp.Pads()
+        )
+    ]
+
+    for ref, fp in footprints.items():
+        pads_list = list(fp.Pads())
+        if len(pads_list) < 8:
+            continue
+        if any(
+            (0 in extract_pad_geometry(p)[6]) and (1 in extract_pad_geometry(p)[6])
+            for p in pads_list
+        ):
+            continue
+        ic_cx = sum(pcbnew.ToMM(p.GetPosition().x) for p in pads_list) / len(pads_list)
+        ic_cy = sum(pcbnew.ToMM(p.GetPosition().y) for p in pads_list) / len(pads_list)
+        for pad in pads_list:
+            nname = pad.GetNetname()
+            ncode = pad.GetNetCode()
+            if not nname or nname == "GND":
+                continue
+            cx, cy, px0, py0, px1, py1, _ = extract_pad_geometry(pad)
+            ic_pads.append((ref, pad, cx, cy, px0, py0, px1, py1))
+            if nname in power_nets:
+                best_cap_pad = None
+                best_dist = 4.5
+                for _, cap_fp in decoupling_caps:
+                    for cpad in cap_fp.Pads():
+                        if cpad.GetNetname() == nname:
+                            ccx = pcbnew.ToMM(cpad.GetPosition().x)
+                            ccy = pcbnew.ToMM(cpad.GetPosition().y)
+                            d = math.hypot(ccx - cx, ccy - cy)
+                            if d < best_dist:
+                                best_dist = d
+                                best_cap_pad = (ccx, ccy)
+                if best_cap_pad is not None:
+                    ccx, ccy = best_cap_pad
+                    add_track(board, pcbnew.B_Cu, cx, cy, ccx, ccy, power_width, net_items[nname])
+                    router.mark_segment(1, cx, cy, ccx, ccy, power_width, ncode)
+                    if nname in net_pads:
+                        net_pads[nname] = [
+                            item
+                            for item in net_pads[nname]
+                            if not (item[0] == ref and item[1] == pad.GetNumber())
+                        ]
+                    continue
+
+            dx_c = cx - ic_cx
+            dy_c = cy - ic_cy
+            if abs(dy_c) >= abs(dx_c):
+                ey = (py0 - 0.55) if dy_c < 0 else (py1 + 0.55)
+                ex = cx
+            else:
+                ex = (px0 - 0.55) if dx_c < 0 else (px1 + 0.55)
+                ey = cy
+            gx, gy = router.to_grid(cx, cy)
+            egx, egy = router.to_grid(ex, ey)
+            sx, sy = router.to_mm(egx, egy)
+            if (gx, gy) != (egx, egy) and router.is_passable(1, egx, egy, ncode):
+                w_stub = power_width if nname in power_nets else signal_width
+                add_track(board, pcbnew.B_Cu, cx, cy, sx, sy, w_stub, net_items[nname])
+                router.mark_segment(1, cx, cy, sx, sy, w_stub, ncode)
+                if len(net_pads.get(nname, [])) >= 2:
+                    net_pads[nname] = [
+                        (ref, pad.GetNumber(), sx, sy, {1})
+                        if (item[0] == ref and item[1] == pad.GetNumber())
+                        else item
+                        for item in net_pads[nname]
+                    ]
+                else:
+                    pre_routed_pairs.setdefault(nname, []).append(((gx, gy), (egx, egy)))
+                    if nname in net_pads:
+                        net_pads[nname].append((ref, pad.GetNumber(), sx, sy, {1}))
 
     # Immediate B.Cu SMD GND stitching vias before signal tracks box them in.
     gnd_net = net_items.get("GND")
@@ -574,22 +677,47 @@ def route_and_pour_board(
                         2 <= vgx < router.nx - 2
                         and 2 <= vgy < router.ny - 2
                         and router.can_place_via(vgx, vgy, gnd_code)
+                        and router.line_passable(1, pgx, pgy, vgx, vgy, gnd_code)
                     ):
                         vx, vy = router.to_mm(vgx, vgy)
                         add_via(board, vx, vy, gnd_net)
                         add_track(board, pcbnew.B_Cu, px, py, vx, vy, 0.25, gnd_net)
-                        router.mark_via_obstacle(vx, vy, 0.65, gnd_code)
+                        router.mark_via_obstacle(vx, vy, 0.72, gnd_code)
                         router.mark_segment(1, px, py, vx, vy, 0.25, gnd_code)
                         placed = True
                         break
                 if placed:
                     break
 
+    ic_nets = {pad.GetNetname() for _, pad, *_ in ic_pads if pad.GetNetname() not in power_nets}
+    ic_cap_dist: dict[str, float] = {}
+    for _, pad, cx, cy, *_ in ic_pads:
+        nname = pad.GetNetname()
+        if nname not in ic_nets:
+            continue
+        best_d = ic_cap_dist.get(nname, 1e9)
+        for _, cap_fp in decoupling_caps:
+            for cpad in cap_fp.Pads():
+                d = math.hypot(
+                    pcbnew.ToMM(cpad.GetPosition().x) - cx,
+                    pcbnew.ToMM(cpad.GetPosition().y) - cy,
+                )
+                if d < best_d:
+                    best_d = d
+        ic_cap_dist[nname] = best_d
+
+    promoted_rank = {name: idx for idx, name in enumerate(promoted_nets)}
+
     def _net_sort_key(name: str) -> tuple[int, float, str]:
         pts = net_pads[name]
         xs = [p[2] for p in pts]
         ys = [p[3] for p in pts]
         span = (max(xs) - min(xs)) + (max(ys) - min(ys))
+        if name in promoted_rank:
+            return (-3, float(promoted_rank[name]), name)
+        if name in ic_nets and span <= 65.0:
+            cap_d = round(ic_cap_dist.get(name, 99.0), 1)
+            return (-1, cap_d * 100.0 + span, name)
         if name in power_nets:
             return (0, span, name)
         return (1, span, name)
@@ -602,31 +730,51 @@ def route_and_pour_board(
         ncode = net_item.GetNetCode()
         width = power_width if net_name in power_nets else signal_width
 
-        # Deduplicate coinciding grid anchors per layer while preserving pad-to-grid stubs.
         anchors: list[tuple[float, float, set[int], tuple[int, int]]] = []
         for _, _, cx, cy, layers in pads:
             gx, gy = router.to_grid(cx, cy)
             anchors.append((cx, cy, layers, (gx, gy)))
 
-        # Build MST over physical pad anchors.
         n_pts = len(anchors)
-        in_tree = [False] * n_pts
-        in_tree[0] = True
+        parent_uf = list(range(n_pts))
+
+        def _uf_find(idx: int, parent_uf: list[int] = parent_uf) -> int:
+            while parent_uf[idx] != idx:
+                parent_uf[idx] = parent_uf[parent_uf[idx]]
+                idx = parent_uf[idx]
+            return idx
+
+        def _uf_union(a: int, b: int, parent_uf: list[int] = parent_uf) -> None:
+            ra, rb = _uf_find(a, parent_uf), _uf_find(b, parent_uf)
+            if ra != rb:
+                parent_uf[rb] = ra
+
+        grid_to_idx: dict[tuple[int, int], list[int]] = {}
+        for idx_a, (_, _, _, gp) in enumerate(anchors):
+            grid_to_idx.setdefault(gp, []).append(idx_a)
+        for _gp, idxs in grid_to_idx.items():
+            for other in idxs[1:]:
+                _uf_union(idxs[0], other)
+        for ga, gb in pre_routed_pairs.get(net_name, []):
+            ia_list = grid_to_idx.get(ga, [])
+            ib_list = grid_to_idx.get(gb, [])
+            if ia_list and ib_list:
+                _uf_union(ia_list[0], ib_list[0])
+
         edges: list[tuple[int, int]] = []
-        for _ in range(n_pts - 1):
+        while len({_uf_find(i) for i in range(n_pts)}) > 1:
             best_d = 1e18
             best_pair = (0, 1)
             for u in range(n_pts):
-                if not in_tree[u]:
-                    continue
-                for v in range(n_pts):
-                    if in_tree[v]:
+                ru = _uf_find(u)
+                for v in range(u + 1, n_pts):
+                    if _uf_find(v) == ru:
                         continue
                     d = math.hypot(anchors[u][0] - anchors[v][0], anchors[u][1] - anchors[v][1])
                     if d < best_d:
                         best_d = d
                         best_pair = (u, v)
-            in_tree[best_pair[1]] = True
+            _uf_union(best_pair[0], best_pair[1])
             edges.append(best_pair)
 
         all_paths: list[list[tuple[int, int, int]]] = []
@@ -643,12 +791,24 @@ def route_and_pour_board(
                 used_anchors.add(v)
                 continue
 
-            pref = 1 if (1 in ulayers and 1 in vlayers) else None
+            dist_uv = math.hypot(anchors[u][0] - anchors[v][0], anchors[u][1] - anchors[v][1])
+            if (net_name in power_nets and dist_uv > 10.0) or (
+                net_name in ic_nets and dist_uv > 12.0
+            ):
+                pref = 0
+            elif (1 in ulayers and 1 in vlayers) and dist_uv <= 15.0:
+                pref = 1
+            else:
+                pref = None
             path = router.route(starts, targets, ncode, preferred_layer=pref)
             if path is None:
                 path = router.route(starts, targets, ncode, preferred_layer=None)
             if path is None:
-                raise RuntimeError(f"Failed to route net {net_name}: {anchors[u]} -> {anchors[v]}")
+                return (
+                    router,
+                    net_name,
+                    f"Failed to route net {net_name}: {anchors[u]} -> {anchors[v]}",
+                )
 
             used_anchors.add(u)
             used_anchors.add(v)
@@ -663,11 +823,10 @@ def route_and_pour_board(
                 bx, by = router.to_mm(gx2, gy2)
                 if l1 != l2:
                     if router.tht_pad_grid.get((gx1, gy1)) != ncode:
-                        router.mark_via_obstacle(ax, ay, 0.60, ncode)
+                        router.mark_via_obstacle(ax, ay, 0.72, ncode)
                 else:
                     router.mark_segment(l1, ax, ay, bx, by, width, ncode)
 
-        # Pad-center to snapped-grid stub for any non-coincident off-grid pad.
         for idx_a in used_anchors:
             cx, cy, layers, (gx, gy) = anchors[idx_a]
             sx, sy = router.to_mm(gx, gy)
@@ -694,7 +853,70 @@ def route_and_pour_board(
                     ly_id = pcbnew.F_Cu if l1 == 0 else pcbnew.B_Cu
                     add_track(board, ly_id, ax, ay, bx, by, width, net_item)
 
+    return router, None, ""
+
+
+def route_and_pour_board(
+    board: pcbnew.BOARD,
+    footprints: dict[str, pcbnew.FOOTPRINT],
+    net_items: dict[str, pcbnew.NETINFO_ITEM],
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    *,
+    qr_rects: tuple[tuple[int, float, float, float, float], ...]
+    | list[tuple[int, float, float, float, float]] = (),
+    power_nets: tuple[str, ...] = (
+        "+12V",
+        "-12V",
+        "PWR_IN_POS",
+        "PWR_IN_NEG",
+        "PWR_PROT_POS",
+        "PWR_PROT_NEG",
+    ),
+    power_width: float = 0.35,
+    signal_width: float = 0.25,
+    edge_clearance: float = 0.40,
+    clearance: float = 0.20,
+) -> None:
+    """Route all non-GND nets with DFM rules, stitch GND vias, and pour F.Cu/B.Cu GND zones."""
+    promoted_nets: list[str] = []
+    router: GridRouter | None = None
+    last_err = ""
+    for _ in range(6):
+        for trk in list(board.GetTracks()):
+            board.Delete(trk)
+        router, failed_net, last_err = _attempt_route(
+            board,
+            footprints,
+            net_items,
+            x0,
+            y0,
+            x1,
+            y1,
+            qr_rects=qr_rects,
+            power_nets=power_nets,
+            power_width=power_width,
+            signal_width=signal_width,
+            edge_clearance=edge_clearance,
+            clearance=clearance,
+            promoted_nets=promoted_nets,
+        )
+        if failed_net is None:
+            break
+        if failed_net not in promoted_nets:
+            promoted_nets.append(failed_net)
+        else:
+            break
+    else:
+        raise RuntimeError(last_err)
+
+    if failed_net is not None or router is None:
+        raise RuntimeError(last_err)
+
     # Board-wide GND stitching vias on a 9 mm grid (skipping keepouts/pads/tracks).
+    gnd_net = net_items.get("GND")
     if gnd_net is not None:
         gnd_code = gnd_net.GetNetCode()
         gx_step = round(9.0 / router.step)

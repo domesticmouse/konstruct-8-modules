@@ -156,9 +156,10 @@ def main(argv: list[str] | None = None) -> int:
     if errors:
         return 1
 
-    if args.place_only and not args.no_preview:
+    if not args.no_preview:
         bw, bh = (float(v) for v in placement_data["board_size_mm"])
-        render_board_previews(PCB_PATH, ANALYSIS_DIR, prefix="placement", board_size=(bw, bh))
+        prefix = "placement" if args.place_only else "routed"
+        render_board_previews(PCB_PATH, ANALYSIS_DIR, prefix=prefix, board_size=(bw, bh))
 
     return 0
 
