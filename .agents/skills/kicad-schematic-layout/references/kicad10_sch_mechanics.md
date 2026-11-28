@@ -50,7 +50,7 @@ Property `(at x y ANGLE)` coordinates are **absolute sheet coordinates**, while 
 | `Device:R_Potentiometer` | `1=(0, +3.81)`, `2=(+3.81, 0)` (W), `3=(0, -3.81)` | `angle=0`: `1` top / `3` bottom / `2` right; `angle=180`: `3` top / `1` bottom / `2` left; `angle=90`: `1` left / `3` right / `2` top; `angle=270`: `3` left / `1` right / `2` bottom |
 | `Diode:BAT54S` | `1=A=(-7.62, 0)`, `2=K=(+7.62, 0)`, `3=COM=(0, -5.08)` | `angle=90`: `K` top (`+12V`), `A` bottom (`GND`), `COM` right |
 | `Transistor_BJT:BC848` (NPN) & `BC858` (PNP) | `1=B=(-5.08, 0)`, `2=E=(+2.54, -5.08)`, `3=C=(+2.54, +5.08)` | `angle=0`: `B` left, `C` top, `E` bottom (NPN); `mirror="x"`: `B` left, `E` top, `C` bottom (PNP shunt); `angle=180`: `B` right, `E` top, `C` bottom (PNP clamp) |
-| `Amplifier_Operational:TL074` (`TL072` similar) | Units 1–4: `+=(-7.62, +2.54)`, `-=(-7.62, -2.54)`, `OUT=(+7.62, 0)`. Unit 5: `4=V+=(-2.54, +7.62)`, `11=V-=(-2.54, -7.62)` | `mirror="x"` puts `-` on TOP (feedback loops above) and `+` on BOTTOM; `angle=0` puts `+` on TOP and `-` on BOTTOM |
+| `Amplifier_Operational:TL074` & `TL072` | Units 1–4 (`TL074`) / 1–2 (`TL072`): `+=(-7.62, +2.54)`, `-=(-7.62, -2.54)`, `OUT=(+7.62, 0)`. Power unit: `TL074` Unit 5 has `4=V+=(-2.54, +7.62)`, `11=V-=(-2.54, -7.62)`; `TL072` Unit 3 has `8=V+=(-2.54, +7.62)`, `4=V-=(-2.54, -7.62)` | `mirror="x"` puts `-` on TOP (feedback loops above) and `+` on BOTTOM; `angle=0` puts `+` on TOP and `-` on BOTTOM |
 | `Connector_Generic:Conn_02x05_Odd_Even` | Odds (`1,3,5,7,9`) at `x=-5.08`, Evens (`2,4,6,8,10`) at `x=+7.62`; `1,2` at `y=+5.08` -> `9,10` at `y=-5.08` | `mirror="x"` puts pins `9,10` (`+12V`) at TOP, `3..8` (`GND`) middle, `1,2` (`-12V`) at BOTTOM |
 | `Connector_Audio:AudioJack2_SwitchT` | `S=(5.08, 2.54)`, `T=(5.08, 0)`, `TN=(5.08, -2.54)` | `angle=0`: pins exit RIGHT (inputs); `mirror="y"`: pins exit LEFT (outputs/right-facing CV inputs) |
 | `Switch:SW_SPDT` | `1=(5.08, 2.54)`, `2=(-5.08, 0)`, `3=(5.08, -2.54)` | `angle=180`: `3` top-left, `1` bottom-left, `2` mid-right |
@@ -59,7 +59,7 @@ Property `(at x y ANGLE)` coordinates are **absolute sheet coordinates**, while 
 
 ## 5. Wiring, Junctions, and ERC Pitfalls
 
-- **Automatic junctions**: Emit `(junction (at x y) ...)` only where `>= 3` deduplicated wire endpoints meet, or where a wire endpoint or symbol pin lies strictly inside the interior of another wire segment. Never place a junction on a 2-wire corner or a non-connecting crossing.
+- **Automatic junctions**: Emit `(junction (at x y) ...)` only where `wire_endpoints + pin_count >= 3` (`>= 3` deduplicated wire endpoints, or `>= 2` wire endpoints meeting a symbol/power pin), or where a wire endpoint or symbol pin lies strictly inside the interior of another wire segment. Never place a junction on a 2-wire corner or a non-connecting crossing.
 - **No wire-through-pin shorts**: Never route a horizontal/vertical wire across the opposite pin of a 2-pin passive (e.g., routing a bus wire through pin 1 to reach pin 2, or crossing an unrelated power vertical stub). Always check `pin(ref, pin_id)` coordinates before routing long buses.
 - **Exact symmetric pin numbers**: Even for symmetric 2-pin `R`/`C` parts, match pin `1` vs pin `2` to `.net` so `kicad-cli sch export netlist` matches SKiDL's `.net` 100% without pin-swap diffs.
 - **`PWR_FLAG` isolation**: Attach `power:PWR_FLAG` (`#FLG01..`) only inside the `.kicad_sch` on `+12V`, `-12V`, and `GND`, **after** `generate_netlist()` / BOM export, so `PWR_FLAG` never breaks netlist generation or leaks into JLCPCB BOMs.

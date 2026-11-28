@@ -16,10 +16,9 @@ Rebuild unreadable or label-only `.kicad_sch` outputs into a publication-grade, 
 ## Workflow Steps
 
 1. **Inspect netlist, library symbols, and reference PDF**:
-   Run the standalone inspection script to extract every component, net, and KiCad 10 symbol pin coordinate/bounding box (resolving `(extends ...)` chains), and view any target reference PDF directly with `read_file`:
+   Run [inspect_schematic_inputs.py](./scripts/inspect_schematic_inputs.py) to extract every component, net, and KiCad 10 symbol pin coordinate/bounding box (resolving `(extends ...)` chains), and view any target reference PDF directly:
    ```bash
-   .venv/bin/python .agents/skills/kicad-schematic-layout/scripts/inspect_schematic_inputs.py \
-     --net path/to/module.net --symbols-from-net
+   python3 .agents/skills/kicad-schematic-layout/scripts/inspect_schematic_inputs.py --net path/to/module.net --symbols-from-net
    ```
    *Done when*: Every component ref, value, footprint, multi-unit count, net pin-set, and pin orientation is accounted for.
 
@@ -31,17 +30,16 @@ Rebuild unreadable or label-only `.kicad_sch` outputs into a publication-grade, 
    *Done when*: Every zone, rail bus, and multi-unit op-amp section has dedicated non-overlapping canvas bounds.
 
 3. **Implement the deterministic schematic generator & export hook**:
-   - Reuse [sch_builder.py](../../../shared/circuits/sch_builder.py) (`SchematicBuilder`, `load_netlist_parts_metadata`, `load_skidl_parts_metadata`, `verify_schematic`) instead of reimplementing S-expression serialization.
-   - Reference [kick-drum/schematic.py](../../../modules/kick-drum/schematic.py) as the worked template and pass `schematic_builder=...` to `export_module()` in [export.py](../../../shared/circuits/export.py) so SKiDL runs `ERC()`, `.net`, BOM XML, and JLCPCB CSV first, deletes stale sub-sheets, and emits the single-sheet `.kicad_sch` cleanly without leaking `PWR_FLAG` into `.net` or BOMs.
+   - Import `SchematicBuilder`, `load_netlist_parts_metadata`, `load_skidl_parts_metadata`, and `verify_schematic` from [sch_builder.py](./scripts/sch_builder.py) (adding `.agents/skills/kicad-schematic-layout/scripts` to `sys.path`; set `KICAD10_SYMBOL_DIR` and ensure `kicad-cli` is on `PATH` on non-macOS hosts) instead of reimplementing S-expression serialization.
+   - When integrating into a SKiDL pipeline, invoke the custom schematic generator **after** `ERC()`, `generate_netlist()`, and BOM export (removing any stale sub-sheets) so `PWR_FLAG` never breaks netlist export or leaks into BOMs.
    - Orient every 2-pin resistor/capacitor (`1` vs `2`), diode (`A` vs `K`), polarized electrolytic, BJT, and potentiometer (`1`/`2`/`3`) to match the exact `.net` pin numbers, and connect every pin via orthogonal `wire()` / `wire_hv()` / `wire_vh()` segments (never route a wire straight through a 2-pin component's body).
    - Attach `power("...", ..., pwr_flag=True)` once per power rail (`+12V`, `-12V`, `GND`) inside the schematic only, and place `no_connect()` on intentionally unconnected output jack switch pins (`TN`).
-   *Done when*: Running the module's `circuit.py` removes stale sub-sheets and emits a single `.kicad_sch`.
+   *Done when*: Running the generator removes stale sub-sheets and emits a single `.kicad_sch`.
 
 4. **Verify ERC and 100% netlist equivalence (hard gate)**:
-   Run the verification command (or `verify_schematic()`):
+   Run the verification CLI (or `verify_schematic()`):
    ```bash
-   .venv/bin/python .agents/skills/kicad-schematic-layout/scripts/inspect_schematic_inputs.py \
-     --verify path/to/module.kicad_sch --net path/to/module.net
+   python3 .agents/skills/kicad-schematic-layout/scripts/inspect_schematic_inputs.py --verify path/to/module.kicad_sch --net path/to/module.net
    ```
    Confirm zero `PWR_FLAG` leaks in `.net`, `_bom.xml`, and `_jlcpcb_bom.csv`:
    ```bash
@@ -50,22 +48,21 @@ Rebuild unreadable or label-only `.kicad_sch` outputs into a publication-grade, 
    *Done when*: `kicad-cli sch erc --severity-all` reports `0` errors and `0` electrical warnings (`0` `lib_symbol_mismatch`), every component matches `.net`, every net pin-set matches `.net` 100%, and `PWR_FLAG` count is `0` across netlist/BOM files.
 
 5. **Visual PDF inspection & polish loop (hard gate)**:
-   Export to PDF and inspect the rendered page directly with `read_file`:
+   Export to PDF and inspect the rendered page visually:
    ```bash
-   /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli sch export pdf \
-     -o /tmp/<module>_preview.pdf path/to/module.kicad_sch
+   kicad-cli sch export pdf -o /tmp/<module>_preview.pdf path/to/module.kicad_sch
    ```
    Check every zone for:
    - Horizontal (`0°`) upright `Reference`, `Value`, and panel control labels (handled automatically by `SchematicBuilder.place()` via `prop_angle = angle % 180` and `justify` flip compensation).
    - Zero text overlapping wires, symbol graphics, or neighboring labels.
    - Upright `GND`/`+12V`/`-12V` power symbols and clean junction dots strictly at T-intersections and 3+-way nodes.
-   Fix any visual collision in `schematic.py`, re-run Step 4, re-export the PDF, and re-inspect until spotless.
+   Fix any visual collision in the layout script, re-run Step 4, re-export the PDF, and re-inspect until spotless.
    *Done when*: Full-sheet PDF inspection shows zero label overlaps, zero wire-through-body crossings, and clear signal-flow legibility matching the reference PDF.
 
 6. **Lint and format**:
    Run Ruff checks on all authored/modified Python files (excluding auto-generated `*_sklib.py` if unmodified):
    ```bash
-   .venv/bin/ruff check shared/ path/to/schematic.py path/to/circuit.py
-   .venv/bin/ruff format --check shared/ path/to/schematic.py path/to/circuit.py
+   ruff check path/to/schematic.py path/to/circuit.py
+   ruff format --check path/to/schematic.py path/to/circuit.py
    ```
    *Done when*: Both `ruff check` and `ruff format --check` exit `0`.
