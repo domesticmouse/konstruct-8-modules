@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "project": "kick_drum.kicad_pro",
+  "current": "2026-11-28_1505",
+  "runs": {
+    "2026-11-28_1505": {
+      "source_hashes": {
+        "kick_drum.kicad_sch": "sha256:bb089c5be343fe607836de9484e945d019128310a1d10a02ecf1fff32e0adbd6",
+        "kick_drum.kicad_pcb": "sha256:e3d9bf6971778530326efae06d3872111ff948e109bfe3bfb68bcb211a053dfa"
+      },
+      "outputs": {
+        "schematic": "schematic.json",
+        "pcb": "pcb.json",
+        "cross_analysis": "cross_analysis.json",
+        "thermal": "thermal.json"
+      },
+      "scripts": {
+        "schematic": "analyze_schematic.py kick_drum.kicad_sch"
+      },
+      "generated": "2026-11-28T15:06:56+11:00",
+      "pinned": false
+    }
+  }
+}
