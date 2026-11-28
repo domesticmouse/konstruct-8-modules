@@ -1,0 +1,479 @@
+{
+  "schematic": "modules/output-mixer-2/kicad/output_mixer_2.kicad_sch",
+  "last_sync": "2026-11-28T10:22:25.402807+00:00",
+  "parts": {
+    "RVT47UF35V67RV0039": {
+      "file": "RVT47UF35V67RV0039_47uF_\u00b120%_35V_Aluminum_Electrolytic_Capacitors_2000hrs@105\u2103.pdf",
+      "manufacturer": "KNSCHA",
+      "description": "47uF \u00b120% 35V Aluminum Electrolytic Capacitors 2000hrs@105\u2103",
+      "value": "47uF/35V",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/debcdf4d223094869e826280eda8fffc.pdf?productCode=C2836440",
+      "downloaded_date": "2026-11-28T10:21:44.350905+00:00",
+      "source": "lcsc",
+      "lcsc": "C2836440",
+      "status": "ok",
+      "references": [
+        "C1",
+        "C1B",
+        "C2B",
+        "C2"
+      ],
+      "size_bytes": 1928988,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)"
+    },
+    "MKS2C041001F00": {
+      "manufacturer": "WIMA",
+      "description": "Unpolarized capacitor",
+      "value": "1uF",
+      "references": [
+        "C11"
+      ],
+      "status": "not_found",
+      "error": "No LCSC results for 'MKS2C041001F00'",
+      "last_attempt": "2026-11-28T10:21:46.767653+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "CC0805JRNPO9BN221": {
+      "file": "CC0805JRNPO9BN221_220pF_\u00b15%_50V_Ceramic_Capacitor_NP0_0805.pdf",
+      "manufacturer": "YAGEO",
+      "description": "220pF \u00b15% 50V Ceramic Capacitor NP0 0805",
+      "value": "220pF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C107112",
+      "downloaded_date": "2026-11-28T10:21:48.416533+00:00",
+      "source": "lcsc",
+      "lcsc": "C107112",
+      "status": "ok",
+      "references": [
+        "C12",
+        "C13"
+      ],
+      "size_bytes": 844174,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "CC0805JRNPO9BN220": {
+      "file": "CC0805JRNPO9BN220_22pF_\u00b15%_50V_Ceramic_Capacitor_NP0_0805.pdf",
+      "manufacturer": "YAGEO",
+      "description": "22pF \u00b15% 50V Ceramic Capacitor NP0 0805",
+      "value": "22pF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C105623",
+      "downloaded_date": "2026-11-28T10:21:49.733444+00:00",
+      "source": "lcsc",
+      "lcsc": "C105623",
+      "status": "ok",
+      "references": [
+        "C14"
+      ],
+      "size_bytes": 844174,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "CC0805KRX7R9BB104": {
+      "file": "CC0805KRX7R9BB104_100nF_\u00b110%_50V_Ceramic_Capacitor_X7R_0805.pdf",
+      "manufacturer": "YAGEO",
+      "description": "100nF \u00b110% 50V Ceramic Capacitor X7R 0805",
+      "value": "100nF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+      "downloaded_date": "2026-11-28T10:21:51.266203+00:00",
+      "source": "lcsc",
+      "lcsc": "C49678",
+      "status": "ok",
+      "references": [
+        "C3",
+        "C4"
+      ],
+      "size_bytes": 1131214,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "CC0603KRX7R9BB104": {
+      "file": "CC0603KRX7R9BB104_100nF_\u00b110%_50V_Ceramic_Capacitor_X7R_0603.pdf",
+      "manufacturer": "YAGEO",
+      "description": "100nF \u00b110% 50V Ceramic Capacitor X7R 0603",
+      "value": "100nF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C14663",
+      "downloaded_date": "2026-11-28T10:21:52.731322+00:00",
+      "source": "lcsc",
+      "lcsc": "C14663",
+      "status": "ok",
+      "references": [
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10"
+      ],
+      "size_bytes": 1131214,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "3ARG4HWC": {
+      "manufacturer": "Kento / Tayda",
+      "description": "Light emitting diode",
+      "value": "Tayda_A-1076",
+      "references": [
+        "D_SIG"
+      ],
+      "status": "not_found",
+      "error": "No LCSC results for '3ARG4HWC'",
+      "last_attempt": "2026-11-28T10:21:54.056167+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "IDC2.54-2*5PZ": {
+      "file": "IDC2.54-2_5PZ_-40\u2103~+105\u2103_2_2.54mm_2.54mm_250V_2x5P_3A_5_Black_IDC_Header_Through_Hole.pdf",
+      "manufacturer": "JXTCONN",
+      "description": "-40\u2103~+105\u2103 2 2.54mm 2.54mm 250V 2x5P 3A 5 Black IDC Header Through Hole Plugin,P=2.54mm IDC Connectors ROHS",
+      "value": "Eurorack_Power_2x5",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/e1915578882770f2245c2f317951deda.pdf?productCode=C53207560",
+      "downloaded_date": "2026-11-28T10:21:56.020121+00:00",
+      "source": "lcsc",
+      "lcsc": "C53207560",
+      "status": "ok",
+      "references": [
+        "J_PWR"
+      ],
+      "size_bytes": 87331,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/15 keywords)"
+    },
+    "RV09AF-40-20K-A100k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "A100k",
+      "references": [
+        "R1",
+        "R5",
+        "R2",
+        "R6",
+        "R3",
+        "R7",
+        "R4",
+        "R8",
+        "R9"
+      ],
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-A100k'",
+      "last_attempt": "2026-11-28T10:21:57.284953+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "RV09AF-40-20K-B100k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B100k",
+      "references": [
+        "R10"
+      ],
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B100k'",
+      "last_attempt": "2026-11-28T10:21:58.910221+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "SR1206JR-7W10RL": {
+      "file": "SR1206JR-7W10RL_-55\u2103~+155\u2103_10\u03a9_200V_500mW_Thick_Film_Resistor_\u00b1200ppm_\u2103_\u00b15%_1206_Chip.pdf",
+      "manufacturer": "YAGEO",
+      "description": "-55\u2103~+155\u2103 10\u03a9 200V 500mW Thick Film Resistor \u00b1200ppm/\u2103 \u00b15% 1206 Chip Resistor - Surface Mount ROHS",
+      "value": "10R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/621f51fb3bcccb79a4b0a14f88737b23.pdf?productCode=C874067",
+      "downloaded_date": "2026-11-28T10:22:00.595408+00:00",
+      "source": "lcsc",
+      "lcsc": "C874067",
+      "status": "ok",
+      "references": [
+        "R11",
+        "R11B",
+        "R12B",
+        "R12"
+      ],
+      "size_bytes": 634815,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/14 keywords)"
+    },
+    "0603WAF1003T5E": {
+      "file": "0603WAF1003T5E_100k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "100k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "100k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25803",
+      "downloaded_date": "2026-11-28T10:22:03.363908+00:00",
+      "source": "lcsc",
+      "lcsc": "C25803",
+      "status": "ok",
+      "references": [
+        "R14",
+        "R18",
+        "R15",
+        "R19",
+        "R16",
+        "R20",
+        "R17",
+        "R21",
+        "R13",
+        "R22",
+        "R23",
+        "R25",
+        "R26",
+        "R28",
+        "R30",
+        "R34"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF1502T5E": {
+      "file": "0603WAF1502T5E_15k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "15k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "15k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22809",
+      "downloaded_date": "2026-11-28T10:22:04.651862+00:00",
+      "source": "lcsc",
+      "lcsc": "C22809",
+      "status": "ok",
+      "references": [
+        "R24",
+        "R27"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF4700T5E": {
+      "file": "0603WAF4700T5E_470\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "470\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "470R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23179",
+      "downloaded_date": "2026-11-28T10:22:06.005149+00:00",
+      "source": "lcsc",
+      "lcsc": "C23179",
+      "status": "ok",
+      "references": [
+        "R29",
+        "R31",
+        "R40",
+        "R41"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF1002T5E": {
+      "file": "0603WAF1002T5E_10k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "10k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "10k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25804",
+      "downloaded_date": "2026-11-28T10:22:07.352257+00:00",
+      "source": "lcsc",
+      "lcsc": "C25804",
+      "status": "ok",
+      "references": [
+        "R32",
+        "R33"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF3301T5E": {
+      "file": "0603WAF3301T5E_3.3k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "3.3k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "3.3k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22978",
+      "downloaded_date": "2026-11-28T10:22:08.664581+00:00",
+      "source": "lcsc",
+      "lcsc": "C22978",
+      "status": "ok",
+      "references": [
+        "R35",
+        "R36"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF3302T5E": {
+      "file": "0603WAF3302T5E_33k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "33k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "33k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C4216",
+      "downloaded_date": "2026-11-28T10:22:09.979643+00:00",
+      "source": "lcsc",
+      "lcsc": "C4216",
+      "status": "ok",
+      "references": [
+        "R37"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "1206W4F100JT5E": {
+      "file": "1206W4F100JT5E_10\u03a9_\u00b11%_250mW_1206_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "10\u03a9 \u00b11% 250mW 1206 Thick Film Resistor",
+      "value": "10R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17903",
+      "downloaded_date": "2026-11-28T10:22:11.301052+00:00",
+      "source": "lcsc",
+      "lcsc": "C17903",
+      "status": "ok",
+      "references": [
+        "R38",
+        "R39"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "0603WAF1001T5E": {
+      "file": "0603WAF1001T5E_1k\u03a9_\u00b11%_100mW_0603_Thick_Film_Resistor.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1k\u03a9 \u00b11% 100mW 0603 Thick Film Resistor",
+      "value": "1k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C21190",
+      "downloaded_date": "2026-11-28T10:22:13.114798+00:00",
+      "source": "lcsc",
+      "lcsc": "C21190",
+      "status": "ok",
+      "references": [
+        "R_INS_PROT",
+        "R_LED"
+      ],
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)"
+    },
+    "TL074HIDR": {
+      "file": "TL074HIDR_Quad_Low-Noise_JFET-Input_Operational_Amplifiers_DIP-14_SOIC-14.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14",
+      "value": "TL074H",
+      "datasheet_url": "http://www.ti.com/lit/ds/symlink/tl071.pdf",
+      "downloaded_date": "2026-11-28T10:22:14.412188+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U1",
+        "U2"
+      ],
+      "size_bytes": 6081648,
+      "verification": "unverified"
+    },
+    "OPA1688IDR": {
+      "file": "OPA1688IDR_Low-Distortion_Audio_Operational_Amplifiers_SOIC-8_VSSOP-8.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8",
+      "value": "OPA1688IDR",
+      "datasheet_url": "http://www.ti.com/lit/ds/symlink/opa1678.pdf",
+      "downloaded_date": "2026-11-28T10:22:15.154527+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "U3"
+      ],
+      "size_bytes": 3857370,
+      "verification": "unverified"
+    },
+    "B5819W SL": {
+      "file": "B5819W_SL_Diode_40V_1A_Surface_Mount_SOD-123.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Diode 40V 1A Surface Mount SOD-123",
+      "value": "B5819W",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf?productCode=C8598",
+      "downloaded_date": "2026-11-28T10:22:15.930605+00:00",
+      "source": "lcsc",
+      "lcsc": "C8598",
+      "status": "ok",
+      "references": [
+        "VD1",
+        "VD2"
+      ],
+      "size_bytes": 745783,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/5 keywords)"
+    },
+    "1N4148WS": {
+      "file": "1N4148WS_Diode_Independent_100V_150mA_Surface_Mount_SOD-323.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Diode Independent 100V 150mA Surface Mount SOD-323",
+      "value": "1N4148WS",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/460cf88f750c4519b4ed435068ee729e.pdf?productCode=C2128",
+      "downloaded_date": "2026-11-28T10:22:17.239064+00:00",
+      "source": "lcsc",
+      "lcsc": "C2128",
+      "status": "ok",
+      "references": [
+        "VD3",
+        "VD4"
+      ],
+      "size_bytes": 774532,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)"
+    },
+    "BAT54SLT1G": {
+      "file": "BAT54SLT1G_Vr_30V_If_200mA_Dual_schottky_barrier_diode_in_series_SOT-323.pdf",
+      "manufacturer": "onsemi",
+      "description": "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323",
+      "value": "BAT54S",
+      "datasheet_url": "https://www.diodes.com/assets/Datasheets/ds11005.pdf",
+      "downloaded_date": "2026-11-28T10:22:18.660937+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "references": [
+        "VD_INS"
+      ],
+      "size_bytes": 378114,
+      "verification": "unverified"
+    },
+    "WQP-PJ398SM": {
+      "manufacturer": "QingPu",
+      "description": "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)",
+      "value": "IN 1",
+      "references": [
+        "XS1",
+        "XS2",
+        "XS3",
+        "XS4",
+        "XS6",
+        "XS7",
+        "XS8",
+        "XS9"
+      ],
+      "status": "not_found",
+      "error": "No LCSC results for 'WQP-PJ398SM'",
+      "last_attempt": "2026-11-28T10:22:21.826779+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    },
+    "WQP-PJ366ST": {
+      "manufacturer": "QingPu",
+      "description": "Audio Jack, 3 Poles (Stereo / TRS)",
+      "value": "LINE",
+      "references": [
+        "XS10",
+        "XS5"
+      ],
+      "status": "not_found",
+      "error": "No LCSC results for 'WQP-PJ366ST'",
+      "last_attempt": "2026-11-28T10:22:23.478674+00:00",
+      "failed_providers": [
+        "lcsc"
+      ]
+    }
+  }
+}

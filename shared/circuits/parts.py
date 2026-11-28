@@ -67,6 +67,16 @@ R_1206_CATALOG: dict[str, CatalogSpec] = {
     "10R": CatalogSpec("C17903", "1206W4F100JT5E", "UNI-ROYAL", "Basic", "0.25W sacrificial fuse"),
 }
 
+R_1206_05W_CATALOG: dict[str, CatalogSpec] = {
+    "10R": CatalogSpec(
+        "C874067",
+        "SR1206JR-7W10RL",
+        "YAGEO",
+        "Extended",
+        "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)",
+    ),
+}
+
 C_0603_X7R_CATALOG: dict[str, CatalogSpec] = {
     "100nF": CatalogSpec("C14663", "CC0603KRX7R9BB104", "YAGEO", "Basic"),
 }
@@ -78,7 +88,9 @@ C_0805_X7R_CATALOG: dict[str, CatalogSpec] = {
 }
 
 C_0805_C0G_CATALOG: dict[str, CatalogSpec] = {
+    "22pF": CatalogSpec("C105623", "CC0805JRNPO9BN220", "YAGEO", "Extended"),
     "100pF": CatalogSpec("C62768", "CC0805JRNPO9BN101", "YAGEO", "Extended"),
+    "220pF": CatalogSpec("C107112", "CC0805JRNPO9BN221", "YAGEO", "Extended"),
     "330pF": CatalogSpec("C107116", "CC0805JRNPO9BN331", "YAGEO", "Extended"),
     "470pF": CatalogSpec("C62771", "CC0805JRNPO9BN471", "YAGEO", "Extended"),
     "1nF": CatalogSpec("C1791", "CL21C102JBCNNNC", "Samsung Electro-Mechanics", "Extended"),
@@ -164,6 +176,13 @@ def r_0603(value: str, *, ref: str, tag: str = "") -> Part:
 def r_1206(value: str, *, ref: str, tag: str = "") -> Part:
     """Instantiate a 1206 0.25W 1% thick-film SMD resistor."""
     return _make_resistor(R_1206_CATALOG, "Resistor_SMD:R_1206_3216Metric", value, ref=ref, tag=tag)
+
+
+def r_1206_05w(value: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 1206 0.5W surge-rated thick-film SMD resistor."""
+    return _make_resistor(
+        R_1206_05W_CATALOG, "Resistor_SMD:R_1206_3216Metric", value, ref=ref, tag=tag
+    )
 
 
 def c_0603_x7r(value: str = "100nF", *, ref: str, tag: str = "") -> Part:
@@ -448,6 +467,28 @@ def u_cd40106bm(*, ref: str = "DD1", tag: str = "") -> Part:
     )
 
 
+def u_opa1688(*, ref: str = "U3", tag: str = "") -> Part:
+    """Instantiate a SOIC-8 JEDEC TI OPA1688IDR dual SoundPlus headphone op-amp."""
+    part = Part(
+        "Amplifier_Operational",
+        "OPA1678",
+        value="OPA1688IDR",
+        ref=ref,
+        footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C206212",
+            "OPA1688IDR",
+            "Texas Instruments",
+            "Extended",
+            "Dual +/-75mA SoundPlus audio op-amp (SOIC-8 JEDEC); replaces NJM4556AM DMP-8",
+        ),
+    )
+
+
 def power_header_2x5(*, ref: str = "J_PWR", tag: str = "") -> Part:
     """Instantiate a 2x5 2.54 mm shrouded Eurorack power header (manual THT on B.Cu)."""
     part = Part(
@@ -480,6 +521,25 @@ def jack_mono_switched(label: str, *, ref: str, tag: str = "") -> Part:
     part.fields["Manufacturer"] = "QingPu"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
+    part.exclude_from_pos_files = True
+    return part
+
+
+def jack_trs_non_switching(label: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a QingPu WQP-PJ366ST 3.5 mm non-switching TRS jack (manual THT on F.Cu)."""
+    part = Part(
+        "Connector_Audio",
+        "AudioJack3",
+        value=label,
+        ref=ref,
+        footprint="Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "WQP-PJ366ST"
+    part.fields["Manufacturer"] = "QingPu"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.fields["Notes"] = "WQP419GR non-switching 3.5mm TRS; 10.0mm body width"
     part.exclude_from_pos_files = True
     return part
 
@@ -552,6 +612,25 @@ def led_3mm(label: str, *, ref: str, value: str = "LED_3mm", tag: str = "") -> P
     )
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
+    part.exclude_from_pos_files = True
+    return part
+
+
+def led_3mm_bipolar(label: str, *, ref: str, value: str = "Tayda_A-1076", tag: str = "") -> Part:
+    """Instantiate a 3 mm Tayda A-1076 anti-parallel bipolar R/G LED (manual THT on F.Cu)."""
+    part = Part(
+        "Device",
+        "LED",
+        value=value,
+        ref=ref,
+        footprint="LED_THT:LED_D3.0mm",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "3ARG4HWC"
+    part.fields["Manufacturer"] = "Kento / Tayda"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.fields["Notes"] = "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED"
     part.exclude_from_pos_files = True
     return part
 

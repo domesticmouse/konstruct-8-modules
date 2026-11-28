@@ -1,0 +1,4167 @@
+(export 
+  (version "D")
+  (design
+    (source "circuit.py")
+    (date "11/28/2026 09:25 PM")
+    (tool "SKiDL (3.0.0)")
+    (sheet
+      (number 1)
+      (name "/output_mixer_2/")
+      (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 2)
+      (name "/mixer_power_input/")
+      (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 3)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value "")))))
+  (components
+    (comp
+      (ref "C1")
+      (value "47uF/35V")
+      (description "Polarized capacitor")
+      (footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
+      (fields
+        (field
+          (name "LCSC") "C2836440")
+        (field
+          (name "MPN") "RVT47UF35V67RV0039")
+        (field
+          (name "Manufacturer") "KNSCHA")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+        (field
+          (name "Description") "Polarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_6.3x5.4")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C1")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:280"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C_Polarized"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "9a6cce72-e900-58df-a8f8-9bd0b5ebad8c"))
+    (comp
+      (ref "C10")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C14663")
+        (field
+          (name "MPN") "CC0603KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C10")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:192"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "b1ee83ff-e9dd-5a08-b703-4042cd05d843"))
+    (comp
+      (ref "C11")
+      (value "1uF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
+      (fields
+        (field
+          (name "MPN") "MKS2C041001F00")
+        (field
+          (name "Manufacturer") "WIMA")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C11")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:309"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "2e3ec0f8-74f2-558c-88e7-457906a3890d"))
+    (comp
+      (ref "C12")
+      (value "220pF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "LCSC") "C107112")
+        (field
+          (name "MPN") "CC0805JRNPO9BN221")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C12")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:222"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "9d9ac0e8-8cf6-5607-948a-5750583e218e"))
+    (comp
+      (ref "C13")
+      (value "220pF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "LCSC") "C107112")
+        (field
+          (name "MPN") "CC0805JRNPO9BN221")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C13")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:222"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "0b1639c3-0cc6-5bfe-9609-f78224cc5a86"))
+    (comp
+      (ref "C14")
+      (value "22pF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "LCSC") "C105623")
+        (field
+          (name "MPN") "CC0805JRNPO9BN220")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C14")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:222"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "65e36709-04e1-5482-b944-f04640549aa9"))
+    (comp
+      (ref "C1B")
+      (value "47uF/35V")
+      (description "Polarized capacitor")
+      (footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
+      (fields
+        (field
+          (name "LCSC") "C2836440")
+        (field
+          (name "MPN") "RVT47UF35V67RV0039")
+        (field
+          (name "Manufacturer") "KNSCHA")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+        (field
+          (name "Description") "Polarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_6.3x5.4")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C1B")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:280"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C_Polarized"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "d9af6f58-fc8f-5c0b-bf9f-05bab26bb6dc"))
+    (comp
+      (ref "C2")
+      (value "47uF/35V")
+      (description "Polarized capacitor")
+      (footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
+      (fields
+        (field
+          (name "LCSC") "C2836440")
+        (field
+          (name "MPN") "RVT47UF35V67RV0039")
+        (field
+          (name "Manufacturer") "KNSCHA")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+        (field
+          (name "Description") "Polarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_6.3x5.4")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C2")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:280"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C_Polarized"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "fbed7e38-8b1a-56ae-8b38-47c9f3650227"))
+    (comp
+      (ref "C2B")
+      (value "47uF/35V")
+      (description "Polarized capacitor")
+      (footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
+      (fields
+        (field
+          (name "LCSC") "C2836440")
+        (field
+          (name "MPN") "RVT47UF35V67RV0039")
+        (field
+          (name "Manufacturer") "KNSCHA")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+        (field
+          (name "Description") "Polarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:CP_Elec_6.3x5.4")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C2B")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:280"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C_Polarized"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "91ef69bb-e765-5591-828f-b6531f98b230"))
+    (comp
+      (ref "C3")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "LCSC") "C49678")
+        (field
+          (name "MPN") "CC0805KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C3")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:207"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "a74f77b5-dd48-5f42-a6e7-111af5ee94fd"))
+    (comp
+      (ref "C4")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (fields
+        (field
+          (name "LCSC") "C49678")
+        (field
+          (name "MPN") "CC0805KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C4")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:207"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "45a4200e-b91c-52a4-9181-5087bb55e0fd"))
+    (comp
+      (ref "C5")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C14663")
+        (field
+          (name "MPN") "CC0603KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C5")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:192"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "6876fd6c-536f-573c-8ad5-4074ce4aec5d"))
+    (comp
+      (ref "C6")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C14663")
+        (field
+          (name "MPN") "CC0603KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C6")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:192"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "8ee6fa70-ce99-55d4-9397-52531f9d2c5d"))
+    (comp
+      (ref "C7")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C14663")
+        (field
+          (name "MPN") "CC0603KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C7")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:192"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "e8e1564e-32b7-52f6-add8-8f22c41f46e5"))
+    (comp
+      (ref "C8")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C14663")
+        (field
+          (name "MPN") "CC0603KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C8")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:192"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "e88f7b6a-bf4a-59ea-9451-5588f07e6720"))
+    (comp
+      (ref "C9")
+      (value "100nF")
+      (description "Unpolarized capacitor")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C14663")
+        (field
+          (name "MPN") "CC0603KRX7R9BB104")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Unpolarized capacitor")
+        (field
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "C9")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:192"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "C"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "622e0a63-f73c-5225-860a-95dcb4924233"))
+    (comp
+      (ref "D_SIG")
+      (value "Tayda_A-1076")
+      (description "Light emitting diode")
+      (footprint "LED_THT:LED_D3.0mm")
+      (fields
+        (field
+          (name "MPN") "3ARG4HWC")
+        (field
+          (name "Manufacturer") "Kento / Tayda")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "SIG")
+        (field
+          (name "Notes") "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED")
+        (field
+          (name "Description") "Light emitting diode")
+        (field
+          (name "Footprint") "LED_THT:LED_D3.0mm")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "D_SIG")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:621"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "LED"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "9703b044-7b5b-5a2a-bafc-9e40ebdebf20"))
+    (comp
+      (ref "J_PWR")
+      (value "Eurorack_Power_2x5")
+      (description "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "LCSC") "C53207560")
+        (field
+          (name "MPN") "IDC2.54-2*5PZ")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "-12V / RED STRIPE")
+        (field
+          (name "Description") "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "J_PWR")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:494"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym")
+        (part "Conn_02x05_Odd_Even"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "4bc7e82e-4ca3-5c52-abef-8f2f2b9c4e7a"))
+    (comp
+      (ref "R1")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "LVL 1")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R1")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "6d051ba3-0144-5654-a0ff-3438f257fe8b"))
+    (comp
+      (ref "R10")
+      (value "B100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-B100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "DRIVE")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R10")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "3236020d-aea4-549b-b135-0df3636d904a"))
+    (comp
+      (ref "R11")
+      (value "10R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
+      (fields
+        (field
+          (name "LCSC") "C874067")
+        (field
+          (name "MPN") "SR1206JR-7W10RL")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R11")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "669fb95e-aca1-572f-b095-967624cbf083"))
+    (comp
+      (ref "R11B")
+      (value "10R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
+      (fields
+        (field
+          (name "LCSC") "C874067")
+        (field
+          (name "MPN") "SR1206JR-7W10RL")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R11B")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "ccdce0e2-949d-5e7e-8924-fb4981109f5b"))
+    (comp
+      (ref "R12")
+      (value "10R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
+      (fields
+        (field
+          (name "LCSC") "C874067")
+        (field
+          (name "MPN") "SR1206JR-7W10RL")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R12")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "043998f4-d6cf-5388-9464-e1a3164175ff"))
+    (comp
+      (ref "R12B")
+      (value "10R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
+      (fields
+        (field
+          (name "LCSC") "C874067")
+        (field
+          (name "MPN") "SR1206JR-7W10RL")
+        (field
+          (name "Manufacturer") "YAGEO")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R12B")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "bf1bee89-e8d1-5b46-afee-f8f9faf91860"))
+    (comp
+      (ref "R13")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R13")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "5144d908-72ea-55fc-8b9d-93960a765dff"))
+    (comp
+      (ref "R14")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R14")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "cfeb39d0-11b7-5c42-9f5b-76a0c6de5dec"))
+    (comp
+      (ref "R15")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R15")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "302850e4-95f7-559b-92c0-85aa5819962d"))
+    (comp
+      (ref "R16")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R16")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "707594dc-28ab-58a8-90f0-0a4262441682"))
+    (comp
+      (ref "R17")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R17")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "c42a6e70-ee1a-57c0-bd7b-b802b01a0117"))
+    (comp
+      (ref "R18")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R18")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "0e5aa192-7e48-51d0-8754-aa61531d12a8"))
+    (comp
+      (ref "R19")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R19")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "c4e2a68f-6a77-5bc0-8a11-f22f468b1b43"))
+    (comp
+      (ref "R2")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "LVL 2")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R2")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "ae34f87e-4b95-59e6-bac5-6f33e4392c75"))
+    (comp
+      (ref "R20")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R20")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "b3684178-13cf-52d8-aebd-722166900c89"))
+    (comp
+      (ref "R21")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R21")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "cdfb166d-110c-509c-b493-ec304b41b862"))
+    (comp
+      (ref "R22")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R22")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "4f27f359-f0cb-528e-91cf-04bfb2c7e6dc"))
+    (comp
+      (ref "R23")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R23")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "8e9c6932-ab2c-5d8f-9fa9-badd81fb4236"))
+    (comp
+      (ref "R24")
+      (value "15k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C22809")
+        (field
+          (name "MPN") "0603WAF1502T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R24")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "6ba1dd5a-3974-559c-bf35-ddaa4d9abb95"))
+    (comp
+      (ref "R25")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R25")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "7fefc847-3d61-50a6-979f-a57d0f472dfd"))
+    (comp
+      (ref "R26")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R26")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "c5ca983d-ed8b-553e-bede-cee5505dd199"))
+    (comp
+      (ref "R27")
+      (value "15k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C22809")
+        (field
+          (name "MPN") "0603WAF1502T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R27")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "689c306b-4a9e-5349-a843-87a7e631913e"))
+    (comp
+      (ref "R28")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R28")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "3be2a207-fd1b-5566-847c-5a7fd74aa84b"))
+    (comp
+      (ref "R29")
+      (value "470R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C23179")
+        (field
+          (name "MPN") "0603WAF4700T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R29")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "e7094ebc-869d-54cc-ae91-8ce2516693b6"))
+    (comp
+      (ref "R3")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "LVL 3")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R3")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "de5fd234-54ee-52cd-9e95-108256bdcf59"))
+    (comp
+      (ref "R30")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R30")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "4b3d4af3-9308-5ade-9136-20ab2bc89ab4"))
+    (comp
+      (ref "R31")
+      (value "470R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C23179")
+        (field
+          (name "MPN") "0603WAF4700T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R31")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "1af0f7b4-feff-558c-860c-f60c1c25ec6e"))
+    (comp
+      (ref "R32")
+      (value "10k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25804")
+        (field
+          (name "MPN") "0603WAF1002T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R32")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "150ce212-b090-548e-9834-63298ae27a87"))
+    (comp
+      (ref "R33")
+      (value "10k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25804")
+        (field
+          (name "MPN") "0603WAF1002T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R33")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "7602ccd9-694b-5306-84ed-3ab1433ccacc"))
+    (comp
+      (ref "R34")
+      (value "100k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C25803")
+        (field
+          (name "MPN") "0603WAF1003T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R34")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "a90873c1-dc61-576b-848d-739e8ebe529b"))
+    (comp
+      (ref "R35")
+      (value "3.3k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C22978")
+        (field
+          (name "MPN") "0603WAF3301T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R35")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "d7478d4d-9112-5614-a580-fc408a68dd4a"))
+    (comp
+      (ref "R36")
+      (value "3.3k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C22978")
+        (field
+          (name "MPN") "0603WAF3301T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R36")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "fd1205e0-eb8b-50d0-8093-379852a68db0"))
+    (comp
+      (ref "R37")
+      (value "33k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C4216")
+        (field
+          (name "MPN") "0603WAF3302T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R37")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "0709917b-5246-53fa-85a0-99d07603e888"))
+    (comp
+      (ref "R38")
+      (value "10R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
+      (fields
+        (field
+          (name "LCSC") "C17903")
+        (field
+          (name "MPN") "1206W4F100JT5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "0.25W sacrificial fuse")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R38")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "3e6e6d3a-c278-55b2-a66f-9de36e77889d"))
+    (comp
+      (ref "R39")
+      (value "10R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_1206_3216Metric")
+      (fields
+        (field
+          (name "LCSC") "C17903")
+        (field
+          (name "MPN") "1206W4F100JT5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "0.25W sacrificial fuse")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R39")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "20ffdea8-9774-5f62-b0e5-92facc0e5ebe"))
+    (comp
+      (ref "R4")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "LVL 4")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R4")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "af7cce30-a9f8-599d-a885-7b0990a2b763"))
+    (comp
+      (ref "R40")
+      (value "470R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C23179")
+        (field
+          (name "MPN") "0603WAF4700T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R40")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "53ba6c83-1c31-51eb-b103-3b6029c51df7"))
+    (comp
+      (ref "R41")
+      (value "470R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C23179")
+        (field
+          (name "MPN") "0603WAF4700T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R41")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "7b1a88d3-ccaa-5848-b94f-50423b63a884"))
+    (comp
+      (ref "R5")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "SEND 1")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R5")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "3a7a6ae0-bca2-53ac-94ae-3c9c2b9f963c"))
+    (comp
+      (ref "R6")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "SEND 2")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R6")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "f875ebef-2bd0-5736-b7ac-cdea8025f924"))
+    (comp
+      (ref "R7")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "SEND 3")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R7")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "85e703fd-72f7-51dc-80f8-c35618961eaa"))
+    (comp
+      (ref "R8")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "SEND 4")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R8")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "01babcba-b464-5c5b-8083-a60252d9c890"))
+    (comp
+      (ref "R9")
+      (value "A100k")
+      (description "Potentiometer")
+      (footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+      (fields
+        (field
+          (name "MPN") "RV09AF-40-20K-A100k")
+        (field
+          (name "Manufacturer") "Alpha")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "RETURN")
+        (field
+          (name "Description") "Potentiometer")
+        (field
+          (name "Footprint") "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R9")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:549"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R_Potentiometer"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "5fff0651-d8bb-54b9-94fe-3bf234977454"))
+    (comp
+      (ref "R_INS_PROT")
+      (value "1k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C21190")
+        (field
+          (name "MPN") "0603WAF1001T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_INS_PROT")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "27d2e83a-a530-5fbf-a00d-aa7851a07d5c"))
+    (comp
+      (ref "R_LED")
+      (value "1k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C21190")
+        (field
+          (name "MPN") "0603WAF1001T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_LED")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:167"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "R"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "6cad3592-6e8b-5974-a6c8-70a963f255d6"))
+    (comp
+      (ref "TP1")
+      (value "DRIVE_CCW")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "DRIVE_CCW")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP1")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "3109fe25-4541-5455-85c1-04c8458ebea8")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP2")
+      (value "DRIVE_CW")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "DRIVE_CW")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP2")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "be346998-6f70-521a-ae88-177b4ef8d096")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP_GND")
+      (value "GND")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "GND")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP_GND")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "4d1a6d66-809c-52fe-88bf-9a5d52fcb3ad")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP_INS")
+      (value "INSERT_FX_IN_NORM")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "INSERT_FX_IN_NORM")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP_INS")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "64b0435e-3675-5782-98d4-47bacad76518")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP_N12")
+      (value "-12V_MIX")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "-12V_MIX")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP_N12")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "b4a24a5c-4936-5f37-986f-deb9fbb76187")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP_P12")
+      (value "+12V_MIX")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "+12V_MIX")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP_P12")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "da89fef3-35b0-5480-9cef-f5280ccfe102")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP_POST")
+      (value "POST_INS_BUF")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "POST_INS_BUF")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP_POST")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "0b93e0c1-d5fa-546c-adc0-f7c9e14b3365")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "TP_SEND")
+      (value "SEND_INV2_OUT")
+      (description "test point")
+      (footprint "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+      (fields
+        (field
+          (name "LCSC") "C5199801")
+        (field
+          (name "MPN") "RH-5001")
+        (field
+          (name "Manufacturer") "Ronghe")
+        (field
+          (name "JLCPCB_Class") "DNP THT")
+        (field
+          (name "Silkscreen") "SEND_INV2_OUT")
+        (field
+          (name "Description") "test point")
+        (field
+          (name "Footprint") "TestPoint:TestPoint_Keystone_5000-5004_Miniature")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "TP_SEND")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:640"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (part "TestPoint"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "1b3f472b-ed67-5137-b541-1848f83bdf33")
+      (property
+        (name "dnp"))
+      (property
+        (name "exclude_from_bom")))
+    (comp
+      (ref "U1")
+      (value "TL074H")
+      (description "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14")
+      (footprint "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+      (fields
+        (field
+          (name "LCSC") "C2878713")
+        (field
+          (name "MPN") "TL074HIDR")
+        (field
+          (name "Manufacturer") "Texas Instruments")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)")
+        (field
+          (name "Description") "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14")
+        (field
+          (name "Footprint") "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+        (field
+          (name "Datasheet") "http://www.ti.com/lit/ds/symlink/tl071.pdf")
+        (field
+          (name "SKiDL Tag") "U1")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:428"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (part "TL074"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "e45960f6-4ee8-5c9c-ac8e-0623dbea6a52"))
+    (comp
+      (ref "U2")
+      (value "TL074H")
+      (description "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14")
+      (footprint "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+      (fields
+        (field
+          (name "LCSC") "C2878713")
+        (field
+          (name "MPN") "TL074HIDR")
+        (field
+          (name "Manufacturer") "Texas Instruments")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)")
+        (field
+          (name "Description") "Quad Low-Noise JFET-Input Operational Amplifiers, DIP-14/SOIC-14")
+        (field
+          (name "Footprint") "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm")
+        (field
+          (name "Datasheet") "http://www.ti.com/lit/ds/symlink/tl071.pdf")
+        (field
+          (name "SKiDL Tag") "U2")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:428"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (part "TL074"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "8934a18d-2bdf-55f6-a2e4-96b962c3fc19"))
+    (comp
+      (ref "U3")
+      (value "OPA1688IDR")
+      (description "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8")
+      (footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+      (fields
+        (field
+          (name "LCSC") "C206212")
+        (field
+          (name "MPN") "OPA1688IDR")
+        (field
+          (name "Manufacturer") "Texas Instruments")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Dual +/-75mA SoundPlus audio op-amp (SOIC-8 JEDEC); replaces NJM4556AM DMP-8")
+        (field
+          (name "Description") "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8")
+        (field
+          (name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+        (field
+          (name "Datasheet") "http://www.ti.com/lit/ds/symlink/opa1678.pdf")
+        (field
+          (name "SKiDL Tag") "U3")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:472"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (part "OPA1678"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "fe593370-fdfa-545d-a236-f98733baccd2"))
+    (comp
+      (ref "VD1")
+      (value "B5819W")
+      (description "Schottky diode")
+      (footprint "Diode_SMD:D_SOD-123")
+      (fields
+        (field
+          (name "LCSC") "C8598")
+        (field
+          (name "MPN") "B5819W SL")
+        (field
+          (name "Manufacturer") "Jiangsu Changjing")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
+        (field
+          (name "Description") "Schottky diode")
+        (field
+          (name "Footprint") "Diode_SMD:D_SOD-123")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "VD1")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:319"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "D_Schottky"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "123d6c73-6685-5cff-ad62-5b4648d82de6"))
+    (comp
+      (ref "VD2")
+      (value "B5819W")
+      (description "Schottky diode")
+      (footprint "Diode_SMD:D_SOD-123")
+      (fields
+        (field
+          (name "LCSC") "C8598")
+        (field
+          (name "MPN") "B5819W SL")
+        (field
+          (name "Manufacturer") "Jiangsu Changjing")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
+        (field
+          (name "Description") "Schottky diode")
+        (field
+          (name "Footprint") "Diode_SMD:D_SOD-123")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "VD2")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:319"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "D_Schottky"))
+      (sheetpath
+        (names "/mixer_power_input/")
+        (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/"))
+      (component_classes)
+      (tstamps "18853169-85f3-5a0c-a79f-8178390fa332"))
+    (comp
+      (ref "VD3")
+      (value "1N4148WS")
+      (description "Diode")
+      (footprint "Diode_SMD:D_SOD-323")
+      (fields
+        (field
+          (name "LCSC") "C2128")
+        (field
+          (name "MPN") "1N4148WS")
+        (field
+          (name "Manufacturer") "Jiangsu Changjing")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Diode")
+        (field
+          (name "Footprint") "Diode_SMD:D_SOD-323")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "VD3")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:341"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "D"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "1e5c1e4d-9166-52b7-88b4-24955982da2a"))
+    (comp
+      (ref "VD4")
+      (value "1N4148WS")
+      (description "Diode")
+      (footprint "Diode_SMD:D_SOD-323")
+      (fields
+        (field
+          (name "LCSC") "C2128")
+        (field
+          (name "MPN") "1N4148WS")
+        (field
+          (name "Manufacturer") "Jiangsu Changjing")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Diode")
+        (field
+          (name "Footprint") "Diode_SMD:D_SOD-323")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "VD4")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:341"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (part "D"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "7af19f78-fda1-597d-9e39-40cad1532ae5"))
+    (comp
+      (ref "VD_INS")
+      (value "BAT54S")
+      (description "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323")
+      (footprint "Package_TO_SOT_SMD:SOT-23")
+      (fields
+        (field
+          (name "LCSC") "C19726")
+        (field
+          (name "MPN") "BAT54SLT1G")
+        (field
+          (name "Manufacturer") "onsemi")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Alt: BAT54S,215 (C47546)")
+        (field
+          (name "Description") "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+        (field
+          (name "Datasheet") "https://www.diodes.com/assets/Datasheets/ds11005.pdf")
+        (field
+          (name "SKiDL Tag") "VD_INS")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:354"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
+        (part "BAT54S"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "6ce2cdcb-947a-5b04-af32-dd9ee70df80b"))
+    (comp
+      (ref "XS1")
+      (value "IN 1")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "IN 1")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS1")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "bedd0226-4925-5e46-808d-b8133c98aee5"))
+    (comp
+      (ref "XS10")
+      (value "LINE")
+      (description "Audio Jack, 3 Poles (Stereo / TRS)")
+      (footprint "Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ366ST")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "LINE")
+        (field
+          (name "Notes") "WQP419GR non-switching 3.5mm TRS; 10.0mm body width")
+        (field
+          (name "Description") "Audio Jack, 3 Poles (Stereo / TRS)")
+        (field
+          (name "Footprint") "Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS10")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:530"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack3"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "d089d877-3c42-57b0-8e0f-8a207e40edcf"))
+    (comp
+      (ref "XS2")
+      (value "IN 2")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "IN 2")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS2")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "e0310b0c-e99b-58bc-8a2a-df860a71dc43"))
+    (comp
+      (ref "XS3")
+      (value "IN 3")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "IN 3")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS3")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "b7912a67-cf35-5c73-9168-973e93a5e2f5"))
+    (comp
+      (ref "XS4")
+      (value "IN 4")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "IN 4")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS4")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "c66e7e23-4a51-56a1-bb99-09c5e032e376"))
+    (comp
+      (ref "XS5")
+      (value "PHONES")
+      (description "Audio Jack, 3 Poles (Stereo / TRS)")
+      (footprint "Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ366ST")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "PHONES")
+        (field
+          (name "Notes") "WQP419GR non-switching 3.5mm TRS; 10.0mm body width")
+        (field
+          (name "Description") "Audio Jack, 3 Poles (Stereo / TRS)")
+        (field
+          (name "Footprint") "Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS5")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:530"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack3"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "a586f0f3-eaa7-596b-80f3-b32cf06e5c65"))
+    (comp
+      (ref "XS6")
+      (value "SEND")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "SEND")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS6")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "b2c6ac13-545f-5720-84ab-e8058b15ff5a"))
+    (comp
+      (ref "XS7")
+      (value "RETURN")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "RETURN")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS7")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "bca12158-fa91-50b0-acbe-f339e38a3953"))
+    (comp
+      (ref "XS8")
+      (value "INS OUT")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "INS OUT")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS8")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "9d9158c3-f58f-56c5-bec2-429679510d4b"))
+    (comp
+      (ref "XS9")
+      (value "INS IN")
+      (description "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+      (footprint "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+      (fields
+        (field
+          (name "MPN") "WQP-PJ398SM")
+        (field
+          (name "Manufacturer") "QingPu")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "INS IN")
+        (field
+          (name "Description") "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)")
+        (field
+          (name "Footprint") "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "XS9")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:512"))
+      (libsource
+        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (part "AudioJack2_SwitchT"))
+      (sheetpath
+        (names "/output_mixer_2/")
+        (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
+      (component_classes)
+      (tstamps "b13b4b90-ca5e-5ae5-8ec4-b5e1ae47f965")))
+  (nets
+    (net
+      (code 1)
+      (name "+12V_HP")
+      (class "Default")
+      (node
+        (ref "C1B")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C9")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R11B")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "8")
+        (pintype "POWER-IN")))
+    (net
+      (code 2)
+      (name "+12V_MIX")
+      (class "Default")
+      (node
+        (ref "C1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C5")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C7")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R11")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP_P12")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "4")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U2")
+        (pin "4")
+        (pintype "POWER-IN"))
+      (node
+        (ref "VD_INS")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 3)
+      (name "-12V_HP")
+      (class "Default")
+      (node
+        (ref "C10")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2B")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R12B")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "4")
+        (pintype "POWER-IN")))
+    (net
+      (code 4)
+      (name "-12V_MIX")
+      (class "Default")
+      (node
+        (ref "C2")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C6")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C8")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R12")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP_N12")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "11")
+        (pintype "POWER-IN"))
+      (node
+        (ref "U2")
+        (pin "11")
+        (pintype "POWER-IN"))
+      (node
+        (ref "VD_INS")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 5)
+      (name "CLIP_NODE")
+      (class "Default")
+      (node
+        (ref "R24")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "12")
+        (pintype "INPUT"))
+      (node
+        (ref "VD3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VD4")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 6)
+      (name "DRIVE")
+      (class "Default")
+      (node
+        (ref "R10")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "12")
+        (pintype "INPUT")))
+    (net
+      (code 7)
+      (name "DRIVE_CCW")
+      (class "Default")
+      (node
+        (ref "R10")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R22")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R24")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "1")
+        (pintype "OUTPUT")))
+    (net
+      (code 8)
+      (name "DRIVE_CW")
+      (class "Default")
+      (node
+        (ref "R10")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R28")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "14")
+        (pintype "OUTPUT")))
+    (net
+      (code 9)
+      (name "DRIVE_FB")
+      (class "Default")
+      (node
+        (ref "R27")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R28")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "13")
+        (pintype "INPUT")))
+    (net
+      (code 10)
+      (name "GND")
+      (class "Default")
+      (node
+        (ref "C1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C10")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C1B")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C2B")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C3")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C5")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C6")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C7")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C8")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "C9")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "D_SIG")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "6")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "7")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "8")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R1")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R2")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R27")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R30")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R4")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R5")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R6")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R7")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R8")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R9")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP_GND")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "10")
+        (pintype "INPUT"))
+      (node
+        (ref "U1")
+        (pin "3")
+        (pintype "INPUT"))
+      (node
+        (ref "U1")
+        (pin "5")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "10")
+        (pintype "INPUT"))
+      (node
+        (ref "U3")
+        (pin "3")
+        (pintype "INPUT"))
+      (node
+        (ref "U3")
+        (pin "5")
+        (pintype "INPUT"))
+      (node
+        (ref "VD3")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VD4")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS1")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS1")
+        (pin "TN")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS10")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS2")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS2")
+        (pin "TN")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS3")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS3")
+        (pin "TN")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS4")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS4")
+        (pin "TN")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS5")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS6")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS7")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS7")
+        (pin "TN")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS8")
+        (pin "S")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS9")
+        (pin "S")
+        (pintype "PASSIVE")))
+    (net
+      (code 11)
+      (name "IN1")
+      (class "Default")
+      (node
+        (ref "R1")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R5")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS1")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 12)
+      (name "IN2")
+      (class "Default")
+      (node
+        (ref "R2")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R6")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS2")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 13)
+      (name "IN3")
+      (class "Default")
+      (node
+        (ref "R3")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R7")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS3")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 14)
+      (name "IN4")
+      (class "Default")
+      (node
+        (ref "R4")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R8")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS4")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 15)
+      (name "INPUT1_LVL")
+      (class "Default")
+      (node
+        (ref "R1")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R14")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 16)
+      (name "INPUT1_SEND")
+      (class "Default")
+      (node
+        (ref "R18")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R5")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 17)
+      (name "INPUT2_LVL")
+      (class "Default")
+      (node
+        (ref "R15")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R2")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 18)
+      (name "INPUT2_SEND")
+      (class "Default")
+      (node
+        (ref "R19")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R6")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 19)
+      (name "INPUT3_LVL")
+      (class "Default")
+      (node
+        (ref "R16")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R3")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 20)
+      (name "INPUT3_SEND")
+      (class "Default")
+      (node
+        (ref "R20")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R7")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 21)
+      (name "INPUT4_LVL")
+      (class "Default")
+      (node
+        (ref "R17")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R4")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 22)
+      (name "INPUT4_SEND")
+      (class "Default")
+      (node
+        (ref "R21")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R8")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 23)
+      (name "INSERT_FX_IN")
+      (class "Default")
+      (node
+        (ref "C11")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS9")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 24)
+      (name "INSERT_FX_IN_NORM")
+      (class "Default")
+      (node
+        (ref "R31")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP_INS")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "13")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "14")
+        (pintype "OUTPUT"))
+      (node
+        (ref "XS9")
+        (pin "TN")
+        (pintype "PASSIVE")))
+    (net
+      (code 25)
+      (name "INSERT_FX_OUT")
+      (class "Default")
+      (node
+        (ref "R31")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS8")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 26)
+      (name "LINE_DRV")
+      (class "Default")
+      (node
+        (ref "C14")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R37")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R40")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R41")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "8")
+        (pintype "OUTPUT")))
+    (net
+      (code 27)
+      (name "LINE_INV")
+      (class "Default")
+      (node
+        (ref "C14")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R34")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R37")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "9")
+        (pintype "INPUT")))
+    (net
+      (code 28)
+      (name "LINE_OUT_RING")
+      (class "Default")
+      (node
+        (ref "R41")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS10")
+        (pin "R")
+        (pintype "PASSIVE")))
+    (net
+      (code 29)
+      (name "LINE_OUT_TIP")
+      (class "Default")
+      (node
+        (ref "R40")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS10")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 30)
+      (name "MAIN_SUM")
+      (class "Default")
+      (node
+        (ref "R13")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R14")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R15")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R16")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R17")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R22")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "2")
+        (pintype "INPUT")))
+    (net
+      (code 31)
+      (name "PHONES_OUT_RING")
+      (class "Default")
+      (node
+        (ref "R39")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS5")
+        (pin "R")
+        (pintype "PASSIVE")))
+    (net
+      (code 32)
+      (name "PHONES_OUT_TIP")
+      (class "Default")
+      (node
+        (ref "R38")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS5")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 33)
+      (name "PHONES_RING_DRV")
+      (class "Default")
+      (node
+        (ref "C13")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R36")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R39")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "1")
+        (pintype "OUTPUT")))
+    (net
+      (code 34)
+      (name "PHONES_RING_INV")
+      (class "Default")
+      (node
+        (ref "C13")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R33")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R36")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "2")
+        (pintype "INPUT")))
+    (net
+      (code 35)
+      (name "PHONES_TIP_DRV")
+      (class "Default")
+      (node
+        (ref "C12")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R35")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R38")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "7")
+        (pintype "OUTPUT")))
+    (net
+      (code 36)
+      (name "PHONES_TIP_INV")
+      (class "Default")
+      (node
+        (ref "C12")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R32")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R35")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U3")
+        (pin "6")
+        (pintype "INPUT")))
+    (net
+      (code 37)
+      (name "POST_INS_AC")
+      (class "Default")
+      (node
+        (ref "C11")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R30")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R_INS_PROT")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 38)
+      (name "POST_INS_BUF")
+      (class "Default")
+      (node
+        (ref "R32")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R33")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R34")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP_POST")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "3")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "6")
+        (pintype "INPUT"))
+      (node
+        (ref "U2")
+        (pin "7")
+        (pintype "OUTPUT")))
+    (net
+      (code 39)
+      (name "POST_INS_CLAMP")
+      (class "Default")
+      (node
+        (ref "R_INS_PROT")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "5")
+        (pintype "INPUT"))
+      (node
+        (ref "VD_INS")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 40)
+      (name "PWR_IN_NEG")
+      (class "Default")
+      (node
+        (ref "J_PWR")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VD2")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 41)
+      (name "PWR_IN_POS")
+      (class "Default")
+      (node
+        (ref "J_PWR")
+        (pin "10")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_PWR")
+        (pin "9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VD1")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 42)
+      (name "PWR_PROT_NEG")
+      (class "Default")
+      (node
+        (ref "R12")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R12B")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VD2")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 43)
+      (name "PWR_PROT_POS")
+      (class "Default")
+      (node
+        (ref "R11")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R11B")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VD1")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 44)
+      (name "RETURN_FX_IN")
+      (class "Default")
+      (node
+        (ref "R9")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS7")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 45)
+      (name "RETURN_FX_LVL")
+      (class "Default")
+      (node
+        (ref "R13")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R9")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 46)
+      (name "SEND_FX")
+      (class "Default")
+      (node
+        (ref "R29")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "XS6")
+        (pin "T")
+        (pintype "PASSIVE")))
+    (net
+      (code 47)
+      (name "SEND_INV1_OUT")
+      (class "Default")
+      (node
+        (ref "R23")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R25")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "7")
+        (pintype "OUTPUT")))
+    (net
+      (code 48)
+      (name "SEND_INV2_IN")
+      (class "Default")
+      (node
+        (ref "R25")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R26")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "9")
+        (pintype "INPUT")))
+    (net
+      (code 49)
+      (name "SEND_INV2_OUT")
+      (class "Default")
+      (node
+        (ref "R26")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R29")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "TP_SEND")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "8")
+        (pintype "OUTPUT")))
+    (net
+      (code 50)
+      (name "SEND_SUM")
+      (class "Default")
+      (node
+        (ref "R18")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R19")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R20")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R21")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R23")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U1")
+        (pin "6")
+        (pintype "INPUT")))
+    (net
+      (code 51)
+      (name "SIG_LED_ANODE")
+      (class "Default")
+      (node
+        (ref "D_SIG")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R_LED")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 52)
+      (name "SIG_LED_DRV")
+      (class "Default")
+      (node
+        (ref "R_LED")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "U2")
+        (pin "1")
+        (pintype "OUTPUT"))
+      (node
+        (ref "U2")
+        (pin "2")
+        (pintype "INPUT")))))
