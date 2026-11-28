@@ -1,0 +1,1569 @@
+<!-- PROTOTYPE (throwaway) — Wayfinder #16: Three structurally different 54 HP Combined unit panel & PCB layout variants, switchable via ?variant=A|B|C. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROTOTYPE — Konstruct-8 Combined Unit 54 HP Feasibility (#16)</title>
+  <style>
+    :root {
+      --bg: #0c0e12;
+      --surface: #151922;
+      --surface-2: #1c222e;
+      --border: #2a3244;
+      --text: #e7ecf5;
+      --muted: #93a0b8;
+      --accent: #f5b942;
+      --accent-2: #4cc9f0;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --err: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+      padding: 16px 20px 88px;
+    }
+    .wrap { max-width: 1520px; margin: 0 auto; }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .title-group h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(245, 185, 66, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+    }
+    .badge.info {
+      background: rgba(76, 201, 240, 0.14);
+      color: var(--accent-2);
+      border-color: rgba(76, 201, 240, 0.35);
+    }
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+      align-items: center;
+    }
+    .seg-label {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 7px;
+      font-family: var(--mono);
+    }
+    .seg button, .toggle-btn {
+      appearance: none;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-family: var(--mono);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .seg button.active {
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+    }
+    .toggle-btn {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .toggle-btn.active {
+      background: rgba(76, 201, 240, 0.18);
+      border-color: var(--accent-2);
+      color: var(--accent-2);
+    }
+
+    /* SVG Stage */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .stage-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .stage-head .tagline {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #07090c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    svg#panel-svg {
+      display: block;
+      width: 100%;
+      min-width: 960px;
+      height: auto;
+      user-select: none;
+    }
+
+    /* Bottom grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.95fr;
+      gap: 14px;
+    }
+    @media (max-width: 1180px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    table.audit {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.audit td, table.audit th {
+      padding: 5px 6px;
+      border-bottom: 1px solid rgba(42, 50, 68, 0.7);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.audit th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .mono { font-family: var(--mono); }
+    .pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .pill.pass { background: rgba(52, 211, 153, 0.16); color: var(--ok); }
+    .pill.warn { background: rgba(251, 191, 36, 0.16); color: var(--warn); }
+    .pill.fail { background: rgba(248, 113, 113, 0.16); color: var(--err); }
+
+    ul.notes {
+      margin: 6px 0 12px;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+    ul.notes li { margin-bottom: 5px; }
+    .subhead {
+      font-size: 11px;
+      font-family: var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-2);
+      margin: 10px 0 4px;
+    }
+    .inspector-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 7px;
+    }
+    .kv {
+      display: grid;
+      grid-template-columns: 122px 1fr;
+      gap: 4px 8px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .kv .k { color: var(--muted); font-family: var(--mono); font-size: 11px; }
+    .kv .v { font-family: var(--mono); }
+
+    /* Floating switcher bar */
+    .switcher {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #0f131b;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-family: var(--mono);
+    }
+    .switcher button {
+      appearance: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .switcher button:hover {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+    .switcher .vlabel {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+    .switcher .vhint {
+      font-size: 11px;
+      color: var(--muted);
+      padding-right: 4px;
+    }
+    @media (max-width: 640px) {
+      .switcher .vhint { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title-group">
+      <h1>
+        <span>KONSTRUCT-8 COMBINED UNIT</span>
+        <span class="badge">PROTOTYPE · #16</span>
+        <span class="badge info">54 HP · 274.00 × 128.50 mm</span>
+      </h1>
+      <p class="subtitle">
+        Throwaway 1:1 mm mechanical &amp; ergonomic feasibility prototype across all 73 panel elements, 270×108 mm monolithic PCB, 2× mid-span M3 standoffs, and 33× B.Cu RH-5001 test points.
+      </p>
+    </div>
+
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Knob outer diameter">
+        <span class="seg-label">Knob OD</span>
+        <button type="button" data-knob="13">13mm</button>
+        <button type="button" data-knob="14" class="active">14mm</button>
+        <button type="button" data-knob="15">15mm</button>
+      </div>
+      <button type="button" class="toggle-btn active" id="btn-keepouts">PCB &amp; F.Cu Keepouts</button>
+      <button type="button" class="toggle-btn active" id="btn-bcu">B.Cu Zones &amp; 33× TPs</button>
+      <button type="button" class="toggle-btn active" id="btn-norm">Normalling Paths</button>
+      <button type="button" class="toggle-btn" id="btn-heat">Tight-Pair Halos</button>
+      <button type="button" class="toggle-btn" id="btn-theme">Blueprint Theme</button>
+    </div>
+  </div>
+
+  <div class="stage-card">
+    <div class="stage-head">
+      <h2 id="variant-heading">Variant A</h2>
+      <div class="tagline" id="variant-tagline"></div>
+    </div>
+    <div class="svg-wrap">
+      <svg id="panel-svg" viewBox="-14 -14 302 158" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>
+        <span>Mechanical &amp; Clearance Audit</span>
+        <span id="overall-badge" class="pill pass">PASS</span>
+      </h3>
+      <table class="audit" id="audit-table"></table>
+      <div class="subhead">B.Cu Zone Density vs. Kick Standalone (70.3 mm²/part)</div>
+      <table class="audit" id="bcu-table"></table>
+    </div>
+
+    <div class="card">
+      <h3><span>Structural Rationale &amp; Tradeoffs</span><span class="mono" id="bus-badge"></span></h3>
+      <div id="variant-notes"></div>
+    </div>
+
+    <div class="card">
+      <h3><span>Element / TP Inspector</span><span class="mono" style="font-size:11px">Hover or click</span></h3>
+      <div id="inspector">
+        <div class="inspector-empty">
+          Hover or click any potentiometer, toggle, TRIG button, LED, mono/TRS jack, M3 standoff, or B.Cu RH-5001 test point on the 1:1 mm drawing to inspect coordinates, footprint box, and nearest-neighbor clearances.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="switcher" aria-label="Variant Switcher">
+  <button type="button" id="prev-var" title="Previous variant (←)">←</button>
+  <span class="vlabel" id="switcher-label">A (5-Bay Vertical Console)</span>
+  <button type="button" id="next-var" title="Next variant (→)">→</button>
+  <span class="vhint">← / → keys</span>
+</div>
+
+<script id="variant-data" type="application/json">
+{
+  "constants": {
+    "panel_w": 274.0,
+    "panel_h": 128.5,
+    "pcb_x0": 2.0,
+    "pcb_y0": 10.25,
+    "pcb_w": 270.0,
+    "pcb_h": 108.0,
+    "rail_lip": 7.5,
+    "m3_slot_w": 5.5,
+    "m3_slot_h": 3.2,
+    "m3_ys": [3.0, 125.5]
+  },
+  "variants": {
+    "A": {
+      "key": "A",
+      "name": "5-Bay Vertical Console",
+      "tagline": "Spec baseline: KICK | SNARE | HI-HAT | FM DRUM | MIXER in five independent vertical channel strips with bottom-row patching.",
+      "bus_note": "~95–210 mm lower audio bus",
+      "pros": [
+        "1:1 muscle-memory continuity with each Standalone module's 5-row vertical layout.",
+        "Every patch cable drapes straight down from Rows 4–5 without crossing above any knob.",
+        "Clean vertical B.Cu circuit partitioning under each bay; zero cross-voice op-amp mixing.",
+        "Horizontal ACC cascade runs straight along Row 5 between adjacent voice bays."
+      ],
+      "tradeoffs": [
+        "Kick OUT → Mixer IN 1 travels ~206 mm across the lower audio bus corridor (mitigated by GND guard pours).",
+        "Mixer pot columns sit at 19.0 mm pitch (passes >=18 mm rule, slightly tighter than 16 HP standalone 19.37 mm).",
+        "Manual TRIG buttons sit at Row 3/4 inside each bay rather than along a single continuous drum-pad bar."
+      ],
+      "m3_xs": [7.50, 134.50, 266.58],
+      "standoffs": [
+        {"id": "SO1", "x": 102.5, "y": 77.5, "note": "Mid-span left standoff (Snare / Hi-Hat boundary)"},
+        {"id": "SO2", "x": 197.5, "y": 77.5, "note": "Mid-span right standoff (FM / Mixer boundary)"}
+      ],
+      "headers": [
+        {"id": "KICK", "x": 3.0, "y": 11.0, "w": 52.5, "h": 106.5, "label": "KICK", "color": "#f59e0b"},
+        {"id": "SNARE", "x": 57.0, "y": 11.0, "w": 44.5, "h": 106.5, "label": "SNARE", "color": "#38bdf8"},
+        {"id": "HHAT", "x": 103.5, "y": 11.0, "w": 43.5, "h": 106.5, "label": "HI-HAT", "color": "#a78bfa"},
+        {"id": "FM", "x": 149.0, "y": 11.0, "w": 47.5, "h": 106.5, "label": "FM DRUM", "color": "#fb7185"},
+        {"id": "MIX", "x": 198.5, "y": 11.0, "w": 72.5, "h": 106.5, "label": "MIXER", "color": "#34d399"}
+      ],
+      "elements": [
+        {"id": "K_R2", "section": "KICK", "type": "pot", "label": "PITCH", "taper": "B250k", "x": 16.0, "y": 23.0},
+        {"id": "K_R1", "section": "KICK", "type": "pot", "label": "DECAY", "taper": "B1M", "x": 41.0, "y": 23.0},
+        {"id": "K_R4", "section": "KICK", "type": "pot", "label": "TUNE DEPTH", "taper": "B10k", "x": 16.0, "y": 44.0},
+        {"id": "K_SW1", "section": "KICK", "type": "toggle", "label": "SWEEP", "taper": "SPDT", "x": 28.5, "y": 54.5},
+        {"id": "K_R5", "section": "KICK", "type": "pot", "label": "TUNE DECAY", "taper": "B100k", "x": 41.0, "y": 44.0},
+        {"id": "K_R6", "section": "KICK", "type": "pot", "label": "TONE", "taper": "B50k", "x": 16.0, "y": 65.0},
+        {"id": "K_R7", "section": "KICK", "type": "pot", "label": "DISTORTION", "taper": "A100k", "x": 41.0, "y": 65.0},
+        {"id": "K_SW2", "section": "KICK", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 15.0, "y": 85.0},
+        {"id": "K_LED", "section": "KICK", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 28.5, "y": 85.0},
+        {"id": "K_R3", "section": "KICK", "type": "pot", "label": "PITCH CV", "taper": "B100k", "x": 41.0, "y": 85.0},
+        {"id": "K_XS1", "section": "KICK", "type": "jack", "label": "TRIG", "norm": "GND", "x": 8.5, "y": 109.0},
+        {"id": "K_XS2", "section": "KICK", "type": "jack", "label": "ACC", "norm": "+12V/100k", "x": 22.5, "y": 109.0},
+        {"id": "K_XS3", "section": "KICK", "type": "jack", "label": "PITCH CV", "norm": "GND", "x": 36.5, "y": 109.0},
+        {"id": "K_XS4", "section": "KICK", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN1", "x": 50.5, "y": 109.0},
+
+        {"id": "S_R1", "section": "SNARE", "type": "pot", "label": "TUNE", "taper": "B1k", "x": 68.5, "y": 23.0},
+        {"id": "S_R3", "section": "SNARE", "type": "pot", "label": "DECAY", "taper": "B250k", "x": 90.5, "y": 23.0},
+        {"id": "S_R2", "section": "SNARE", "type": "pot", "label": "ATTACK", "taper": "B5k", "x": 68.5, "y": 44.0},
+        {"id": "S_R5", "section": "SNARE", "type": "pot", "label": "SNAPPY", "taper": "A100k", "x": 90.5, "y": 44.0},
+        {"id": "S_SW1", "section": "SNARE", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 68.5, "y": 65.0},
+        {"id": "S_LED", "section": "SNARE", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 79.5, "y": 65.0},
+        {"id": "S_R4", "section": "SNARE", "type": "pot", "label": "TUNE CV", "taper": "B100k", "x": 90.5, "y": 65.0},
+        {"id": "S_XS2", "section": "SNARE", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 71.0, "y": 91.5},
+        {"id": "S_XS3", "section": "SNARE", "type": "jack", "label": "SNAPPY CV", "norm": "+12V/100k", "x": 88.0, "y": 91.5},
+        {"id": "S_XS4", "section": "SNARE", "type": "jack", "label": "TRIG", "norm": "GND", "x": 65.0, "y": 109.0},
+        {"id": "S_XS1", "section": "SNARE", "type": "jack", "label": "ACC", "norm": "<- KICK ACC", "x": 79.5, "y": 109.0},
+        {"id": "S_XS5", "section": "SNARE", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN2", "x": 94.0, "y": 109.0},
+
+        {"id": "H_R1", "section": "HHAT", "type": "pot", "label": "TUNE", "taper": "B100k", "x": 114.5, "y": 23.0},
+        {"id": "H_R4", "section": "HHAT", "type": "pot", "label": "DECAY", "taper": "B250k", "x": 136.5, "y": 23.0},
+        {"id": "H_R3", "section": "HHAT", "type": "pot", "label": "TONE", "taper": "B10k", "x": 114.5, "y": 44.0},
+        {"id": "H_R2", "section": "HHAT", "type": "pot", "label": "TUNE CV", "taper": "B10k", "x": 136.5, "y": 44.0},
+        {"id": "H_SW1", "section": "HHAT", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 114.5, "y": 65.0},
+        {"id": "H_LED", "section": "HHAT", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 130.5, "y": 65.0},
+        {"id": "H_XS2", "section": "HHAT", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 117.0, "y": 91.5},
+        {"id": "H_XS3", "section": "HHAT", "type": "jack", "label": "DECAY CV", "norm": "GND", "x": 134.0, "y": 91.5},
+        {"id": "H_XS4", "section": "HHAT", "type": "jack", "label": "TRIG", "norm": "GND", "x": 111.0, "y": 109.0},
+        {"id": "H_XS1", "section": "HHAT", "type": "jack", "label": "ACC", "norm": "<- SNARE ACC", "x": 125.5, "y": 109.0},
+        {"id": "H_XS5", "section": "HHAT", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN3", "x": 140.0, "y": 109.0},
+
+        {"id": "F_R1", "section": "FM", "type": "pot", "label": "TUNE 1", "taper": "A100k", "x": 159.5, "y": 23.0},
+        {"id": "F_R2", "section": "FM", "type": "pot", "label": "TUNE 2", "taper": "A100k", "x": 187.5, "y": 23.0},
+        {"id": "F_SW1", "section": "FM", "type": "toggle", "label": "FM", "taper": "SPDT", "x": 173.5, "y": 33.5},
+        {"id": "F_R3", "section": "FM", "type": "pot", "label": "TUNE DEPTH", "taper": "B1M", "x": 159.5, "y": 44.0},
+        {"id": "F_R4", "section": "FM", "type": "pot", "label": "TUNE DECAY", "taper": "B250k", "x": 187.5, "y": 44.0},
+        {"id": "F_SW2", "section": "FM", "type": "toggle", "label": "SHAPE", "taper": "SPDT", "x": 173.5, "y": 54.5},
+        {"id": "F_R5", "section": "FM", "type": "pot", "label": "TUNE CV", "taper": "B100k", "x": 159.5, "y": 65.0},
+        {"id": "F_LED", "section": "FM", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 173.5, "y": 65.0},
+        {"id": "F_R6", "section": "FM", "type": "pot", "label": "DECAY", "taper": "A500k", "x": 187.5, "y": 65.0},
+        {"id": "F_SW3", "section": "FM", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 158.0, "y": 91.5},
+        {"id": "F_XS3", "section": "FM", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 174.0, "y": 91.5},
+        {"id": "F_XS4", "section": "FM", "type": "jack", "label": "DECAY CV", "norm": "GND", "x": 189.0, "y": 91.5},
+        {"id": "F_XS1", "section": "FM", "type": "jack", "label": "TRIG", "norm": "GND", "x": 158.0, "y": 109.0},
+        {"id": "F_XS2", "section": "FM", "type": "jack", "label": "ACC", "norm": "<- HHAT ACC", "x": 173.5, "y": 109.0},
+        {"id": "F_XS5", "section": "FM", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN4", "x": 189.0, "y": 109.0},
+
+        {"id": "M_R1", "section": "MIXER", "type": "pot", "label": "LVL 1", "taper": "A100k", "x": 207.5, "y": 23.0},
+        {"id": "M_R2", "section": "MIXER", "type": "pot", "label": "LVL 2", "taper": "A100k", "x": 226.5, "y": 23.0},
+        {"id": "M_R3", "section": "MIXER", "type": "pot", "label": "LVL 3", "taper": "A100k", "x": 245.5, "y": 23.0},
+        {"id": "M_R4", "section": "MIXER", "type": "pot", "label": "LVL 4", "taper": "A100k", "x": 264.5, "y": 23.0},
+        {"id": "M_R5", "section": "MIXER", "type": "pot", "label": "SEND 1", "taper": "A100k", "x": 207.5, "y": 44.0},
+        {"id": "M_R6", "section": "MIXER", "type": "pot", "label": "SEND 2", "taper": "A100k", "x": 226.5, "y": 44.0},
+        {"id": "M_R7", "section": "MIXER", "type": "pot", "label": "SEND 3", "taper": "A100k", "x": 245.5, "y": 44.0},
+        {"id": "M_R8", "section": "MIXER", "type": "pot", "label": "SEND 4", "taper": "A100k", "x": 264.5, "y": 44.0},
+        {"id": "M_R9", "section": "MIXER", "type": "pot", "label": "RETURN", "taper": "A100k", "x": 207.5, "y": 65.0},
+        {"id": "M_LED", "section": "MIXER", "type": "led", "label": "SIG", "taper": "A-1076 R/G", "x": 236.0, "y": 65.0},
+        {"id": "M_R10", "section": "MIXER", "type": "pot", "label": "DRIVE", "taper": "B100k", "x": 264.5, "y": 65.0},
+        {"id": "M_XS1", "section": "MIXER", "type": "jack", "label": "IN 1", "norm": "KICK->IN1", "x": 206.5, "y": 91.5},
+        {"id": "M_XS2", "section": "MIXER", "type": "jack", "label": "IN 2", "norm": "SNARE->IN2", "x": 221.0, "y": 91.5},
+        {"id": "M_XS3", "section": "MIXER", "type": "jack", "label": "IN 3", "norm": "HHAT->IN3", "x": 235.5, "y": 91.5},
+        {"id": "M_XS4", "section": "MIXER", "type": "jack", "label": "IN 4", "norm": "FM->IN4", "x": 250.0, "y": 91.5},
+        {"id": "M_XS7", "section": "MIXER", "type": "jack", "label": "RETURN", "norm": "GND", "x": 264.5, "y": 91.5},
+        {"id": "M_XS6", "section": "MIXER", "type": "jack", "label": "SEND", "norm": "NC", "x": 206.5, "y": 109.0},
+        {"id": "M_XS8", "section": "MIXER", "type": "jack", "label": "INS OUT", "norm": "NC", "x": 221.0, "y": 109.0},
+        {"id": "M_XS9", "section": "MIXER", "type": "jack", "label": "INS IN", "norm": "DRIVE->BUF", "x": 235.5, "y": 109.0},
+        {"id": "M_XS10", "section": "MIXER", "type": "trs", "label": "LINE", "norm": "TRS Dual-Mono", "x": 250.0, "y": 109.0},
+        {"id": "M_XS5", "section": "MIXER", "type": "trs", "label": "PHONES", "norm": "TRS OPA1688", "x": 264.5, "y": 109.0}
+      ],
+      "normalling_paths": [
+        {"from": "K_XS2", "to": "S_XS1", "kind": "acc", "label": "ACC"},
+        {"from": "S_XS1", "to": "H_XS1", "kind": "acc", "label": "ACC"},
+        {"from": "H_XS1", "to": "F_XS2", "kind": "acc", "label": "ACC"},
+        {"from": "K_XS4", "to": "M_XS1", "kind": "audio", "label": "K->1"},
+        {"from": "S_XS5", "to": "M_XS2", "kind": "audio", "label": "S->2"},
+        {"from": "H_XS5", "to": "M_XS3", "kind": "audio", "label": "H->3"},
+        {"from": "F_XS5", "to": "M_XS4", "kind": "audio", "label": "F->4"}
+      ],
+      "bcu": {
+        "zones": [
+          {"id": "KICK_Z", "label": "KICK (1× TL074H, ±12V_KICK)", "x": 3.0, "y": 12.0, "w": 52.5, "h": 92.0, "parts": 86, "color": "#f59e0b"},
+          {"id": "SNARE_Z", "label": "SNARE (2× TL074H, VT2, ±12V_SNARE)", "x": 57.0, "y": 12.0, "w": 44.5, "h": 92.0, "parts": 98, "color": "#38bdf8"},
+          {"id": "HHAT_Z", "label": "HI-HAT (TL074H+CD40106, ±12V_HHAT)", "x": 103.5, "y": 12.0, "w": 43.5, "h": 92.0, "parts": 92, "color": "#a78bfa"},
+          {"id": "FM_Z", "label": "FM DRUM (2× TL074H, ±12V_FM)", "x": 149.0, "y": 12.0, "w": 47.5, "h": 92.0, "parts": 118, "color": "#fb7185"},
+          {"id": "MIX_Z", "label": "MIXER (2× TL074H+OPA1688, ±12V_MIX/HP)", "x": 198.5, "y": 12.0, "w": 72.5, "h": 92.0, "parts": 68, "color": "#34d399"}
+        ],
+        "bus_corridor": {"x": 46.0, "y": 98.5, "w": 208.0, "h": 6.0, "label": "GND-Guarded Audio Bus Corridor (4× 1k -> IN 1-4.TN)"},
+        "j_pwr": {"x": 197.0, "y": 24.0, "w": 20.3, "h": 9.0, "label": "J_PWR 2x5"},
+        "red_stripe": {"x": 197.0, "y": 33.8, "w": 16.0, "h": 4.2, "label": "-12V / RED STRIPE"},
+        "entry_caps": {"x": 170.0, "y": 13.0, "w": 36.0, "h": 9.5, "label": "SS34 + 2× 100uF/35V + Star RC"},
+        "qr": {"x": 233.5, "y": 73.0, "w": 5.0, "h": 5.0},
+        "url": {"x": 115.0, "y": 115.5, "w": 52.0, "h": 2.0},
+        "specials": [
+          {"id": "C8A", "label": "C8A 220n", "x": 26.0, "y": 33.5, "w": 7.2, "h": 4.5},
+          {"id": "C8B", "label": "C8B 220n", "x": 26.0, "y": 40.5, "w": 7.2, "h": 4.5},
+          {"id": "C10", "label": "C10 1uF", "x": 76.0, "y": 33.5, "w": 7.2, "h": 4.5},
+          {"id": "VT2_THT", "label": "VT2_THT", "x": 76.0, "y": 54.0, "w": 5.0, "h": 4.5},
+          {"id": "RV_NOISE", "label": "RV_NOISE", "x": 83.5, "y": 54.0, "w": 3.6, "h": 3.6},
+          {"id": "C16", "label": "C16 1uF", "x": 122.0, "y": 33.5, "w": 7.2, "h": 4.5},
+          {"id": "C19", "label": "C19 1uF", "x": 169.5, "y": 77.0, "w": 7.2, "h": 4.5},
+          {"id": "R61", "label": "R61 100k", "x": 179.0, "y": 77.0, "w": 3.6, "h": 3.6},
+          {"id": "C11", "label": "C11 1uF", "x": 223.0, "y": 77.0, "w": 7.2, "h": 4.5}
+        ],
+        "tps": [
+          {"id": "TP_P12_RAW", "x": 173.5, "y": 12.5, "net": "+12V_RAW"},
+          {"id": "TP_N12_RAW", "x": 178.5, "y": 12.5, "net": "-12V_RAW"},
+          {"id": "TP_GND_L", "x": 54.5, "y": 54.5, "net": "GND_L"},
+          {"id": "TP_GND_R", "x": 197.5, "y": 54.5, "net": "GND_R"},
+          {"id": "TP_P12_KICK", "x": 26.0, "y": 13.5, "net": "+12V_KICK"},
+          {"id": "TP_N12_KICK", "x": 31.0, "y": 13.5, "net": "-12V_KICK"},
+          {"id": "TP_K_TRIG", "x": 6.0, "y": 76.0, "net": "K_TRIG_PULSE"},
+          {"id": "TP_K_RES", "x": 28.5, "y": 23.0, "net": "K_RES_OUT"},
+          {"id": "TP_K_OUT", "x": 51.0, "y": 76.0, "net": "K_DIST_OUT"},
+          {"id": "TP_P12_SNARE", "x": 77.0, "y": 13.5, "net": "+12V_SNARE"},
+          {"id": "TP_N12_SNARE", "x": 82.0, "y": 13.5, "net": "-12V_SNARE"},
+          {"id": "TP_S_TRIG", "x": 60.0, "y": 77.5, "net": "S_TRIG_PULSE"},
+          {"id": "TP_S_NOISE", "x": 79.5, "y": 33.5, "net": "S_NOISE_AMP"},
+          {"id": "TP_S_HPF", "x": 96.0, "y": 77.5, "net": "S_HPF_OUT"},
+          {"id": "TP_P12_HHAT", "x": 123.0, "y": 13.5, "net": "+12V_HHAT"},
+          {"id": "TP_N12_HHAT", "x": 128.0, "y": 13.5, "net": "-12V_HHAT"},
+          {"id": "TP_H_TRIG", "x": 108.5, "y": 77.5, "net": "H_TRIG_PULSE"},
+          {"id": "TP_H_VDD", "x": 125.5, "y": 23.0, "net": "H_DD1_VDD"},
+          {"id": "TP_H_OUT", "x": 144.0, "y": 77.5, "net": "H_HP_OUT"},
+          {"id": "TP_P12_FM", "x": 173.5, "y": 23.0, "net": "+12V_FM"},
+          {"id": "TP_N12_FM", "x": 173.5, "y": 44.0, "net": "-12V_FM"},
+          {"id": "TP_F_TRIG", "x": 150.5, "y": 77.5, "net": "F_TRIG_ACC"},
+          {"id": "TP_F_VCO1", "x": 150.5, "y": 33.5, "net": "F_VCO1_TRI"},
+          {"id": "TP_F_ENV", "x": 150.5, "y": 54.5, "net": "F_DECAY_ENV"},
+          {"id": "TP_F_VCA", "x": 196.0, "y": 33.5, "net": "F_VCA_OUT"},
+          {"id": "TP_P12_MIX", "x": 217.0, "y": 13.5, "net": "+12V_MIX"},
+          {"id": "TP_N12_MIX", "x": 236.0, "y": 13.5, "net": "-12V_MIX"},
+          {"id": "TP_P12_HP", "x": 255.0, "y": 13.5, "net": "+12V_HP"},
+          {"id": "TP_N12_HP", "x": 255.0, "y": 33.5, "net": "-12V_HP"},
+          {"id": "TP_M_DRY", "x": 217.0, "y": 54.5, "net": "M_DRIVE_CCW"},
+          {"id": "TP_M_DRV", "x": 236.0, "y": 54.5, "net": "M_DRIVE_CW"},
+          {"id": "TP_M_SEND", "x": 217.0, "y": 77.5, "net": "M_SEND_OUT"},
+          {"id": "TP_M_POST", "x": 252.0, "y": 77.5, "net": "M_POST_INS"}
+        ]
+      }
+    },
+    "B": {
+      "key": "B",
+      "name": "Drum Machine Cockpit",
+      "tagline": "Horizontal functional stratification: 100% cable-free 3-row knob deck -> 4-pad finger-drumming TRIG bar -> unified 2-row patchbay.",
+      "bus_note": "~85–205 mm lower audio bus",
+      "pros": [
+        "100% cable-free upper knob cockpit across all 32 pots and 3 toggles (>=20.0 mm uniform pot pitch!).",
+        "All 4 Tayda A-4812 manual TRIG buttons form an ergonomic horizontal drum-pad trigger strip.",
+        "Every voice shares one unbroken horizontal ACC cascade along the bottom row (Row 5).",
+        "Leaves generous open B.Cu real estate in Hi-Hat Row 3 and between upper pot rows."
+      ],
+      "tradeoffs": [
+        "Kick's 7th pot (PITCH CV) sits in a 3rd column on Row 1 while Kick jacks span left of Row 4/5.",
+        "Mixer IN 1-4 jacks remain on the far right, so Voice OUT -> Mixer IN traces still cross the lower bus.",
+        "17 jacks in Row 5 leaves tighter side-to-side visual grouping unless strong silkscreen section boxes are drawn."
+      ],
+      "m3_xs": [7.50, 134.50, 266.58],
+      "standoffs": [
+        {"id": "SO1", "x": 105.0, "y": 78.5, "note": "Mid-span left standoff (Trigger bar divider)"},
+        {"id": "SO2", "x": 191.5, "y": 78.5, "note": "Mid-span right standoff (FM / Mixer divider)"}
+      ],
+      "headers": [
+        {"id": "KICK", "x": 3.0, "y": 11.0, "w": 60.5, "h": 58.0, "label": "KICK KNOBS", "color": "#f59e0b"},
+        {"id": "SNARE", "x": 65.5, "y": 11.0, "w": 39.0, "h": 58.0, "label": "SNARE KNOBS", "color": "#38bdf8"},
+        {"id": "HHAT", "x": 106.5, "y": 11.0, "w": 39.0, "h": 58.0, "label": "HI-HAT KNOBS", "color": "#a78bfa"},
+        {"id": "FM", "x": 147.5, "y": 11.0, "w": 44.5, "h": 58.0, "label": "FM DRUM KNOBS", "color": "#fb7185"},
+        {"id": "MIX", "x": 194.0, "y": 11.0, "w": 77.0, "h": 58.0, "label": "MIXER CONTROLS", "color": "#34d399"},
+        {"id": "PADS", "x": 3.0, "y": 70.5, "w": 186.0, "h": 15.5, "label": "MANUAL TRIG STRIP", "color": "#facc15"},
+        {"id": "BAY", "x": 3.0, "y": 87.5, "w": 268.0, "h": 29.5, "label": "UNIFIED 2-ROW PATCHBAY", "color": "#94a3b8"}
+      ],
+      "elements": [
+        {"id": "K_R2", "section": "KICK", "type": "pot", "label": "PITCH", "taper": "B250k", "x": 13.0, "y": 22.0},
+        {"id": "K_R1", "section": "KICK", "type": "pot", "label": "DECAY", "taper": "B1M", "x": 33.5, "y": 22.0},
+        {"id": "K_R3", "section": "KICK", "type": "pot", "label": "PITCH CV", "taper": "B100k", "x": 54.0, "y": 22.0},
+        {"id": "K_R4", "section": "KICK", "type": "pot", "label": "TUNE DEPTH", "taper": "B10k", "x": 13.0, "y": 42.0},
+        {"id": "K_R5", "section": "KICK", "type": "pot", "label": "TUNE DECAY", "taper": "B100k", "x": 33.5, "y": 42.0},
+        {"id": "K_SW1", "section": "KICK", "type": "toggle", "label": "SWEEP", "taper": "SPDT", "x": 54.0, "y": 42.0},
+        {"id": "K_R6", "section": "KICK", "type": "pot", "label": "TONE", "taper": "B50k", "x": 13.0, "y": 62.0},
+        {"id": "K_R7", "section": "KICK", "type": "pot", "label": "DISTORTION", "taper": "A100k", "x": 33.5, "y": 62.0},
+        {"id": "K_SW2", "section": "KICK", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 26.0, "y": 78.5},
+        {"id": "K_LED", "section": "KICK", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 38.0, "y": 78.5},
+        {"id": "K_XS3", "section": "KICK", "type": "jack", "label": "PITCH CV", "norm": "GND", "x": 21.5, "y": 95.0},
+        {"id": "K_XS1", "section": "KICK", "type": "jack", "label": "TRIG", "norm": "GND", "x": 10.5, "y": 110.5},
+        {"id": "K_XS2", "section": "KICK", "type": "jack", "label": "ACC", "norm": "+12V/100k", "x": 25.0, "y": 110.5},
+        {"id": "K_XS4", "section": "KICK", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN1", "x": 39.5, "y": 110.5},
+
+        {"id": "S_R1", "section": "SNARE", "type": "pot", "label": "TUNE", "taper": "B1k", "x": 74.5, "y": 22.0},
+        {"id": "S_R3", "section": "SNARE", "type": "pot", "label": "DECAY", "taper": "B250k", "x": 95.0, "y": 22.0},
+        {"id": "S_R2", "section": "SNARE", "type": "pot", "label": "ATTACK", "taper": "B5k", "x": 74.5, "y": 42.0},
+        {"id": "S_R5", "section": "SNARE", "type": "pot", "label": "SNAPPY", "taper": "A100k", "x": 95.0, "y": 42.0},
+        {"id": "S_R4", "section": "SNARE", "type": "pot", "label": "TUNE CV", "taper": "B100k", "x": 84.75, "y": 62.0},
+        {"id": "S_SW1", "section": "SNARE", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 78.0, "y": 78.5},
+        {"id": "S_LED", "section": "SNARE", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 90.0, "y": 78.5},
+        {"id": "S_XS2", "section": "SNARE", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 41.0, "y": 95.0},
+        {"id": "S_XS3", "section": "SNARE", "type": "jack", "label": "SNAPPY CV", "norm": "+12V/100k", "x": 56.0, "y": 95.0},
+        {"id": "S_XS4", "section": "SNARE", "type": "jack", "label": "TRIG", "norm": "GND", "x": 56.5, "y": 110.5},
+        {"id": "S_XS1", "section": "SNARE", "type": "jack", "label": "ACC", "norm": "<- KICK ACC", "x": 71.0, "y": 110.5},
+        {"id": "S_XS5", "section": "SNARE", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN2", "x": 85.5, "y": 110.5},
+
+        {"id": "H_R1", "section": "HHAT", "type": "pot", "label": "TUNE", "taper": "B100k", "x": 115.5, "y": 22.0},
+        {"id": "H_R4", "section": "HHAT", "type": "pot", "label": "DECAY", "taper": "B250k", "x": 136.0, "y": 22.0},
+        {"id": "H_R3", "section": "HHAT", "type": "pot", "label": "TONE", "taper": "B10k", "x": 115.5, "y": 42.0},
+        {"id": "H_R2", "section": "HHAT", "type": "pot", "label": "TUNE CV", "taper": "B10k", "x": 136.0, "y": 42.0},
+        {"id": "H_SW1", "section": "HHAT", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 124.0, "y": 78.5},
+        {"id": "H_LED", "section": "HHAT", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 136.0, "y": 78.5},
+        {"id": "H_XS2", "section": "HHAT", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 81.0, "y": 95.0},
+        {"id": "H_XS3", "section": "HHAT", "type": "jack", "label": "DECAY CV", "norm": "GND", "x": 96.0, "y": 95.0},
+        {"id": "H_XS4", "section": "HHAT", "type": "jack", "label": "TRIG", "norm": "GND", "x": 102.5, "y": 110.5},
+        {"id": "H_XS1", "section": "HHAT", "type": "jack", "label": "ACC", "norm": "<- SNARE ACC", "x": 117.0, "y": 110.5},
+        {"id": "H_XS5", "section": "HHAT", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN3", "x": 131.5, "y": 110.5},
+
+        {"id": "F_R1", "section": "FM", "type": "pot", "label": "TUNE 1", "taper": "A100k", "x": 156.5, "y": 22.0},
+        {"id": "F_R2", "section": "FM", "type": "pot", "label": "TUNE 2", "taper": "A100k", "x": 182.5, "y": 22.0},
+        {"id": "F_SW1", "section": "FM", "type": "toggle", "label": "FM", "taper": "SPDT", "x": 169.5, "y": 32.0},
+        {"id": "F_R3", "section": "FM", "type": "pot", "label": "TUNE DEPTH", "taper": "B1M", "x": 156.5, "y": 42.0},
+        {"id": "F_R4", "section": "FM", "type": "pot", "label": "TUNE DECAY", "taper": "B250k", "x": 182.5, "y": 42.0},
+        {"id": "F_SW2", "section": "FM", "type": "toggle", "label": "SHAPE", "taper": "SPDT", "x": 169.5, "y": 52.0},
+        {"id": "F_R5", "section": "FM", "type": "pot", "label": "TUNE CV", "taper": "B100k", "x": 156.5, "y": 62.0},
+        {"id": "F_R6", "section": "FM", "type": "pot", "label": "DECAY", "taper": "A500k", "x": 182.5, "y": 62.0},
+        {"id": "F_SW3", "section": "FM", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 166.0, "y": 78.5},
+        {"id": "F_LED", "section": "FM", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 178.0, "y": 78.5},
+        {"id": "F_XS3", "section": "FM", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 125.0, "y": 95.0},
+        {"id": "F_XS4", "section": "FM", "type": "jack", "label": "DECAY CV", "norm": "GND", "x": 140.0, "y": 95.0},
+        {"id": "F_XS1", "section": "FM", "type": "jack", "label": "TRIG", "norm": "GND", "x": 148.5, "y": 110.5},
+        {"id": "F_XS2", "section": "FM", "type": "jack", "label": "ACC", "norm": "<- HHAT ACC", "x": 163.0, "y": 110.5},
+        {"id": "F_XS5", "section": "FM", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN4", "x": 177.5, "y": 110.5},
+
+        {"id": "M_R1", "section": "MIXER", "type": "pot", "label": "LVL 1", "taper": "A100k", "x": 204.5, "y": 22.0},
+        {"id": "M_R2", "section": "MIXER", "type": "pot", "label": "LVL 2", "taper": "A100k", "x": 224.5, "y": 22.0},
+        {"id": "M_R3", "section": "MIXER", "type": "pot", "label": "LVL 3", "taper": "A100k", "x": 244.5, "y": 22.0},
+        {"id": "M_R4", "section": "MIXER", "type": "pot", "label": "LVL 4", "taper": "A100k", "x": 264.5, "y": 22.0},
+        {"id": "M_R5", "section": "MIXER", "type": "pot", "label": "SEND 1", "taper": "A100k", "x": 204.5, "y": 42.0},
+        {"id": "M_R6", "section": "MIXER", "type": "pot", "label": "SEND 2", "taper": "A100k", "x": 224.5, "y": 42.0},
+        {"id": "M_R7", "section": "MIXER", "type": "pot", "label": "SEND 3", "taper": "A100k", "x": 244.5, "y": 42.0},
+        {"id": "M_R8", "section": "MIXER", "type": "pot", "label": "SEND 4", "taper": "A100k", "x": 264.5, "y": 42.0},
+        {"id": "M_R9", "section": "MIXER", "type": "pot", "label": "RETURN", "taper": "A100k", "x": 204.5, "y": 62.0},
+        {"id": "M_LED", "section": "MIXER", "type": "led", "label": "SIG", "taper": "A-1076 R/G", "x": 234.5, "y": 62.0},
+        {"id": "M_R10", "section": "MIXER", "type": "pot", "label": "DRIVE", "taper": "B100k", "x": 264.5, "y": 62.0},
+        {"id": "M_XS1", "section": "MIXER", "type": "jack", "label": "IN 1", "norm": "KICK->IN1", "x": 205.5, "y": 95.0},
+        {"id": "M_XS2", "section": "MIXER", "type": "jack", "label": "IN 2", "norm": "SNARE->IN2", "x": 220.0, "y": 95.0},
+        {"id": "M_XS3", "section": "MIXER", "type": "jack", "label": "IN 3", "norm": "HHAT->IN3", "x": 234.5, "y": 95.0},
+        {"id": "M_XS4", "section": "MIXER", "type": "jack", "label": "IN 4", "norm": "FM->IN4", "x": 249.0, "y": 95.0},
+        {"id": "M_XS7", "section": "MIXER", "type": "jack", "label": "RETURN", "norm": "GND", "x": 263.5, "y": 95.0},
+        {"id": "M_XS6", "section": "MIXER", "type": "jack", "label": "SEND", "norm": "NC", "x": 205.5, "y": 110.5},
+        {"id": "M_XS8", "section": "MIXER", "type": "jack", "label": "INS OUT", "norm": "NC", "x": 220.0, "y": 110.5},
+        {"id": "M_XS9", "section": "MIXER", "type": "jack", "label": "INS IN", "norm": "DRIVE->BUF", "x": 234.5, "y": 110.5},
+        {"id": "M_XS10", "section": "MIXER", "type": "trs", "label": "LINE", "norm": "TRS Dual-Mono", "x": 249.0, "y": 110.5},
+        {"id": "M_XS5", "section": "MIXER", "type": "trs", "label": "PHONES", "norm": "TRS OPA1688", "x": 263.5, "y": 110.5}
+      ],
+      "normalling_paths": [
+        {"from": "K_XS2", "to": "S_XS1", "kind": "acc", "label": "ACC"},
+        {"from": "S_XS1", "to": "H_XS1", "kind": "acc", "label": "ACC"},
+        {"from": "H_XS1", "to": "F_XS2", "kind": "acc", "label": "ACC"},
+        {"from": "K_XS4", "to": "M_XS1", "kind": "audio", "label": "K->1"},
+        {"from": "S_XS5", "to": "M_XS2", "kind": "audio", "label": "S->2"},
+        {"from": "H_XS5", "to": "M_XS3", "kind": "audio", "label": "H->3"},
+        {"from": "F_XS5", "to": "M_XS4", "kind": "audio", "label": "F->4"}
+      ],
+      "bcu": {
+        "zones": [
+          {"id": "KICK_Z", "label": "KICK (1× TL074H, ±12V_KICK)", "x": 3.0, "y": 12.0, "w": 60.5, "h": 92.0, "parts": 86, "color": "#f59e0b"},
+          {"id": "SNARE_Z", "label": "SNARE (2× TL074H, VT2, ±12V_SNARE)", "x": 65.5, "y": 12.0, "w": 39.0, "h": 92.0, "parts": 98, "color": "#38bdf8"},
+          {"id": "HHAT_Z", "label": "HI-HAT (TL074H+CD40106, ±12V_HHAT)", "x": 106.5, "y": 12.0, "w": 39.0, "h": 92.0, "parts": 92, "color": "#a78bfa"},
+          {"id": "FM_Z", "label": "FM DRUM (2× TL074H, ±12V_FM)", "x": 147.5, "y": 12.0, "w": 44.5, "h": 92.0, "parts": 118, "color": "#fb7185"},
+          {"id": "MIX_Z", "label": "MIXER (2× TL074H+OPA1688, ±12V_MIX/HP)", "x": 194.0, "y": 12.0, "w": 77.0, "h": 92.0, "parts": 68, "color": "#34d399"}
+        ],
+        "bus_corridor": {"x": 35.0, "y": 101.0, "w": 220.0, "h": 5.5, "label": "GND-Guarded Audio Bus Corridor (4× 1k -> IN 1-4.TN)"},
+        "j_pwr": {"x": 194.0, "y": 24.0, "w": 20.3, "h": 9.0, "label": "J_PWR 2x5"},
+        "red_stripe": {"x": 194.0, "y": 33.8, "w": 16.0, "h": 4.2, "label": "-12V / RED STRIPE"},
+        "entry_caps": {"x": 164.0, "y": 13.0, "w": 36.0, "h": 9.5, "label": "SS34 + 2× 100uF/35V + Star RC"},
+        "qr": {"x": 232.0, "y": 73.0, "w": 5.0, "h": 5.0},
+        "url": {"x": 112.0, "y": 115.5, "w": 52.0, "h": 2.0},
+        "specials": [
+          {"id": "C8A", "label": "C8A 220n", "x": 42.0, "y": 54.0, "w": 7.2, "h": 4.5},
+          {"id": "C8B", "label": "C8B 220n", "x": 51.0, "y": 54.0, "w": 7.2, "h": 4.5},
+          {"id": "C10", "label": "C10 1uF", "x": 81.5, "y": 31.0, "w": 7.2, "h": 4.5},
+          {"id": "VT2_THT", "label": "VT2_THT", "x": 81.5, "y": 49.0, "w": 5.0, "h": 4.5},
+          {"id": "RV_NOISE", "label": "RV_NOISE", "x": 88.5, "y": 49.0, "w": 3.6, "h": 3.6},
+          {"id": "C16", "label": "C16 1uF", "x": 122.0, "y": 54.0, "w": 7.2, "h": 4.5},
+          {"id": "C19", "label": "C19 1uF", "x": 166.0, "y": 69.0, "w": 7.2, "h": 4.5},
+          {"id": "R61", "label": "R61 100k", "x": 175.0, "y": 69.0, "w": 3.6, "h": 3.6},
+          {"id": "C11", "label": "C11 1uF", "x": 218.0, "y": 73.0, "w": 7.2, "h": 4.5}
+        ],
+        "tps": [
+          {"id": "TP_P12_RAW", "x": 168.0, "y": 13.0, "net": "+12V_RAW"},
+          {"id": "TP_N12_RAW", "x": 173.0, "y": 13.0, "net": "-12V_RAW"},
+          {"id": "TP_GND_L", "x": 54.0, "y": 62.0, "net": "GND_L"},
+          {"id": "TP_GND_R", "x": 193.5, "y": 52.0, "net": "GND_R"},
+          {"id": "TP_P12_KICK", "x": 23.0, "y": 13.0, "net": "+12V_KICK"},
+          {"id": "TP_N12_KICK", "x": 28.0, "y": 13.0, "net": "-12V_KICK"},
+          {"id": "TP_K_TRIG", "x": 10.0, "y": 78.5, "net": "K_TRIG_PULSE"},
+          {"id": "TP_K_RES", "x": 23.0, "y": 32.0, "net": "K_RES_OUT"},
+          {"id": "TP_K_OUT", "x": 54.0, "y": 78.5, "net": "K_DIST_OUT"},
+          {"id": "TP_P12_SNARE", "x": 84.75, "y": 13.0, "net": "+12V_SNARE"},
+          {"id": "TP_N12_SNARE", "x": 84.75, "y": 32.0, "net": "-12V_SNARE"},
+          {"id": "TP_S_TRIG", "x": 67.5, "y": 78.5, "net": "S_TRIG_PULSE"},
+          {"id": "TP_S_NOISE", "x": 68.0, "y": 62.0, "net": "S_NOISE_AMP"},
+          {"id": "TP_S_HPF", "x": 98.5, "y": 62.0, "net": "S_HPF_OUT"},
+          {"id": "TP_P12_HHAT", "x": 125.75, "y": 13.0, "net": "+12V_HHAT"},
+          {"id": "TP_N12_HHAT", "x": 125.75, "y": 32.0, "net": "-12V_HHAT"},
+          {"id": "TP_H_TRIG", "x": 114.0, "y": 62.0, "net": "H_TRIG_PULSE"},
+          {"id": "TP_H_VDD", "x": 125.75, "y": 62.0, "net": "H_DD1_VDD"},
+          {"id": "TP_H_OUT", "x": 137.0, "y": 62.0, "net": "H_HP_OUT"},
+          {"id": "TP_P12_FM", "x": 169.5, "y": 22.0, "net": "+12V_FM"},
+          {"id": "TP_N12_FM", "x": 169.5, "y": 42.0, "net": "-12V_FM"},
+          {"id": "TP_F_TRIG", "x": 154.0, "y": 78.5, "net": "F_TRIG_ACC"},
+          {"id": "TP_F_VCO1", "x": 146.5, "y": 32.0, "net": "F_VCO1_TRI"},
+          {"id": "TP_F_ENV", "x": 146.5, "y": 52.0, "net": "F_DECAY_ENV"},
+          {"id": "TP_F_VCA", "x": 193.5, "y": 32.0, "net": "F_VCA_OUT"},
+          {"id": "TP_P12_MIX", "x": 214.5, "y": 13.0, "net": "+12V_MIX"},
+          {"id": "TP_N12_MIX", "x": 234.5, "y": 13.0, "net": "-12V_MIX"},
+          {"id": "TP_P12_HP", "x": 254.5, "y": 13.0, "net": "+12V_HP"},
+          {"id": "TP_N12_HP", "x": 254.5, "y": 32.0, "net": "-12V_HP"},
+          {"id": "TP_M_DRY", "x": 214.5, "y": 52.0, "net": "M_DRIVE_CCW"},
+          {"id": "TP_M_DRV", "x": 234.5, "y": 52.0, "net": "M_DRIVE_CW"},
+          {"id": "TP_M_SEND", "x": 214.5, "y": 78.5, "net": "M_SEND_OUT"},
+          {"id": "TP_M_POST", "x": 249.0, "y": 78.5, "net": "M_POST_INS"}
+        ]
+      }
+    },
+    "C": {
+      "key": "C",
+      "name": "4-Lane Horizontal Matrix",
+      "tagline": "Moog/DFAM-style layout: 100% cable-free left 4-voice horizontal lanes + top-right Mixer deck + right-hand 4×8 patch matrix.",
+      "bus_note": "~14.5 mm direct Voice->IN hops!",
+      "pros": [
+        "Entire left 60% (all 4 Voices: TRIG buttons, LEDs, 22 pots, 3 toggles) is 100% cable-free!",
+        "Vertical Voice row order (Kick/Snare/Hi-Hat/FM) maps 1:1 to the 4 rows of the 4×8 patch matrix.",
+        "Voice OUT (Col 5) sits just 14.5 mm beside Mixer IN 1-4 (Col 6), shrinking internal audio bus traces by ~10×.",
+        "ACC cascade becomes a clean 4-row vertical bus in Col 2."
+      ],
+      "tradeoffs": [
+        "Kick's 7-pot horizontal lane sits at 18.5 mm pot pitch (narrower than A/B, still >=18.0 mm spec minimum).",
+        "Stacked 4×8 patchbay places cables at mid-panel height on the right side (below the top-right Mixer pots).",
+        "Changes B.Cu from vertical columns into 4 horizontal voice bands + right-hand mixer/patchbay block."
+      ],
+      "m3_xs": [7.50, 139.58, 266.58],
+      "standoffs": [
+        {"id": "SO1", "x": 115.0, "y": 73.0, "note": "Mid-span left standoff (Hi-Hat lane open right end)"},
+        {"id": "SO2", "x": 205.0, "y": 63.0, "note": "Mid-span right standoff (Open 4×8 matrix Kick/Col4 cell)"}
+      ],
+      "headers": [
+        {"id": "KICK", "x": 3.0, "y": 11.5, "w": 159.0, "h": 23.0, "label": "1 · KICK", "color": "#f59e0b"},
+        {"id": "SNARE", "x": 3.0, "y": 36.5, "w": 152.0, "h": 23.0, "label": "2 · SNARE", "color": "#38bdf8"},
+        {"id": "HHAT", "x": 3.0, "y": 61.5, "w": 152.0, "h": 23.0, "label": "3 · HI-HAT", "color": "#a78bfa"},
+        {"id": "FM", "x": 3.0, "y": 86.5, "w": 152.0, "h": 26.0, "label": "4 · FM DRUM", "color": "#fb7185"},
+        {"id": "MIX", "x": 163.5, "y": 11.5, "w": 107.5, "h": 41.0, "label": "MIXER DECK", "color": "#34d399"},
+        {"id": "PATCH", "x": 156.5, "y": 54.0, "w": 114.5, "h": 62.5, "label": "4×8 SEMI-MODULAR PATCHBAY", "color": "#94a3b8"}
+      ],
+      "elements": [
+        {"id": "K_SW2", "section": "KICK", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 11.5, "y": 23.0},
+        {"id": "K_LED", "section": "KICK", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 21.5, "y": 23.0},
+        {"id": "K_R2", "section": "KICK", "type": "pot", "label": "PITCH", "taper": "B250k", "x": 32.0, "y": 23.0},
+        {"id": "K_R1", "section": "KICK", "type": "pot", "label": "DECAY", "taper": "B1M", "x": 50.5, "y": 23.0},
+        {"id": "K_R4", "section": "KICK", "type": "pot", "label": "TUNE DEPTH", "taper": "B10k", "x": 69.0, "y": 23.0},
+        {"id": "K_R5", "section": "KICK", "type": "pot", "label": "TUNE DECAY", "taper": "B100k", "x": 87.5, "y": 23.0},
+        {"id": "K_R6", "section": "KICK", "type": "pot", "label": "TONE", "taper": "B50k", "x": 106.0, "y": 23.0},
+        {"id": "K_R7", "section": "KICK", "type": "pot", "label": "DISTORTION", "taper": "A100k", "x": 124.5, "y": 23.0},
+        {"id": "K_R3", "section": "KICK", "type": "pot", "label": "PITCH CV", "taper": "B100k", "x": 143.0, "y": 23.0},
+        {"id": "K_SW1", "section": "KICK", "type": "toggle", "label": "SWEEP", "taper": "SPDT", "x": 157.5, "y": 23.0},
+        {"id": "K_XS1", "section": "KICK", "type": "jack", "label": "TRIG", "norm": "GND", "x": 161.5, "y": 63.0},
+        {"id": "K_XS2", "section": "KICK", "type": "jack", "label": "ACC", "norm": "+12V/100k", "x": 176.0, "y": 63.0},
+        {"id": "K_XS3", "section": "KICK", "type": "jack", "label": "PITCH CV", "norm": "GND", "x": 190.5, "y": 63.0},
+        {"id": "K_XS4", "section": "KICK", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN1", "x": 219.5, "y": 63.0},
+
+        {"id": "S_SW1", "section": "SNARE", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 11.5, "y": 48.0},
+        {"id": "S_LED", "section": "SNARE", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 21.5, "y": 48.0},
+        {"id": "S_R1", "section": "SNARE", "type": "pot", "label": "TUNE", "taper": "B1k", "x": 33.0, "y": 48.0},
+        {"id": "S_R3", "section": "SNARE", "type": "pot", "label": "DECAY", "taper": "B250k", "x": 52.5, "y": 48.0},
+        {"id": "S_R2", "section": "SNARE", "type": "pot", "label": "ATTACK", "taper": "B5k", "x": 72.0, "y": 48.0},
+        {"id": "S_R5", "section": "SNARE", "type": "pot", "label": "SNAPPY", "taper": "A100k", "x": 91.5, "y": 48.0},
+        {"id": "S_R4", "section": "SNARE", "type": "pot", "label": "TUNE CV", "taper": "B100k", "x": 111.0, "y": 48.0},
+        {"id": "S_XS4", "section": "SNARE", "type": "jack", "label": "TRIG", "norm": "GND", "x": 161.5, "y": 78.5},
+        {"id": "S_XS1", "section": "SNARE", "type": "jack", "label": "ACC", "norm": "<- KICK ACC", "x": 176.0, "y": 78.5},
+        {"id": "S_XS2", "section": "SNARE", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 190.5, "y": 78.5},
+        {"id": "S_XS3", "section": "SNARE", "type": "jack", "label": "SNAPPY CV", "norm": "+12V/100k", "x": 205.0, "y": 78.5},
+        {"id": "S_XS5", "section": "SNARE", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN2", "x": 219.5, "y": 78.5},
+
+        {"id": "H_SW1", "section": "HHAT", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 11.5, "y": 73.0},
+        {"id": "H_LED", "section": "HHAT", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 21.5, "y": 73.0},
+        {"id": "H_R1", "section": "HHAT", "type": "pot", "label": "TUNE", "taper": "B100k", "x": 33.0, "y": 73.0},
+        {"id": "H_R4", "section": "HHAT", "type": "pot", "label": "DECAY", "taper": "B250k", "x": 52.5, "y": 73.0},
+        {"id": "H_R3", "section": "HHAT", "type": "pot", "label": "TONE", "taper": "B10k", "x": 72.0, "y": 73.0},
+        {"id": "H_R2", "section": "HHAT", "type": "pot", "label": "TUNE CV", "taper": "B10k", "x": 91.5, "y": 73.0},
+        {"id": "H_XS4", "section": "HHAT", "type": "jack", "label": "TRIG", "norm": "GND", "x": 161.5, "y": 94.0},
+        {"id": "H_XS1", "section": "HHAT", "type": "jack", "label": "ACC", "norm": "<- SNARE ACC", "x": 176.0, "y": 94.0},
+        {"id": "H_XS2", "section": "HHAT", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 190.5, "y": 94.0},
+        {"id": "H_XS3", "section": "HHAT", "type": "jack", "label": "DECAY CV", "norm": "GND", "x": 205.0, "y": 94.0},
+        {"id": "H_XS5", "section": "HHAT", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN3", "x": 219.5, "y": 94.0},
+
+        {"id": "F_SW3", "section": "FM", "type": "button", "label": "TRIG", "taper": "A-4812", "x": 11.5, "y": 98.0},
+        {"id": "F_LED", "section": "FM", "type": "led", "label": "D_TRIG", "taper": "3mm", "x": 21.5, "y": 98.0},
+        {"id": "F_R1", "section": "FM", "type": "pot", "label": "TUNE 1", "taper": "A100k", "x": 33.0, "y": 98.0},
+        {"id": "F_R2", "section": "FM", "type": "pot", "label": "TUNE 2", "taper": "A100k", "x": 52.5, "y": 98.0},
+        {"id": "F_R3", "section": "FM", "type": "pot", "label": "TUNE DEPTH", "taper": "B1M", "x": 72.0, "y": 98.0},
+        {"id": "F_R4", "section": "FM", "type": "pot", "label": "TUNE DECAY", "taper": "B250k", "x": 91.5, "y": 98.0},
+        {"id": "F_R6", "section": "FM", "type": "pot", "label": "DECAY", "taper": "A500k", "x": 111.0, "y": 98.0},
+        {"id": "F_R5", "section": "FM", "type": "pot", "label": "TUNE CV", "taper": "B100k", "x": 130.5, "y": 98.0},
+        {"id": "F_SW1", "section": "FM", "type": "toggle", "label": "FM", "taper": "SPDT", "x": 144.5, "y": 91.5},
+        {"id": "F_SW2", "section": "FM", "type": "toggle", "label": "SHAPE", "taper": "SPDT", "x": 144.5, "y": 104.5},
+        {"id": "F_XS1", "section": "FM", "type": "jack", "label": "TRIG", "norm": "GND", "x": 161.5, "y": 109.5},
+        {"id": "F_XS2", "section": "FM", "type": "jack", "label": "ACC", "norm": "<- HHAT ACC", "x": 176.0, "y": 109.5},
+        {"id": "F_XS3", "section": "FM", "type": "jack", "label": "TUNE CV", "norm": "GND", "x": 190.5, "y": 109.5},
+        {"id": "F_XS4", "section": "FM", "type": "jack", "label": "DECAY CV", "norm": "GND", "x": 205.0, "y": 109.5},
+        {"id": "F_XS5", "section": "FM", "type": "jack", "label": "OUT", "norm": "NC + 1k->IN4", "x": 219.5, "y": 109.5},
+
+        {"id": "M_R1", "section": "MIXER", "type": "pot", "label": "LVL 1", "taper": "A100k", "x": 172.0, "y": 23.0},
+        {"id": "M_R2", "section": "MIXER", "type": "pot", "label": "LVL 2", "taper": "A100k", "x": 195.0, "y": 23.0},
+        {"id": "M_R3", "section": "MIXER", "type": "pot", "label": "LVL 3", "taper": "A100k", "x": 218.0, "y": 23.0},
+        {"id": "M_R4", "section": "MIXER", "type": "pot", "label": "LVL 4", "taper": "A100k", "x": 241.0, "y": 23.0},
+        {"id": "M_R10", "section": "MIXER", "type": "pot", "label": "DRIVE", "taper": "B100k", "x": 264.0, "y": 23.0},
+        {"id": "M_R5", "section": "MIXER", "type": "pot", "label": "SEND 1", "taper": "A100k", "x": 172.0, "y": 43.0},
+        {"id": "M_R6", "section": "MIXER", "type": "pot", "label": "SEND 2", "taper": "A100k", "x": 195.0, "y": 43.0},
+        {"id": "M_R7", "section": "MIXER", "type": "pot", "label": "SEND 3", "taper": "A100k", "x": 218.0, "y": 43.0},
+        {"id": "M_R8", "section": "MIXER", "type": "pot", "label": "SEND 4", "taper": "A100k", "x": 241.0, "y": 43.0},
+        {"id": "M_R9", "section": "MIXER", "type": "pot", "label": "RETURN", "taper": "A100k", "x": 264.0, "y": 43.0},
+        {"id": "M_LED", "section": "MIXER", "type": "led", "label": "SIG", "taper": "A-1076 R/G", "x": 252.5, "y": 33.0},
+        {"id": "M_XS1", "section": "MIXER", "type": "jack", "label": "IN 1", "norm": "KICK->IN1", "x": 234.0, "y": 63.0},
+        {"id": "M_XS2", "section": "MIXER", "type": "jack", "label": "IN 2", "norm": "SNARE->IN2", "x": 234.0, "y": 78.5},
+        {"id": "M_XS3", "section": "MIXER", "type": "jack", "label": "IN 3", "norm": "HHAT->IN3", "x": 234.0, "y": 94.0},
+        {"id": "M_XS4", "section": "MIXER", "type": "jack", "label": "IN 4", "norm": "FM->IN4", "x": 234.0, "y": 109.5},
+        {"id": "M_XS7", "section": "MIXER", "type": "jack", "label": "RETURN", "norm": "GND", "x": 249.0, "y": 63.0},
+        {"id": "M_XS6", "section": "MIXER", "type": "jack", "label": "SEND", "norm": "NC", "x": 249.0, "y": 78.5},
+        {"id": "M_XS8", "section": "MIXER", "type": "jack", "label": "INS OUT", "norm": "NC", "x": 249.0, "y": 94.0},
+        {"id": "M_XS9", "section": "MIXER", "type": "jack", "label": "INS IN", "norm": "DRIVE->BUF", "x": 249.0, "y": 109.5},
+        {"id": "M_XS10", "section": "MIXER", "type": "trs", "label": "LINE", "norm": "TRS Dual-Mono", "x": 264.5, "y": 94.0},
+        {"id": "M_XS5", "section": "MIXER", "type": "trs", "label": "PHONES", "norm": "TRS OPA1688", "x": 264.5, "y": 109.5}
+      ],
+      "normalling_paths": [
+        {"from": "K_XS2", "to": "S_XS1", "kind": "acc", "label": "ACC"},
+        {"from": "S_XS1", "to": "H_XS1", "kind": "acc", "label": "ACC"},
+        {"from": "H_XS1", "to": "F_XS2", "kind": "acc", "label": "ACC"},
+        {"from": "K_XS4", "to": "M_XS1", "kind": "audio", "label": "K->1"},
+        {"from": "S_XS5", "to": "M_XS2", "kind": "audio", "label": "S->2"},
+        {"from": "H_XS5", "to": "M_XS3", "kind": "audio", "label": "H->3"},
+        {"from": "F_XS5", "to": "M_XS4", "kind": "audio", "label": "F->4"}
+      ],
+      "bcu": {
+        "zones": [
+          {"id": "KICK_Z", "label": "KICK (1× TL074H, ±12V_KICK)", "x": 3.0, "y": 12.0, "w": 159.0, "h": 22.0, "parts": 86, "color": "#f59e0b"},
+          {"id": "SNARE_Z", "label": "SNARE (2× TL074H, VT2, ±12V_SNARE)", "x": 3.0, "y": 37.0, "w": 150.0, "h": 22.0, "parts": 98, "color": "#38bdf8"},
+          {"id": "HHAT_Z", "label": "HI-HAT (TL074H+CD40106, ±12V_HHAT)", "x": 3.0, "y": 62.0, "w": 150.0, "h": 22.0, "parts": 92, "color": "#a78bfa"},
+          {"id": "FM_Z", "label": "FM DRUM (2× TL074H, ±12V_FM)", "x": 3.0, "y": 87.0, "w": 150.0, "h": 25.5, "parts": 118, "color": "#fb7185"},
+          {"id": "MIX_Z", "label": "MIXER (2× TL074H+OPA1688, ±12V_MIX/HP)", "x": 165.0, "y": 12.0, "w": 106.0, "h": 41.0, "parts": 68, "color": "#34d399"}
+        ],
+        "bus_corridor": {"x": 223.5, "y": 56.0, "w": 7.0, "h": 59.0, "label": "14.5mm Direct OUT->IN Bus"},
+        "j_pwr": {"x": 133.5, "y": 40.5, "w": 20.3, "h": 9.0, "label": "J_PWR 2x5"},
+        "red_stripe": {"x": 133.5, "y": 50.2, "w": 16.0, "h": 4.2, "label": "-12V / RED STRIPE"},
+        "entry_caps": {"x": 123.5, "y": 60.5, "w": 28.0, "h": 9.5, "label": "SS34 + 2× 100uF/35V + Star RC"},
+        "qr": {"x": 261.5, "y": 60.5, "w": 5.0, "h": 5.0},
+        "url": {"x": 70.0, "y": 115.5, "w": 52.0, "h": 2.0},
+        "specials": [
+          {"id": "C8A", "label": "C8A 220n", "x": 56.5, "y": 13.0, "w": 7.2, "h": 4.5},
+          {"id": "C8B", "label": "C8B 220n", "x": 65.5, "y": 13.0, "w": 7.2, "h": 4.5},
+          {"id": "C10", "label": "C10 1uF", "x": 58.0, "y": 37.5, "w": 7.2, "h": 4.5},
+          {"id": "VT2_THT", "label": "VT2_THT", "x": 78.0, "y": 37.5, "w": 5.0, "h": 4.5},
+          {"id": "RV_NOISE", "label": "RV_NOISE", "x": 85.0, "y": 37.5, "w": 3.6, "h": 3.6},
+          {"id": "C16", "label": "C16 1uF", "x": 58.0, "y": 62.5, "w": 7.2, "h": 4.5},
+          {"id": "C19", "label": "C19 1uF", "x": 58.0, "y": 87.5, "w": 7.2, "h": 4.5},
+          {"id": "R61", "label": "R61 100k", "x": 67.5, "y": 87.5, "w": 3.6, "h": 3.6},
+          {"id": "C11", "label": "C11 1uF", "x": 203.0, "y": 31.0, "w": 7.2, "h": 4.5}
+        ],
+        "tps": [
+          {"id": "TP_P12_RAW", "x": 126.0, "y": 48.0, "net": "+12V_RAW"},
+          {"id": "TP_N12_RAW", "x": 131.0, "y": 48.0, "net": "-12V_RAW"},
+          {"id": "TP_GND_L", "x": 104.0, "y": 73.0, "net": "GND_L"},
+          {"id": "TP_GND_R", "x": 152.0, "y": 48.0, "net": "GND_R"},
+          {"id": "TP_P12_KICK", "x": 41.25, "y": 14.0, "net": "+12V_KICK"},
+          {"id": "TP_N12_KICK", "x": 41.25, "y": 32.0, "net": "-12V_KICK"},
+          {"id": "TP_K_TRIG", "x": 21.5, "y": 14.0, "net": "K_TRIG_PULSE"},
+          {"id": "TP_K_RES", "x": 78.25, "y": 14.0, "net": "K_RES_OUT"},
+          {"id": "TP_K_OUT", "x": 133.75, "y": 14.0, "net": "K_DIST_OUT"},
+          {"id": "TP_P12_SNARE", "x": 42.75, "y": 39.0, "net": "+12V_SNARE"},
+          {"id": "TP_N12_SNARE", "x": 42.75, "y": 57.0, "net": "-12V_SNARE"},
+          {"id": "TP_S_TRIG", "x": 21.5, "y": 39.0, "net": "S_TRIG_PULSE"},
+          {"id": "TP_S_NOISE", "x": 81.75, "y": 57.0, "net": "S_NOISE_AMP"},
+          {"id": "TP_S_HPF", "x": 121.0, "y": 48.0, "net": "S_HPF_OUT"},
+          {"id": "TP_P12_HHAT", "x": 42.75, "y": 64.0, "net": "+12V_HHAT"},
+          {"id": "TP_N12_HHAT", "x": 42.75, "y": 82.0, "net": "-12V_HHAT"},
+          {"id": "TP_H_TRIG", "x": 21.5, "y": 64.0, "net": "H_TRIG_PULSE"},
+          {"id": "TP_H_VDD", "x": 81.75, "y": 64.0, "net": "H_DD1_VDD"},
+          {"id": "TP_H_OUT", "x": 128.0, "y": 73.0, "net": "H_HP_OUT"},
+          {"id": "TP_P12_FM", "x": 42.75, "y": 89.0, "net": "+12V_FM"},
+          {"id": "TP_N12_FM", "x": 42.75, "y": 107.0, "net": "-12V_FM"},
+          {"id": "TP_F_TRIG", "x": 21.5, "y": 89.0, "net": "F_TRIG_ACC"},
+          {"id": "TP_F_VCO1", "x": 81.75, "y": 89.0, "net": "F_VCO1_TRI"},
+          {"id": "TP_F_ENV", "x": 101.25, "y": 107.0, "net": "F_DECAY_ENV"},
+          {"id": "TP_F_VCA", "x": 121.0, "y": 107.0, "net": "F_VCA_OUT"},
+          {"id": "TP_P12_MIX", "x": 183.5, "y": 14.0, "net": "+12V_MIX"},
+          {"id": "TP_N12_MIX", "x": 206.5, "y": 14.0, "net": "-12V_MIX"},
+          {"id": "TP_P12_HP", "x": 229.5, "y": 14.0, "net": "+12V_HP"},
+          {"id": "TP_N12_HP", "x": 252.5, "y": 14.0, "net": "-12V_HP"},
+          {"id": "TP_M_DRY", "x": 183.5, "y": 33.0, "net": "M_DRIVE_CCW"},
+          {"id": "TP_M_DRV", "x": 206.5, "y": 33.0, "net": "M_DRIVE_CW"},
+          {"id": "TP_M_SEND", "x": 229.5, "y": 33.0, "net": "M_SEND_OUT"},
+          {"id": "TP_M_POST", "x": 264.5, "y": 73.0, "net": "M_POST_INS"}
+        ]
+      }
+    }
+  }
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  const DATA = JSON.parse(document.getElementById("variant-data").textContent);
+  const C = DATA.constants;
+  const ORDER = ["A", "B", "C"];
+
+  const state = {
+    variant: "A",
+    knobOd: 14,
+    showKeepouts: true,
+    showBcu: true,
+    showNorm: true,
+    showHeat: false,
+    blueprint: false,
+    selectedId: null
+  };
+
+  function readInitialVariant() {
+    try {
+      const q = new URLSearchParams(window.location.search).get("variant");
+      if (q && DATA.variants[q.toUpperCase()]) return q.toUpperCase();
+    } catch (_) {}
+    const h = (window.location.hash || "").replace(/^#variant=/i, "").toUpperCase();
+    if (DATA.variants[h]) return h;
+    return "A";
+  }
+
+  function syncUrlVariant(v) {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set("variant", v);
+      window.history.replaceState(null, "", url.toString());
+    } catch (_) {
+      try { window.location.hash = "variant=" + v; } catch (_) {}
+    }
+  }
+
+  // Geometry helpers matching Python mechanical verifier
+  function pcbBox(el) {
+    const x = el.x, y = el.y;
+    switch (el.type) {
+      case "pot": return [x - 5.0, y - 5.75, x + 5.0, y + 5.75];
+      case "jack": return [x - 4.5, y - 7.5, x + 4.5, y + 5.5];
+      case "trs": return [x - 5.0, y - 7.5, x + 5.0, y + 5.5];
+      case "button": return [x - 6.0, y - 6.0, x + 6.0, y + 6.0];
+      case "toggle": return [x - 4.05, y - 2.5, x + 4.05, y + 2.5];
+      case "led": return [x - 2.0, y - 2.0, x + 2.0, y + 2.0];
+      case "standoff": return [x - 3.25, y - 3.25, x + 3.25, y + 3.25];
+      case "tp": return [x - 1.65, y - 1.65, x + 1.65, y + 1.65];
+      default: return [x - 2, y - 2, x + 2, y + 2];
+    }
+  }
+
+  function panelRadius(el, knobOd) {
+    switch (el.type) {
+      case "pot": return knobOd / 2;
+      case "button": return 12.5 / 2;
+      case "jack":
+      case "trs": return 9.5 / 2;
+      case "toggle": return 8.2 / 2;
+      case "led": return 4.0 / 2;
+      case "standoff": return 6.5 / 2;
+      default: return 2.0;
+    }
+  }
+
+  function boxOverlap(a, b) {
+    return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  }
+
+  function dist(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
+  }
+
+  function computeAudit(vData) {
+    const els = vData.elements;
+    const allFcu = els.concat(vData.standoffs.map(s => ({ ...s, type: "standoff", label: s.id, section: "MOUNT" })));
+    const pcbBounds = [C.pcb_x0, C.pcb_y0, C.pcb_x0 + C.pcb_w, C.pcb_y0 + C.pcb_h];
+
+    let counts = { total: els.length, pot: 0, toggle: 0, button: 0, led: 0, jack: 0, trs: 0 };
+    let outOfPcb = [];
+    for (const el of allFcu) {
+      if (el.type in counts) counts[el.type]++;
+      const b = pcbBox(el);
+      if (b[0] < pcbBounds[0] || b[1] < pcbBounds[1] || b[2] > pcbBounds[2] || b[3] > pcbBounds[3]) {
+        outOfPcb.push(el.id);
+      }
+    }
+
+    let bodyOverlaps = [];
+    let panelCollisions = [];
+    let minPotPitch = { d: Infinity, pair: null };
+    let minJackPitch = { d: Infinity, pair: null };
+    let minTrsPitch = { d: Infinity, pair: null };
+    let minBtnGap = { gap: Infinity, d: Infinity, pair: null };
+
+    for (let i = 0; i < allFcu.length; i++) {
+      for (let j = i + 1; j < allFcu.length; j++) {
+        const a = allFcu[i], b = allFcu[j];
+        const d = dist(a, b);
+        if (boxOverlap(pcbBox(a), pcbBox(b))) {
+          bodyOverlaps.push(`${a.id}↔${b.id}`);
+        }
+        const ra = panelRadius(a, state.knobOd), rb = panelRadius(b, state.knobOd);
+        const edgeGap = d - (ra + rb);
+        if (edgeGap < 0) {
+          panelCollisions.push(`${a.id}↔${b.id} (${edgeGap.toFixed(2)}mm)`);
+        }
+        if (a.type === "pot" && b.type === "pot" && d < minPotPitch.d) {
+          minPotPitch = { d, pair: [a, b] };
+        }
+        const aJ = a.type === "jack" || a.type === "trs";
+        const bJ = b.type === "jack" || b.type === "trs";
+        if (aJ && bJ) {
+          if (d < minJackPitch.d) minJackPitch = { d, pair: [a, b] };
+          if ((a.type === "trs" || b.type === "trs") && d < minTrsPitch.d) {
+            minTrsPitch = { d, pair: [a, b] };
+          }
+        }
+        if (a.type === "button" || b.type === "button") {
+          if (edgeGap < minBtnGap.gap) minBtnGap = { gap: edgeGap, d, pair: [a, b] };
+        }
+      }
+    }
+
+    // M3 HP grid check
+    const m3Valid = vData.m3_xs.length === 3 && vData.m3_xs.every(x => {
+      const rem = Math.abs(((x - 7.5) % 5.08 + 5.08) % 5.08);
+      return rem < 0.02 || Math.abs(rem - 5.08) < 0.02;
+    });
+
+    // B.Cu 33 TPs vs F.Cu + standoffs + PCB bounds
+    const tps = vData.bcu.tps;
+    let tpCollisions = [];
+    for (const tp of tps) {
+      const tb = pcbBox({ ...tp, type: "tp" });
+      if (tb[0] < pcbBounds[0] || tb[1] < pcbBounds[1] || tb[2] > pcbBounds[2] || tb[3] > pcbBounds[3]) {
+        tpCollisions.push(`${tp.id}(OOB)`);
+      }
+      for (const f of allFcu) {
+        if (boxOverlap(tb, pcbBox(f))) {
+          tpCollisions.push(`${tp.id}↔${f.id}`);
+        }
+      }
+    }
+
+    const knobEdgeGap = minPotPitch.d - state.knobOd;
+    const pass =
+      counts.total === 73 &&
+      outOfPcb.length === 0 &&
+      bodyOverlaps.length === 0 &&
+      panelCollisions.length === 0 &&
+      minPotPitch.d >= 18.0 &&
+      minJackPitch.d >= 12.7 &&
+      minTrsPitch.d >= 13.5 &&
+      m3Valid &&
+      tps.length === 33 &&
+      tpCollisions.length === 0;
+
+    return {
+      pass, counts, outOfPcb, bodyOverlaps, panelCollisions,
+      minPotPitch, knobEdgeGap, minJackPitch, minTrsPitch, minBtnGap,
+      m3Valid, tpsCount: tps.length, tpCollisions, allFcu
+    };
+  }
+
+  function svgEl(tag, attrs = {}, text = null) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== null && v !== undefined) el.setAttribute(k, String(v));
+    }
+    if (text !== null) el.textContent = text;
+    return el;
+  }
+
+  function getElById(vData, id) {
+    return vData.elements.find(e => e.id === id);
+  }
+
+  function render() {
+    const vData = DATA.variants[state.variant];
+    const audit = computeAudit(vData);
+    const svg = document.getElementById("panel-svg");
+    svg.innerHTML = "";
+
+    const bp = state.blueprint;
+    const colPanel = bp ? "#0d2340" : "#14161a";
+    const colBorder = bp ? "#60a5fa" : "#525c70";
+    const colInk = bp ? "#dbeafe" : "#eef2f8";
+    const colSub = bp ? "#93c5fd" : "#9aa5b8";
+    const colRail = bp ? "rgba(59,130,246,0.14)" : "rgba(255,255,255,0.045)";
+
+    // Defs (markers & patterns)
+    const defs = svgEl("defs");
+    const markerAcc = svgEl("marker", { id: "arrow-acc", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse" });
+    markerAcc.appendChild(svgEl("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#f59e0b" }));
+    const markerAud = svgEl("marker", { id: "arrow-aud", viewBox: "0 0 10 10", refX: "8", refY: "5", markerWidth: "5", markerHeight: "5", orient: "auto-start-reverse" });
+    markerAud.appendChild(svgEl("path", { d: "M 0 1 L 10 5 L 0 9 z", fill: "#34d399" }));
+    defs.appendChild(markerAcc);
+    defs.appendChild(markerAud);
+    svg.appendChild(defs);
+
+    // mm rulers outside panel
+    const gRuler = svgEl("g", { opacity: "0.75" });
+    for (let x = 0; x <= C.panel_w; x += 10) {
+      const big = x % 50 === 0;
+      gRuler.appendChild(svgEl("line", { x1: x, y1: -1.5, x2: x, y2: big ? -5.5 : -3.5, stroke: colSub, "stroke-width": big ? 0.35 : 0.2 }));
+      if (big || x === 270) {
+        gRuler.appendChild(svgEl("text", { x, y: -6.8, fill: colSub, "font-size": "3.2", "font-family": "monospace", "text-anchor": "middle" }, `${x}`));
+      }
+    }
+    for (let y = 0; y <= C.panel_h; y += 10) {
+      const big = y % 20 === 0;
+      gRuler.appendChild(svgEl("line", { x1: -1.5, y1: y, x2: big ? -5.5 : -3.5, y2: y, stroke: colSub, "stroke-width": big ? 0.35 : 0.2 }));
+      if (big || y === 120) {
+        gRuler.appendChild(svgEl("text", { x: -6.5, y: y + 1.0, fill: colSub, "font-size": "3.1", "font-family": "monospace", "text-anchor": "end" }, `${y}`));
+      }
+    }
+    svg.appendChild(gRuler);
+
+    // Panel plate
+    svg.appendChild(svgEl("rect", {
+      x: 0, y: 0, width: C.panel_w, height: C.panel_h, rx: 1.0,
+      fill: colPanel, stroke: colBorder, "stroke-width": 0.45
+    }));
+
+    // Top/bottom rail lips
+    svg.appendChild(svgEl("rect", { x: 0, y: 0, width: C.panel_w, height: C.rail_lip, fill: colRail }));
+    svg.appendChild(svgEl("rect", { x: 0, y: C.panel_h - C.rail_lip, width: C.panel_w, height: C.rail_lip, fill: colRail }));
+    svg.appendChild(svgEl("line", { x1: 0, y1: C.rail_lip, x2: C.panel_w, y2: C.rail_lip, stroke: colBorder, "stroke-width": 0.2, "stroke-dasharray": "1.5 1.5" }));
+    svg.appendChild(svgEl("line", { x1: 0, y1: C.panel_h - C.rail_lip, x2: C.panel_w, y2: C.panel_h - C.rail_lip, stroke: colBorder, "stroke-width": 0.2, "stroke-dasharray": "1.5 1.5" }));
+
+    // 6x Doepfer M3 slots
+    for (const mx of vData.m3_xs) {
+      for (const my of C.m3_ys) {
+        svg.appendChild(svgEl("rect", {
+          x: mx - C.m3_slot_w / 2, y: my - C.m3_slot_h / 2,
+          width: C.m3_slot_w, height: C.m3_slot_h, rx: 1.6,
+          fill: "#05070a", stroke: "#94a3b8", "stroke-width": 0.3
+        }));
+      }
+    }
+
+    // Top TBD title & HP badge
+    svg.appendChild(svgEl("text", {
+      x: 19, y: 4.5, fill: colSub, "font-size": "3.0", "font-family": "monospace", "font-weight": "700"
+    }, "<TBD TITLE> · 54 HP"));
+
+    // PCB outline (270 x 108 mm)
+    if (state.showKeepouts || state.showBcu) {
+      svg.appendChild(svgEl("rect", {
+        x: C.pcb_x0, y: C.pcb_y0, width: C.pcb_w, height: C.pcb_h,
+        fill: "none", stroke: "#22d3ee", "stroke-width": 0.4, "stroke-dasharray": "2.2 1.2"
+      }));
+      svg.appendChild(svgEl("text", {
+        x: C.pcb_x0 + 1.5, y: C.pcb_y0 + 2.8, fill: "#22d3ee", "font-size": "2.3", "font-family": "monospace"
+      }, "PCB 270.0 × 108.0 mm"));
+    }
+
+    // Section boxes & labels
+    for (const h of vData.headers) {
+      svg.appendChild(svgEl("rect", {
+        x: h.x, y: h.y, width: h.w, height: h.h, rx: 1.4,
+        fill: "none", stroke: h.color, "stroke-width": 0.3, "stroke-opacity": "0.55"
+      }));
+      svg.appendChild(svgEl("text", {
+        x: h.x + 2.0, y: h.y + 3.2, fill: h.color, "font-size": "2.7", "font-family": "monospace", "font-weight": "700"
+      }, h.label));
+    }
+
+    // B.Cu zones, J_PWR, WIMA films, trimmers, QR, URL, 33 TPs
+    if (state.showBcu) {
+      const bcu = vData.bcu;
+      const gBcu = svgEl("g", { opacity: "0.9" });
+      for (const z of bcu.zones) {
+        gBcu.appendChild(svgEl("rect", {
+          x: z.x, y: z.y, width: z.w, height: z.h, rx: 1.0,
+          fill: z.color, "fill-opacity": "0.06", stroke: z.color, "stroke-width": 0.25, "stroke-dasharray": "1.2 1.0"
+        }));
+      }
+      // Audio bus corridor
+      const bc = bcu.bus_corridor;
+      gBcu.appendChild(svgEl("rect", {
+        x: bc.x, y: bc.y, width: bc.w, height: bc.h, rx: 0.8,
+        fill: "rgba(52, 211, 153, 0.14)", stroke: "#34d399", "stroke-width": 0.3, "stroke-dasharray": "1.2 0.8"
+      }));
+      gBcu.appendChild(svgEl("text", {
+        x: bc.x + bc.w / 2, y: bc.y + bc.h / 2 + 0.9, fill: "#34d399", "font-size": "2.1", "font-family": "monospace", "text-anchor": "middle"
+      }, bc.label));
+
+      // J_PWR & -12V strip & entry caps
+      const jp = bcu.j_pwr;
+      gBcu.appendChild(svgEl("rect", { x: jp.x, y: jp.y, width: jp.w, height: jp.h, fill: "rgba(248,113,113,0.22)", stroke: "#f87171", "stroke-width": 0.35 }));
+      gBcu.appendChild(svgEl("text", { x: jp.x + jp.w / 2, y: jp.y + jp.h / 2 + 0.9, fill: "#fecaca", "font-size": "2.2", "font-family": "monospace", "text-anchor": "middle" }, jp.label));
+
+      const rs = bcu.red_stripe;
+      gBcu.appendChild(svgEl("rect", { x: rs.x, y: rs.y, width: rs.w, height: rs.h, fill: "rgba(239,68,68,0.28)", stroke: "#ef4444", "stroke-width": 0.25 }));
+      gBcu.appendChild(svgEl("text", { x: rs.x + rs.w / 2, y: rs.y + rs.h / 2 + 0.7, fill: "#fca5a5", "font-size": "1.8", "font-family": "monospace", "text-anchor": "middle" }, rs.label));
+
+      const ec = bcu.entry_caps;
+      gBcu.appendChild(svgEl("rect", { x: ec.x, y: ec.y, width: ec.w, height: ec.h, fill: "rgba(251,191,36,0.12)", stroke: "#fbbf24", "stroke-width": 0.25 }));
+      gBcu.appendChild(svgEl("text", { x: ec.x + ec.w / 2, y: ec.y + ec.h / 2 + 0.7, fill: "#fde68a", "font-size": "1.9", "font-family": "monospace", "text-anchor": "middle" }, ec.label));
+
+      // Special B.Cu parts (WIMA MKS2, VT2_THT, trimmers)
+      for (const sp of bcu.specials) {
+        gBcu.appendChild(svgEl("rect", {
+          x: sp.x - sp.w / 2, y: sp.y - sp.h / 2, width: sp.w, height: sp.h,
+          fill: "rgba(167, 139, 250, 0.25)", stroke: "#c4b5fd", "stroke-width": 0.25
+        }));
+        gBcu.appendChild(svgEl("text", {
+          x: sp.x, y: sp.y + 0.6, fill: "#ede9fe", "font-size": "1.55", "font-family": "monospace", "text-anchor": "middle"
+        }, sp.label));
+      }
+
+      // QR 5x5 & URL
+      gBcu.appendChild(svgEl("rect", { x: bcu.qr.x, y: bcu.qr.y, width: bcu.qr.w, height: bcu.qr.h, fill: "rgba(255,255,255,0.22)", stroke: "#fff", "stroke-width": 0.3 }));
+      gBcu.appendChild(svgEl("text", { x: bcu.qr.x + 2.5, y: bcu.qr.y + 3.1, fill: "#fff", "font-size": "1.6", "font-family": "monospace", "text-anchor": "middle" }, "QR"));
+      gBcu.appendChild(svgEl("text", { x: bcu.url.x, y: bcu.url.y + 1.5, fill: "#cbd5e1", "font-size": "1.8", "font-family": "monospace" }, "github.com/domesticmouse/konstruct-8-rebuild"));
+
+      svg.appendChild(gBcu);
+    }
+
+    // Normalling arrows
+    if (state.showNorm) {
+      const gNorm = svgEl("g");
+      for (const np of vData.normalling_paths) {
+        const a = getElById(vData, np.from);
+        const b = getElById(vData, np.to);
+        if (!a || !b) continue;
+        const isAcc = np.kind === "acc";
+        const pathD = isAcc
+          ? `M ${a.x} ${a.y} L ${b.x} ${b.y}`
+          : `M ${a.x} ${a.y + 3.5} C ${a.x} ${a.y + 8}, ${b.x} ${b.y + 8}, ${b.x} ${b.y + 3.5}`;
+        gNorm.appendChild(svgEl("path", {
+          d: pathD,
+          fill: "none",
+          stroke: isAcc ? "#f59e0b" : "#34d399",
+          "stroke-width": isAcc ? 0.55 : 0.45,
+          "stroke-dasharray": isAcc ? "none" : "1.6 1.1",
+          opacity: isAcc ? 0.85 : 0.65,
+          "marker-end": isAcc ? "url(#arrow-acc)" : "url(#arrow-aud)"
+        }));
+      }
+      svg.appendChild(gNorm);
+    }
+
+    // Standoffs
+    for (const s of vData.standoffs) {
+      const gS = svgEl("g", { style: "cursor:pointer" });
+      if (state.showKeepouts) {
+        gS.appendChild(svgEl("circle", { cx: s.x, cy: s.y, r: 3.25, fill: "rgba(244,63,94,0.18)", stroke: "#fb7185", "stroke-width": 0.3, "stroke-dasharray": "0.9 0.7" }));
+      }
+      gS.appendChild(svgEl("circle", { cx: s.x, cy: s.y, r: 1.6, fill: "#05070a", stroke: "#fda4af", "stroke-width": 0.4 }));
+      gS.appendChild(svgEl("text", { x: s.x, y: s.y - 4.0, fill: "#fda4af", "font-size": "2.0", "font-family": "monospace", "text-anchor": "middle" }, s.id));
+      gS.addEventListener("mouseenter", () => showInspector({ ...s, type: "standoff", label: s.id, section: "MOUNT" }, audit));
+      gS.addEventListener("click", () => { state.selectedId = s.id; showInspector({ ...s, type: "standoff", label: s.id, section: "MOUNT" }, audit); });
+      svg.appendChild(gS);
+    }
+
+    // Panel elements (73)
+    for (const el of vData.elements) {
+      const g = svgEl("g", { style: "cursor:pointer" });
+      const selected = state.selectedId === el.id;
+
+      // F.Cu PCB body keepout box
+      if (state.showKeepouts) {
+        const b = pcbBox(el);
+        g.appendChild(svgEl("rect", {
+          x: b[0], y: b[1], width: b[2] - b[0], height: b[3] - b[1],
+          fill: "rgba(56, 189, 248, 0.08)", stroke: "#38bdf8", "stroke-width": 0.22
+        }));
+      }
+
+      if (el.type === "pot") {
+        if (state.showKeepouts) {
+          g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 5.5, fill: "none", stroke: "#94a3b8", "stroke-width": 0.2, "stroke-dasharray": "0.8 0.8" }));
+        }
+        g.appendChild(svgEl("circle", {
+          cx: el.x, cy: el.y, r: state.knobOd / 2,
+          fill: bp ? "#173763" : "#1f242d",
+          stroke: selected ? "#f5b942" : "#cbd5e1",
+          "stroke-width": selected ? 0.65 : 0.35
+        }));
+        g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 3.6, fill: "#0f1218", stroke: "#64748b", "stroke-width": 0.25 }));
+        g.appendChild(svgEl("line", { x1: el.x, y1: el.y, x2: el.x, y2: el.y - state.knobOd / 2 + 0.6, stroke: "#f5b942", "stroke-width": 0.55 }));
+        g.appendChild(svgEl("text", {
+          x: el.x, y: el.y + state.knobOd / 2 + 2.4, fill: colInk,
+          "font-size": "2.05", "font-family": "monospace", "text-anchor": "middle", "font-weight": "600"
+        }, el.label));
+      } else if (el.type === "jack" || el.type === "trs") {
+        const isTrs = el.type === "trs";
+        const nutColor = isTrs ? "#34d399" : "#d4d8e2";
+        if (state.showKeepouts) {
+          g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 4.75, fill: "none", stroke: nutColor, "stroke-width": 0.2, "stroke-dasharray": "0.8 0.8" }));
+        }
+        g.appendChild(svgEl("circle", {
+          cx: el.x, cy: el.y, r: 4.2,
+          fill: bp ? "#1e3a5f" : "#252b36",
+          stroke: selected ? "#f5b942" : nutColor,
+          "stroke-width": selected ? 0.65 : 0.38
+        }));
+        g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 1.85, fill: "#05070a", stroke: "#94a3b8", "stroke-width": 0.25 }));
+        g.appendChild(svgEl("text", {
+          x: el.x, y: el.y + 6.4, fill: isTrs ? "#6ee7b7" : colInk,
+          "font-size": "1.95", "font-family": "monospace", "text-anchor": "middle", "font-weight": "600"
+        }, el.label));
+      } else if (el.type === "button") {
+        g.appendChild(svgEl("circle", {
+          cx: el.x, cy: el.y, r: 6.25,
+          fill: "#991b1b", stroke: selected ? "#f5b942" : "#fca5a5", "stroke-width": selected ? 0.65 : 0.4
+        }));
+        g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 4.5, fill: "#dc2626" }));
+        g.appendChild(svgEl("text", {
+          x: el.x, y: el.y + 0.8, fill: "#fff",
+          "font-size": "2.1", "font-family": "monospace", "text-anchor": "middle", "font-weight": "700"
+        }, el.label));
+      } else if (el.type === "toggle") {
+        if (state.showKeepouts) {
+          g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 4.1, fill: "none", stroke: "#cbd5e1", "stroke-width": 0.2, "stroke-dasharray": "0.7 0.7" }));
+        }
+        g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 3.1, fill: "#334155", stroke: selected ? "#f5b942" : "#e2e8f0", "stroke-width": 0.35 }));
+        g.appendChild(svgEl("circle", { cx: el.x, cy: el.y, r: 1.4, fill: "#e2e8f0" }));
+        g.appendChild(svgEl("text", {
+          x: el.x, y: el.y + 5.2, fill: colSub,
+          "font-size": "1.9", "font-family": "monospace", "text-anchor": "middle", "font-weight": "600"
+        }, el.label));
+      } else if (el.type === "led") {
+        const isSig = el.label === "SIG";
+        g.appendChild(svgEl("circle", {
+          cx: el.x, cy: el.y, r: 1.65,
+          fill: isSig ? "#34d399" : "#f59e0b",
+          stroke: selected ? "#fff" : "#fef3c7",
+          "stroke-width": 0.35
+        }));
+        g.appendChild(svgEl("text", {
+          x: el.x, y: el.y + 3.9, fill: colSub,
+          "font-size": "1.8", "font-family": "monospace", "text-anchor": "middle"
+        }, el.label));
+      }
+
+      g.addEventListener("mouseenter", () => showInspector(el, audit));
+      g.addEventListener("click", () => {
+        state.selectedId = el.id;
+        render();
+        showInspector(el, audit);
+      });
+      svg.appendChild(g);
+    }
+
+    // 33x B.Cu RH-5001 Test Points
+    if (state.showBcu) {
+      const gTp = svgEl("g");
+      for (const tp of vData.bcu.tps) {
+        const gt = svgEl("g", { style: "cursor:pointer" });
+        gt.appendChild(svgEl("circle", {
+          cx: tp.x, cy: tp.y, r: 1.65,
+          fill: "rgba(250, 204, 21, 0.25)", stroke: "#facc15", "stroke-width": 0.28
+        }));
+        gt.appendChild(svgEl("circle", { cx: tp.x, cy: tp.y, r: 0.55, fill: "#fef08a" }));
+        gt.addEventListener("mouseenter", () => showInspector({ ...tp, type: "tp", label: tp.id, section: "TEST POINT", taper: tp.net }, audit));
+        gTp.appendChild(gt);
+      }
+      svg.appendChild(gTp);
+    }
+
+    // Tight-pair halos
+    if (state.showHeat) {
+      const pairs = [
+        { p: audit.minPotPitch.pair, label: `Pot ${audit.minPotPitch.d.toFixed(1)}mm`, color: "#f5b942" },
+        { p: audit.minJackPitch.pair, label: `Jack ${audit.minJackPitch.d.toFixed(1)}mm`, color: "#4cc9f0" },
+        { p: audit.minTrsPitch.pair, label: `TRS ${audit.minTrsPitch.d.toFixed(1)}mm`, color: "#34d399" },
+        { p: audit.minBtnGap.pair, label: `Btn gap ${audit.minBtnGap.gap.toFixed(1)}mm`, color: "#fb7185" }
+      ];
+      for (const item of pairs) {
+        if (!item.p) continue;
+        const [a, b] = item.p;
+        svg.appendChild(svgEl("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: item.color, "stroke-width": 0.75, "stroke-dasharray": "1.2 0.8" }));
+        svg.appendChild(svgEl("text", {
+          x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 1.5,
+          fill: item.color, "font-size": "2.4", "font-family": "monospace", "font-weight": "700", "text-anchor": "middle"
+        }, item.label));
+      }
+    }
+
+    updateReadouts(vData, audit);
+  }
+
+  function rowHtml(label, val, statusText, statusClass) {
+    return `<tr><td>${label}</td><td class="mono">${val}</td><td><span class="pill ${statusClass}">${statusText}</span></td></tr>`;
+  }
+
+  function updateReadouts(vData, audit) {
+    document.getElementById("variant-heading").textContent = `Variant ${vData.key} — ${vData.name}`;
+    document.getElementById("variant-tagline").textContent = vData.tagline;
+    document.getElementById("switcher-label").textContent = `${vData.key} (${vData.name})`;
+    document.getElementById("bus-badge").textContent = vData.bus_note;
+
+    const ob = document.getElementById("overall-badge");
+    ob.textContent = audit.pass ? "ALL CHECKS PASS" : "VIOLATION";
+    ob.className = `pill ${audit.pass ? "pass" : "fail"}`;
+
+    const c = audit.counts;
+    const rows = [
+      rowHtml("Panel Elements", `${c.total}/73 (${c.pot}P ${c.toggle}T ${c.button}B ${c.led}L ${c.jack}J ${c.trs}TRS)`, c.total === 73 ? "PASS" : "FAIL", c.total === 73 ? "pass" : "fail"),
+      rowHtml("Min Pot Center Pitch", `${audit.minPotPitch.d.toFixed(2)} mm (>=18.0 mm)`, audit.minPotPitch.d >= 18.0 ? "PASS" : "FAIL", audit.minPotPitch.d >= 18.0 ? "pass" : "fail"),
+      rowHtml(`Min Knob Edge Gap (${state.knobOd}mm)`, `${audit.knobEdgeGap.toFixed(2)} mm`, audit.knobEdgeGap >= 3.0 ? "PASS" : "WARN", audit.knobEdgeGap >= 3.0 ? "pass" : "warn"),
+      rowHtml("Min Jack Pitch", `${audit.minJackPitch.d.toFixed(2)} mm (>=12.7 mm)`, audit.minJackPitch.d >= 12.7 ? "PASS" : "FAIL", audit.minJackPitch.d >= 12.7 ? "pass" : "fail"),
+      rowHtml("Min TRS Neighbor Pitch", `${audit.minTrsPitch.d.toFixed(2)} mm (>=13.5 mm)`, audit.minTrsPitch.d >= 13.5 ? "PASS" : "FAIL", audit.minTrsPitch.d >= 13.5 ? "pass" : "fail"),
+      rowHtml("Min A-4812 Cap Edge Gap", `${audit.minBtnGap.gap.toFixed(2)} mm (d=${audit.minBtnGap.d.toFixed(1)})`, audit.minBtnGap.gap >= 0 ? "PASS" : "FAIL", audit.minBtnGap.gap >= 0 ? "pass" : "fail"),
+      rowHtml("F.Cu Body Box Overlaps", `${audit.bodyOverlaps.length}`, audit.bodyOverlaps.length === 0 ? "PASS" : "FAIL", audit.bodyOverlaps.length === 0 ? "pass" : "fail"),
+      rowHtml("Panel Keepout Collisions", `${audit.panelCollisions.length}`, audit.panelCollisions.length === 0 ? "PASS" : "FAIL", audit.panelCollisions.length === 0 ? "pass" : "fail"),
+      rowHtml("Inside 270×108 mm PCB", `${audit.outOfPcb.length === 0 ? "100%" : audit.outOfPcb.join(",")}`, audit.outOfPcb.length === 0 ? "PASS" : "FAIL", audit.outOfPcb.length === 0 ? "pass" : "fail"),
+      rowHtml("6× Doepfer M3 Grid", vData.m3_xs.map(x => x.toFixed(2)).join(" / "), audit.m3Valid ? "PASS" : "FAIL", audit.m3Valid ? "pass" : "fail"),
+      rowHtml("33× B.Cu RH-5001 TPs", `${audit.tpsCount}/33 (${audit.tpCollisions.length} collisions)`, audit.tpsCount === 33 && audit.tpCollisions.length === 0 ? "PASS" : "FAIL", audit.tpsCount === 33 && audit.tpCollisions.length === 0 ? "pass" : "fail")
+    ];
+    document.getElementById("audit-table").innerHTML =
+      "<tr><th>Check</th><th>Measured</th><th>Status</th></tr>" + rows.join("");
+
+    // B.Cu density table
+    const bcuRows = vData.bcu.zones.map(z => {
+      const area = Math.round(z.w * z.h);
+      const dens = (area / z.parts).toFixed(1);
+      const cls = Number(dens) >= 40 ? "pass" : "warn";
+      return `<tr><td>${z.id.replace("_Z", "")}</td><td class="mono">${area} mm²</td><td class="mono">${z.parts}</td><td class="mono"><span class="pill ${cls}">${dens} mm²/pt</span></td></tr>`;
+    }).join("");
+    document.getElementById("bcu-table").innerHTML =
+      "<tr><th>Zone</th><th>Area</th><th>Est. Parts</th><th>Density</th></tr>" + bcuRows +
+      `<tr><td>Total PCB</td><td class="mono">29,160 mm²</td><td class="mono">~462</td><td class="mono"><span class="pill pass">63.1 mm²/pt</span></td></tr>`;
+
+    // Notes
+    const pros = vData.pros.map(p => `<li>${p}</li>`).join("");
+    const cons = vData.tradeoffs.map(t => `<li>${t}</li>`).join("");
+    const sos = vData.standoffs.map(s => `<li><span class="mono">${s.id}</span> at (${s.x.toFixed(1)}, ${s.y.toFixed(1)}) mm — ${s.note}</li>`).join("");
+    document.getElementById("variant-notes").innerHTML = `
+      <div class="subhead">Strengths</div><ul class="notes">${pros}</ul>
+      <div class="subhead">Tradeoffs</div><ul class="notes">${cons}</ul>
+      <div class="subhead">Mid-Span 10.5 mm M3 Standoffs</div><ul class="notes">${sos}</ul>
+    `;
+  }
+
+  function showInspector(el, audit) {
+    const pcbX = (el.x - C.pcb_x0).toFixed(2);
+    const pcbY = (el.y - C.pcb_y0).toFixed(2);
+    const b = pcbBox(el).map(v => v.toFixed(2));
+    const neighbors = audit.allFcu
+      .filter(n => n.id !== el.id)
+      .map(n => {
+        const d = dist(el, n);
+        const edge = d - (panelRadius(el, state.knobOd) + panelRadius(n, state.knobOd));
+        return { n, d, edge };
+      })
+      .sort((a, b2) => a.d - b2.d)
+      .slice(0, 4);
+
+    const nHtml = neighbors.map(item =>
+      `<tr><td class="mono">${item.n.section} ${item.n.label}</td><td class="mono">${item.d.toFixed(2)} mm</td><td class="mono">${item.edge.toFixed(2)} mm</td></tr>`
+    ).join("");
+
+    document.getElementById("inspector").innerHTML = `
+      <div class="kv">
+        <div class="k">ID / Section</div><div class="v">${el.id} · ${el.section}</div>
+        <div class="k">Label / Type</div><div class="v">${el.label} (${el.type}${el.taper ? " · " + el.taper : ""})</div>
+        <div class="k">Panel (X, Y)</div><div class="v">(${el.x.toFixed(2)}, ${el.y.toFixed(2)}) mm</div>
+        <div class="k">PCB-local (X, Y)</div><div class="v">(${pcbX}, ${pcbY}) mm</div>
+        <div class="k">F.Cu Box</div><div class="v">[${b[0]}..${b[2]}] × [${b[1]}..${b[3]}]</div>
+        <div class="k">Normalling / Note</div><div class="v">${el.norm || el.note || "—"}</div>
+      </div>
+      <div class="subhead">Nearest Neighbors (Knob OD ${state.knobOd} mm)</div>
+      <table class="audit">
+        <tr><th>Neighbor</th><th>Center Dist</th><th>Panel Edge Gap</th></tr>
+        ${nHtml}
+      </table>
+    `;
+  }
+
+  function setVariant(v) {
+    state.variant = v;
+    state.selectedId = null;
+    syncUrlVariant(v);
+    render();
+  }
+
+  function stepVariant(delta) {
+    const idx = ORDER.indexOf(state.variant);
+    const next = ORDER[(idx + delta + ORDER.length) % ORDER.length];
+    setVariant(next);
+  }
+
+  // Event wiring
+  document.querySelectorAll("[data-knob]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.knobOd = Number(btn.getAttribute("data-knob"));
+      document.querySelectorAll("[data-knob]").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+  });
+
+  function bindToggle(id, prop) {
+    const btn = document.getElementById(id);
+    btn.addEventListener("click", () => {
+      state[prop] = !state[prop];
+      btn.classList.toggle("active", state[prop]);
+      render();
+    });
+  }
+  bindToggle("btn-keepouts", "showKeepouts");
+  bindToggle("btn-bcu", "showBcu");
+  bindToggle("btn-norm", "showNorm");
+  bindToggle("btn-heat", "showHeat");
+  bindToggle("btn-theme", "blueprint");
+
+  document.getElementById("prev-var").addEventListener("click", () => stepVariant(-1));
+  document.getElementById("next-var").addEventListener("click", () => stepVariant(1));
+
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || (e.target && e.target.isContentEditable)) return;
+    if (e.key === "ArrowLeft") { e.preventDefault(); stepVariant(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); stepVariant(1); }
+  });
+
+  state.variant = readInitialVariant();
+  render();
+})();
+</script>
+</body>
+</html>
