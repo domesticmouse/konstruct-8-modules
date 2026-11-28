@@ -25,9 +25,11 @@ R_0603_CATALOG: dict[str, CatalogSpec] = {
         "Alt: 0603WAF3300T5E (C23138, Basic)",
     ),
     "470R": CatalogSpec("C23179", "0603WAF4700T5E", "UNI-ROYAL", "Basic"),
+    "680R": CatalogSpec("C23228", "0603WAF6800T5E", "UNI-ROYAL", "Basic"),
     "1k": CatalogSpec("C21190", "0603WAF1001T5E", "UNI-ROYAL", "Basic"),
     "2k": CatalogSpec("C22975", "0603WAF2001T5E", "UNI-ROYAL", "Basic"),
     "2.2k": CatalogSpec("C4190", "0603WAF2201T5E", "UNI-ROYAL", "Basic"),
+    "4.7k": CatalogSpec("C23162", "0603WAF4701T5E", "UNI-ROYAL", "Basic"),
     "10k": CatalogSpec("C25804", "0603WAF1002T5E", "UNI-ROYAL", "Basic"),
     "14k": CatalogSpec("C22803", "0603WAF1402T5E", "UNI-ROYAL", "Extended"),
     "15k": CatalogSpec("C22809", "0603WAF1502T5E", "UNI-ROYAL", "Basic"),
@@ -36,9 +38,21 @@ R_0603_CATALOG: dict[str, CatalogSpec] = {
     "33k": CatalogSpec("C4216", "0603WAF3302T5E", "UNI-ROYAL", "Basic"),
     "39k": CatalogSpec("C23153", "0603WAF3902T5E", "UNI-ROYAL", "Basic"),
     "47k": CatalogSpec("C25819", "0603WAF4702T5E", "UNI-ROYAL", "Basic"),
+    "51k": CatalogSpec("C23196", "0603WAF5102T5E", "UNI-ROYAL", "Basic"),
+    "56k": CatalogSpec("C23206", "0603WAF5602T5E", "UNI-ROYAL", "Basic"),
+    "68k": CatalogSpec("C23231", "0603WAF6802T5E", "UNI-ROYAL", "Basic"),
+    "82k": CatalogSpec("C23254", "0603WAF8202T5E", "UNI-ROYAL", "Basic"),
     "100k": CatalogSpec("C25803", "0603WAF1003T5E", "UNI-ROYAL", "Basic"),
     "120k": CatalogSpec("C25808", "0603WAF1203T5E", "UNI-ROYAL", "Basic"),
+    "330k": CatalogSpec("C23137", "0603WAF3303T5E", "UNI-ROYAL", "Basic"),
     "470k": CatalogSpec("C23178", "0603WAF4703T5E", "UNI-ROYAL", "Basic"),
+    "820k": CatalogSpec(
+        "C141684",
+        "RC0603FR-07820KL",
+        "YAGEO",
+        "Extended",
+        "Alt: 0603WAF8203T5E (C23252)",
+    ),
     "910k": CatalogSpec("C23263", "0603WAF9103T5E", "UNI-ROYAL", "Extended"),
     "1M": CatalogSpec("C22935", "0603WAF1004T5E", "UNI-ROYAL", "Basic"),
 }
@@ -53,10 +67,13 @@ C_0603_X7R_CATALOG: dict[str, CatalogSpec] = {
 
 C_0805_X7R_CATALOG: dict[str, CatalogSpec] = {
     "100nF": CatalogSpec("C49678", "CC0805KRX7R9BB104", "YAGEO", "Basic"),
+    "330nF": CatalogSpec("C107132", "CC0805KKX7R9BB334", "YAGEO", "Extended"),
     "1uF": CatalogSpec("C91185", "CC0805KKX7R9BB105", "YAGEO", "Extended"),
 }
 
 C_0805_C0G_CATALOG: dict[str, CatalogSpec] = {
+    "100pF": CatalogSpec("C62768", "CC0805JRNPO9BN101", "YAGEO", "Extended"),
+    "330pF": CatalogSpec("C107116", "CC0805JRNPO9BN331", "YAGEO", "Extended"),
     "1nF": CatalogSpec("C1791", "CL21C102JBCNNNC", "Samsung Electro-Mechanics", "Extended"),
     "2.2nF": CatalogSpec("C28260", "CL21C222JBFNNNE", "Samsung Electro-Mechanics", "Basic"),
     "3.3nF": CatalogSpec("C113816", "CC0805JKNPO9BN332", "YAGEO", "Extended"),
@@ -67,6 +84,13 @@ C_0805_C0G_CATALOG: dict[str, CatalogSpec] = {
 
 C_1206_C0G_CATALOG: dict[str, CatalogSpec] = {
     "33nF": CatalogSpec("C97930", "GRM3195C1H333JA01D", "muRata", "Extended"),
+    "100nF": CatalogSpec(
+        "C170182",
+        "1206N104J500CT",
+        "Walsin Tech Corp",
+        "Extended",
+        "50V 5% C0G/NP0; Alt: CC1206JKNPO9BN104 (C577121)",
+    ),
 }
 
 C_1206_X7R_CATALOG: dict[str, CatalogSpec] = {
@@ -384,6 +408,28 @@ def u_tl074h(*, ref: str = "U1", tag: str = "") -> Part:
             "Texas Instruments",
             "Extended",
             "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)",
+        ),
+    )
+
+
+def u_cd40106bm(*, ref: str = "DD1", tag: str = "") -> Part:
+    """Instantiate a SOIC-14 TI CD40106BM hex Schmitt-trigger inverter."""
+    part = Part(
+        "4xxx",
+        "40106",
+        value="CD40106BM",
+        ref=ref,
+        footprint="Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C38184",
+            "CD40106BM96",
+            "Texas Instruments",
+            "Extended",
+            "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited",
         ),
     )
 

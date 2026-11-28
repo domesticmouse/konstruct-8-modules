@@ -249,6 +249,11 @@ def led_indicator(
     vp: Net,
     gnd: Net,
     *,
+    c_led_val: str = "1uF",
+    r_dis_val: str = "33k",
+    r_col_val: str = "1k",
+    r_emit_val: str = "470R",
+    r_chg_val: str = "100R",
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -265,13 +270,13 @@ def led_indicator(
     led_emit = scoped_net("LED_EMIT", np)
     led_anode = scoped_net("LED_ANODE", np)
 
-    r35 = r_0603("100R", ref=r("r35", "R35"))
+    r35 = r_0603(r_chg_val, ref=r("r35", "R35"))
     vd12 = d_1n4148w(ref=r("vd12", "VD12"))
-    c14 = c_0805_x7r("1uF", ref=r("c14", "C14"))
-    r36 = r_0603("33k", ref=r("r36", "R36"))
+    c14 = c_0805_x7r(c_led_val, ref=r("c14", "C14"))
+    r36 = r_0603(r_dis_val, ref=r("r36", "R36"))
     vt6 = q_bc848b(ref=r("vt6", "VT6"))
-    r37 = r_0603("470R", ref=r("r37", "R37"))
-    r38 = r_0603("1k", ref=r("r38", "R38"))
+    r37 = r_0603(r_emit_val, ref=r("r37", "R37"))
+    r38 = r_0603(r_col_val, ref=r("r38", "R38"))
     d_trig = led_3mm("TRIG", ref=r("d_trig", "D_TRIG"))
 
     r35[1, 2] += trig_pulse, led_chg
