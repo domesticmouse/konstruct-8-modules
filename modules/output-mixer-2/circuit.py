@@ -18,6 +18,7 @@ from skidl import Net  # noqa: E402
 
 from shared.circuits.export import export_module  # noqa: E402
 from shared.circuits.output_mixer_2 import mixer_power_input, output_mixer_2  # noqa: E402
+from shared.circuits.parts import pot_9mm_trimmer  # noqa: E402
 
 
 def main() -> None:
@@ -31,7 +32,15 @@ def main() -> None:
     gnd = Net("GND")
 
     mixer_power_input(vp_mix, vm_mix, vp_hp, vm_hp, gnd, tag="mixer_power_input")
-    output_mixer_2(vp_mix, vm_mix, vp_hp, vm_hp, gnd, tag="output_mixer_2")
+    output_mixer_2(
+        vp_mix,
+        vm_mix,
+        vp_hp,
+        vm_hp,
+        gnd,
+        tag="output_mixer_2",
+        pot_factory=pot_9mm_trimmer,
+    )
 
     from schematic import build_output_mixer_2_schematic
 

@@ -8,10 +8,10 @@
 
 ## Summary & HP Target
 
-The Output Mixer 2 **Standalone module** is an all-analog 3U Eurorack 4-channel summing mixer rebuilding Moritz Klein × Erica Synths `EMIXDR1.sch` (`v1.0`, `DIY EDU DRUM MIXER` / `Output Mixer 2`). It preserves the **Reference schematic**'s complete analog signal architecture—5-channel inverting main summer (`U1A`: `IN 1–4` + `RETURN FX`), pre-fader 4-channel Aux Send (`U1B` + `U1C` phase-restoring inverter → `SEND FX`), parallel `1N4148W` soft-clipping overdrive (`VD3`/`VD4` + `U1D` `7.67×` makeup + `DRIVE` `B100k` crossfader + `U2D` buffer), normalled pre-output Insert FX loop (`XS8`/`XS9`), `1.59 Hz` AC-coupled post-insert buffer (`C11`/`R30` + `U2B`), `-0.33×` dual-mono `LINE OUT` (`U2C` → `XS10`), and dedicated dual-channel `-0.33×` `PHONES OUT` (`U3` → `XS5`)—while consolidating the 2-board sandwich (`EMIXDR1M` + `EMIXDR1C`, eliminating 36 header pins) onto a single 2-layer `108.0 mm` PCB, upgrading op-amps to `2× TL074H` (`SOIC-14`) plus TI `OPA1688IDR` (`SOIC-8`, LCSC `C206212`) on a split post-Schottky headphone rail filter, repurposing unused `DA2A` (`U2A`) to drive one `3 mm` `Tayda A-1076` bipolar Red/Green `SIG` LED off `POST_INS_BUF`, adding bipolar `1k` + `BAT54S` protection on `INSERT FX IN`, and adopting bottom-bay jack ergonomics.
+The Output Mixer 2 **Standalone module** is an all-analog 3U Eurorack 4-channel summing mixer rebuilding Moritz Klein × Erica Synths `EMIXDR1.sch` (`v1.0`, `DIY EDU DRUM MIXER` / `Output Mixer 2`). It preserves the **Reference schematic**'s complete analog signal architecture—5-channel inverting main summer (`U1A`: `IN 1–4` + `RETURN FX`), pre-fader 4-channel Aux Send (`U1B` + `U1C` phase-restoring inverter → `SEND FX`), parallel `1N4148W` soft-clipping overdrive (`VD3`/`VD4` + `U1D` `7.67×` makeup + `DRIVE` `B100k` crossfader + `U2D` buffer), normalled pre-output Insert FX loop (`XS8`/`XS9`), `1.59 Hz` AC-coupled post-insert buffer (`C11`/`R30` + `U2B`), `-0.33×` dual-mono `LINE OUT` (`U2C` → `XS10`), and dedicated dual-channel `-0.33×` `PHONES OUT` (`U3` → `XS5`)—while consolidating the 2-board sandwich (`EMIXDR1M` + `EMIXDR1C`, eliminating 36 header pins) onto a single 2-layer `108.0 mm` PCB, upgrading op-amps to `2× TL074H` (`SOIC-14`) plus TI `OPA1688IDR` (`SOIC-8`, LCSC `C206212`) on a split post-Schottky headphone rail filter, repurposing unused `DA2A` (`U2A`) to drive one `3 mm` `Tayda A-1076` bipolar Red/Green `SIG` LED off `POST_INS_BUF`, adding bipolar `1k` + `BAT54S` protection on `INSERT FX IN`, and adopting the classic 5-row Moritz Klein × Erica Synths `12 HP` front-panel ergonomics using bushingless `25 mm` tall-trimmer potentiometers.
 
-- **Target Width**: **16 HP (`80.90 mm` × `128.50 mm` 3U panel; centered `~78.9 mm` × `108.0 mm` 2-layer sandwich PCB)**
-- **Width Rationale**: `16 HP` is the only width that satisfies every [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) pitch rule simultaneously on 4 aligned channel columns (`19.37 mm` pot pitch `>= 18 mm` for full `13–15 mm` knobs; `15.0 mm` 5-jack bottom-bay pitch `>= 12.7 mm`, cleanly clearing `10.0 mm`-wide `WQP-PJ366ST` TRS jack bodies) with ample `B.Cu` area (`~8,521 mm²`) for `J_PWR` + `-12V / RED STRIPE` silkscreen keepout, split `U3` headphone bulk capacitors, `5.0 × 5.0 mm` JLCPCB QR square, and `8×` `RH-5001` test points. Together with the four locked **Voices** (`12 + 10 + 10 + 12 = 44 HP`), the five-module standalone set sums to an exact **`60 HP`**. *(In the `54 HP` **Combined unit**, removing the `8` redundant `Voice OUT` / `Mixer INPUT 1–4` jacks and duplicate power entry allows the **Mixer** section to fit in `10–12 HP`.)*
+- **Target Width**: **12 HP (`60.60 mm` × `128.50 mm` 3U panel; centered `58.60 mm` × `108.00 mm` 2-layer sandwich PCB)**
+- **Width Rationale**: `12 HP` matches the original Erica Synths `Output Mixer 2` panel footprint by replacing metal-bushing `RD901F` + `13–15 mm` knobs with **bushingless `25 mm` 9 mm vertical tall-trimmer potentiometers** (`Tayda RV9012NO-PA25B7.0`: `A-7784` `A100k`, `A-7791` `B100k`; `Ø6.0 mm` plastic shaft protruding `~12.9 mm` above the `12.1 mm` PCB-to-panel-front stack, no nuts or knobs). The 4-channel columns (`IN 1–4`, `IN 1–4 LVL`, `FX 1–4 SEND`) sit on **`14.50 mm` horizontal pitch** (`1.80 mm` courtyard clearance between `12.70 mm`-wide `RV09AF` footprints), Row 4 centers `PHONES OUT` (`XS5` TRS) with `D_SIG` directly above (`Y = 77.5 mm`) flanked by `FX RETURN` (`R9`) and `DRIVE` (`R10`), and the 5-jack Row 5 output/FX bay sits on **`11.50 mm` horizontal pitch** (clearing `10.0 mm`-wide `WQP-PJ366ST` TRS jack `XS10` by `1.0 mm` courtyard / `2.0 mm` body gap). Together with the four locked **Voices** (`10 + 10 + 10 + 16 = 46 HP`), the five-module standalone set sums to **`58 HP`**. *(In the `54 HP` **Combined unit**, removing the `8` redundant `Voice OUT` / `Mixer INPUT 1–4` jacks and duplicate power entry keeps the full **Combined unit** comfortably inside `54 HP` — see `docs/specs/combined-unit.md`.)*
 
 ---
 
@@ -76,7 +76,7 @@ All improvements remain strictly within the preservation envelope—the 5-channe
   - **Power Rail Series Filters (`R11`, `R12`, `R11B`, `R12B`)**: `4×` **`1206` `10Ω` `0.5 W` surge-rated** SMD resistors.
   - **Headphone Output Isolation (`R38`, `R39`)**: `2×` **`1206` `10Ω` `0.25 W`** SMD resistors.
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
-  - **Potentiometers (`R1`–`R10`)**: `10×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving all stock tapers via Tayda SKUs: `9× A100k` (`A-1855`, `R1`–`R9`) and `1× B100k` (`A-1848`, `R10` `DRIVE`).
+  - **Potentiometers (`R1`–`R10`)**: `10×` `pot_9mm_trimmer` (Tayda **`RV9012NO-PA25B7.0`** bushingless `25 mm` black 40T plastic tall-trimmer pot, `Ø6.0 mm` shaft protruding `~12.9 mm` above the `12.1 mm` PCB-to-panel-front stack, `Ø6.8–7.0 mm` NPTH panel hole, no nut or knob required; KiCad footprint `Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP` with `(+7.00, +2.50 mm)` shaft offset and `MP` grounded to `GND`) preserving all stock tapers via Tayda SKUs: `9× A100k` (`A-7784`, `R1`–`R9`) and `1× B100k` (`A-7791`, `R10` `DRIVE`).
   - **Mono Switched Jacks (`XS1`–`XS4`, `XS6`–`XS9`)**: `8×` QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`, `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles`, `(0.00, +6.48 mm)` bushing offset, `6.2 mm` PTH GND drill, `9.5 mm` keepout).
   - **Stereo TRS Non-Switching Jacks (`XS5`, `XS10`)**: `2×` QingPu **`WQP-WQP419GR` (`WQP-PJ366ST`, Tayda `A-7897` + nut `A-7899`/`A-7900`)** vertical 3.5 mm TRS (`T/R/S`) on custom footprint **`Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical`** (`10.0 mm` body width `[±5.0 mm]`, `11.0 mm` courtyard `[±5.5 mm]`, `(0.00, +6.48 mm)` bushing offset, `6.2 mm` PTH GND drill, `T/R/S` pads matching `S=(0,0)`, `R=(0,3.1)`, `T=(0,11.4)`).
   - **Signal Indicator LED (`D_SIG`)**: `1×` **Tayda `A-1076`** (Kento `3ARG4HWC` 2-pin anti-parallel bipolar Red/Green `3 mm` diffused LED, `LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout). **No bezel**: PCB-mounted proud through the `3.2 mm` NPTH faceplate hole sized for the `Ø3.0 mm` LED body, restrained from behind by the LED's rear body flange (dry-fit panel before soldering leads).
@@ -94,37 +94,37 @@ All improvements remain strictly within the preservation envelope—the 5-channe
 
 | Ref | Panel Label | Hardware | Taper / Type | Normalling / Function |
 | --- | --- | --- | --- | --- |
-| `R1` | `LVL 1` | 9 mm vertical pot | `A100k` | Channel 1 main mix level |
-| `R2` | `LVL 2` | 9 mm vertical pot | `A100k` | Channel 2 main mix level |
-| `R3` | `LVL 3` | 9 mm vertical pot | `A100k` | Channel 3 main mix level |
-| `R4` | `LVL 4` | 9 mm vertical pot | `A100k` | Channel 4 main mix level |
-| `R5` | `SEND 1` | 9 mm vertical pot | `A100k` | Channel 1 pre-fader Aux Send level |
-| `R6` | `SEND 2` | 9 mm vertical pot | `A100k` | Channel 2 pre-fader Aux Send level |
-| `R7` | `SEND 3` | 9 mm vertical pot | `A100k` | Channel 3 pre-fader Aux Send level |
-| `R8` | `SEND 4` | 9 mm vertical pot | `A100k` | Channel 4 pre-fader Aux Send level |
-| `R9` | `RETURN` | 9 mm vertical pot | `A100k` | Aux Return FX level into main mix |
-| `D_SIG` | `SIG` | `3 mm` Tayda `A-1076` LED | Bipolar R/G | Buffered master signal / peak indicator (`POST_INS_BUF`) |
-| `R10` | `DRIVE` | 9 mm vertical pot | `B100k` | Dry (`CCW`) to diode-clipped overdrive (`CW`) crossfader |
+| `R1` | `IN 1 LVL` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 1 main mix level |
+| `R2` | `IN 2 LVL` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 2 main mix level |
+| `R3` | `IN 3 LVL` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 3 main mix level |
+| `R4` | `IN 4 LVL` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 4 main mix level |
+| `R5` | `FX 1 SEND` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 1 pre-fader Aux Send level |
+| `R6` | `FX 2 SEND` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 2 pre-fader Aux Send level |
+| `R7` | `FX 3 SEND` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 3 pre-fader Aux Send level |
+| `R8` | `FX 4 SEND` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Channel 4 pre-fader Aux Send level |
+| `R9` | `FX RETURN` | 9 mm tall trimmer (`RV9012NO`) | `A100k` | Aux Return FX level into main mix |
+| `D_SIG` | `SIG` | `3 mm` Tayda `A-1076` LED | Bipolar R/G | Buffered master signal / peak indicator (`POST_INS_BUF`, centered above `PHONES OUT`) |
+| `R10` | `DRIVE` | 9 mm tall trimmer (`RV9012NO`) | `B100k` | Dry (`CCW`) to diode-clipped overdrive (`CW`) crossfader |
 | `XS1` | `IN 1` | `WQP-PJ398SM` jack | Mono Input | Channel 1 input; `TN` normalled to `GND` |
 | `XS2` | `IN 2` | `WQP-PJ398SM` jack | Mono Input | Channel 2 input; `TN` normalled to `GND` |
 | `XS3` | `IN 3` | `WQP-PJ398SM` jack | Mono Input | Channel 3 input; `TN` normalled to `GND` |
 | `XS4` | `IN 4` | `WQP-PJ398SM` jack | Mono Input | Channel 4 input; `TN` normalled to `GND` |
-| `XS7` | `RETURN` | `WQP-PJ398SM` jack | Mono Input | Aux Return FX input; `TN` normalled to `GND` |
-| `XS6` | `SEND` | `WQP-PJ398SM` jack | Mono Output | Pre-fader Aux Send (`+1×`, `470Ω`); `TN` `NC` |
-| `XS8` | `INS OUT` | `WQP-PJ398SM` jack | Mono Output | Post-`DRIVE` Insert Send (`+1×` inv/net, `470Ω`); `TN` `NC` |
-| `XS9` | `INS IN` | `WQP-PJ398SM` jack | Mono Input | Insert Return (`1.59 Hz` AC-coupled, `BAT54S` `±12V_MIX` clamp); `TN` normalled to `U2D.14` |
-| `XS10` | `LINE` | `WQP-PJ366ST` jack | TRS Output | Dual-mono Line Out (`-0.33×` / `+0.33×` net, `470Ω` Tip & Ring, `~3.3 Vpp` @ `±5V` mix) |
-| `XS5` | `PHONES` | `WQP-PJ366ST` jack | TRS Output | Dual-mono Headphone Out (`-0.33×` / `+0.33×` net, `10Ω` Tip & Ring via `OPA1688IDR`) |
+| `XS7` | `FX RETURN` | `WQP-PJ398SM` jack | Mono Input | Aux Return FX input; `TN` normalled to `GND` |
+| `XS6` | `FX SEND` | `WQP-PJ398SM` jack | Mono Output | Pre-fader Aux Send (`+1×`, `470Ω`); `TN` `NC` |
+| `XS8` | `INS FX OUT` | `WQP-PJ398SM` jack | Mono Output | Post-`DRIVE` Insert Send (`+1×` inv/net, `470Ω`); `TN` `NC` |
+| `XS9` | `INS FX IN` | `WQP-PJ398SM` jack | Mono Input | Insert Return (`1.59 Hz` AC-coupled, `BAT54S` `±12V_MIX` clamp); `TN` normalled to `U2D.14` |
+| `XS10` | `LINE OUT` | `WQP-PJ366ST` jack | TRS Output | Dual-mono Line Out (`-0.33×` / `+0.33×` net, `470Ω` Tip & Ring, `~3.3 Vpp` @ `±5V` mix) |
+| `XS5` | `PHONES OUT` | `WQP-PJ366ST` jack | TRS Output | Dual-mono Headphone Out (`-0.33×` / `+0.33×` net, `10Ω` Tip & Ring via `OPA1688IDR`) |
 
-### 16 HP Panel Layout (`80.90 mm` × `128.50 mm`)
+### 12 HP Panel Layout (`60.60 mm` × `128.50 mm`)
 
-Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) using bottom-bay jack grouping so patch cables drape downward clear of all knobs:
+Centered `58.60 × 108.00 mm` PCB (`10.25 mm` top/bottom rail clearance) following the classic 5-row Moritz Klein × Erica Synths `OUTPUT MIXER 2` signal flow:
 
-- **Row 1 (`Y ≈ 26 mm`, `19.37 mm` pot pitch)**: `LVL 1` (`R1`) | `LVL 2` (`R2`) | `LVL 3` (`R3`) | `LVL 4` (`R4`)
-- **Row 2 (`Y ≈ 47 mm`, `19.37 mm` pot pitch)**: `SEND 1` (`R5`) | `SEND 2` (`R6`) | `SEND 3` (`R7`) | `SEND 4` (`R8`)
-- **Row 3 (`Y ≈ 68 mm`, Master / FX)**: `RETURN` (`R9`, left) | `SIG` `3 mm` `A-1076` LED (`D_SIG`, center) | `DRIVE` (`R10`, right)
-- **Row 4 (`Y ≈ 91 mm`, `15.0 mm` pitch — Mix Inputs)**: `IN 1` (`XS1`) | `IN 2` (`XS2`) | `IN 3` (`XS3`) | `IN 4` (`XS4`) | `RETURN` (`XS7`)
-- **Row 5 (`Y ≈ 109 mm`, `15.0 mm` pitch — FX Loop & Outputs)**: `SEND` (`XS6`) | `INS OUT` (`XS8`) | `INS IN` (`XS9`) | `LINE` (`XS10`, TRS) | `PHONES` (`XS5`, TRS)
+- **Row 1 (`Y = 21.5 mm`, `14.5 mm` pitch — Channel Inputs)**: `IN 1` (`XS1`) | `IN 2` (`XS2`) | `IN 3` (`XS3`) | `IN 4` (`XS4`)
+- **Row 2 (`Y = 45.0 mm`, `14.5 mm` pitch — Channel Levels)**: `IN 1 LVL` (`R1`) | `IN 2 LVL` (`R2`) | `IN 3 LVL` (`R3`) | `IN 4 LVL` (`R4`)
+- **Row 3 (`Y = 66.0 mm`, `14.5 mm` pitch — FX Sends)**: `FX 1 SEND` (`R5`) | `FX 2 SEND` (`R6`) | `FX 3 SEND` (`R7`) | `FX 4 SEND` (`R8`)
+- **Row 4 (`Y = 89.5 mm`, Master / Phones / Drive)**: `FX RETURN` (`R9`, left) | **`SIG` `3 mm` `A-1076` LED (`D_SIG`, centered above `PHONES OUT` at `Y = 77.5 mm`)** + `PHONES OUT` (`XS5` TRS, center) | `DRIVE` (`R10`, right)
+- **Row 5 (`Y = 109.5 mm`, `11.5 mm` pitch — FX Loop & Outputs)**: `FX SEND` (`XS6`) | `FX RETURN` (`XS7`) | `INS FX OUT` (`XS8`) | `INS FX IN` (`XS9`) | `LINE OUT` (`XS10`, TRS)
 
 ### Panel Fabrication & Mandatory Markings
 
@@ -133,7 +133,7 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) using bottom-bay 
 - Finish: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes.
 - **Mandatory markings on BOTH mainboard (`B.SilkS`) and front panel (`B.SilkS`)**:
   - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
-  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `MIXER`, rev, and `16 HP` on panel `B.SilkS`).
+  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `MIXER`, rev, and `12 HP` on panel `B.SilkS`).
 
 ---
 
@@ -154,8 +154,8 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) using bottom-bay 
 
 1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V_MIX` and `-12V_HP` as needed) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
 2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
-3. **BOM / CPL & Custom Footprint**: `C11`, `J_PWR`, `R1–R10`, `XS1–XS10`, `D_SIG`, and all `8× TP*` (`TP_P12`, `TP_N12`, `TP_GND`, `TP1`, `TP2`, `TP_SEND`, `TP_INS`, `TP_POST`) are cleanly marked `DNP` / excluded from the SMD CPL; `U3` specifies `OPA1688IDR` (`C206212`); `Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical` (`10.0 mm` body width, `6.2 mm` drill, `(0.00, +6.48 mm)` bushing offset) clears adjacent `15.0 mm` jacks and exports cleanly in `analyze_gerbers.py`.
-4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all `21` cutouts (`10` pots, `10` jacks, `1` LED), `M3` slots, and `B.SilkS` QR/URL/metadata (`MIXER`, `16 HP`).
+3. **BOM / CPL & Custom Footprints**: `C11`, `J_PWR`, `R1–R10`, `XS1–XS10`, `D_SIG`, and all `8× TP*` (`TP_P12`, `TP_N12`, `TP_GND`, `TP1`, `TP2`, `TP_SEND`, `TP_INS`, `TP_POST`) are cleanly marked `DNP` / excluded from the SMD CPL; `U3` specifies `OPA1688IDR` (`C206212`); `R1–R10` specify `Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP` (`RV9012NO-PA25B7.0`, `A-7784`/`A-7791`) on `14.50 mm` pitch; `Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical` (`10.0 mm` body width, `6.2 mm` drill, `(0.00, +6.48 mm)` bushing offset) clears adjacent `11.50 mm` Row 5 jacks (`1.0 mm` courtyard / `2.0 mm` body gap next to `XS9`) and exports cleanly in `analyze_gerbers.py`.
+4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all `21` cutouts (`10` `Ø6.8–7.0 mm` NPTH tall-trimmer holes, `10` jacks, `1` `3.2 mm` NPTH `D_SIG` hole), `M3` slots, and `B.SilkS` QR/URL/metadata (`MIXER`, `12 HP`).
 5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
 
 ### Bench Bring-Up Checks

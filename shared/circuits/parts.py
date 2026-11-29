@@ -151,6 +151,11 @@ POT_9MM_TAYDA_CATALOG: dict[str, tuple[str, str]] = {
     "B1M": ("RD901F-40-15R1-B1M", "A-1882"),
 }
 
+POT_9MM_TRIMMER_TAYDA_CATALOG: dict[str, tuple[str, str]] = {
+    "A100k": ("RV9012NO-PA25B7.0-A100K-000-W3.0", "A-7784"),
+    "B100k": ("RV9012NO-PA25B7.0-B100K-000-W3.0", "A-7791"),
+}
+
 
 def _apply_catalog(part: Part, spec: CatalogSpec, *, silkscreen: str = "") -> Part:
     """Populate standard BOM and layout fields in `part.fields`."""
@@ -619,6 +624,43 @@ def jack_trs_non_switching(label: str, *, ref: str, tag: str = "") -> Part:
     return part
 
 
+def _build_pot_9mm(
+    value: str,
+    label: str,
+    *,
+    ref: str,
+    catalog: dict[str, tuple[str, str]],
+    footprint: str,
+    manufacturer: str,
+    notes: str = "",
+    gnd: Net | None = None,
+    tag: str = "",
+) -> Part:
+    """Create a 9 mm vertical PCB-mount potentiometer with grounded mounting bracket pins."""
+    if value not in catalog:
+        raise KeyError(f"Unverified 9mm pot value/taper {value!r}")
+    mpn, tayda_sku = catalog[value]
+    part = Part(
+        "Device",
+        "R_Potentiometer_MountingPin",
+        value=value,
+        ref=ref,
+        footprint=footprint,
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = mpn
+    part.fields["Tayda"] = tayda_sku
+    part.fields["Manufacturer"] = manufacturer
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    if notes:
+        part.fields["Notes"] = notes
+    part.exclude_from_pos_files = True
+    if gnd is not None:
+        part["MP"] += gnd
+    return part
+
+
 def pot_9mm(
     value: str,
     label: str,
@@ -628,27 +670,38 @@ def pot_9mm(
     tag: str = "",
 ) -> Part:
     """Instantiate an Alpha RD901F-40-15R1 9 mm vertical pot (manual THT on F.Cu)."""
-    if value not in POT_9MM_TAYDA_CATALOG:
-        raise KeyError(f"Unverified 9mm pot value/taper {value!r}")
-    mpn, tayda_sku = POT_9MM_TAYDA_CATALOG[value]
-    fp = "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
-    part = Part(
-        "Device",
-        "R_Potentiometer_MountingPin",
-        value=value,
+    return _build_pot_9mm(
+        value,
+        label,
         ref=ref,
-        footprint=fp,
-        tag=tag or ref,
+        catalog=POT_9MM_TAYDA_CATALOG,
+        footprint="Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP",
+        manufacturer="Alpha",
+        gnd=gnd,
+        tag=tag,
     )
-    part.fields["MPN"] = mpn
-    part.fields["Tayda"] = tayda_sku
-    part.fields["Manufacturer"] = "Alpha"
-    part.fields["JLCPCB_Class"] = "Manual THT"
-    part.fields["Silkscreen"] = label
-    part.exclude_from_pos_files = True
-    if gnd is not None:
-        part["MP"] += gnd
-    return part
+
+
+def pot_9mm_trimmer(
+    value: str,
+    label: str,
+    *,
+    ref: str,
+    gnd: Net | None = None,
+    tag: str = "",
+) -> Part:
+    """Instantiate a Tayda RV9012NO-PA25B7.0 bushingless 9 mm vertical tall-trimmer pot."""
+    return _build_pot_9mm(
+        value,
+        label,
+        ref=ref,
+        catalog=POT_9MM_TRIMMER_TAYDA_CATALOG,
+        footprint="Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP",
+        manufacturer="Tayda",
+        notes="Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel",
+        gnd=gnd,
+        tag=tag,
+    )
 
 
 def sw_toggle_spdt(label: str, *, ref: str, tag: str = "") -> Part:

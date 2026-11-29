@@ -3,9 +3,9 @@
 from __future__ import annotations
 
 import builtins
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 
-from skidl import POWER, Net, subcircuit
+from skidl import POWER, Net, Part, subcircuit
 
 from .blocks import resolve_ref, resolve_tp_ref, scoped_net
 from .parts import (
@@ -133,6 +133,7 @@ def output_mixer_2(
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
     test_points: dict[str, str | None] | None = None,
+    pot_factory: Callable[..., Part] = pot_9mm,
 ) -> None:
     """Reusable Output Mixer 2 @subcircuit with injected split rails and normalled inputs."""
     np = ref_prefix if net_prefix is None else net_prefix
@@ -270,8 +271,8 @@ def output_mixer_2(
         snd_w = scoped_net(f"INPUT{ch}_SEND", np)
 
         xs = jack_mono_switched(f"IN {ch}", ref=r(xs_k, xs_d))
-        r_lvl = pot_9mm("A100k", f"LVL {ch}", ref=r(lvl_k, lvl_d), gnd=gnd)
-        r_snd = pot_9mm("A100k", f"SEND {ch}", ref=r(snd_k, snd_d), gnd=gnd)
+        r_lvl = pot_factory("A100k", f"LVL {ch}", ref=r(lvl_k, lvl_d), gnd=gnd)
+        r_snd = pot_factory("A100k", f"SEND {ch}", ref=r(snd_k, snd_d), gnd=gnd)
         r_main = r_0603("100k", ref=r(rm_k, rm_d))
         r_send = r_0603("100k", ref=r(rs_k, rs_d))
 
@@ -291,7 +292,7 @@ def output_mixer_2(
 
     # Aux Return FX input & level (XS7, R9, R13) + Main feedback (R22)
     xs7 = jack_mono_switched("RETURN", ref=r("xs7", "XS7"))
-    r9 = pot_9mm("A100k", "RETURN", ref=r("r9", "R9"), gnd=gnd)
+    r9 = pot_factory("A100k", "RETURN", ref=r("r9", "R9"), gnd=gnd)
     r13 = r_0603("100k", ref=r("r13", "R13"))
     r22 = r_0603("100k", ref=r("r22", "R22"))
 
@@ -336,7 +337,7 @@ def output_mixer_2(
     vd4 = d_1n4148w(ref=r("vd4", "VD4"))
     r27 = r_0603("15k", ref=r("r27", "R27"))
     r28 = r_0603("100k", ref=r("r28", "R28"))
-    r10 = pot_9mm("B100k", "DRIVE", ref=r("r10", "R10"), gnd=gnd)
+    r10 = pot_factory("B100k", "DRIVE", ref=r("r10", "R10"), gnd=gnd)
 
     r24[1, 2] += drive_ccw, clip_node
     vd3["A"] += clip_node

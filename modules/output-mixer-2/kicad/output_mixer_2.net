@@ -2,12 +2,12 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "11/30/2026 06:31 AM")
+    (date "11/30/2026 10:10 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/mixer_power_input/")
-      (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/")
+      (name "/output_mixer_2/")
+      (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/")
       (title_block
         (title)
         (company)
@@ -43,8 +43,8 @@
           (value ""))))
     (sheet
       (number 2)
-      (name "/output_mixer_2/")
-      (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/")
+      (name "/mixer_power_input/")
+      (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/")
       (title_block
         (title)
         (company)
@@ -141,7 +141,7 @@
         (field
           (name "SKiDL Tag") "C1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:292"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C_Polarized"))
@@ -173,7 +173,7 @@
         (field
           (name "SKiDL Tag") "C10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -207,7 +207,7 @@
         (field
           (name "SKiDL Tag") "C11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:343"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:348"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -239,7 +239,7 @@
         (field
           (name "SKiDL Tag") "C12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -271,7 +271,7 @@
         (field
           (name "SKiDL Tag") "C13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -303,7 +303,7 @@
         (field
           (name "SKiDL Tag") "C14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -337,7 +337,7 @@
         (field
           (name "SKiDL Tag") "C1B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:292"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C_Polarized"))
@@ -371,7 +371,7 @@
         (field
           (name "SKiDL Tag") "C2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:292"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C_Polarized"))
@@ -405,7 +405,7 @@
         (field
           (name "SKiDL Tag") "C2B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:292"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C_Polarized"))
@@ -437,7 +437,7 @@
         (field
           (name "SKiDL Tag") "C3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -469,7 +469,7 @@
         (field
           (name "SKiDL Tag") "C4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -501,7 +501,7 @@
         (field
           (name "SKiDL Tag") "C5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -533,7 +533,7 @@
         (field
           (name "SKiDL Tag") "C6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -565,7 +565,7 @@
         (field
           (name "SKiDL Tag") "C7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -597,7 +597,7 @@
         (field
           (name "SKiDL Tag") "C8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -629,7 +629,7 @@
         (field
           (name "SKiDL Tag") "C9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -665,7 +665,7 @@
         (field
           (name "SKiDL Tag") "D_SIG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:718"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:771"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "LED"))
@@ -701,7 +701,7 @@
         (field
           (name "SKiDL Tag") "J_PWR")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:560"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:565"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym")
         (part "Conn_02x05_Odd_Even"))
@@ -714,28 +714,30 @@
       (ref "R1")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "LVL 1")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -748,28 +750,30 @@
       (ref "R10")
       (value "B100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-B100K-00D")
+          (name "MPN") "RV9012NO-PA25B7.0-B100K-000-W3.0")
         (field
-          (name "Tayda") "A-1848")
+          (name "Tayda") "A-7791")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "DRIVE")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -803,7 +807,7 @@
         (field
           (name "SKiDL Tag") "R11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -837,7 +841,7 @@
         (field
           (name "SKiDL Tag") "R11B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -871,7 +875,7 @@
         (field
           (name "SKiDL Tag") "R12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -905,7 +909,7 @@
         (field
           (name "SKiDL Tag") "R12B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -937,7 +941,7 @@
         (field
           (name "SKiDL Tag") "R13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -969,7 +973,7 @@
         (field
           (name "SKiDL Tag") "R14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1001,7 +1005,7 @@
         (field
           (name "SKiDL Tag") "R15")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1033,7 +1037,7 @@
         (field
           (name "SKiDL Tag") "R16")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1065,7 +1069,7 @@
         (field
           (name "SKiDL Tag") "R17")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1097,7 +1101,7 @@
         (field
           (name "SKiDL Tag") "R18")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1129,7 +1133,7 @@
         (field
           (name "SKiDL Tag") "R19")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1142,28 +1146,30 @@
       (ref "R2")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "LVL 2")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1195,7 +1201,7 @@
         (field
           (name "SKiDL Tag") "R20")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1227,7 +1233,7 @@
         (field
           (name "SKiDL Tag") "R21")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1259,7 +1265,7 @@
         (field
           (name "SKiDL Tag") "R22")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1291,7 +1297,7 @@
         (field
           (name "SKiDL Tag") "R23")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1323,7 +1329,7 @@
         (field
           (name "SKiDL Tag") "R24")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1355,7 +1361,7 @@
         (field
           (name "SKiDL Tag") "R25")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1387,7 +1393,7 @@
         (field
           (name "SKiDL Tag") "R26")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1419,7 +1425,7 @@
         (field
           (name "SKiDL Tag") "R27")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1451,7 +1457,7 @@
         (field
           (name "SKiDL Tag") "R28")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1483,7 +1489,7 @@
         (field
           (name "SKiDL Tag") "R29")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1496,28 +1502,30 @@
       (ref "R3")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "LVL 3")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1549,7 +1557,7 @@
         (field
           (name "SKiDL Tag") "R30")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1581,7 +1589,7 @@
         (field
           (name "SKiDL Tag") "R31")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1613,7 +1621,7 @@
         (field
           (name "SKiDL Tag") "R32")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1645,7 +1653,7 @@
         (field
           (name "SKiDL Tag") "R33")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1677,7 +1685,7 @@
         (field
           (name "SKiDL Tag") "R34")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1709,7 +1717,7 @@
         (field
           (name "SKiDL Tag") "R35")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1741,7 +1749,7 @@
         (field
           (name "SKiDL Tag") "R36")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1773,7 +1781,7 @@
         (field
           (name "SKiDL Tag") "R37")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1807,7 +1815,7 @@
         (field
           (name "SKiDL Tag") "R38")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1841,7 +1849,7 @@
         (field
           (name "SKiDL Tag") "R39")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1854,28 +1862,30 @@
       (ref "R4")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "LVL 4")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1907,7 +1917,7 @@
         (field
           (name "SKiDL Tag") "R40")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1939,7 +1949,7 @@
         (field
           (name "SKiDL Tag") "R41")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1952,28 +1962,30 @@
       (ref "R5")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "SEND 1")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1986,28 +1998,30 @@
       (ref "R6")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "SEND 2")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2020,28 +2034,30 @@
       (ref "R7")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "SEND 3")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2054,28 +2070,30 @@
       (ref "R8")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "SEND 4")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2088,28 +2106,30 @@
       (ref "R9")
       (value "A100k")
       (description "Potentiometer with a mounting pin")
-      (footprint "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+      (footprint "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
       (fields
         (field
-          (name "MPN") "RD901F-40-15R1-A100K")
+          (name "MPN") "RV9012NO-PA25B7.0-A100K-000-W3.0")
         (field
-          (name "Tayda") "A-1855")
+          (name "Tayda") "A-7784")
         (field
-          (name "Manufacturer") "Alpha")
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "RETURN")
         (field
+          (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
+        (field
           (name "Description") "Potentiometer with a mounting pin")
         (field
-          (name "Footprint") "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP")
+          (name "Footprint") "Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "R9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:643"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2141,7 +2161,7 @@
         (field
           (name "SKiDL Tag") "R_INS_PROT")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2173,7 +2193,7 @@
         (field
           (name "SKiDL Tag") "R_LED")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2209,7 +2229,7 @@
         (field
           (name "SKiDL Tag") "TP1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2249,7 +2269,7 @@
         (field
           (name "SKiDL Tag") "TP2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2289,7 +2309,7 @@
         (field
           (name "SKiDL Tag") "TP_GND")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2329,7 +2349,7 @@
         (field
           (name "SKiDL Tag") "TP_INS")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2369,7 +2389,7 @@
         (field
           (name "SKiDL Tag") "TP_N12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2409,7 +2429,7 @@
         (field
           (name "SKiDL Tag") "TP_P12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2449,7 +2469,7 @@
         (field
           (name "SKiDL Tag") "TP_POST")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2489,7 +2509,7 @@
         (field
           (name "SKiDL Tag") "TP_SEND")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:791"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2527,7 +2547,7 @@
         (field
           (name "SKiDL Tag") "U1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:494"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:499"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
         (part "TL074"))
@@ -2561,7 +2581,7 @@
         (field
           (name "SKiDL Tag") "U2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:494"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:499"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
         (part "TL074"))
@@ -2595,7 +2615,7 @@
         (field
           (name "SKiDL Tag") "U3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:538"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:543"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
         (part "OPA1678"))
@@ -2629,7 +2649,7 @@
         (field
           (name "SKiDL Tag") "VD1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:362"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:367"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D_Schottky"))
@@ -2663,7 +2683,7 @@
         (field
           (name "SKiDL Tag") "VD2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:362"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:367"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D_Schottky"))
@@ -2695,7 +2715,7 @@
         (field
           (name "SKiDL Tag") "VD3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:411"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -2727,7 +2747,7 @@
         (field
           (name "SKiDL Tag") "VD4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:411"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -2761,7 +2781,7 @@
         (field
           (name "SKiDL Tag") "VD_INS")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:419"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:424"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
         (part "BAT54S"))
@@ -2797,7 +2817,7 @@
         (field
           (name "SKiDL Tag") "XS1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -2833,7 +2853,7 @@
         (field
           (name "SKiDL Tag") "XS10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:602"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:607"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack3"))
@@ -2869,7 +2889,7 @@
         (field
           (name "SKiDL Tag") "XS2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -2905,7 +2925,7 @@
         (field
           (name "SKiDL Tag") "XS3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -2941,7 +2961,7 @@
         (field
           (name "SKiDL Tag") "XS4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -2977,7 +2997,7 @@
         (field
           (name "SKiDL Tag") "XS5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:602"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:607"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack3"))
@@ -3013,7 +3033,7 @@
         (field
           (name "SKiDL Tag") "XS6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -3049,7 +3069,7 @@
         (field
           (name "SKiDL Tag") "XS7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -3085,7 +3105,7 @@
         (field
           (name "SKiDL Tag") "XS8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -3121,7 +3141,7 @@
         (field
           (name "SKiDL Tag") "XS9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:585"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
