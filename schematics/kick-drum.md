@@ -60,7 +60,7 @@ flowchart LR
 | `R3` | `PITCH CV` | `B100k` Linear Potentiometer | `CW` to `R20` (`1k`); `CCW` to `GND`; `W` to `VT3.B` | Attenuates external Pitch CV feeding the pitch-envelope floor clamp |
 | `R4` | `TUNE DEPTH` | `B10k` Linear Potentiometer | `CCW`+`W` to `R24` (`2k` from `VT5.E`); `CW` to `GND` | Controls emitter degeneration of `VT5`, setting pitch-sweep modulation depth |
 | `R5` | `TUNE DECAY` | `B100k` Linear Potentiometer | `CCW` to `R18` (`10k`); `CW`+`W` to `VT3.E` | Controls discharge rate of pitch-envelope capacitor `C8` |
-| `R6` | `TONE` | `B50k` Linear Potentiometer | `CCW` to `RES_OUT`; `CW`+`W` to `TONE_OUT` (`C12` `15nF` to `GND`) | Variable series resistor of low-pass tone filter; turning CW reduces resistance for brighter attack |
+| `R6` | `TONE` | `B50k` Linear Potentiometer | `CCW` to `RES_OUT`; `CW`+`W` to `TONE_OUT` (`C12` `15nF` to `GND`) | Variable series resistor of low-pass tone filter; turning CW increases resistance (`0 Ω` CCW to `50 kΩ` CW) for darker tone |
 | `R7` | `DISTORTION` | `A100k` Audio/Log Potentiometer | `CCW` to `DIST_INV_IN` (`DA2A.2`); `CW`+`W` to `DIST_OUT` (`DA2A.1`) | Adjusts non-inverting gain and clipping drive of output stage `DA2A` |
 
 ### Test Points

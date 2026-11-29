@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/combined-unit/circuit.py</source>
-    <date>11/28/2026 10:56 PM</date>
+    <date>11/29/2026 04:52 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -6046,10 +6046,10 @@
   <nets>
     <net code="0" name="GND">
       <node ref="S_XS2" pin="TN"/>
+      <node ref="F_R10" pin="2"/>
+      <node ref="H_R30" pin="2"/>
       <node ref="C_DEC_S_N" pin="2"/>
       <node ref="F_C9" pin="2"/>
-      <node ref="H_R30" pin="2"/>
-      <node ref="F_R10" pin="2"/>
       <node ref="M_C6" pin="2"/>
       <node ref="M_VD3" pin="1"/>
       <node ref="K_VD5" pin="1"/>
@@ -6102,10 +6102,10 @@
       <node ref="F_R27" pin="2"/>
       <node ref="J_PWR" pin="4"/>
       <node ref="C_PWR_H_P" pin="2"/>
-      <node ref="S_C14" pin="2"/>
-      <node ref="F_R39" pin="2"/>
       <node ref="C_DEC_M_N" pin="2"/>
+      <node ref="S_C14" pin="2"/>
       <node ref="S_R25" pin="2"/>
+      <node ref="F_R39" pin="2"/>
       <node ref="K_XS1" pin="TN"/>
       <node ref="J_PWR" pin="5"/>
       <node ref="C_PWR_H_N" pin="1"/>
@@ -6230,9 +6230,8 @@
       <node ref="S_VD10" pin="2"/>
       <node ref="S_R_LED_DIS" pin="2"/>
       <node ref="F_R_LED_BOT" pin="2"/>
-      <node ref="M_C5" pin="2"/>
-      <node ref="K_C7" pin="2"/>
       <node ref="K_R4" pin="3"/>
+      <node ref="K_C7" pin="2"/>
       <node ref="K_R31" pin="2"/>
       <node ref="S_RV_NOISE" pin="2"/>
       <node ref="F_R42" pin="1"/>
@@ -6273,6 +6272,7 @@
       <node ref="F_R7" pin="2"/>
       <node ref="F_VT1" pin="3"/>
       <node ref="M_XS4" pin="S"/>
+      <node ref="M_C5" pin="2"/>
       <node ref="S_XS1" pin="S"/>
       <node ref="S_D_TRIG" pin="1"/>
       <node ref="M_D_SIG" pin="1"/>
@@ -6443,8 +6443,8 @@
       <node ref="R_PWR_HP_N" pin="2"/>
     </net>
     <net code="13" name="PWR_IN_POS">
-      <node ref="J_PWR" pin="10"/>
       <node ref="J_PWR" pin="9"/>
+      <node ref="J_PWR" pin="10"/>
       <node ref="VD_PWR_POS" pin="2"/>
     </net>
     <net code="14" name="PWR_IN_NEG">
@@ -6482,9 +6482,9 @@
       <node ref="S_XS1" pin="TN"/>
     </net>
     <net code="18" name="SNARE_ACC_T">
-      <node ref="S_XS1" pin="T"/>
-      <node ref="S_R12" pin="1"/>
       <node ref="H_XS1" pin="TN"/>
+      <node ref="S_R12" pin="1"/>
+      <node ref="S_XS1" pin="T"/>
     </net>
     <net code="19" name="HHAT_ACC_T">
       <node ref="H_R34" pin="1"/>
@@ -6568,14 +6568,15 @@
       <node ref="K_R23" pin="2"/>
       <node ref="K_R28" pin="2"/>
       <node ref="K_VT5" pin="3"/>
-      <node ref="K_R2" pin="1"/>
       <node ref="K_C11" pin="1"/>
+      <node ref="K_R2" pin="1"/>
     </net>
     <net code="33" name="K_RES_OUT">
       <node ref="K_R6" pin="1"/>
       <node ref="K_R25" pin="2"/>
       <node ref="K_C11" pin="2"/>
       <node ref="K_R29" pin="1"/>
+      <node ref="K_R6" pin="2"/>
       <node ref="K_U1" pin="1"/>
       <node ref="TP_K_RES" pin="1"/>
     </net>
@@ -6604,7 +6605,6 @@
     </net>
     <net code="38" name="K_TONE_OUT">
       <node ref="K_R6" pin="3"/>
-      <node ref="K_R6" pin="2"/>
       <node ref="K_U1" pin="10"/>
       <node ref="K_C12" pin="1"/>
     </net>
@@ -7158,9 +7158,9 @@
       <node ref="H_VT1" pin="2"/>
     </net>
     <net code="148" name="H_OSC1_IN">
-      <node ref="H_DD1" pin="1"/>
       <node ref="H_R5" pin="1"/>
       <node ref="H_C1" pin="1"/>
+      <node ref="H_DD1" pin="1"/>
     </net>
     <net code="149" name="H_OSC1_OUT">
       <node ref="H_R12" pin="1"/>
@@ -7337,9 +7337,9 @@
     <net code="182" name="F_VCO2_TRI">
       <node ref="F_SW1" pin="1"/>
       <node ref="F_C2" pin="2"/>
-      <node ref="F_U1" pin="8"/>
-      <node ref="F_U1" pin="6"/>
       <node ref="F_R21" pin="2"/>
+      <node ref="F_U1" pin="6"/>
+      <node ref="F_U1" pin="8"/>
     </net>
     <net code="183" name="F_VCO2_SCHMITT_POS">
       <node ref="F_R24" pin="2"/>
@@ -7735,9 +7735,9 @@
     <net code="263" name="M_SEND_SUM">
       <node ref="M_R18" pin="2"/>
       <node ref="M_R20" pin="2"/>
-      <node ref="M_R19" pin="2"/>
-      <node ref="M_R23" pin="1"/>
       <node ref="M_R21" pin="2"/>
+      <node ref="M_R23" pin="1"/>
+      <node ref="M_R19" pin="2"/>
       <node ref="M_U1" pin="6"/>
     </net>
     <net code="264" name="M_SEND_INV1_OUT">
@@ -7746,9 +7746,9 @@
       <node ref="M_R23" pin="2"/>
     </net>
     <net code="265" name="M_SEND_INV2_IN">
-      <node ref="M_R26" pin="1"/>
-      <node ref="M_R25" pin="2"/>
       <node ref="M_U1" pin="9"/>
+      <node ref="M_R25" pin="2"/>
+      <node ref="M_R26" pin="1"/>
     </net>
     <net code="266" name="M_SEND_INV2_OUT">
       <node ref="M_R29" pin="1"/>

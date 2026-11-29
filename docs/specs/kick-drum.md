@@ -26,6 +26,7 @@ The Kick Drum **Standalone module** is an all-analog 3U Eurorack bass drum synth
 | **Prototyping header & unused `TP*` designators** | `EDUKICK2.sch` skips `TP4`, `TP9`, `TP10` and includes 36 breadboard/rail proto pads (`TP5–TP8`, `TP11–TP42`). | **Strip breadboard grid; standardize `9×` `B.Cu` THT `RH-5001` loops**: Keep `TP1` (`TRIG_COMP_OUT`), `TP2` (`RES_OUT`), `TP3` (`DECAY_FB_OUT`), plus `TP4` (`PITCH_ENV`, buffered at `VT4.E`), `TP5` (`TRIG_PULSE`), `TP6` (`DIST_OUT`), `TP_P12` (`+12V`), `TP_N12` (`-12V`), and `TP_GND` (`GND`). |
 | **Manual assembly appendix refdes typos (p. 49)** | Manual prose mislabels `10Ω` (`R14/R15`), `47µF` (`C1/C2`), `0.1µF` (`C3/C4`), and `VD1`. | **Documented**: `EDUKICK2.sch` netlist and this **Design spec** are authoritative. |
 | **Rotated `GND` symbols on PDF** | `XS1`/`XS3` show 90°-rotated `GND` symbols on KiCad PDF export. | **Clarified**: Electrically tied to `GND`; SKiDL schematic uses standard upright `GND` symbols. |
+| **`R6` (`TONE`) rotation direction** | `EDUKICK2.sch` wires `R6` `1` (`CCW`) → `RES_OUT` and `2+3` (`W+CW`) → `TONE_OUT` (`C12`), making full CW `50kΩ` (`~212 Hz`, darkest). | **Aligned to synth standard (`CCW` dark → `CW` bright)**: Wired `1+2` (`CCW+W`) → `RES_OUT` and `3` (`CW`) → `TONE_OUT` (`C12`) so full CCW is `~212 Hz` dark and full CW is unfiltered bright, matching the Control Surface table. |
 
 ---
 

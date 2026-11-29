@@ -215,7 +215,7 @@ def tone_distortion_output(
     r6 = pot_9mm("B50k", "TONE", ref=r("r6", "R6"))
     c12 = c_0805_c0g("15nF", ref=r("c12", "C12"))
     r6[1] += res_out
-    r6[2] += tone_out
+    r6[2] += res_out
     r6[3] += tone_out
     c12[1, 2] += tone_out, gnd
 
