@@ -3962,9 +3962,9 @@
     (uuid 50f67d25-0e7b-5820-9ca7-9e0cc328c2c1))
   (text "TONE"
     (exclude_from_sim no)
-    (at 341.63 31.75 0)
+    (at 344.17 31.75 0)
     (effects (font (size 1.27 1.27) (bold yes)) (justify left))
-    (uuid 53f7becd-da65-59c0-8887-41414419e861))
+    (uuid b6ec534b-174a-54e1-aa7e-3df502e326b9))
   (label "BP_OUT"
     (at 345.44 64.77 0)
     (fields_autoplaced yes)
@@ -6604,10 +6604,10 @@
     (dnp no)
     (uuid 6fbcaab8-feb4-5fb8-b64c-d10999f5dc3b)
     (property "Reference" "R3"
-      (at 341.63 34.29 0)
+      (at 344.17 34.29 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "B10k"
-      (at 341.63 36.83 0)
+      (at 344.17 36.83 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 336.55 39.37 0)

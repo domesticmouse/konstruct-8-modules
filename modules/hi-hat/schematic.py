@@ -423,12 +423,12 @@ def _place_zone_2_bpf_vca_hpf(
         336.55,
         39.37,
         angle=0,
-        ref_offset=(5.08, -5.08),
-        val_offset=(5.08, -2.54),
+        ref_offset=(7.62, -5.08),
+        val_offset=(7.62, -2.54),
         ref_justify="left",
         val_justify="left",
     )
-    b.text("TONE", 341.63, 31.75, size=1.27, bold=True, justify="left")
+    b.text("TONE", 344.17, 31.75, size=1.27, bold=True, justify="left")
     b.wire((304.80, 49.53), (304.80, 43.18), (336.55, 43.18), b.pin("R3", "3"))
     b.wire(b.pin("R3", "1"), (342.90, 35.56), (342.90, 39.37), b.pin("R3", "2"))
     r3_mp = b.pin("R3", "MP")
