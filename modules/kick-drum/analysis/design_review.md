@@ -1,28 +1,28 @@
 # Konstruct-8 Kick Drum (`kick_drum`) Design Review
 
-**Project:** Konstruct-8 Kick Drum (`v1.0`, KiCad `10.0.1`, 1 sheet, 2-layer PCB `58.60 x 108.00 mm`)  
-**Date:** 2026-11-28 (`analysis run 2026-11-28_1505`)  
-**Analyzers:** `analyze_schematic.py`, `analyze_pcb.py --full --proximity`, `cross_analysis.py`, `analyze_thermal.py`, `lifecycle_audit.py` (modern KiCad 10 format, full signal + copper-connectivity mode), plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)).
+**Project:** Konstruct-8 Kick Drum (`v1.0`, KiCad `10.0.1`, 1 sheet, 2-layer PCB `48.50 x 108.00 mm`)  
+**Date:** 2026-11-29 (`10 HP Option A layout + R6 CW-bright schematic refresh`)  
+**Analyzers:** `analyze_schematic.py` (`2026-11-28_1505/schematic.json`), `analyze_pcb.py --full --proximity` (`pcb_analysis.json`, modern KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py`, `analyze_thermal.py`, `lifecycle_audit.py`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)).
 
 ---
 
 ## Overview
 
-The **Konstruct-8 Kick Drum** is a 2-layer (`F.Cu` / `B.Cu`, `1.6 mm` FR-4, `1 oz` copper) analog Eurorack bass drum synthesizer module (`58.60 x 108.00 mm` rear PCB behind a `12 HP` / `60.60 x 128.50 mm` panel). The panel controls (six `9 mm` potentiometers `R1`–`R7`, toggle `SW1`, `12 mm` trigger push-button `SW2`, `3 mm` indicator LED `D_TRIG`, and four `3.5 mm` jacks `XS1`–`XS4`) mount on `F.Cu`, while the shrouded `2x5` Eurorack power header `J_PWR`, nine DNP-style test points, one quad op-amp (`TL074H`), six SOT-23 BJTs (`BC848B`/`BC858B`), two Schottky clamp pairs (`BAT54S`), reverse-polarity Schottky diodes (`B5819W`), fast signal diodes (`1N4148WS`), and SMD passives mount on `B.Cu`.
+The **Konstruct-8 Kick Drum** is a 2-layer (`F.Cu` / `B.Cu`, `1.6 mm` FR-4, `1 oz` copper) analog Eurorack bass drum synthesizer module (`48.50 x 108.00 mm` rear PCB behind a `10 HP` / `50.50 x 128.50 mm` panel). The panel controls (seven `9 mm` potentiometers `R1`–`R7`, toggle `SW1`, `12 mm` trigger push-button `SW2`, `3 mm` indicator LED `D_TRIG`, and four `3.5 mm` jacks `XS1`–`XS4`) mount on `F.Cu`, while the shrouded `2x5` Eurorack power header `J_PWR`, nine DNP-style test points, one quad op-amp (`TL074H`), six SOT-23 BJTs (`BC848B`/`BC858B`), two Schottky clamp pairs (`BAT54S`), reverse-polarity Schottky diodes (`B5819W`), fast signal diodes (`1N4148WS`), and SMD passives mount on `B.Cu`.
 
-The signal path comprises an external/manual trigger differentiator and accent shaper feeding comparator `U1D`, a transient pitch envelope & click generator (`VT4`/`VT5`), a bridged-T twin resonator (`U1A`) with active variable decay feedback (`U1B`) and `SWEEP` capacitance switch (`SW1`), a switchable/adjustable asymmetric diode soft-clipping output stage (`U1C`), and an envelope-following trigger LED driver (`VT6`/`D_TRIG`).
+The signal path comprises an external/manual trigger differentiator and accent shaper feeding comparator `U1D`, a transient pitch envelope & click generator (`VT4`/`VT5`), a bridged-T twin resonator (`U1A`) with active variable decay feedback (`U1B`) and `SWEEP` capacitance switch (`SW1`), a passive RC `TONE` filter (`R6`/`C12`, wired `1+2` → `RES_OUT`, `3` → `TONE_OUT` for CW-bright response) feeding an adjustable asymmetric diode soft-clipping output stage (`U1C`), and an envelope-following trigger LED driver (`VT6`/`D_TRIG`).
 
 ---
 
 ## Previous Review Delta
 
-Comparing the prior `pcb_analysis.json` against the current run `2026-11-28_1505/pcb.json` using `diff_analysis.py`:
+Comparing the prior `12 HP` (`58.60 x 108.00 mm`) PCB against the refreshed **10 HP Option A** (`48.50 x 108.00 mm`) layout and `R6` CW-bright schematic update (`db157dd`):
 
 | Status | Count | Notes |
 | :--- | :--- | :--- |
-| Fixed since last review | 0 | Layout copper/routing matches `pcb_analysis.json` cleanly (`diff_analysis.py`: `0 changes`). |
-| Still open | — | See **Critical Findings** and **All Issues & Suggestions** below (datasheet-driven transistor `VEBO` audit and silkscreen/fab-note completeness were added in this full review). |
-| New findings | — | Added full schematic + cross-analysis + LCSC datasheet verification (`TL074H`, `BC848B`, `BC858B`, `BAT54S`, `B5819W`, `1N4148WS`, `IDC2.54-2*5PZ`). |
+| Updated | 2 | Rewired `R6` (`TONE`) to CW-bright (`1+2` → `RES_OUT`, `3` → `TONE_OUT`) and redesigned 2-layer PCB to `10 HP` (`48.50 x 108.00 mm`, `25 × 22 mm` pot grid, `12.70 mm` bottom jack bay) with `0` DRC violations and `0` unconnected items. |
+| Still open | — | See **Critical Findings** and **All Issues & Suggestions** below (datasheet-driven transistor `VEBO` audit, `B.Fab` fab notes, and `D_TRIG` MPN remain open). |
+| New findings | — | `PM-002` flags `XS1`/`XS4` housing silkscreen/courtyard `0.2 mm` inside the `48.50 mm` PCB edge (`4.14 mm` copper-to-edge pad clearance; `1.18 mm` inside the `50.50 mm` panel edge — expected for `10 HP` `4-across` `WQP-PJ398SM` jacks). |
 
 ---
 
@@ -70,7 +70,7 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
   │     ├─ U1.4 (TL074HIDR VCC+)
   │     ├─ Bias/Pullups/Clamps: R11 (100k), R34 (100k), SW2.1, VD3.2 (BAT54S), VD5.2 (BAT54S)
   │     └─ Collectors/LED: VT2.3, VT4.3, R38 (1k -> D_TRIG)
-  ├─ Pins 3..8 (GND Return) ──────▶ Solid F.Cu & B.Cu GND Zones (70 stitching vias)
+  ├─ Pins 3..8 (GND Return) ──────▶ Solid F.Cu & B.Cu GND Zones (52 stitching vias)
   └─ Pins 1,2  (PWR_IN_NEG, -12V) ◀─ VD2 (B5819W, K<-A) ◀─ R15 (10R, 1206 250mW) ◀─ -12V (~-11.45V)
         ├─ Bulk + Bypass: C2 (47uF/35V elec) || C4 (100nF 0805) || C7 (100nF 0603 @ 2.83mm from U1)
         └─ U1.11 (TL074HIDR VCC-)
@@ -121,7 +121,7 @@ All six active semiconductor families and the power header were verified against
 | Pins | Net | Function |
 | :--- | :--- | :--- |
 | `1`, `2` | `PWR_IN_NEG` | `-12 V` input (Red stripe side; labeled `"-12V / RED STRIPE"` on `B.SilkS`) |
-| `3`, `4`, `5`, `6`, `7`, `8` | `GND` | Ground reference return |
+| Pins 3..8 (GND Return) | Ground reference return | Solid `F.Cu` & `B.Cu` `GND` Zones (`52` stitching vias) |
 | `9`, `10` | `PWR_IN_POS` | `+12 V` input |
 
 **Panel Jacks (`WQP-PJ398SM` on `F.Cu`):**
@@ -142,7 +142,7 @@ Key nets verified identically in both schematic (`kick_drum.net`) and PCB (`pcb.
 ### PCB Verification
 
 - **Footprints:** `93` total (`14` `F.Cu`, `79` `B.Cu`; `67` SMD, `26` THT).
-- **Dimensions:** `58.60 x 108.00 mm` (`Edge.Cuts` `(100.0, 50.0)..(158.6, 158.0)`), confirmed against raw `.kicad_pcb`.
+- **Dimensions:** `48.50 x 108.00 mm` (`Edge.Cuts` `(100.0, 50.0)..(148.5, 158.0)`), confirmed against raw `.kicad_pcb`.
 - **DRC & Completeness:** `routing_complete = true`, `unrouted_net_count = 0`; `kicad-cli pcb drc` ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)) reports `0` violations, `0` unconnected items, `0` schematic parity issues.
 
 ---
@@ -205,7 +205,7 @@ Checking every BJT against its manufacturer PDF (**Datasheet-verified + Raw-file
 
 | Rail | Cap Count | Total uF | Bulk | Bypass | Closest to `U1` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `+12V` | 3 (`C1`, `C3`, `C6`) | `47.2 uF` | `C1` (`47uF/35V`) | `C3` (`100nF` `0805`), `C6` (`100nF` `0603`) | `C6` at `2.77 mm` (`B.Cu`, same side) |
+| `+12V` | 3 (`C1`, `C3`, `C6`) | `47.2 uF` | `C1` (`47uF/35V`) | `C3` (`100nF` `0805`), `C6` (`100nF` `0603`) | `C6` at `2.38 mm` (`B.Cu`, same side) |
 | `-12V` | 3 (`C2`, `C4`, `C7`) | `47.2 uF` | `C2` (`47uF/35V`) | `C4` (`100nF` `0805`), `C7` (`100nF` `0603`) | `C7` at `2.83 mm` (`B.Cu`, same side) |
 
 Both rails meet TI `SLOS080W` §8.3–8.4 (`0.1 µF` ceramic close to `U1` supply pins, p. 32). Note: `schematic.json` `DO-DET` marks `has_high_freq: false` (no `< 10 nF` sub-nF bypass cap), which is benign for a `< 20 kHz` audio/analog op-amp (`GBW = 5.25 MHz`).
@@ -248,31 +248,32 @@ Main inrush occurs on Eurorack `±12 V` hot-plug into `C1`/`C2` (`47 µF` each):
 
 ### Board Overview
 
-- **Dimensions:** `58.60 x 108.00 mm`, `2` copper layers (`F.Cu`, `B.Cu`), `1.6 mm` FR-4, `1 oz` copper (`0.035 mm` assumed).
-- **Zones:** Filled `F.Cu` (`84.0%` fill) and `B.Cu` (`78.6%` fill) `GND` copper pours with `0.40 mm` edge pullback and `70` `GND` stitching vias (`0.6/0.3 mm`, `0.6 vias/cm²`).
+- **Dimensions:** `48.50 x 108.00 mm`, `2` copper layers (`F.Cu`, `B.Cu`), `1.6 mm` FR-4, `1 oz` copper (`0.035 mm` assumed).
+- **Zones:** Filled `F.Cu` (`80.4%` fill) and `B.Cu` (`69.7%` fill) `GND` copper pours with `0.40 mm` edge pullback and `52` `GND` stitching vias (`0.6/0.3 mm`, `1.0 vias/cm²`).
 
 ### Footprint Placement
 
-- `93` footprints: `14` panel controls on `F.Cu` (`0.2/cm²`), `79` SMD/THT/fiducials on `B.Cu` (`1.2/cm²`).
-- `0` courtyard overlaps, `0` edge clearance violations (`drc.json`). Notice `8` passives (`C3, C4, C5, C8A, C8B, R8, R9, R16`) deviate from `0°` (`OR-001` info) for tighter local routing around `U1` and THT pins.
+- `93` footprints: `14` panel controls on `F.Cu` (`0.3/cm²`), `79` SMD/THT/fiducials on `B.Cu` (`1.5/cm²`).
+- `0` courtyard overlaps, `0` edge clearance violations (`drc.json`). `10` passives on `B.Cu` deviate from `0°` (`OR-001` info) for tighter `10 HP` local routing around `U1`, power entry, and THT pins.
+- **`PM-002` Edge-Clearance Note:** `analyze_pcb.py` flags `XS1`/`XS4` (`0.2 mm` from PCB edge) and `TP2`–`TP6`/`VD1`–`VD2` (`0.85–0.95 mm`). For `XS1`/`XS4`, this reflects the `WQP-PJ398SM` plastic housing/silkscreen box (`5.025 mm` half-width on `48.50 mm` PCB, `1.18 mm` inside the `50.50 mm` front panel), while all THT copper pads maintain `>= 4.14 mm` board-edge clearance (`>= 0.40 mm` across all parts).
 
 ### Via Analysis
 
-- `128` through vias (`0.60 mm` diameter / `0.30 mm` drill), `0.15 mm` annular ring (meets IPC-2221A Table 9-2 `0.050 mm` external supported minimum and JLCPCB Standard `0.125 mm` minimum).
-- All `128` vias are tented on front and back (`tenting: ["front", "back"]`). `0` via-in-pad (`VP-001`) or co-located hole findings.
+- `122` through vias (`0.60 mm` diameter / `0.30 mm` drill), `0.15 mm` annular ring (meets IPC-2221A Table 9-2 `0.050 mm` external supported minimum and JLCPCB Standard `0.125 mm` minimum).
+- All `122` vias are tented on front and back (`tenting: ["front", "back"]`). `0` via-in-pad (`VP-001`) or co-located hole findings.
 
 ### Trace Routing & Current Capacity
 
-- Routing is `100%` complete (`665` segments, `1555.22 mm` total, `0` unrouted nets).
-- Per `pcb.json` `power_net_routing`: `+12V`, `-12V`, `PWR_IN_*`, and `PWR_PROT_*` use `0.35 mm` trace width (`> 1.0 A` per IPC-2221A external 1 oz `10°C` rise chart, `standards-compliance.md` p. 4 vs `~16 mA` expected -> `> 60×` current margin); `GND` and signal nets use `0.25 mm` minimum (`0.88 A` capacity).
+- Routing is `100%` complete (`793` segments, `1655.5 mm` total, `0` unrouted nets).
+- Per `pcb_analysis.json` `power_net_routing`: `+12V`, `-12V`, `PWR_IN_*`, and `PWR_PROT_*` use `0.35 mm` trace width (`> 1.0 A` per IPC-2221A external 1 oz `10°C` rise chart, `standards-compliance.md` p. 4 vs `~16 mA` expected -> `> 60×` current margin); `GND` and signal nets use `0.25 mm` minimum (`0.88 A` capacity).
 
 ### Signal Integrity
 
-- Ground planes are continuous on both layers (`78.6%` `B.Cu`, `84.0%` `F.Cu`) with `70` `GND` vias providing low-inductance return paths for audio signals (`< 20 kHz`). No high-speed differential pairs (`USB`, `SPI`, etc.) exist.
+- Ground planes are continuous on both layers (`69.7%` `B.Cu`, `80.4%` `F.Cu`) with `52` `GND` vias providing low-inductance return paths for audio signals (`< 20 kHz`). No high-speed differential pairs (`USB`, `SPI`, etc.) exist.
 
 ### Decoupling Placement
 
-- **Analyzer + Raw-file verified:** `C6` (`100nF` `+12V`) is `2.77 mm` from `U1` and `C7` (`100nF` `-12V`) is `2.83 mm` from `U1` on `B.Cu`, both connected via direct wide `0.35 mm` power tracks before signal routing.
+- **Analyzer + Raw-file verified:** `C6` (`100nF` `+12V`) is `2.38 mm` from `U1` and `C7` (`100nF` `-12V`) is `2.83 mm` from `U1` on `B.Cu`, both connected via direct wide `0.35 mm` power tracks before signal routing.
 
 ### DFM Assessment
 
@@ -285,7 +286,7 @@ Per JLCPCB Standard Tier thresholds (`standards-compliance.md`, lines 609–623)
 | Min PTH drill | `0.30 mm` | `>= 0.20 mm` | PASS (`1.5×`) |
 | Min via annular ring | `0.15 mm` | `>= 0.125 mm` | PASS (`1.2×`) |
 | Min silkscreen width | `0.15 mm` | `>= 0.15 mm` | PASS |
-| Board size | `58.6 x 108.0 mm` | `<= 100 x 100 mm` (no surcharge) | **INFO (`DFM-001`)**: standard pricing tier exceeded in Y (`108 mm`) — expected for 3U Eurorack PCB |
+| Board size | `48.5 x 108.0 mm` | `<= 100 x 100 mm` (no surcharge) | **INFO (`DFM-001`)**: standard pricing tier exceeded in Y (`108 mm`) — expected for 3U Eurorack PCB |
 
 ### Silkscreen
 
@@ -310,7 +311,7 @@ Per JLCPCB Standard Tier thresholds (`standards-compliance.md`, lines 609–623)
 ## EMC / Cross-Domain Analysis
 
 - **`cross_analysis.py` (`1` finding):** `XV-003` (info) — `90` PCB footprints omit the library prefix (`CP_Elec_6.3x5.4` vs `Capacitor_SMD:CP_Elec_6.3x5.4`), an expected artifact of `FootprintLoad()` headless loading (`0` real footprint/net/MPN mismatches; `1` part `D_TRIG` has blank MPN so `XV-004` skipped MPN compare).
-- **Automated `analyze_emc.py`:** **Not run** (`emc` skill is not installed in `.agents/skills/`). Manual assessment: continuous `F.Cu`+`B.Cu` `GND` pours with `70` stitching vias provide solid shielding; all external jacks (`XS1`–`XS4`) use `>= 1 kΩ` series input/output resistors (`R8`, `R12`, `R20`, `R26`) plus `BAT54S`/`1N4148WS` clamps on CV/trigger inputs, limiting ESD/EMI injection.
+- **Automated `analyze_emc.py`:** **Not run** (`emc` skill is not installed in `.agents/skills/`). Manual assessment: continuous `F.Cu`+`B.Cu` `GND` pours with `52` stitching vias provide solid shielding; all external jacks (`XS1`–`XS4`) use `>= 1 kΩ` series input/output resistors (`R8`, `R12`, `R20`, `R26`) plus `BAT54S`/`1N4148WS` clamps on CV/trigger inputs, limiting ESD/EMI injection.
 
 ---
 
@@ -357,7 +358,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 | **WARNING** | `fab_notes_completeness` / `missing_board_name` | **Raw-file verified** | `0` `B.Fab` fabrication notes (`0/6` checks) and `0` board-level title/revision text on silkscreen. **Fix:** Run `add_standard_fab_notes()` and place board title/rev (`Konstruct-8 Kick Drum v1.0`) + QR square via `silk_annotator`. |
 | **WARNING** | `TE-001` | **Analyzer-derived** | Only `7/46` (`15.2%`) schematic nets have test points (adequate for hand bring-up, below automated ICT targets). |
 | **WARNING** | `SS-003` + Un-synced THT PDFs | **Raw-file verified** | `D_TRIG` has no MPN/datasheet (cannot verify `Vf` / exact `I_LED`); `11` manual-THT electromechanical parts had no supplier datasheet PDFs downloaded. Add a `D_TRIG` MPN (`3 mm` LED) to lock specs. |
-| **SUGGESTION** | `OR-001` | **Analyzer-derived** | `8` `B.Cu` passives (`C3, C4, C5, C8A, C8B, R8, R9, R16`) are rotated `90°` off the `0°` majority (acceptable trade-off for tight SOIC-14 decoupling/routing). |
+| **SUGGESTION** | `OR-001` | **Analyzer-derived** | `10` `B.Cu` passives deviate from `0°` majority (acceptable trade-off for tight `10 HP` decoupling/routing). |
 | **SUGGESTION** | `bom_optimization` | **Analyzer-derived** | `100 nF` uses both `0805` (`C3`, `C4`) and `0603` (`C6`, `C7`); optionally consolidate to `0603`. |
 | **SUGGESTION** | `XV-003` | **Analyzer-derived** | Footprints on PCB lack library prefixes (`CP_Elec_6.3x5.4` vs `Capacitor_SMD:...`); intentional artifact of headless `FootprintLoad()` to avoid sandbox `lib_footprint_issues` DRC warnings. |
 | **SUGGESTION** | `XS1` Trigger Threshold | **Raw-file verified** | `R11/R9` sets `+2.84 V` threshold on `TRIG_DIFF`; guarantees noise immunity for `5–10 V` Eurorack triggers, but leaves minimal margin for `3.3 V` microcontroller gates. |
@@ -366,9 +367,9 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 ## Positive Findings
 
-1. **Zero DRC / Connectivity Defects:** `kicad-cli pcb drc --severity-all` confirms `0` violations, `0` unconnected items, `0` schematic parity errors, and `100%` routing across all `48` nets (`665` tracks, `128` tented `0.6/0.3 mm` vias).
+1. **Zero DRC / Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, `0` schematic parity errors, and `100%` routing across all `48` nets (`793` tracks, `122` tented `0.6/0.3 mm` vias).
 2. **All Active Semiconductor Pinouts Datasheet-Verified:** `U1` (`TL074HIDR`), `VT1`/`VT3` (`BC858B`), `VT2`/`VT4`–`VT6` (`BC848B`), `VD3`/`VD5` (`BAT54S`), `VD1`/`VD2` (`B5819W`), `VD4`/`VD6`–`VD12` (`1N4148WS`), and `J_PWR` (`IDC2.54-2*5PZ`) all match their manufacturer PDF pinouts and PCB pad-nets 100%.
-3. **Tight Power Integrity & Reverse-Polarity Protection:** `C6`/`C7` (`100 nF`) sit within `2.77 mm` / `2.83 mm` of `U1` on `B.Cu`, paired with `47 µF / 35 V` bulk caps, `10 Ω` `1206` inrush limiters (`1.15 A` max surge `<< B5819W 9 A IFSM`), and `70` `GND` stitching vias (`84.0%`/`78.6%` filled `GND` zones).
+3. **Tight Power Integrity & Reverse-Polarity Protection:** `C6`/`C7` (`100 nF`) sit within `2.38 mm` / `2.83 mm` of `U1` on `B.Cu`, paired with `47 µF / 35 V` bulk caps, `10 Ω` `1206` inrush limiters (`1.15 A` max surge `<< B5819W 9 A IFSM`), and `52` `GND` stitching vias (`80.4%`/`69.7%` filled `GND` zones).
 4. **Input Clamping on All CV Jacks:** `BAT54S` dual Schottkys (`VD3`, `VD5`) with `1 kΩ` series resistors protect `VT1`/`VT3` inputs, and `VD9`/`VD10`/`VD11` safely clamp trigger differentiator negative swings.
 
 ---
@@ -377,11 +378,12 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 | Analyzer Finding | Reviewer Assessment | Reasoning |
 | :--- | :--- | :--- |
-| **`CP-002` (19 findings: no opposite-layer copper)** | **Dismissed (False Positive)** | Every flagged component (`C8A, C8B, D_TRIG, J_PWR, SW1, SW2, TP*, XS1..XS4`) is a **through-hole** part whose plated/non-plated hole anti-pads pierce both `F.Cu` and `B.Cu` `GND` pours. |
+| **`PM-002` (`XS1`, `XS4` `0.2 mm` from PCB edge)** | **Overridden (Expected 10 HP Geometry)** | Only the `WQP-PJ398SM` plastic housing / silkscreen outline (`5.025 mm` half-width) sits `0.18 mm` inside the `48.50 mm` PCB edge (`1.18 mm` inside the `50.50 mm` front panel); all THT copper pads maintain `>= 4.14 mm` board-edge clearance. |
+| **`CP-002` (21 findings: no opposite-layer copper)** | **Dismissed (False Positive)** | Every THT/dense-keepout part (`C5B, C8A, C8B, D_TRIG, J_PWR, SW1, SW2, TP*, VD8, XS1..XS4`) pierces or sits opposite local clearances/anti-pads in the 2-layer `10 HP` layout; `F.Cu`/`B.Cu` `GND` pours stitch cleanly with `52` vias. |
 | **`PD-DET` (`VD1, VD2, VD4, VD6..VD12` as "varistor"; `VD3, VD5` as "reverse_polarity")** | **Overridden (Classification Artifact)** | Analyzer keyword heuristic misclassifies `B5819W`/`1N4148WS` diodes as `"varistor"` and `BAT54S` dual Schottky clamps as `"reverse_polarity"`. Actual roles verified above. |
 | **`LD-DET` (`VT2`, `VT4` flagged as LED drivers)** | **Dismissed (False Positive)** | Net-tracing heuristic traversed `TRIG_PULSE` through `R35/VD12` to `D_TRIG`; only `VT6` (`PL-001`) actually drives `D_TRIG`. |
 | **`missing_switch_labels` (`SW2`)** | **Dismissed (False Positive)** | Raw `kick_drum.kicad_pcb` (`fp_text user "TRIG"` on `SW2`) confirms `TRIG` is labeled on `F.SilkS`; rule searches only for power-switch keywords (`ON/OFF`, `RESET`, `BOOT`). |
-| **`silkscreen_completeness` `ref_designators_visible = false` (`60%`)** | **Overridden (Intentional Design Choice)** | Passive `R*`/`C*` components deliberately use value-only silkscreen labels on dense `B.Cu` (`1.2 parts/cm²`) to eliminate silk collisions while keeping `U*`/`VT*`/`VD*`/`TP*` and front panel legends unambiguous. |
+| **`silkscreen_completeness` `ref_designators_visible = false` (`60%`)** | **Overridden (Intentional Design Choice)** | Passive `R*`/`C*` components deliberately use value-only silkscreen labels on dense `B.Cu` (`1.5 parts/cm²`) to eliminate silk collisions while keeping `U*`/`VT*`/`VD*`/`TP*` and front panel legends unambiguous. |
 | **`OA-DET` (`U1` unknown configuration)** | **Overridden (Expected Topology)** | `U1` combines 4 distinct op-amp roles (bridged-T, feedback inverter, diode clipper, comparator) inside one quad `TL074H` package. |
 
 ---

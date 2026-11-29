@@ -10,8 +10,8 @@
 
 The Kick Drum **Standalone module** is an all-analog 3U Eurorack bass drum synthesizer rebuilding Moritz Klein × Erica Synths `EDUKICK2.sch` (`v2.0`). It preserves the **Reference schematic**'s signature synthesis core—a bridged-T bandpass resonator (`U1A`), external inverting decay feedback loop (`U1B`), transient pitch-sweep envelope (`VT2`–`VT5`) with beater-click differentiator (`C9`/`VD6`/`R23`), passive RC tone low-pass filter (`R6`/`C12`), and diode soft-clipping overdrive (`U1C`)—while modernizing power protection, CV/accent clamping, op-amp consolidation (`1× TL074H`), and panel usability.
 
-- **Target Width**: **12 HP (`60.60 mm` × `128.50 mm` 3U panel; centered `~58.6 mm` × `108.0 mm` 2-layer sandwich PCB)**
-- **Width Rationale**: Although the original EDU kit fit into 10 HP using slim trimmer-style shafts on secondary pots and tightly spaced vertical jacks, **12 HP** gives comfortable full-size playable knobs (`13–15 mm`) on all 7 potentiometers, a single clean bottom row of 4 jacks at `14.0 mm` pitch, and uncrowded panel space for the new `SWEEP` range toggle (`SW1`), manual `TRIG` push-button (`SW2`), and buffered Trigger/Accent LED (`D_TRIG`).
+- **Target Width**: **10 HP (`50.50 mm` × `128.50 mm` 3U panel; centered `48.5 mm` × `108.0 mm` 2-layer sandwich PCB)**
+- **Width Rationale**: Matches the original EDU kit width (`10 HP`) and Snare Drum / Hi-Hat's `48.5 × 108.0 mm` PCB footprint (`10–12 HP` range in [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md)) using **10 HP Option A**: `25.0 mm` pot column pitch and `22.0 mm` row pitch give comfortable full-size `13–15 mm` knobs on all 7 potentiometers, the `SWEEP` range toggle (`SW1`) staggers cleanly at the center (`16.65 mm` diagonal clearance), Row 4 pairs the manual `TRIG` push-button (`SW2`), buffered Trigger/Accent LED (`D_TRIG`), and `PITCH CV` pot (`R3`), and Row 5 packs all 4 jacks cleanly at the `12.70 mm` standard minimum pitch.
 
 ---
 
@@ -116,15 +116,15 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
 | `XS3` | `PITCH CV` | `WQP-PJ398SM` jack | Input | Pitch CV floor input; `TN` normalled to `GND` |
 | `XS4` | `OUT` | `WQP-PJ398SM` jack | Output | Audio output (`1k` series impedance); `TN` `NC` |
 
-### 12 HP Panel Layout (`60.60 mm` × `128.50 mm`)
+### 10 HP Panel Layout (`50.50 mm` × `128.50 mm`)
 
-Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `~30 mm` pot column pitch and `~21–22 mm` vertical row pitch:
+Centered `48.5 × 108.0 mm` PCB (`1.00 mm` left/right panel margin, `10.25 mm` top/bottom rail clearance) with `25.0 mm` pot column pitch, `22.0 mm` vertical row pitch, and `12.70 mm` bottom jack pitch:
 
 - **Row 1 (Core Voice)**: `PITCH` (`R2`, left) | `DECAY` (`R1`, right)
-- **Row 2 (Pitch Sweep)**: `TUNE DEPTH` (`R4`, left) | `SWEEP` toggle (`SW1`, center-lower) | `TUNE DECAY` (`R5`, right)
+- **Row 2 (Pitch Sweep)**: `TUNE DEPTH` (`R4`, left) | `TUNE DECAY` (`R5`, right) — `SWEEP` toggle (`SW1`) staggered center-lower between Rows 2 and 3 (`16.65 mm` diagonal clearance to `R4`, `R5`, `R6`, `R7`)
 - **Row 3 (Tone & Drive)**: `TONE` (`R6`, left) | `DISTORTION` (`R7`, right)
-- **Row 4 (Trigger & CV)**: `TRIG` button (`SW2`, left) | `D_TRIG` `3 mm` LED (center-left) | `PITCH CV` pot (`R3`, right)
-- **Row 5 (Bottom Jacks, `14.0 mm` pitch)**: `TRIG` (`XS1`) | `ACC` (`XS2`) | `PITCH CV` (`XS3`) | `OUT` (`XS4`)
+- **Row 4 (Trigger & CV)**: `TRIG` button (`SW2`, left) | `D_TRIG` `3 mm` LED (center) | `PITCH CV` pot (`R3`, right)
+- **Row 5 (Bottom Jacks, `12.70 mm` pitch)**: `TRIG` (`XS1`) | `ACC` (`XS2`) | `PITCH CV` (`XS3`) | `OUT` (`XS4`)
 
 ### Panel Fabrication & Mandatory Markings
 
@@ -132,7 +132,7 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `~30 mm` pot
 - Finish: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes.
 - **Mandatory markings on BOTH mainboard (`B.SilkS`) and front panel (`B.SilkS`)**:
   - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
-  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `KICK`, rev, and `12 HP` on panel `B.SilkS`).
+  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `KICK`, rev, and `10 HP` on panel `B.SilkS`).
 
 ---
 
