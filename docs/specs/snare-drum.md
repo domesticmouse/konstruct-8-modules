@@ -11,7 +11,7 @@
 The Snare Drum **Standalone module** is an all-analog 3U Eurorack snare drum synthesizer rebuilding Moritz Klein × Erica Synths `EDUSNAR2.sch` (`v2.1`). It preserves the **Reference schematic**'s dual-component synthesis core—a tunable bridged-T drum-body resonator (`U2C`) with external inverting decay feedback loop (`U2D`) and attack pitch-transient/Tune CV modulation (`VT6`/`U1D`), paired with a reverse-breakdown avalanche white-noise generator (`VT2`/`U1A`), Roland 606/808 swing-type BJT noise VCA (`VT4`/`VD7`) with Snappy envelope & CV clamp (`C14`/`VT5`/`R5`), 2nd-order Sallen-Key high-pass filter (`U1B`, `f_c ≈ 3.40 kHz`, `Q ≈ 0.47`), and inverting output mixer (`U1C`)—while modernizing power protection, CV/accent clamping, avalanche-noise trim/fallback, `2× TL074H` op-amp consolidation, and panel ergonomics.
 
 - **Target Width**: **10 HP (`50.50 mm` × `128.50 mm` 3U panel; centered `~48.5 mm` × `108.0 mm` 2-layer sandwich PCB)**
-- **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`10 HP`), comfortably housing all 5 full-size potentiometers (`22.0 mm` column pitch, `21–22 mm` row pitch), the manual `TRIG` push-button (`SW1`), buffered Trigger/Accent LED (`D_TRIG`), and a clean `2 + 3` bottom jack bay (`14.5 mm` bottom jack pitch, since 5 jacks in one row would drop below the `12.7 mm` minimum pitch even at `12 HP`).
+- **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`10 HP`), comfortably housing all 5 full-size potentiometers (`25.0 mm` column pitch, `22.0 mm` row pitch, leaving an `11.66 mm` central spine for `J_PWR`), the manual `TRIG` push-button (`SW1`), buffered Trigger/Accent LED (`D_TRIG`), and a clean `2 + 3` bottom jack bay (`14.5 mm` bottom jack pitch, since 5 jacks in one row would drop below the `12.7 mm` minimum pitch even at `12 HP`).
 
 ---
 
@@ -89,7 +89,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
   - **Noise Preamp Trimmer (`RV_NOISE`)**: `50k` SMD trimmer (`3×3 mm`, e.g., Bourns `TC33X-2-503E` or JLCPCB equivalent) on `B.Cu` in series with `R18A` (`10k`).
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
   - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
-  - **Potentiometers (`R1`–`R5`)**: `5×` Alpha `RV09AF-40` 9 mm vertical pots preserving **all 5 original tapers** (`B1k`, `B5k`, `B250k`, `B100k`, `A100k`; `7.2 mm` PTH GND drill, `11.0 mm` keepout).
+  - **Potentiometers (`R1`–`R5`)**: `5×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 5 original tapers** (`B1k`, `B5k`, `B250k`, `B100k`, `A100k`).
   - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
   - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
@@ -128,7 +128,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
 
 ### 10 HP Panel Layout (`50.50 mm` × `128.50 mm`)
 
-Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `22.0 mm` pot column pitch, `21–22 mm` pot row pitch, and `14.5 mm` bottom jack pitch:
+Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `25.0 mm` pot column pitch, `22.0 mm` pot row pitch, and `14.5 mm` bottom jack pitch:
 
 - **Row 1 (Body)**: `TUNE` (`R1`, left) | `DECAY` (`R3`, right)
 - **Row 2 (Attack & Wires)**: `ATTACK` (`R2`, left) | `SNAPPY` (`R5`, right)
