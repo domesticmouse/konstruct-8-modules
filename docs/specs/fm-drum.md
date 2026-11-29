@@ -10,8 +10,8 @@
 
 The FM Drum **Standalone module** is an all-analog 3U Eurorack dual-VCO FM percussion synthesizer rebuilding Moritz Klein × Erica Synths `EDUFMD2.sch` (`v2.0`). It preserves the **Reference schematic**'s signature synthesis core—hard-synced modulator (`U1C`/`U1B`, `VT2`/`VT3`) and carrier (`U1D`/`U1A`, `VT7`/`VT8`) triangle-core VCOs with `SW1` (`FM` `ON`/`OFF`), shared unipolar `TUNE CV` floor (`VT1`/`VT5`) and pitch-sweep envelope (`C3`/`R4`/`R3`), dynamic diode-shaped sine shaper + attack click (`VT10`/`C17`/`VD13`–`VD16`/`R52`), XOR diode-bridge ring modulator (`VD8`/`VD10`–`VD12`/`VT9`) feeding a BJT emitter-follower Sallen-Key high-pass filter (`VT11`, `f_c ≈ 7.57 kHz`, `Q ≈ 0.22`), `SW2` (`SHAPE` `SINE`/`PULSE`) selector, and current-controlled `BC848B` transimpedance VCA (`VT12`/`U2D`) gated by the accented decay envelope (`C19`/`R6`/`VT13`)—while consolidating op-amps to `2× TL074H`, fixing the VCA DC-offset bug with a `U2B`/`U2C` bipolar `±DECAY_ENV_BUF` null, resolving manual-vs-schematic errata, and modernizing power, CV/accent clamping, manual auditioning, and panel ergonomics.
 
-- **Target Width**: **12 HP (`60.60 mm` × `128.50 mm` 3U panel; centered `~58.6 mm` × `108.0 mm` 2-layer sandwich PCB)**
-- **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`12 HP`) and completes a symmetrical `12 / 10 / 10 / 12` (`44 HP`) standalone quartet, housing all 15 panel elements across 5 rows (`30.6 mm` pot column pitch, `~18.6 mm` diagonal clearance to center-staggered `FM`/`SHAPE` toggles, `16–18 mm` Row 4 `TRIG` button + CV jacks, `16.0 mm` Row 5 `TRIG | ACC | OUT` bay, and `~6,329 mm²` `B.Cu` area for `~135` parts).
+- **Target Width**: **16 HP (`80.90 mm` × `128.50 mm` 3U panel; centered `78.90 mm` × `108.00 mm` 2-layer sandwich PCB)**
+- **Width Rationale**: Matches the original 16 HP `mki × es.edu` FM Drum faceplate slot while expanding `B.Cu` area to `~8,521 mm²` for `~154` parts, housing two large hero `TUNE 1`/`TUNE 2` knobs (`37.90 mm` pitch), a 4-across modulation/decay row (`18.50 mm` pitch), a left `TRIG` button + `D_TRIG` LED audition zone paired with right-hand `FM`/`SHAPE` toggles, and a unified 5-jack bottom I/O bay (`15.00 mm` pitch).
 
 ---
 
@@ -123,15 +123,14 @@ All improvements remain strictly within the preservation envelope—both hard-sy
 | `XS2` | `ACC` | `WQP-PJ398SM` jack | Input | Accent gate (`0V` = soft, `+5V..+12V` = loud); `TN` normalled to **`+12V` via `100k`** |
 | `XS5` | `OUT` | `WQP-PJ398SM` jack | Output | Audio output (`1k` series impedance, `~8–12 Vpp`, `0V` DC); `TN` `NC` |
 
-### 12 HP Panel Layout (`60.60 mm` × `128.50 mm`)
+### 16 HP Panel Layout (`80.90 mm` × `128.50 mm`, Option B)
 
-Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `30.6 mm` pot column pitch (`~18.6 mm` diagonal clearance to center-staggered toggles):
+Centered `78.90 × 108.00 mm` PCB (`1.00 mm` left/right and `10.25 mm` top/bottom margin) with no front-panel explainer box:
 
-- **Row 1 (VCO Pitch)**: `TUNE 1` (`R1`, left) | `TUNE 2` (`R2`, right) — `FM` toggle (`SW1`) staggered center-lower between Rows 1–2
-- **Row 2 (Pitch Envelope)**: `TUNE DEPTH` (`R3`, left) | `TUNE DECAY` (`R4`, right) — `SHAPE` toggle (`SW2`) staggered center-lower between Rows 2–3
-- **Row 3 (CV, Status & Amp Decay)**: `TUNE CV` pot (`R5`, left) | `D_TRIG` `3 mm` LED (center) | `DECAY` (`R6`, right)
-- **Row 4 (Audition & CV Jacks, `16–18 mm` pitch)**: `TRIG` button (`SW3`, left) | `TUNE CV` (`XS3`, center) | `DECAY CV` (`XS4`, right)
-- **Row 5 (Core I/O Jacks, `16.0 mm` pitch)**: `TRIG` (`XS1`) | `ACC` (`XS2`) | `OUT` (`XS5`)
+- **Row 1 (VCO Hero Pitch, `panel_y = 32.50 mm`, `37.90 mm` pitch)**: `TUNE 1` (`R1`, `X = 21.50 mm`) | `TUNE 2` (`R2`, `X = 59.40 mm`)
+- **Row 2 (Modulation & Decay, `panel_y = 63.00 mm`, `18.50 mm` pitch)**: `TUNE DEPTH` (`R3`, `12.70 mm`) | `TUNE DECAY` (`R4`, `31.20 mm`) | `TUNE CV` (`R5`, `49.70 mm`) | `DECAY` (`R6`, `68.20 mm`)
+- **Row 3 (Left Audition + Right Mode Toggles)**: `D_TRIG` `3 mm` LED (`15.50, 76.80 mm`) above `TRIG` button (`SW3`, `15.50, 87.20 mm`) on the left; `FM` toggle (`SW1`, `43.00, 86.00 mm`) and `SHAPE` toggle (`SW2`, `65.00, 86.00 mm`) on the right
+- **Row 4 (Unified I/O Bay, `panel_y = 109.25 mm`, `15.00 mm` pitch)**: `TRIG` (`XS1`, `10.45 mm`) | `ACC` (`XS2`, `25.45 mm`) | `TUNE CV` (`XS3`, `40.45 mm`) | `DECAY CV` (`XS4`, `55.45 mm`) | `OUT` (`XS5`, `70.45 mm`)
 
 ### Panel Fabrication & Mandatory Markings
 
@@ -139,7 +138,7 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `30.6 mm` po
 - Finish: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes.
 - **Mandatory markings on BOTH mainboard (`B.SilkS`) and front panel (`B.SilkS`)**:
   - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
-  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `FM DRUM`, rev, and `12 HP` on panel `B.SilkS`).
+  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `FM DRUM`, rev, and `16 HP` on panel `B.SilkS`).
 
 ---
 

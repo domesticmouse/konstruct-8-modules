@@ -145,8 +145,8 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
   - Kick Drum: **10–12 HP**
   - Snare Drum: **10 HP**
   - Hi-Hat: **8–10 HP**
-  - FM Drum: **12 HP**
-  - Output Mixer 2: **16 HP** *(locked in `docs/specs/output-mixer-2.md`; `~15–16 HP` dedicated bay inside the 54 HP Combined unit — see `docs/specs/combined-unit.md`)*
+  - FM Drum: **16 HP** *(locked in `docs/specs/fm-drum.md` to fit the 16 HP `mki × es.edu` slot)*
+  - Output Mixer 2: **12 HP** *(locked in `docs/specs/output-mixer-2.md` using bushingless `25 mm` tall-trimmer pots on `14.5 mm` pitch; `~15–16 HP` dedicated bay inside the 54 HP Combined unit with full-size pots — see `docs/specs/combined-unit.md`)*
   - Final HP width is locked in each **Voice**'s / **Mixer**'s **Design spec**.
 
 ### 6.2 Standardized `F.Cu` Panel Hardware
@@ -155,11 +155,13 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 | --- | --- | --- | --- | --- | --- |
 | **3.5mm Mono Jack** | QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` | `(0.00, +6.48 mm)` from Pad `S` | `6.2 mm` (PTH GND) | `9.5 mm` |
 | **9mm Vertical Pot (`pot_9mm`)** | Alpha `RD901F-40-15R1-*` *(M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, Tayda `A-1841`..`A-1882`)* | `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` *(`9.6 mm` c-to-c `1.8 mm` `MP` drills grounded to `GND` via `Device:R_Potentiometer_MountingPin`)* | `(+7.50, +2.50 mm)` (`(+2.50, -7.50 mm)` at `rot=90°`, per `fp_circle`) | `7.2 mm` (PTH GND) | `11.0 mm` |
+| **9mm Vertical Tall Trimmer (`pot_9mm_trimmer`)** | Tayda `RV9012NO-PA25B7.0-*` *(bushingless, `25 mm` black 40T plastic shaft, `~12.9 mm` protrusion above `12.1 mm` panel, `A-7784` `A100k`, `A-7791` `B100k`; no nut or knob)* | `Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP` *(`8.8 mm` c-to-c `2.1 mm` `MP` drills grounded to `GND` via `Device:R_Potentiometer_MountingPin`)* | `(+7.00, +2.50 mm)` (`(+2.50, -7.00 mm)` at `rot=90°`, per `fp_circle`) | `6.8–7.0 mm` (NPTH) | `8.5 mm` |
 | **Sub-Mini Toggle (`10-48`)** | Dailywell `2MS1T1B1M2QES` / Tayda `A-6087` | `Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1` | `(0.00, 0.00 mm)` | `5.2 mm` (PTH GND) | `8.2 mm` |
 | **3mm THT LED** | Tayda `A-261` (`3 mm` diffused) or Tayda `A-1076` (2-pin R/G) | `LED_THT:LED_D3.0mm` | `(+1.27, 0.00 mm)` | `3.2 mm` (NPTH, body clearance; no bezel, restrained by rear LED flange) | `4.0 mm` |
 
 - **Verified Tayda Electronics THT Sourcing Table** (all manual THT parts except `RH-5001` test points):
   - **9 mm Pots (`pot_9mm`, `RD901F-40-15R1-*`)**: `B1k` (`A-1841`, `RD901F-40-15R1-B1K`), `B5k` (`A-1859`, `RD901F-40-15R1-B5K`), `B10k` (`A-1847`, `RD901F-40-15R1-B10K` — non-detented; `A-8401` is the `-0CD` center-detent sibling), `B50k` (`A-1858`, `RD901F-40-15R1-B50K`), `B100k` (`A-1848`, `RD901F-40-15R1-B100K-00D`), `A100k` (`A-1855`, `RD901F-40-15R1-A100K`), `B250k` (`A-1843`, `RD901F-40-15R1-B250K`), `A500k` (`A-1661`, `RD901F-40-15R1-A500K`), `B1M` (`A-1882`, `RD901F-40-15R1-B1M`).
+  - **9 mm Tall Trimmers (`pot_9mm_trimmer`, `RV9012NO-PA25B7.0-*`)**: `A100k` (`A-7784`, `RV9012NO-PA25B7.0-A100K-000-W3.0`), `B100k` (`A-7791`, `RV9012NO-PA25B7.0-B100K-000-W3.0`) — bushingless `25 mm` black 40T plastic shaft (`Ø6.0 mm`), no nut or knob required (`6.8–7.0 mm` NPTH panel hole).
   - **Jacks & Hardware**: Mono switched `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896`), Stereo TRS `WQP-WQP419GR` (`WQP-PJ366ST`, Tayda `A-7897`) — both sold without nuts, pair with Tayda `A-7899` (hex) or `A-7900` (knurled).
   - **Switches & LEDs**: SPDT `10-48` toggle (`A-6087`), `12×12×7.3 mm` tact (`A-4812`, `TS-1112F`) + red round cap (`A-4819`), `3 mm` unipolar diffused LED (`A-261`), `3 mm` bipolar R/G LED (`A-1076`).
   - **B.Cu THT Film Caps, Power Header & Fallback**: `WIMA MKS2` `1µF` (`A-933` `63V 5%` / alts `A-8409`, `A-4755` `63V 5%`), `WIMA MKS2` `220nF` (`A-934` `63V 5%`), `2×5` `2.54 mm` shrouded IDC box header (`A-2939`, LCSC alt `C53207560`), KEC `BC548B` TO-92 (`A-141`, DNP Snare avalanche fallback).

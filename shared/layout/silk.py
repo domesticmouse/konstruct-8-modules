@@ -150,9 +150,23 @@ def apply_value_silkscreen(
         if ref == "J_PWR" and "pwr_neg12v_strip" in ko:
             ps = ko["pwr_neg12v_strip"]
             px0, py0 = x0 + float(ps["x0"]), y0 + float(ps["y0"])
-            px1 = x0 + float(ps["x1"])
-            bar_x0, bar_x1 = px0 + 0.2, px1 - 0.2
-            bar_y0, bar_y1 = py0 + 0.2, py0 + 1.0
+            px1, py1 = x0 + float(ps["x1"]), y0 + float(ps["y1"])
+            if (py1 - py0) > (px1 - px0):
+                bar_y0, bar_y1 = py0 + 0.2, py1 - 0.2
+                if str(ps.get("bar_side", "right")).lower() == "left":
+                    bar_x0, bar_x1 = px0 + 0.2, px0 + 1.0
+                    text_x = px1 - 1.6
+                else:
+                    bar_x0, bar_x1 = px1 - 1.0, px1 - 0.2
+                    text_x = px0 + 1.6
+                text_y = (py0 + py1) * 0.5
+                text_rot = 90.0
+            else:
+                bar_x0, bar_x1 = px0 + 0.2, px1 - 0.2
+                bar_y0, bar_y1 = py0 + 0.2, py0 + 1.0
+                text_x = (px0 + px1) * 0.5
+                text_y = py0 + 2.6
+                text_rot = 0.0
             sa.add_silk_rect(
                 board, pcbnew.B_SilkS, bar_x0, bar_y0, bar_x1, bar_y1, filled=True, width=0.15
             )
@@ -160,9 +174,9 @@ def apply_value_silkscreen(
                 fp,
                 pcbnew.B_SilkS,
                 label,
-                (px0 + px1) * 0.5,
-                py0 + 2.6,
-                0.0,
+                text_x,
+                text_y,
+                text_rot,
                 0.80,
                 0.15,
                 mirrored=True,
