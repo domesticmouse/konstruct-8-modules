@@ -1020,7 +1020,7 @@
           (number "2"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
-    (symbol "Device:R_Potentiometer"
+    (symbol "Device:R_Potentiometer_MountingPin"
       (pin_names
         (offset 1.016)
         (hide yes))
@@ -1030,12 +1030,12 @@
       (in_pos_files yes)
       (duplicate_pin_numbers_are_jumpers no)
       (property "Reference" "RV"
-        (at -4.445 0 90)
+        (at -8.255 0 90)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
-      (property "Value" "R_Potentiometer"
-        (at -2.54 0 90)
+      (property "Value" "R_Potentiometer_MountingPin"
+        (at -6.35 0 90)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
@@ -1051,7 +1051,7 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (property "Description" "Potentiometer"
+      (property "Description" "Potentiometer with a mounting pin"
         (at 0 0 0)
         (show_name no)
         (do_not_autoplace no)
@@ -1087,21 +1087,28 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (symbol "R_Potentiometer_0_1"
+      (symbol "R_Potentiometer_MountingPin_0_1"
         (rectangle
           (start 1.016 2.54)
           (end -1.016 -2.54)
           (stroke (width 0.254) (type default))
           (fill (type none)))
         (polyline
-          (pts (xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508) (xy 1.143 0))
+          (pts (xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508))
           (stroke (width 0) (type default))
           (fill (type outline)))
         (polyline
           (pts (xy 2.54 0) (xy 1.524 0))
           (stroke (width 0) (type default))
           (fill (type none))))
-      (symbol "R_Potentiometer_1_1"
+      (symbol "R_Potentiometer_MountingPin_1_1"
+        (polyline
+          (pts (xy -2.032 1.016) (xy -2.032 -1.016))
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (text "Mounting"
+          (at -1.651 0 900)
+          (effects (font (size 0.381 0.381))))
         (pin passive line
           (at 0 3.81 270)
           (length 1.27)
@@ -1122,6 +1129,13 @@
           (name "3"
             (effects (font (size 1.27 1.27))))
           (number "3"
+            (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.048)
+          (name "MountPin"
+            (effects (font (size 1.27 1.27))))
+          (number "MP"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
     (symbol "Device:R_Potentiometer_Trim"
@@ -2926,6 +2940,10 @@
     (stroke (width 0) (type default))
     (uuid b8268895-f59a-5f03-b673-c14775039c4f))
   (wire
+    (pts (xy 207.01 44.45) (xy 207.01 53.34))
+    (stroke (width 0) (type default))
+    (uuid 3705c2cd-6c81-589b-9297-9bff3042d164))
+  (wire
     (pts (xy 215.9 44.45) (xy 218.44 44.45))
     (stroke (width 0) (type default))
     (uuid bd7bd12f-a0f4-5395-b0cc-7502514605f4))
@@ -2974,6 +2992,10 @@
     (stroke (width 0) (type default))
     (uuid 1999a63d-e8c5-58f2-a172-823e40b97627))
   (wire
+    (pts (xy 254 36.83) (xy 254 44.45))
+    (stroke (width 0) (type default))
+    (uuid 337c894e-ddc9-5fc0-8a18-d787b29847be))
+  (wire
     (pts (xy 234.95 44.45) (xy 234.95 67.31))
     (stroke (width 0) (type default))
     (uuid c430f71e-5228-5977-9e95-33075417ea2d))
@@ -3013,6 +3035,10 @@
     (pts (xy 232.41 78.74) (xy 236.22 78.74))
     (stroke (width 0) (type default))
     (uuid cb5e5fc1-e19c-591a-aa9b-c04318cb798a))
+  (wire
+    (pts (xy 231.14 74.93) (xy 231.14 83.82))
+    (stroke (width 0) (type default))
+    (uuid 19a36ddf-fa51-59cc-9c8c-bd720139e4e1))
   (wire
     (pts (xy 240.03 74.93) (xy 245.11 74.93))
     (stroke (width 0) (type default))
@@ -3058,6 +3084,10 @@
     (stroke (width 0) (type default))
     (uuid 5f646710-a433-5e71-bdcc-b771eb5fe723))
   (wire
+    (pts (xy 196.85 119.38) (xy 196.85 127))
+    (stroke (width 0) (type default))
+    (uuid ac6546f3-257f-5a61-91f5-9bb1872c259d))
+  (wire
     (pts (xy 201.93 123.19) (xy 201.93 128.27))
     (stroke (width 0) (type default))
     (uuid 46b697bf-98bf-527b-9b85-0336935fe61f))
@@ -3085,6 +3115,10 @@
     (pts (xy 224.79 107.95) (xy 228.6 107.95))
     (stroke (width 0) (type default))
     (uuid 47307a36-8d36-5139-8681-a3fe4a89c869))
+  (wire
+    (pts (xy 223.52 111.76) (xy 223.52 119.38))
+    (stroke (width 0) (type default))
+    (uuid a4550841-fa99-54d4-bd61-05c019f17afd))
   (wire
     (pts (xy 228.6 115.57) (xy 238.76 115.57))
     (stroke (width 0) (type default))
@@ -3242,13 +3276,17 @@
     (stroke (width 0) (type default))
     (uuid d04e7f92-6f4a-5656-af90-cc75d090edd0))
   (wire
-    (pts (xy 336.55 36.83) (xy 336.55 25.4))
+    (pts (xy 336.55 36.83) (xy 336.55 30.48))
     (stroke (width 0) (type default))
-    (uuid ef1706d2-2953-5a3c-b6e4-c5d72bee9a83))
+    (uuid a4193d02-dfc4-5719-adb4-40e69d31ea36))
   (wire
     (pts (xy 336.55 30.48) (xy 344.17 30.48))
     (stroke (width 0) (type default))
     (uuid 5306e3e8-d699-5da9-82ca-4d46112b9179))
+  (wire
+    (pts (xy 336.55 30.48) (xy 336.55 25.4))
+    (stroke (width 0) (type default))
+    (uuid f9d1b4f2-a312-51fd-8dbb-5663c76daa7c))
   (wire
     (pts (xy 336.55 36.83) (xy 347.98 36.83))
     (stroke (width 0) (type default))
@@ -3438,13 +3476,17 @@
     (stroke (width 0) (type default))
     (uuid 45e35fb7-0a5f-50c5-b48a-aa5173bceb92))
   (wire
-    (pts (xy 336.55 100.33) (xy 336.55 88.9))
+    (pts (xy 336.55 100.33) (xy 336.55 93.98))
     (stroke (width 0) (type default))
-    (uuid c300a1e0-8068-5fe4-8e0d-2bf9725a0c4c))
+    (uuid 51b529ba-175d-585c-9ecf-19ba8f843f8b))
   (wire
     (pts (xy 336.55 93.98) (xy 344.17 93.98))
     (stroke (width 0) (type default))
     (uuid bf9860f0-9f54-51ae-bfaa-7c9cc05cf2f8))
+  (wire
+    (pts (xy 336.55 93.98) (xy 336.55 88.9))
+    (stroke (width 0) (type default))
+    (uuid 5a9cc348-7cf1-5acc-8d34-4c4d8765c518))
   (wire
     (pts (xy 336.55 100.33) (xy 347.98 100.33))
     (stroke (width 0) (type default))
@@ -3829,6 +3871,10 @@
     (pts (xy 200.66 182.88) (xy 196.85 182.88))
     (stroke (width 0) (type default))
     (uuid 1b897830-8947-544f-851f-d68db72eb854))
+  (wire
+    (pts (xy 191.77 179.07) (xy 191.77 186.69))
+    (stroke (width 0) (type default))
+    (uuid 433ca55b-b0a3-581d-b801-83d4cd9d8b6c))
   (wire
     (pts (xy 196.85 182.88) (xy 196.85 186.69))
     (stroke (width 0) (type default))
@@ -4428,121 +4474,156 @@
     (at 161.29 21.59 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
     (uuid 98ad2b5d-3c1c-520b-ab95-09ed2d0dfc43))
+  (text "TUNE CV"
+    (exclude_from_sim no)
+    (at 212.09 33.02 0)
+    (effects (font (size 1.27 1.27) (bold yes)))
+    (uuid 875f7fca-d502-59c6-afb4-ad3c260f468e))
+  (text "TUNE 2"
+    (exclude_from_sim no)
+    (at 264.16 30.48 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 81b3c021-1f8b-5091-8711-97264fda4594))
+  (text "TUNE 1"
+    (exclude_from_sim no)
+    (at 241.3 67.31 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 0eb0b49e-ca8a-5c1c-bbd8-2ac9037e0b21))
   (label "TRIG_RAW"
     (at 161.29 107.95 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 0594b60c-bb5d-57eb-9be0-427eed646f98))
+    (uuid 35ce8526-f30e-5da3-b1f7-ae09209adc97))
+  (text "TUNE DECAY"
+    (exclude_from_sim no)
+    (at 207.01 120.65 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid e55b3350-0a2b-5d68-9556-9a9bdc3bfd86))
+  (text "TUNE DEPTH"
+    (exclude_from_sim no)
+    (at 233.68 104.14 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 61cc8a66-8231-5035-b812-312379cad52d))
   (label "VCO2_TRI"
     (at 218.44 96.52 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid a1733e82-42d3-5fae-a89e-5f9d8cbf60c2))
+    (uuid 36a1497c-82fd-5167-971d-f49ef00201e4))
   (label "TRIG_RAW"
     (at 298.45 62.23 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 1c422644-683f-5f10-85b5-b99618c1e7f7))
+    (uuid 3f90b32e-b1fa-5dd6-b1f4-5df8076d00e1))
   (label "VCO2_TRI"
     (at 344.17 30.48 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 3788291a-7dce-593c-ab80-ae23e804ac56))
+    (uuid 48a8f99f-76e5-53cf-893a-74dfc07b9265))
   (label "VCO2_SQR"
     (at 398.78 36.83 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 7bf97eb2-044d-50b7-a636-079c80a01578))
+    (uuid edee1a3e-c309-5af2-8974-7bdb181fb8ff))
   (label "TRIG_RAW"
     (at 298.45 125.73 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 63c63545-73fb-5343-b787-22397f00c02d))
+    (uuid 0c2d7982-da7d-5747-9ccc-5fa24a10c201))
   (label "VCO1_TRI"
     (at 344.17 93.98 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 0be8a2a5-95e5-55b8-b668-b3ed8e6691ce))
+    (uuid dd8da043-58d1-53d6-8270-343c421d2166))
   (label "VCO1_SQR"
     (at 398.78 100.33 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 5322f808-f1dd-58e4-9fba-1cfb71a5c759))
+    (uuid c15f9e50-8fd5-5e12-a633-ae1a412d90e9))
   (text "3. SINE SHAPER, CLICK, XOR RING MOD & SALLEN-KEY HPF"
     (exclude_from_sim no)
     (at 20.32 152.4 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 010e4081-3ed5-5b44-be12-9b9c373f037a))
+    (uuid 8392cb12-9844-539e-ac4a-8dc7dd51474d))
   (label "VCO1_TRI"
     (at 20.32 162.56 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 0272a445-2e86-5461-92c4-ce29cd77457b))
+    (uuid ca830534-3ae2-5ffe-98be-974220b9769c))
   (label "TRIG_ACC_PULSE"
     (at 20.32 191.77 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 6a704d6e-468b-528f-9fc7-417c05aedcc1))
+    (uuid dfd88c2d-1bc2-52d7-8a99-d781d7c794d1))
   (label "TRIG_RAW"
     (at 68.58 201.93 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 1bd767a2-4922-5d90-ae6f-a3334db29599))
+    (uuid d6eb3674-7ccf-566d-bd61-ee3ab394a1b2))
   (label "SINE_OUT"
     (at 120.65 162.56 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid e1098102-7107-5be2-b575-03b96c12a967))
+    (uuid ecf47e6d-a894-59ac-b428-2ef3314d1b9f))
   (label "VCO2_SQR"
     (at 19.05 224.79 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 58a2f11d-5bbb-548d-b8a0-9543be1d3fec))
+    (uuid 9956e043-f103-571b-bbfc-8ce9bf6b88ab))
   (label "VCO1_SQR"
     (at 19.05 245.11 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 7515fd52-fc4c-50ec-903a-8803db15c0bb))
+    (uuid a6a94b0b-5231-5521-bb01-88e8778bcedc))
   (label "PULSE_OUT"
     (at 152.4 257.81 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid be62fa28-6c7e-55f3-b5b1-a10992322a2d))
+    (uuid bd87b6cb-175d-514c-b033-37ee0986ad55))
   (text "4. DECAY ENV, BIPOLAR NULL, VCA & OUT"
     (exclude_from_sim no)
     (at 161.29 152.4 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 18c483af-d7cf-5ec9-b980-17451892010d))
+    (uuid 1c987018-69e1-5504-a050-d210e14cd69c))
   (label "TRIG_ACC_PULSE"
     (at 160.02 165.1 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 87b90ec8-448e-5311-a29b-520feb467580))
+    (uuid 52a43dc4-ddd2-501b-aeb3-33ccf72503b3))
+  (text "DECAY"
+    (exclude_from_sim no)
+    (at 201.93 171.45 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 42c10301-f57b-51ca-9759-d1d2d3d73738))
+  (text "VCA NULL"
+    (exclude_from_sim no)
+    (at 259.08 198.12 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify right))
+    (uuid 9a7fbf48-d299-5b78-8bf4-80f2b9f50ee7))
   (label "PULSE_OUT"
     (at 160.02 246.38 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid c36a7900-479f-532e-8cd6-c81368c2ed87))
+    (uuid 57dd80a1-af12-53ad-ace4-9beb9579df86))
   (label "SINE_OUT"
     (at 160.02 259.08 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 093e0f9e-1459-5af9-ae13-fa6b88ca56e9))
+    (uuid 2bb71afb-dc88-519f-8dcc-7d7b7d0220b7))
   (label "DECAY_ENV"
     (at 214.63 274.32 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e8a55780-7f03-5161-8439-17507ce6a517))
+    (uuid 56fc3ecd-2212-5f2b-b03d-c7fc667a56ba))
   (label "DECAY_ENV"
     (at 191.77 157.48 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 23cf1727-11c7-5c45-93be-3e17e034e193))
+    (uuid 53136ad7-00d8-5435-b942-0f49078fe13a))
   (text "5. POWER ENTRY, IC POWER UNITS & TEST POINTS"
     (exclude_from_sim no)
     (at 294.64 152.4 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 510e1942-99ee-5c3a-a4ae-cb5e778b32d7))
+    (uuid e0b4157d-1480-5890-b3d1-622721777edc))
   (symbol
     (lib_id "Switch:SW_Push")
     (at 31.75 30.48 0)
@@ -4568,6 +4649,9 @@
       (at 31.75 30.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "A-4812"
+      (at 31.75 30.48 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-4812"
       (at 31.75 30.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Tayda"
@@ -4897,7 +4981,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 27.94 60.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 27.94 60.96 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 27.94 60.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -4907,6 +4994,9 @@
       (at 27.94 60.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TRIG"
+      (at 27.94 60.96 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 60.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -5436,6 +5526,9 @@
     (property "Silkscreen" "TRIG_RAW"
       (at 109.22 53.34 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 109.22 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e112d3bb-df07-52c9-92dd-c7bcd4db9ec0))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP_TRIG") (unit 1)))))
@@ -5660,6 +5753,9 @@
     (property "Silkscreen" "TRIG_ACC_PULSE"
       (at 143.51 74.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 143.51 74.93 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a74e4f12-8a62-5d27-bd3a-b8971f5fafe5))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP_ACC") (unit 1)))))
@@ -5688,7 +5784,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 27.94 101.6 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -5698,6 +5797,9 @@
       (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "ACC"
+      (at 27.94 101.6 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -6455,10 +6557,16 @@
     (property "Description" "Light emitting diode"
       (at 121.92 121.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-261"
+      (at 121.92 121.92 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Manual THT"
       (at 121.92 121.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TRIG"
+      (at 121.92 121.92 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Tayda A-261 3mm red diffused LED (or color-matched 3mm diffused equivalent)"
       (at 121.92 121.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6559,7 +6667,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 167.64 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 167.64 40.64 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 167.64 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -6569,6 +6680,9 @@
       (at 167.64 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TUNE CV"
+      (at 167.64 40.64 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 167.64 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -6774,7 +6888,7 @@
       (uuid 6a306e01-08e0-5fc4-8066-db7a0236983a))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR025") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 212.09 44.45 0)
     (mirror x)
     (unit 1)
@@ -6784,21 +6898,24 @@
     (dnp no)
     (uuid 344a59ce-c984-59a5-a1c3-d5239c350e0c)
     (property "Reference" "R5"
-      (at 209.55 41.91 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 212.09 35.56 0)
+      (effects (font (size 1.27 1.27))))
     (property "Value" "B100k"
-      (at 209.55 44.45 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 212.09 38.1 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 212.09 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 212.09 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 212.09 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B100k"
+    (property "MPN" "RD901F-40-15R1-B100K-00D"
+      (at 212.09 44.45 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1848"
       (at 212.09 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -6816,6 +6933,8 @@
       (uuid a1c295dd-b245-58cd-9e61-3ecbdeaae582))
     (pin "3"
       (uuid 802c9103-6edc-5f94-b783-eb3ef5ff0286))
+    (pin "MP"
+      (uuid f61004d4-7a79-54e2-a2e9-9c2e0fbb0fc2))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "R5") (unit 1)))))
   (symbol
     (lib_id "power:GND")
@@ -6844,6 +6963,33 @@
     (pin "1"
       (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR026") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 207.01 53.34 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 4fd899ed-70eb-54eb-bdcc-5366ca98413d)
+    (property "Reference" "#PWR027"
+      (at 207.01 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 207.01 57.15 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 207.01 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 207.01 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 207.01 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid bce83719-9c10-55c2-8310-98689c287243))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR027") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 222.25 44.45 180)
@@ -6934,8 +7080,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8f22a2ee-dae5-55a1-ac62-13fe472056cb)
-    (property "Reference" "#PWR027"
+    (uuid 6099cc97-0b08-535f-9584-08d4fa424bfe)
+    (property "Reference" "#PWR028"
       (at 229.87 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -6951,8 +7097,8 @@
       (at 229.87 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bce83719-9c10-55c2-8310-98689c287243))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR027") (unit 1)))))
+      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR028") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC858")
     (at 245.11 40.64 0)
@@ -7008,8 +7154,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid bc780ebb-2038-59d8-81d5-debc8110990b)
-    (property "Reference" "#PWR028"
+    (uuid 4f97c7ad-9be4-535b-93f8-2f828205ac76)
+    (property "Reference" "#PWR029"
       (at 247.65 49.53 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7025,10 +7171,10 @@
       (at 247.65 49.53 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR028") (unit 1)))))
+      (uuid 8b163376-88be-522f-9572-39d7d309c379))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR029") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 259.08 36.83 0)
     (mirror x)
     (unit 1)
@@ -7038,21 +7184,24 @@
     (dnp no)
     (uuid e5167d2d-522d-5a56-a98d-be70e85949ac)
     (property "Reference" "R2"
-      (at 256.54 34.29 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 264.16 33.02 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "A100k"
-      (at 256.54 36.83 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 264.16 35.56 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 259.08 36.83 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 259.08 36.83 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 259.08 36.83 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-A100k"
+    (property "MPN" "RD901F-40-15R1-A100K"
+      (at 259.08 36.83 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1855"
       (at 259.08 36.83 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -7070,6 +7219,8 @@
       (uuid cb1aa879-a357-5b8c-b391-30cc3cd73892))
     (pin "3"
       (uuid 1d9d1329-148c-5605-a5b9-87b3ab95ebf5))
+    (pin "MP"
+      (uuid 05fdcc3e-6246-5185-8933-f42981987dff))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "R2") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
@@ -7079,8 +7230,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 1c5ff021-b536-508a-89bc-988ffbe4565d)
-    (property "Reference" "#PWR029"
+    (uuid cab7043f-4236-5891-937f-7c90dc216329)
+    (property "Reference" "#PWR030"
       (at 259.08 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -7096,8 +7247,35 @@
       (at 259.08 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8b163376-88be-522f-9572-39d7d309c379))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR029") (unit 1)))))
+      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR030") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 254 44.45 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid a0697935-54b6-5bc5-9067-44e1d915770f)
+    (property "Reference" "#PWR031"
+      (at 254 44.45 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 254 48.26 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 254 44.45 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 254 44.45 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 254 44.45 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR031") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC858")
     (at 220.98 74.93 0)
@@ -7153,8 +7331,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 964220a0-bc20-5d57-94b4-4733928e885b)
-    (property "Reference" "#PWR030"
+    (uuid a98ed40e-3e0b-5a86-872b-b8558ba81db2)
+    (property "Reference" "#PWR032"
       (at 223.52 83.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7170,8 +7348,8 @@
       (at 223.52 83.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR030") (unit 1)))))
+      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR032") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 236.22 62.23 0)
@@ -7221,8 +7399,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 75c1cf1a-5a18-589e-9bad-10ad5bce66cc)
-    (property "Reference" "#PWR031"
+    (uuid 02993fa1-e260-507e-9c82-bc88adc78a27)
+    (property "Reference" "#PWR033"
       (at 236.22 54.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -7238,10 +7416,10 @@
       (at 236.22 54.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR031") (unit 1)))))
+      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR033") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 236.22 74.93 0)
     (mirror x)
     (unit 1)
@@ -7251,21 +7429,24 @@
     (dnp no)
     (uuid aceb3b6c-f240-501b-a6ba-82155bf94b2a)
     (property "Reference" "R1"
-      (at 233.68 72.39 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 241.3 69.85 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "A100k"
-      (at 233.68 74.93 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 241.3 72.39 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 236.22 74.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 236.22 74.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 236.22 74.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-A100k"
+    (property "MPN" "RD901F-40-15R1-A100K"
+      (at 236.22 74.93 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1855"
       (at 236.22 74.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -7283,7 +7464,36 @@
       (uuid c38608c5-f80c-5d47-9824-7f159b22ea5a))
     (pin "3"
       (uuid aed33e28-bc1b-5994-baca-e4dbc98bff3d))
+    (pin "MP"
+      (uuid 47872555-1109-56e9-a85e-b01aee400574))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "R1") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 231.14 83.82 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 7be3a069-a8cb-51b0-95e0-b9197de44708)
+    (property "Reference" "#PWR034"
+      (at 231.14 83.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 231.14 87.63 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 231.14 83.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 231.14 83.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 231.14 83.82 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR034") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 248.92 74.93 90)
@@ -7459,8 +7669,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e11285a6-e819-59e8-99c4-d59d1d2fe92a)
-    (property "Reference" "#PWR032"
+    (uuid 03d1755c-ce4a-5f2a-87b0-2f7e48cbbfa4)
+    (property "Reference" "#PWR035"
       (at 191.77 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7476,8 +7686,8 @@
       (at 191.77 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR032") (unit 1)))))
+      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR035") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 191.77 97.79 0)
@@ -7517,11 +7727,14 @@
     (property "Silkscreen" "PENV_CAP"
       (at 191.77 97.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 191.77 97.79 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 0a212138-87ad-5955-b136-cbed64a8d9e4))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP1") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 201.93 119.38 0)
     (unit 1)
     (exclude_from_sim no)
@@ -7530,21 +7743,24 @@
     (dnp no)
     (uuid 0c7ae483-1939-5c7b-8d64-c811680d0b28)
     (property "Reference" "R4"
-      (at 199.39 116.84 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 207.01 115.57 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "B250k"
-      (at 199.39 119.38 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 207.01 118.11 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 201.93 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 201.93 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 201.93 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B250k"
+    (property "MPN" "RD901F-40-15R1-B250K"
+      (at 201.93 119.38 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1843"
       (at 201.93 119.38 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -7562,7 +7778,36 @@
       (uuid 03d12bfb-3dc2-5348-a3e1-e6af96406ad4))
     (pin "3"
       (uuid 9eeaeb35-225b-58c6-9d54-310f38807e9a))
+    (pin "MP"
+      (uuid ca746eae-468c-505e-9774-e4506579d46c))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "R4") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 196.85 127 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 6d679357-df7d-507f-88e0-9a4f545a76fe)
+    (property "Reference" "#PWR036"
+      (at 196.85 127 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 196.85 130.81 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 196.85 127 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 196.85 127 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 196.85 127 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR036") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 201.93 132.08 0)
@@ -7612,8 +7857,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid bd510c19-4122-580f-941b-5263587e2d33)
-    (property "Reference" "#PWR033"
+    (uuid dbb4ac1b-9040-562d-9856-bd48a14d6e3d)
+    (property "Reference" "#PWR037"
       (at 201.93 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7629,8 +7874,8 @@
       (at 201.93 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR033") (unit 1)))))
+      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR037") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 214.63 107.95 180)
@@ -7673,7 +7918,7 @@
       (uuid c6372365-ee24-5e2e-aa0b-d0f7a26f9855))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "VD5") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 228.6 111.76 0)
     (unit 1)
     (exclude_from_sim no)
@@ -7682,21 +7927,24 @@
     (dnp no)
     (uuid 6fbcaab8-feb4-5fb8-b64c-d10999f5dc3b)
     (property "Reference" "R3"
-      (at 226.06 109.22 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 233.68 106.68 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "B1M"
-      (at 226.06 111.76 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 233.68 109.22 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 228.6 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 228.6 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 228.6 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B1M"
+    (property "MPN" "RD901F-40-15R1-B1M"
+      (at 228.6 111.76 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1882"
       (at 228.6 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -7714,7 +7962,36 @@
       (uuid 08bfa8a7-b2ad-5e7a-8e3e-893322d942af))
     (pin "3"
       (uuid 2a11a450-5359-5f5e-9f55-6b110fcfde3b))
+    (pin "MP"
+      (uuid a4b75317-ee48-55b4-9dab-599b7c89001b))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "R3") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 223.52 119.38 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 978ed261-1a9d-511d-b77d-745ddecd0e30)
+    (property "Reference" "#PWR038"
+      (at 223.52 119.38 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 223.52 123.19 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 223.52 119.38 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 223.52 119.38 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 223.52 119.38 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR038") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 242.57 115.57 90)
@@ -7783,6 +8060,9 @@
     (property "MPN" "2MS1T1B1M2QES"
       (at 233.68 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-6087"
+      (at 233.68 93.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Dailywell"
       (at 233.68 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7810,8 +8090,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 140c4cdc-0e94-5925-a164-cefb4a58cd07)
-    (property "Reference" "#PWR034"
+    (uuid cb468e6b-5d00-5cbd-a851-ca4d67690ce8)
+    (property "Reference" "#PWR039"
       (at 229.87 87.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7827,8 +8107,8 @@
       (at 229.87 87.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR034") (unit 1)))))
+      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR039") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 243.84 93.98 90)
@@ -8042,8 +8322,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f4fb72b4-eca7-5b2d-81e2-9000eb22ef7d)
-    (property "Reference" "#PWR035"
+    (uuid c87cabac-7598-5e02-9ed0-b7afa742de36)
+    (property "Reference" "#PWR040"
       (at 290.83 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8059,8 +8339,8 @@
       (at 290.83 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR035") (unit 1)))))
+      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR040") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 317.5 36.83 0)
@@ -8372,8 +8652,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 012fb1e1-918c-5ac0-99b5-ec2aac2bdb0b)
-    (property "Reference" "#PWR036"
+    (uuid 60bd2f14-3fe2-5c94-9501-94bc3e92011a)
+    (property "Reference" "#PWR041"
       (at 317.5 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8389,8 +8669,8 @@
       (at 317.5 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR036") (unit 1)))))
+      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR041") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 331.47 71.12 90)
@@ -8469,6 +8749,9 @@
       (at 336.55 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "VCO2_TRI"
+      (at 336.55 25.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 336.55 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8570,8 +8853,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 9268126f-4ae7-5532-80f6-af9798f02af9)
-    (property "Reference" "#PWR037"
+    (uuid 5f0d5611-df27-5df0-9db6-7dd251e7e32c)
+    (property "Reference" "#PWR042"
       (at 347.98 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8587,8 +8870,8 @@
       (at 347.98 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR037") (unit 1)))))
+      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR042") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 359.41 46.99 90)
@@ -8667,6 +8950,9 @@
       (at 381 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "VCO2_SQR"
+      (at 381 27.94 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 381 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8803,8 +9089,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 339a86cf-b005-5c67-b505-1f1f48914665)
-    (property "Reference" "#PWR038"
+    (uuid d5dc34ab-c0be-5b73-9365-814aca1970be)
+    (property "Reference" "#PWR043"
       (at 290.83 127 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8820,8 +9106,8 @@
       (at 290.83 127 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR038") (unit 1)))))
+      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR043") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 317.5 100.33 0)
@@ -9133,8 +9419,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid c04f7a3a-5565-5d93-ab20-3ddc56e362f2)
-    (property "Reference" "#PWR039"
+    (uuid 252552c5-dcb1-5a73-8702-70214e3c1722)
+    (property "Reference" "#PWR044"
       (at 317.5 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9150,8 +9436,8 @@
       (at 317.5 142.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR039") (unit 1)))))
+      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR044") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 331.47 134.62 90)
@@ -9230,6 +9516,9 @@
       (at 336.55 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "VCO1_TRI"
+      (at 336.55 88.9 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 336.55 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9331,8 +9620,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 36d303ed-3faa-5ddf-81e3-de23a4337951)
-    (property "Reference" "#PWR040"
+    (uuid f0c05f25-7589-55ca-9bc7-67ae1afa01f5)
+    (property "Reference" "#PWR045"
       (at 347.98 127 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9348,8 +9637,8 @@
       (at 347.98 127 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR040") (unit 1)))))
+      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR045") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 359.41 110.49 90)
@@ -9428,6 +9717,9 @@
       (at 381 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "VCO1_SQR"
+      (at 381 91.44 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 381 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9651,8 +9943,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 360ce6db-2b7f-5ccc-8f4a-781d25904ca9)
-    (property "Reference" "#PWR041"
+    (uuid 139a06eb-3bcb-5969-adf6-0d286aa06d74)
+    (property "Reference" "#PWR046"
       (at 45.72 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9668,8 +9960,8 @@
       (at 45.72 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR041") (unit 1)))))
+      (uuid 1448899d-c948-5df9-bf88-d685c33adde5))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR046") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 34.29 191.77 180)
@@ -9760,8 +10052,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid a6a8c0c2-a7c9-51d6-b265-a5e5ead8704e)
-    (property "Reference" "#PWR042"
+    (uuid ccaa78be-6929-5798-ab52-9ed9a69d2204)
+    (property "Reference" "#PWR047"
       (at 77.47 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9777,8 +10069,8 @@
       (at 77.47 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR042") (unit 1)))))
+      (uuid 3736f89a-79ec-53fb-a56c-23f2fc77bf17))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR047") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 91.44 173.99 270)
@@ -9828,8 +10120,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f33aea84-3387-5374-8365-4dc3327c29f5)
-    (property "Reference" "#PWR043"
+    (uuid c64cf79f-f323-5f50-a1e1-36bf9ca4a65f)
+    (property "Reference" "#PWR048"
       (at 91.44 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9845,8 +10137,8 @@
       (at 91.44 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR043") (unit 1)))))
+      (uuid a13a4db4-9cc7-580d-a0b2-964236354175))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR048") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 93.98 201.93 90)
@@ -9966,6 +10258,9 @@
       (at 110.49 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "SINE_OUT"
+      (at 110.49 154.94 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 110.49 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10272,8 +10567,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid eae3e4b4-5d67-5a65-af4b-7f31cd3d30db)
-    (property "Reference" "#PWR044"
+    (uuid 7b23d544-98aa-54de-9843-4bb3b7e52134)
+    (property "Reference" "#PWR049"
       (at 66.04 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -10289,8 +10584,8 @@
       (at 66.04 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR044") (unit 1)))))
+      (uuid 0f8470eb-673b-5d7b-9957-19da490b0d69))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR049") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 71.12 242.57 0)
@@ -10328,6 +10623,9 @@
       (at 71.12 242.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "RM_OUT"
+      (at 71.12 242.57 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 71.12 242.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10464,8 +10762,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e4a0812d-92d7-52a4-b2f9-c5af3de8e5fc)
-    (property "Reference" "#PWR045"
+    (uuid 29ac7be9-50ff-59f4-809f-85cc5e91fb89)
+    (property "Reference" "#PWR050"
       (at 99.06 271.78 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10481,8 +10779,8 @@
       (at 99.06 271.78 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR045") (unit 1)))))
+      (uuid 9c22d500-f691-5649-8696-9e3675b8f841))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR050") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC848")
     (at 109.22 252.73 0)
@@ -10537,8 +10835,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 01cd6c80-dc64-5c93-8d8c-4d55ec0bbeb6)
-    (property "Reference" "#PWR046"
+    (uuid 8c597fa8-5f69-51e0-892b-1aaefaa593f0)
+    (property "Reference" "#PWR051"
       (at 111.76 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -10554,8 +10852,8 @@
       (at 111.76 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1448899d-c948-5df9-bf88-d685c33adde5))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR046") (unit 1)))))
+      (uuid 54ff463f-114c-5fba-9652-e4704881bf63))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR051") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 111.76 265.43 0)
@@ -10605,8 +10903,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 847d45ed-aa71-5f2c-bfc4-35a87dd7de4d)
-    (property "Reference" "#PWR047"
+    (uuid 5074499c-1404-518a-8744-1098fefd1b35)
+    (property "Reference" "#PWR052"
       (at 111.76 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -10622,8 +10920,8 @@
       (at 111.76 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3736f89a-79ec-53fb-a56c-23f2fc77bf17))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR047") (unit 1)))))
+      (uuid 56c384eb-a44d-5cee-91b1-bca44608dadd))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR052") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 101.6 233.68 90)
@@ -10745,6 +11043,9 @@
     (property "Silkscreen" "HP_OUT"
       (at 129.54 247.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 129.54 247.65 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 296e3c30-d6a8-5cbb-a61c-1b9f35fb5828))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP6") (unit 1)))))
@@ -10863,6 +11164,12 @@
     (property "JLCPCB_Class" "Manual THT"
       (at 185.42 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-933"
+      (at 185.42 173.99 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Alt: A-3290 (50V 10%)"
+      (at 185.42 173.99 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 5778fba0-6adc-598b-b711-e91e793c4539))
     (pin "2"
@@ -10876,8 +11183,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 39d37d68-9be7-5066-8de8-27a27d3eba0a)
-    (property "Reference" "#PWR048"
+    (uuid d2c3fb8e-3f84-5806-85ad-d5f1c93a26da)
+    (property "Reference" "#PWR053"
       (at 185.42 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10893,10 +11200,10 @@
       (at 185.42 181.61 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a13a4db4-9cc7-580d-a0b2-964236354175))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR048") (unit 1)))))
+      (uuid 7da3d9b4-9712-5371-93a7-1c94ed5fec28))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR053") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 196.85 179.07 0)
     (unit 1)
     (exclude_from_sim no)
@@ -10905,21 +11212,24 @@
     (dnp no)
     (uuid b63fb444-35ae-5979-a68e-e7186f53b28c)
     (property "Reference" "R6"
-      (at 194.31 176.53 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 201.93 173.99 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "A500k"
-      (at 194.31 179.07 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 201.93 176.53 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 196.85 179.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 196.85 179.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 196.85 179.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-A500k"
+    (property "MPN" "RD901F-40-15R1-A500K"
+      (at 196.85 179.07 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1661"
       (at 196.85 179.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -10937,7 +11247,36 @@
       (uuid 01f4319e-a7f2-5083-88f3-1557c674c105))
     (pin "3"
       (uuid 33a3ea73-2a96-5473-a37c-efade2cea864))
+    (pin "MP"
+      (uuid d9c57e21-9aa8-5089-8546-12555e73d9c0))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "R6") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 191.77 186.69 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid b1d7ef46-7daa-5072-a449-a848b5e2ec5b)
+    (property "Reference" "#PWR054"
+      (at 191.77 186.69 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 191.77 190.5 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 191.77 186.69 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 191.77 186.69 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 191.77 186.69 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid ad08287a-c9ae-5ef1-8b70-cf93708342cd))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR054") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 196.85 193.04 0)
@@ -10987,8 +11326,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 75c8419c-f6fa-53e4-93d0-8fc6faa9c81b)
-    (property "Reference" "#PWR049"
+    (uuid 718d03ec-0818-562a-b59b-5000686d8aee)
+    (property "Reference" "#PWR055"
       (at 196.85 200.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11004,8 +11343,8 @@
       (at 196.85 200.66 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 0f8470eb-673b-5d7b-9957-19da490b0d69))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR049") (unit 1)))))
+      (uuid e6f764a9-facb-5058-90f8-ff37e2cc785b))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR055") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 207.01 186.69 90)
@@ -11101,8 +11440,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 51cb9807-7f67-500c-8fce-aa823932a228)
-    (property "Reference" "#PWR050"
+    (uuid c2889e56-20bf-5294-b070-05acbc98177a)
+    (property "Reference" "#PWR056"
       (at 213.36 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11118,8 +11457,8 @@
       (at 213.36 204.47 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9c22d500-f691-5649-8696-9e3675b8f841))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR050") (unit 1)))))
+      (uuid c3bcb0e7-2a3b-538c-a7d6-82d875a45b41))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR056") (unit 1)))))
   (symbol
     (lib_id "Connector_Audio:AudioJack2_SwitchT")
     (at 167.64 218.44 0)
@@ -11144,7 +11483,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 167.64 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 167.64 218.44 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 167.64 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -11154,6 +11496,9 @@
       (at 167.64 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "DECAY CV"
+      (at 167.64 218.44 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 167.64 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -11171,8 +11516,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 444e75b8-c786-5a08-8a34-1be649b4f090)
-    (property "Reference" "#PWR051"
+    (uuid a02ab5c7-6b83-590f-aeac-f3f77ad17704)
+    (property "Reference" "#PWR057"
       (at 177.8 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11188,8 +11533,8 @@
       (at 177.8 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 54ff463f-114c-5fba-9652-e4704881bf63))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR051") (unit 1)))))
+      (uuid 00333ff1-4fb7-5a5d-9ce0-0e1774d0c8bc))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR057") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 175.26 228.6 0)
@@ -11198,8 +11543,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid d8692d3c-eb21-52a7-a26c-3a4f76676bca)
-    (property "Reference" "#PWR052"
+    (uuid 57bacbab-6f77-5c14-9395-14771c28b282)
+    (property "Reference" "#PWR058"
       (at 175.26 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11215,8 +11560,8 @@
       (at 175.26 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 56c384eb-a44d-5cee-91b1-bca44608dadd))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR052") (unit 1)))))
+      (uuid bde39c92-ae10-5ac6-ae4b-54de1c2a262d))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR058") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 184.15 218.44 90)
@@ -11312,8 +11657,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid c7b6daf4-2e2d-5437-8447-6356b7c70fb4)
-    (property "Reference" "#PWR053"
+    (uuid 5f375350-7c12-59a9-867a-3266aee46402)
+    (property "Reference" "#PWR059"
       (at 204.47 209.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -11329,8 +11674,8 @@
       (at 204.47 209.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 7da3d9b4-9712-5371-93a7-1c94ed5fec28))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR053") (unit 1)))))
+      (uuid 98ddee77-455d-5651-9016-52bfc6a1005a))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR059") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 204.47 232.41 0)
@@ -11339,8 +11684,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f3da932c-54ac-5753-a73a-138b1bd06e59)
-    (property "Reference" "#PWR054"
+    (uuid 1f182c68-fd00-53c5-aa7b-c7e1ef1d5381)
+    (property "Reference" "#PWR060"
       (at 204.47 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11356,8 +11701,8 @@
       (at 204.47 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid ad08287a-c9ae-5ef1-8b70-cf93708342cd))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR054") (unit 1)))))
+      (uuid 355d8626-bf99-57e9-a88d-29c2fd34cc85))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR060") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 227.33 167.64 0)
@@ -11441,6 +11786,9 @@
       (at 242.57 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "DECAY_ENV_BUF"
+      (at 242.57 158.75 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 242.57 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -11542,8 +11890,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 771749de-74ad-52e8-b859-3b872d617128)
-    (property "Reference" "#PWR055"
+    (uuid 9b447cb5-8e25-513a-9f09-f229f80f70f4)
+    (property "Reference" "#PWR061"
       (at 261.62 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11559,8 +11907,8 @@
       (at 261.62 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid e6f764a9-facb-5058-90f8-ff37e2cc785b))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR055") (unit 1)))))
+      (uuid 76f313a7-0b70-5d7c-99c5-5d67029b712e))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR061") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 271.78 157.48 90)
@@ -11716,6 +12064,9 @@
     (property "MPN" "2MS1T1B1M2QES"
       (at 179.07 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-6087"
+      (at 179.07 248.92 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Dailywell"
       (at 179.07 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -11825,8 +12176,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 41d954ca-2f1b-5874-a341-66b780b6f350)
-    (property "Reference" "#PWR056"
+    (uuid c6e94d6e-9ef1-5dc1-b5bf-c5f4fcd14397)
+    (property "Reference" "#PWR062"
       (at 200.66 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11842,8 +12193,8 @@
       (at 200.66 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c3bcb0e7-2a3b-538c-a7d6-82d875a45b41))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR056") (unit 1)))))
+      (uuid a7eea6a2-63b1-5a06-901c-2344e355bccb))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR062") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC848")
     (at 214.63 251.46 90)
@@ -11986,8 +12337,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 08fd11d8-71b3-5fb6-a425-f7f744338240)
-    (property "Reference" "#PWR057"
+    (uuid 8a66c062-5c4c-5b9e-acc5-efec0eb585d3)
+    (property "Reference" "#PWR063"
       (at 233.68 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12003,8 +12354,8 @@
       (at 233.68 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 00333ff1-4fb7-5a5d-9ce0-0e1774d0c8bc))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR057") (unit 1)))))
+      (uuid 8bad1b22-7b32-5ad4-a792-34cb7dcd818f))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR063") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 243.84 236.22 90)
@@ -12085,6 +12436,9 @@
     (property "Silkscreen" "VCA_OUT"
       (at 259.08 241.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 259.08 241.3 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid ff84854d-843f-554e-a77a-6de622d23268))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP_VCA") (unit 1)))))
@@ -12153,7 +12507,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 281.94 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 281.94 251.46 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 281.94 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -12163,6 +12520,9 @@
       (at 281.94 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "OUT"
+      (at 281.94 251.46 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 281.94 251.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -12180,8 +12540,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 725c159a-5e87-54aa-ba26-2352ea3dc4a0)
-    (property "Reference" "#PWR058"
+    (uuid 5b8337eb-f394-5f72-b81b-f365a8527eef)
+    (property "Reference" "#PWR064"
       (at 274.32 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12197,8 +12557,8 @@
       (at 274.32 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bde39c92-ae10-5ac6-ae4b-54de1c2a262d))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR058") (unit 1)))))
+      (uuid 8dc4d17f-a63b-5caa-9304-3f42cd43ad74))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR064") (unit 1)))))
   (symbol
     (lib_id "Connector_Generic:Conn_02x05_Odd_Even")
     (at 304.8 195.58 0)
@@ -12222,6 +12582,9 @@
       (at 304.8 195.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+      (at 304.8 195.58 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-2939"
       (at 304.8 195.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C53207560"
@@ -12265,8 +12628,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8737f6b2-25bc-5e48-8b6c-70401f38fac3)
-    (property "Reference" "#PWR059"
+    (uuid e74e2355-1adf-50ae-8693-4e0572397ab5)
+    (property "Reference" "#PWR065"
       (at 295.91 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12282,8 +12645,8 @@
       (at 295.91 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 98ddee77-455d-5651-9016-52bfc6a1005a))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR059") (unit 1)))))
+      (uuid 08b7364b-501a-50e1-b6bc-3adda2990c92))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR065") (unit 1)))))
   (symbol
     (lib_id "Device:D_Schottky")
     (at 321.31 166.37 180)
@@ -12424,8 +12787,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 9528d579-01a1-59a1-8b06-8b61ef32cb9a)
-    (property "Reference" "#PWR060"
+    (uuid 5694dfbf-0254-5300-8c6c-cb2d0a169596)
+    (property "Reference" "#PWR066"
       (at 340.36 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12441,8 +12804,8 @@
       (at 340.36 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 355d8626-bf99-57e9-a88d-29c2fd34cc85))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR060") (unit 1)))))
+      (uuid 64c98c71-1f08-5427-8b42-76b851815408))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR066") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 350.52 175.26 0)
@@ -12492,8 +12855,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid c3077d44-d8cb-53f1-a5af-b225652cdbc9)
-    (property "Reference" "#PWR061"
+    (uuid 45247aaf-2ff2-50c7-8659-282d0ed907da)
+    (property "Reference" "#PWR067"
       (at 350.52 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12509,8 +12872,8 @@
       (at 350.52 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 76f313a7-0b70-5d7c-99c5-5d67029b712e))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR061") (unit 1)))))
+      (uuid daff54c7-5d46-583b-82e0-cf66a2353e17))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR067") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 360.68 175.26 0)
@@ -12560,8 +12923,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8da071a8-9ffe-5da1-875a-212c84dfebf4)
-    (property "Reference" "#PWR062"
+    (uuid e8011187-1356-5852-bb9e-e16d2cb1dc8e)
+    (property "Reference" "#PWR068"
       (at 360.68 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12577,8 +12940,8 @@
       (at 360.68 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a7eea6a2-63b1-5a06-901c-2344e355bccb))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR062") (unit 1)))))
+      (uuid ea9528a5-875c-5105-baba-c27ef43fde00))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR068") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 370.84 175.26 0)
@@ -12628,8 +12991,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b981eb47-7439-5ef3-bd32-2f5e2b4a6b72)
-    (property "Reference" "#PWR063"
+    (uuid 9553fe2c-717a-5de4-ae3e-3673703de475)
+    (property "Reference" "#PWR069"
       (at 370.84 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12645,8 +13008,8 @@
       (at 370.84 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8bad1b22-7b32-5ad4-a792-34cb7dcd818f))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR063") (unit 1)))))
+      (uuid 644f4d6a-b1c3-5ca5-80ee-80ad3bf0d884))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR069") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 381 193.04 0)
@@ -12743,8 +13106,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid fd640d21-d1e5-5e71-8f8b-66386aea18b0)
-    (property "Reference" "#PWR064"
+    (uuid a4145b3a-e40e-5bc0-a09d-d7cabcec9649)
+    (property "Reference" "#PWR070"
       (at 398.78 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -12760,8 +13123,8 @@
       (at 398.78 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8dc4d17f-a63b-5caa-9304-3f42cd43ad74))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR064") (unit 1)))))
+      (uuid b94d196c-9091-58ad-9305-5624e86827b9))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR070") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 393.7 158.75 0)
@@ -12929,8 +13292,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8b7cb875-cd30-5eab-9221-d6c6b6f39689)
-    (property "Reference" "#PWR065"
+    (uuid 9624aea6-6f9a-548c-a276-290a7b7e734d)
+    (property "Reference" "#PWR071"
       (at 340.36 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -12946,8 +13309,8 @@
       (at 340.36 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 08b7364b-501a-50e1-b6bc-3adda2990c92))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR065") (unit 1)))))
+      (uuid 3692355f-7149-5d7b-8dd2-bafd89beb06d))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR071") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 350.52 209.55 180)
@@ -12997,8 +13360,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 925ea370-6a81-548d-b992-eb7d86b1874d)
-    (property "Reference" "#PWR066"
+    (uuid 6d85a1b6-3816-552c-a59c-b8b17409f0ee)
+    (property "Reference" "#PWR072"
       (at 350.52 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13014,8 +13377,8 @@
       (at 350.52 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 64c98c71-1f08-5427-8b42-76b851815408))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR066") (unit 1)))))
+      (uuid 697dda6b-8f41-54d8-800f-7d3d905c9852))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR072") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 360.68 209.55 180)
@@ -13065,8 +13428,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 94f920cd-ac63-5a76-b0eb-5267afb82852)
-    (property "Reference" "#PWR067"
+    (uuid f174db24-1261-5e20-9c88-22366fcf5c92)
+    (property "Reference" "#PWR073"
       (at 360.68 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13082,8 +13445,8 @@
       (at 360.68 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid daff54c7-5d46-583b-82e0-cf66a2353e17))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR067") (unit 1)))))
+      (uuid b904aa4f-c46e-55bd-b3e6-5fb7687fe30f))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR073") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 370.84 209.55 180)
@@ -13133,8 +13496,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 7dd6c97c-44db-57ac-ab4a-45e6448727a6)
-    (property "Reference" "#PWR068"
+    (uuid b4601b4a-1ff0-524f-992c-81a09a62919c)
+    (property "Reference" "#PWR074"
       (at 370.84 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13150,8 +13513,8 @@
       (at 370.84 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid ea9528a5-875c-5105-baba-c27ef43fde00))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR068") (unit 1)))))
+      (uuid 97394627-a36a-50c8-963d-f86bb29d731f))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR074") (unit 1)))))
   (symbol
     (lib_id "power:-12V")
     (at 398.78 224.79 180)
@@ -13160,8 +13523,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid fe68bc33-e39f-56a5-9ee9-d75a845e9563)
-    (property "Reference" "#PWR069"
+    (uuid 0f37e19c-00ee-57c0-ad56-22b8751263a9)
+    (property "Reference" "#PWR075"
       (at 398.78 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -13177,8 +13540,8 @@
       (at 398.78 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 644f4d6a-b1c3-5ca5-80ee-80ad3bf0d884))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR069") (unit 1)))))
+      (uuid f89b1b6a-5bf5-589a-8822-773ba841b986))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR075") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 393.7 224.79 180)
@@ -13245,6 +13608,9 @@
     (property "Silkscreen" "+12V"
       (at 304.8 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 304.8 236.22 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e577ae3e-0fa1-5191-8d76-03b4acf176e3))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP_P12") (unit 1)))))
@@ -13256,8 +13622,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 1f6e1b00-2563-5066-9dc6-82837ddb4245)
-    (property "Reference" "#PWR070"
+    (uuid 216f3c6e-a576-5df6-9d24-486b2f0411b0)
+    (property "Reference" "#PWR076"
       (at 304.8 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -13273,8 +13639,8 @@
       (at 304.8 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b94d196c-9091-58ad-9305-5624e86827b9))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR070") (unit 1)))))
+      (uuid 903006c8-003e-5c57-abce-725a52bef774))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR076") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 328.93 232.41 0)
@@ -13314,6 +13680,9 @@
     (property "Silkscreen" "-12V"
       (at 328.93 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 328.93 232.41 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 1b96b8fb-463e-5ba5-a080-84b575f5ea55))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP_N12") (unit 1)))))
@@ -13325,8 +13694,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 2d0b4803-6c3f-594d-85a6-a08f0f0dd3e4)
-    (property "Reference" "#PWR071"
+    (uuid e6fbde49-417c-5272-a8a9-67f600bcb5cf)
+    (property "Reference" "#PWR077"
       (at 328.93 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -13342,8 +13711,8 @@
       (at 328.93 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3692355f-7149-5d7b-8dd2-bafd89beb06d))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR071") (unit 1)))))
+      (uuid 6c1c6770-9762-5314-a0fb-c9c4a04f747b))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR077") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 353.06 232.41 0)
@@ -13383,6 +13752,9 @@
     (property "Silkscreen" "GND"
       (at 353.06 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 353.06 232.41 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 7fca34fe-e068-595d-9347-74b5dad5fe2a))
     (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "TP_GND") (unit 1)))))
@@ -13394,8 +13766,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b4f207fa-ba7a-5dc3-aa6f-cc03e3d5430e)
-    (property "Reference" "#PWR072"
+    (uuid a9a1695e-bb64-5f86-8c4e-212484bd94ac)
+    (property "Reference" "#PWR078"
       (at 353.06 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -13411,8 +13783,8 @@
       (at 353.06 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 697dda6b-8f41-54d8-800f-7d3d905c9852))
-    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR072") (unit 1)))))
+      (uuid f828104c-e400-5269-b16e-2c901922439e))
+    (instances (project "fm_drum" (path "/5a360e22-6c8c-5885-9d39-3cb0e1628356" (reference "#PWR078") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 358.14 240.03 0)

@@ -75,7 +75,7 @@ All improvements stay strictly within the preservation envelope—the six-oscill
 - **Capacitors**:
   - **6× CMOS Oscillator Timing (`C1–C6`)**: **`1206` `50V` C0G/NP0 (`5%`)** `0.1µF` (`100nF`) SMD MLCCs (preserves exact stock `R5–R10` values while eliminating X7R drift and microphonics).
   - **Filter / VCA HF / Differentiator (`<= 10 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C7` (`100pF`), `C9` (`330pF`), `C11` (`330pF`), `C23` (`1nF`), `C24` (`1nF`), `C21` (`2.2nF`), `C10` (`10nF`), and `C10B` (`10nF`).
-  - **VCA Audio Coupling (`C16`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 50V/63V`)** mounted on `B.Cu` (matches the manual's sole foil capacitor; marked `DNP` in JLCPCB CPL).
+  - **VCA Audio Coupling (`C16`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (matches the manual's sole foil capacitor; marked `DNP` in JLCPCB CPL).
   - **Decay Envelope Timing (`C22`)**: **`1206` `50V` X7R** `470nF` SMD MLCC (DC-only `0–5.2V` envelope path with negligible bias loss on `50V` `1206` dielectric).
   - **Power Reservoirs (`C12`, `C13`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
   - **Decoupling & LED Stretcher**: `0603`/`0805` `100nF 50V X7R` (`C8`, `C14`, `C15`, `C17`, `C18`) and `0805` `330nF 25V/50V X7R` (`C_LED`).
@@ -83,12 +83,12 @@ All improvements stay strictly within the preservation envelope—the six-oscill
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred; includes `R11 = 51k`, `R5–R10`, `R12–R26`, `R29–R50`, `R_LED_*`).
   - **Power Series (`R27`, `R28`)**: `1206` `10Ω` `0.25 W` SMD.
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
-  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
-  - **Potentiometers (`R1`–`R4`)**: `4×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 4 stock tapers** (`B100k`, `B10k ×2` with `R2` permanently locked to `B10k`, `B250k`).
+  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
+  - **Potentiometers (`R1`–`R4`)**: `4×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 4 stock tapers** via Tayda SKUs: `B100k` (`A-1848`), `B10k ×2` (`A-1847` non-detented, with `R2` permanently locked to `B10k`), and `B250k` (`A-1843`).
   - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
-  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
+  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (Tayda `A-261`, `LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
-  - `10×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801`, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
+  - `10×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801` — optional DNP, not stocked at Tayda; unstuffed `1.0 mm` PTH holes or wire loops work as bench alternatives, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
     - `TP_P12` (`+12V` post-filter rail)
     - `TP_N12` (`-12V` post-filter rail)
     - `TP_GND` (`GND` scope ground clip)

@@ -69,20 +69,20 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
   - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD1`, `VD2`; `BAT54S` (`SOT-23`) for `VD3`, `VD5`; `1N4148W` (`SOD-323`) for `VD4`, `VD6`–`VD11`.
 - **Capacitors**:
   - **Audio / Tank / Filter / Differentiator (`<= 15 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C5` (`10nF`), `C5B` (`10nF`), `C9` (`5.6nF`), `C10` (`15nF`), `C11` (`15nF`), `C12` (`15nF`), and `C13` (`3.3nF`) — eliminates DC-bias collapse and piezoelectric microphonics.
-  - **Pitch-Envelope Timing (`C8A`, `C8B`)**: **`2× 220nF` THT `5.0 mm` box film (`WIMA MKS2 220nF 50V/63V`)** mounted on `B.Cu` (shorter profile than shrouded `J_PWR`; prevents X7R DC-bias drift on the pitch-sweep curve; marked `DNP` in JLCPCB CPL).
+  - **Pitch-Envelope Timing (`C8A`, `C8B`)**: **`2× 220nF` THT `5.0 mm` box film (`WIMA MKS2 220nF 63V 5%`, Tayda `A-934`)** mounted on `B.Cu` (shorter profile than shrouded `J_PWR`, Tayda `A-2939` / LCSC `C53207560`; prevents X7R DC-bias drift on the pitch-sweep curve; marked `DNP` in JLCPCB CPL).
   - **Power Reservoirs (`C1`, `C2`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
   - **Decoupling & Pulse Stretch**: `0603`/`0805` `100nF 50V X7R` (`C3`, `C4`, `C6`, `C7`) and `0805` `330nF`/`1µF` X7R for the non-critical LED pulse stretcher.
 - **Resistors**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
   - **Power Series (`R14`, `R15`)**: `1206` `10Ω` `0.25 W` SMD.
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
-  - **Jacks (`XS1`–`XS4`)**: `4×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
-  - **Potentiometers (`R1`–`R7`)**: `7×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 7 original tapers** (`B1M`, `B250k`, `B100k ×2`, `B50k`, `B10k`, `A100k`). *Note: keeping `B1M` on `DECAY` (`R1 || R30 = 47k`) preserves the characteristic rapid-rise / smooth-near-oscillation feedback law.*
+  - **Jacks (`XS1`–`XS4`)**: `4×` QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
+  - **Potentiometers (`R1`–`R7`)**: `7×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 7 original tapers** via Tayda SKUs: `B1M` (`A-1882`), `B250k` (`A-1843`), `B100k ×2` (`A-1848`), `B50k` (`A-1858`), `B10k` (`A-1847` non-detented), and `A100k` (`A-1855`). *Note: keeping `B1M` on `DECAY` (`R1 || R30 = 47k`) preserves the characteristic rapid-rise / smooth-near-oscillation feedback law.*
   - **`SWEEP` Toggle (`SW1`)**: `1×` Tayda `A-6087` (`Dailywell 2MS1` `10-48` SPDT `ON-ON`, `5.2 mm` PTH GND drill, `8.2 mm` keepout).
   - **Manual `TRIG` Push-Button (`SW2`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` black / `A-4819` red / `A-4817` white, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
-  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
+  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (Tayda `A-261`, `LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
-  - `9×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801`, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
+  - `9×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801` - plenty of stock on hand, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
     - `TP_P12` (`+12V` post-filter rail)
     - `TP_N12` (`-12V` post-filter rail)
     - `TP_GND` (`GND` scope ground clip)

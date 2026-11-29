@@ -515,13 +515,14 @@ def _place_zone_2_noise_vca_hpf(b: SchematicBuilder) -> None:
         "RV_NOISE",
         233.68,
         68.58,
-        angle=0,
-        ref_offset=(5.08, -2.54),
-        val_offset=(5.08, 0.0),
+        mirror="x",
+        ref_offset=(6.35, -3.81),
+        val_offset=(6.35, -1.27),
     )
+    b.text("NOISE TRIM", 240.03, 71.12, size=1.27, bold=True, justify="left")
     b.power("GND", 238.76, 76.20, angle=0)
-    b.wire(b.pin("R18A", "2"), b.pin("RV_NOISE", "1"))
-    b.wire(b.pin("RV_NOISE", "3"), (233.68, 76.20), (238.76, 76.20))
+    b.wire(b.pin("R18A", "2"), b.pin("RV_NOISE", "3"))
+    b.wire(b.pin("RV_NOISE", "1"), (233.68, 76.20), (238.76, 76.20))
     b.wire(b.pin("RV_NOISE", "2"), (238.76, 68.58), (238.76, 76.20))
 
     b.wire((257.81, 43.18), (264.16, 43.18))
@@ -735,13 +736,17 @@ def _place_zone_2_noise_vca_hpf(b: SchematicBuilder) -> None:
         322.58,
         80.01,
         angle=180,
-        ref_offset=(3.81, -1.27),
-        val_offset=(3.81, 1.27),
+        ref_offset=(7.62, -3.81),
+        val_offset=(7.62, -1.27),
     )
+    b.text("SNAPPY", 330.20, 81.28, size=1.27, bold=True, justify="left")
     b.wire((200.66, 93.98), (200.66, 83.82), (322.58, 83.82))
     b.wire(b.pin("R5", "1"), (322.58, 83.82))
     b.wire(b.pin("R5", "3"), (322.58, 63.50), (326.39, 63.50), (326.39, 33.02))
     b.wire(b.pin("R5", "2"), (316.23, 80.01), (316.23, 73.66), (322.58, 73.66))
+    r5_mp = b.pin("R5", "MP")
+    b.power("GND", r5_mp[0], round(r5_mp[1] + 6.35, 4), angle=0)
+    b.wire(r5_mp, (r5_mp[0], round(r5_mp[1] + 6.35, 4)))
 
     # SNAPPY CV jack XS3 -> R46 (+12V norm) / R26 -> BAT54S VD6 -> VT5.B
     b.place(
@@ -923,14 +928,18 @@ def _place_zone_3_body_decay_attack_tunecv(b: SchematicBuilder) -> None:
         213.36,
         208.28,
         angle=180,
-        ref_offset=(3.81, -1.27),
-        val_offset=(3.81, 1.27),
+        ref_offset=(7.62, -3.81),
+        val_offset=(7.62, -1.27),
         ref_justify="left",
         val_justify="left",
     )
+    b.text("TUNE", 220.98, 210.82, size=1.27, bold=True, justify="left")
     b.wire(b.pin("R24", "2"), (213.36, 199.39), b.pin("R1", "3"))
     b.wire((213.36, 199.39), (222.25, 199.39))
     b.label("TUNE_NODE", 222.25, 199.39, justify="right bottom")
+    r1_mp = b.pin("R1", "MP")
+    b.power("GND", r1_mp[0], round(r1_mp[1] + 6.35, 4), angle=0)
+    b.wire(r1_mp, (r1_mp[0], round(r1_mp[1] + 6.35, 4)))
 
     b.place(
         "R25",
@@ -990,14 +999,18 @@ def _place_zone_3_body_decay_attack_tunecv(b: SchematicBuilder) -> None:
         287.02,
         149.86,
         angle=270,
-        ref_offset=(0.0, -4.445),
-        val_offset=(5.08, -2.54),
-        ref_justify="center",
+        ref_offset=(-5.08, -3.81),
+        val_offset=(5.08, -3.81),
+        ref_justify="right",
         val_justify="left",
     )
+    b.text("DECAY", 292.10, 143.51, size=1.27, bold=True, justify="left")
     b.wire((271.78, 172.72), (271.78, 149.86), b.pin("R3", "3"))
     b.wire(b.pin("R3", "2"), (287.02, 153.67), (271.78, 153.67))
     b.wire((271.78, 162.56), b.pin("R30", "1"))
+    r3_mp = b.pin("R3", "MP")
+    b.power("GND", r3_mp[0], round(r3_mp[1] - 2.54, 4), angle=180)
+    b.wire(r3_mp, (r3_mp[0], round(r3_mp[1] - 2.54, 4)))
 
     b.wire(b.pin("U2", "14", unit=4), (302.26, 175.26), (302.26, 149.86), b.pin("R3", "1"))
     b.wire(b.pin("R30", "2"), (302.26, 162.56))
@@ -1052,12 +1065,16 @@ def _place_zone_3_body_decay_attack_tunecv(b: SchematicBuilder) -> None:
         373.38,
         158.75,
         angle=270,
-        ref_offset=(0.0, -4.445),
-        val_offset=(5.08, 2.54),
-        ref_justify="center",
+        ref_offset=(-5.08, -3.81),
+        val_offset=(5.08, -3.81),
+        ref_justify="right",
         val_justify="left",
     )
+    b.text("ATTACK", 378.46, 152.40, size=1.27, bold=True, justify="left")
     b.wire(b.pin("R33", "2"), b.pin("R2", "3"))
+    r2_mp = b.pin("R2", "MP")
+    b.power("GND", r2_mp[0], round(r2_mp[1] - 3.81, 4), angle=180)
+    b.wire(r2_mp, (r2_mp[0], round(r2_mp[1] - 3.81, 4)))
 
     b.place("C18", 384.81, 170.18, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
     b.power("GND", 384.81, 177.80, angle=0)
@@ -1098,11 +1115,12 @@ def _place_zone_3_body_decay_attack_tunecv(b: SchematicBuilder) -> None:
         266.70,
         220.98,
         mirror="x",
-        ref_offset=(-2.54, -1.27),
-        val_offset=(-2.54, 1.27),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(0.0, -11.43),
+        val_offset=(0.0, -8.89),
+        ref_justify="center",
+        val_justify="center",
     )
+    b.text("TUNE CV", 266.70, 207.01, size=1.27, bold=True, justify="center")
     b.wire(
         b.pin("XS2", "T"),
         (257.81, 220.98),
@@ -1112,6 +1130,9 @@ def _place_zone_3_body_decay_attack_tunecv(b: SchematicBuilder) -> None:
     )
     b.power("GND", 266.70, 229.87, angle=0)
     b.wire(b.pin("R4", "1"), (266.70, 229.87))
+    r4_mp = b.pin("R4", "MP")
+    b.power("GND", r4_mp[0], 229.87, angle=0)
+    b.wire(r4_mp, (r4_mp[0], 229.87))
 
     b.place(
         "R36",

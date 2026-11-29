@@ -33,7 +33,7 @@ All active semiconductors, power header, trimmer, and polarized capacitors were 
 | `VD4`, `VD6`, `VD_TCV` | `BAT54S` / `BAT54SLT1G` (`SOT-23`) | Diodes Inc `DS11005` Rev 35-2 (`datasheets/BAT54SLT1G_*.pdf`) | `1=A1 (GND)`, `2=K2 (+12V)`, `3=COM` (`ACC_BASE`, `SNAPPY_CV_BASE`, `TUNE_CV_BUF_IN`) | **Verified (datasheet + raw)** |
 | `VD1`, `VD2` | `B5819W` (`SOD-123`) | JCET `B5819W` (`datasheets/B5819W_*.pdf`) | `VD1`: `2=A (PWR_IN_POS)`, `1=K (PWR_PROT_POS)`; `VD2`: `1=K (PWR_IN_NEG)`, `2=A (PWR_PROT_NEG)` | **Verified (datasheet + raw)** |
 | `VD3`, `VD5`, `VD7`–`VD11` | `1N4148WS` (`SOD-323`) | JCET `1N4148WS` (`datasheets/1N4148WS_*.pdf`) | `1=K`, `2=A` across differentiators, clamps, envelopes, VCA, and LED stretcher | **Verified (datasheet + raw)** |
-| `RV_NOISE` | `50k` / `JER33X-1-54` (`TC33X`) | JIERR `33X series` (`datasheets/JER33X-1-54_*.pdf`) | `1=NOISE_R18_TRIM` (via `R18A` `10k`), `2=W (GND)`, `3=GND` (`10k–60k` rheostat, `17.7×–101×`) | **Verified (datasheet + raw)** |
+| `RV_NOISE` | `50k` / `JER33X-1-54` (`TC33X`) | JIERR `33X series` (`datasheets/JER33X-1-54_*.pdf`) | `3=NOISE_R18_TRIM` (via `R18A` `10k`), `1,2=GND` (`60k–10k` rheostat, `17.7×–101×`, CW = higher gain) | **Verified (datasheet + raw)** |
 | `J_PWR` | `IDC2.54-2*5PZ` (`2×5`) | JXTCONN `IDC2.54-2*NPZ` (`datasheets/IDC2.54-2_5PZ_*.pdf`) | `1,2=PWR_IN_NEG`, `3..8=GND`, `9,10=PWR_IN_POS` | **Verified (datasheet + raw)** |
 | `C6`, `C7` | `47uF/35V` (`CP_Elec_6.3x5.4`) | Polarized net check (raw `.kicad_sch`) | `C6.1 (+)=+12V`, `C6.2 (-)=GND`; `C7.1 (+)=GND`, `C7.2 (-)=-12V` | **Verified (raw)** |
 

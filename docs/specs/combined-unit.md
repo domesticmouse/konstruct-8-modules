@@ -94,29 +94,29 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
   - **Op-Amps (`8×`)**: `8×` TI **`TL074H`** (`SOIC-14`, `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback), isolated strictly per section (`1` Kick, `2` Snare, `1` Hi-Hat, `2` FM Drum, `2` **Mixer**).
   - **Headphone Driver (`1×`)**: `1×` TI **`OPA1688IDR`** (`SOIC-8` JEDEC `3.9 × 4.9 mm`, LCSC `C206212`).
   - **Hex Schmitt Inverter (`1×`)**: `1×` TI **`CD40106BM`** (`SOIC-14`, `74HC14` strictly prohibited).
-  - **Transistors**: Explicit `B`-bin **`BC848B`** (`SOT-23`) for all NPNs (including FM `VT12` and Snare `VT2` + parallel DNP `TO-92` `VT2_THT` fallback) and explicit `B`-bin **`BC858B`** (`SOT-23`) for all PNPs.
+  - **Transistors**: Explicit `B`-bin **`BC848B`** (`SOT-23`) for all NPNs (including FM `VT12` and Snare `VT2` + parallel DNP `TO-92` `VT2_THT` fallback, KEC `BC548B` Tayda `A-141`) and explicit `B`-bin **`BC858B`** (`SOT-23`) for all PNPs.
   - **Diodes**: **`SS34` (`3A`, `SMA`)** (`2×` main `J_PWR` reverse-polarity Schottkys), **`BAT54S` (`SOT-23`)** (per-**Voice** `ACC` and CV clamps + **Mixer** `INSERT FX IN` bipolar `±12V_MIX` clamp), **`1N4148W` (`SOD-323`)** (clippers, differentiators, envelope/OR diodes).
 - **Capacitors (`B.Cu` SMD + `6×` `B.Cu` THT WIMA MKS2 `DNP`)**:
   - **Shared Entry Bulk Reservoirs (`2×`)**: **`100µF / 35V`** SMD aluminum electrolytic on `PWR_PROT_POS` / `PWR_PROT_NEG`.
   - **Per-Branch Rail Reservoirs (`12×`)**: **`47µF / 35V`** SMD aluminum electrolytic across all `6` star rail domains (`KICK`, `SNARE`, `HHAT`, `FM`, `MIX`, `HP`).
   - **Audio / Resonator / Filter / Differentiator (`<= 33 nF`)**: `0805` (`<= 15 nF`) and `1206` (`33 nF`, Snare tank/VCA) **`50V` `5%` C0G/NP0** SMD MLCCs, plus **`1206` `50V` `5%` C0G/NP0** for Hi-Hat `C1–C6` (`0.1µF`).
   - **DC-Only `470nF` Envelopes (`4×`)**: `1206` `50V` X7R (Snare `C14`/`C18`, Hi-Hat `C22`, FM `C3`).
-  - **THT `5.0 mm` Box Film (`6×`, `B.Cu`, `DNP`)**: **`WIMA MKS2`** `2× 220nF` (Kick `C8A`/`C8B`) and `4× 1µF` (Snare `C10`, Hi-Hat `C16`, FM `C19`, **Mixer** `C11`).
+  - **THT `5.0 mm` Box Film (`6×`, `B.Cu`, `DNP`)**: **`WIMA MKS2`** `2× 220nF` (`63V 5%`, Tayda `A-934`, Kick `C8A`/`C8B`) and `4× 1µF` (`63V 5%`, Tayda `A-933` / alt `A-3290`, Snare `C10`, Hi-Hat `C16`, FM `C19`, **Mixer** `C11`).
   - **Decoupling & LED Stretchers**: `0603`/`0805` `100nF 50V X7R` entry & per-IC pins; `0805` `330nF`/`1µF` X7R for LED stretchers.
 - **Resistors & Trimmers (`B.Cu` SMD)**:
   - **General & `1%` VCO Cores**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred; includes the `4× 1k` internal normal-path isolation resistors feeding `Mixer IN 1–4.TN`).
   - **Star Rail Filters (`12×`)**: `8×` `1206` `10Ω` `0.25W` (`KICK`, `SNARE`, `HHAT`, `FM`) + `4×` `1206` `10Ω` **`0.5W` surge-rated** (`MIX`, `HP`).
   - **Headphone Output Isolation (`2×`)**: `1206` `10Ω` `0.25W` (`PHONES OUT` Tip/Ring).
-  - **Calibration Trimmers (`2×`, `B.Cu` `3×3 mm` SMD)**: `50k` (`RV_NOISE`, Snare avalanche preamp) and `100k` (`R61`, FM Drum bipolar VCA DC-offset null).
+  - **Calibration Trimmers (`2×`, `B.Cu` `3×3 mm` SMD)**: `50k` (`RV_NOISE`, Snare avalanche preamp, `CW` = higher gain) and `100k` (`R61`, FM Drum bipolar VCA DC-offset null).
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
-  - **Potentiometers (`32×`)**: `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving every stock taper: `13× A100k`, `6× B100k`, `4× B250k`, `3× B10k`, `2× B1M`, `1× B50k`, `1× B5k`, `1× B1k`, `1× A500k`.
+  - **Potentiometers (`32×`)**: `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving every stock taper via Tayda SKUs: `13× A100k` (`A-1855`), `6× B100k` (`A-1848`), `4× B250k` (`A-1843`), `3× B10k` (`A-1847` non-detented), `2× B1M` (`A-1882`), `1× B50k` (`A-1858`), `1× B5k` (`A-1859`), `1× B1k` (`A-1841`), `1× A500k` (`A-1661`).
   - **Toggle Switches (`3×`)**: Dailywell `2MS1` / Tayda `A-6087` `10-48` SPDT `ON-ON` (`5.2 mm` PTH GND drill, `8.2 mm` keepout — Kick `SWEEP`, FM `FM` & `SHAPE`).
-  - **Manual `TRIG` Push-Buttons (`4×`)**: Tayda `A-4812` (`12×12×7.3 mm`, `SW_PUSH-12mm`) + snap-on Round Tactile Cap (`~12.5 mm` NPTH panel cutout).
-  - **Indicator LEDs (`5×`)**: `4×` `3 mm` unipolar diffused THT (`D_TRIG`) + `1×` `3 mm` `Tayda A-1076` bipolar Red/Green (`D_SIG`) (`3.2 mm` NPTH drill).
-  - **Mono Switched Jacks (`27×`)**: QingPu `WQP-PJ398SM` (`6.2 mm` PTH GND drill, `9.5 mm` keepout, `(0.00, +6.48 mm)` bushing offset — `19` across the four **Voices** + `8` on the **Mixer**).
-  - **Stereo TRS Non-Switching Jacks (`2×`)**: QingPu `WQP-PJ366ST` / `WQP419GR` (`Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical`, `10.0 mm` body width, `6.2 mm` drill, `(0.00, +6.48 mm)` bushing offset).
+  - **Manual `TRIG` Push-Buttons (`4×`)**: Tayda `A-4812` (`12×12×7.3 mm`, `SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814`/`A-4819`/`A-4817`, `~12.5 mm` NPTH panel cutout).
+  - **Indicator LEDs (`5×`)**: `4×` `3 mm` unipolar diffused THT (`D_TRIG`, Tayda `A-261`) + `1×` `3 mm` `Tayda A-1076` bipolar Red/Green (`D_SIG`) (`3.2 mm` NPTH drill).
+  - **Mono Switched Jacks (`27×`)**: QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`, `6.2 mm` PTH GND drill, `9.5 mm` keepout, `(0.00, +6.48 mm)` bushing offset — `19` across the four **Voices** + `8` on the **Mixer**).
+  - **Stereo TRS Non-Switching Jacks (`2×`)**: QingPu `WQP-WQP419GR` (`WQP-PJ366ST`, Tayda `A-7897` + nut `A-7899`/`A-7900`, `Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical`, `10.0 mm` body width, `6.2 mm` drill, `(0.00, +6.48 mm)` bushing offset).
   - **Mid-Span Mechanical Standoffs (`2×`)**: `10.5 mm` `M3` female-female brass/steel standoffs (panel-to-PCB structural stiffening across the `270.0 mm` span; mounting pattern finalized in [#16](https://github.com/domesticmouse/konstruct-8-rebuild/issues/16)).
-- **Curated Test Points (`33×` `B.Cu`, THT `RH-5001` `LCSC C5199801`, `DNP`)**:
+- **Curated Test Points (`33×` `B.Cu`, THT `RH-5001` `LCSC C5199801`, `DNP` — optional, not stocked at Tayda)**:
   - **Power Entry & Distributed Ground (`4×`)**: `TP_P12_RAW` (`PWR_PROT_POS`), `TP_N12_RAW` (`PWR_PROT_NEG`), `TP_GND_L` (Kick/Snare ground clip), `TP_GND_R` (FM/**Mixer** ground clip).
   - **Per-Branch Filtered Rails (`12×`)**: `TP_P12_KICK` / `TP_N12_KICK`, `TP_P12_SNARE` / `TP_N12_SNARE`, `TP_P12_HHAT` / `TP_N12_HHAT`, `TP_P12_FM` / `TP_N12_FM`, `TP_P12_MIX` / `TP_N12_MIX`, `TP_P12_HP` / `TP_N12_HP` (verifies every `10Ω` branch resistor directly).
   - **Essential Signal & Calibration Nodes (`17×`, high-Z summing/avalanche nodes left probe-free)**:

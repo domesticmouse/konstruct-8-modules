@@ -679,7 +679,7 @@
           (number "2"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
-    (symbol "Device:R_Potentiometer"
+    (symbol "Device:R_Potentiometer_MountingPin"
       (pin_names
         (offset 1.016)
         (hide yes))
@@ -689,12 +689,12 @@
       (in_pos_files yes)
       (duplicate_pin_numbers_are_jumpers no)
       (property "Reference" "RV"
-        (at -4.445 0 90)
+        (at -8.255 0 90)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
-      (property "Value" "R_Potentiometer"
-        (at -2.54 0 90)
+      (property "Value" "R_Potentiometer_MountingPin"
+        (at -6.35 0 90)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
@@ -710,7 +710,7 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (property "Description" "Potentiometer"
+      (property "Description" "Potentiometer with a mounting pin"
         (at 0 0 0)
         (show_name no)
         (do_not_autoplace no)
@@ -746,21 +746,28 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (symbol "R_Potentiometer_0_1"
+      (symbol "R_Potentiometer_MountingPin_0_1"
         (rectangle
           (start 1.016 2.54)
           (end -1.016 -2.54)
           (stroke (width 0.254) (type default))
           (fill (type none)))
         (polyline
-          (pts (xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508) (xy 1.143 0))
+          (pts (xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508))
           (stroke (width 0) (type default))
           (fill (type outline)))
         (polyline
           (pts (xy 2.54 0) (xy 1.524 0))
           (stroke (width 0) (type default))
           (fill (type none))))
-      (symbol "R_Potentiometer_1_1"
+      (symbol "R_Potentiometer_MountingPin_1_1"
+        (polyline
+          (pts (xy -2.032 1.016) (xy -2.032 -1.016))
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (text "Mounting"
+          (at -1.651 0 900)
+          (effects (font (size 0.381 0.381))))
         (pin passive line
           (at 0 3.81 270)
           (length 1.27)
@@ -781,6 +788,13 @@
           (name "3"
             (effects (font (size 1.27 1.27))))
           (number "3"
+            (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.048)
+          (name "MountPin"
+            (effects (font (size 1.27 1.27))))
+          (number "MP"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
     (symbol "Device:R_Potentiometer_Trim"
@@ -2496,6 +2510,10 @@
     (stroke (width 0) (type default))
     (uuid b1374480-75d0-5a16-a87b-b32cb16795eb))
   (wire
+    (pts (xy 327.66 80.01) (xy 327.66 86.36))
+    (stroke (width 0) (type default))
+    (uuid 0b64cf0f-c71b-53f6-9ba0-a62cfe5737cc))
+  (wire
     (pts (xy 280.67 115.57) (xy 283.21 115.57))
     (stroke (width 0) (type default))
     (uuid d097b139-0fba-5aa5-b07b-3fc335943946))
@@ -2668,6 +2686,10 @@
     (stroke (width 0) (type default))
     (uuid b725754b-57f8-54c3-9a3e-cd5a69b2d2b6))
   (wire
+    (pts (xy 218.44 208.28) (xy 218.44 214.63))
+    (stroke (width 0) (type default))
+    (uuid 930618ac-e544-575b-89ec-319725cf2c59))
+  (wire
     (pts (xy 213.36 212.09) (xy 213.36 218.44))
     (stroke (width 0) (type default))
     (uuid 978b29eb-c0e3-564c-9b80-b66e0154ac65))
@@ -2724,6 +2746,10 @@
     (stroke (width 0) (type default))
     (uuid 7b35fc7e-dcef-5370-a56d-c7897f912c76))
   (wire
+    (pts (xy 287.02 144.78) (xy 287.02 142.24))
+    (stroke (width 0) (type default))
+    (uuid 8085434f-cb82-57c9-a86f-2f4f96fe6e74))
+  (wire
     (pts (xy 294.64 175.26) (xy 302.26 175.26))
     (stroke (width 0) (type default))
     (uuid 0e6630eb-f413-561b-9a0b-df07bf781a1d))
@@ -2763,6 +2789,10 @@
     (pts (xy 364.49 158.75) (xy 369.57 158.75))
     (stroke (width 0) (type default))
     (uuid 40a2f810-4367-5681-abc1-e116a3860bc9))
+  (wire
+    (pts (xy 373.38 153.67) (xy 373.38 149.86))
+    (stroke (width 0) (type default))
+    (uuid 700a9fe7-920f-59bd-8684-ec050c114721))
   (wire
     (pts (xy 377.19 158.75) (xy 384.81 158.75))
     (stroke (width 0) (type default))
@@ -2839,6 +2869,10 @@
     (pts (xy 266.7 224.79) (xy 266.7 229.87))
     (stroke (width 0) (type default))
     (uuid 60948357-d406-5d17-a1d0-dc6a6e249682))
+  (wire
+    (pts (xy 261.62 220.98) (xy 261.62 229.87))
+    (stroke (width 0) (type default))
+    (uuid 9dc34ece-7141-511a-973d-762deb7b78ef))
   (wire
     (pts (xy 270.51 220.98) (xy 273.05 220.98))
     (stroke (width 0) (type default))
@@ -3194,144 +3228,174 @@
     (fields_autoplaced yes)
     (effects (font (size 1.016 1.016)) (justify bottom))
     (uuid f4f58ea2-1d26-5fe8-b778-30bc5c1fd8c3))
+  (text "NOISE TRIM"
+    (exclude_from_sim no)
+    (at 240.03 71.12 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid b4f85680-8ac8-569e-a7e0-dc2cf02fd86a))
   (label "+12V_SNARE"
     (at 280.67 25.4 0)
     (fields_autoplaced yes)
     (effects (font (size 1.016 1.016)) (justify bottom))
-    (uuid ead131a7-b295-52e5-b197-1dae6c98852e))
+    (uuid 8e4a6473-36fb-58eb-8af6-7f233065168f))
   (label "NOISE_OUT"
     (at 401.32 35.56 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 2b9cbeba-1f29-551b-9061-533122a42f9c))
+    (uuid ab700a1d-3c05-5dc6-82d0-7330ba666a27))
   (label "TRIG_PULSE"
     (at 161.29 93.98 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 7aaaf10e-ac52-528b-a238-181a11a1ca94))
+    (uuid 1a915380-3102-5b1e-acfa-95fd3f8f969e))
+  (text "SNAPPY"
+    (exclude_from_sim no)
+    (at 330.2 81.28 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 05899135-2208-5377-a939-45921a2045e3))
   (label "+12V_SNARE"
     (at 298.45 99.06 0)
     (fields_autoplaced yes)
     (effects (font (size 1.016 1.016)) (justify bottom))
-    (uuid 29cb5418-2f53-5331-bb64-e98aafd90045))
+    (uuid 8d7f931f-56fe-5464-a1d8-e32b0679cb00))
   (label "+12V_SNARE"
     (at 309.88 106.68 0)
     (fields_autoplaced yes)
     (effects (font (size 1.016 1.016)) (justify bottom))
-    (uuid f2dd8da3-d03b-51a5-8d7f-510a84a5661d))
+    (uuid 69b6ad4c-fdd7-5349-abbe-f180b5c94086))
   (text "3. BRIDGED-T BODY, DECAY, ATTACK & TUNE CV"
     (exclude_from_sim no)
     (at 160.02 143.51 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid b18ff9fa-fbaf-5489-97e3-586dd6904a15))
+    (uuid 9d8207ab-86cc-585b-a7ca-e2e40ef1116f))
   (label "TRIG_PULSE"
     (at 161.29 175.26 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 0ba5f3a0-723a-5c44-9d2b-7770cdbddb91))
+    (uuid 0e6de973-525e-5529-83cc-8e60aec6e3ea))
   (label "BODY_OUT"
     (at 247.65 172.72 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify bottom))
-    (uuid a8b611d4-9bae-59af-b7f4-98aa2c6da79c))
+    (uuid da185010-8bda-56e0-af68-874f28658eb1))
   (label "T_MID"
     (at 231.14 184.15 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 4bf20982-5a44-5ad2-9b23-220e89c315d1))
+    (uuid 57d5825e-ca0b-5b82-88db-2b2b75960a89))
+  (text "TUNE"
+    (exclude_from_sim no)
+    (at 220.98 210.82 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 9eac314d-b03d-5bef-9601-6fb3aec831f3))
   (label "TUNE_NODE"
     (at 222.25 199.39 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 33181ec6-7ef9-5395-ab69-975c74e2480d))
+    (uuid 485adb3c-6837-5625-ab3a-b4c3353d9f99))
+  (text "DECAY"
+    (exclude_from_sim no)
+    (at 292.1 143.51 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 06119237-6f93-5267-8594-68780dbe2607))
   (label "T_MID"
     (at 327.66 175.26 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid ec072d92-2191-56a2-9a4f-ea69b5717040))
+    (uuid 12c50e95-74e1-58b0-bd2b-4bf2c1ab0f25))
   (label "TRIG_PULSE"
     (at 334.01 158.75 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 1a581872-4a83-5ac5-9472-df517534489f))
+    (uuid 9d124010-3c1f-5283-af28-54b8a9a7dbc9))
+  (text "ATTACK"
+    (exclude_from_sim no)
+    (at 378.46 152.4 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 3d1430c7-7dd5-5fe9-8adc-8066aeccbff8))
+  (text "TUNE CV"
+    (exclude_from_sim no)
+    (at 266.7 207.01 0)
+    (effects (font (size 1.27 1.27) (bold yes)))
+    (uuid 4c88581e-36a9-556b-9d06-3edcf120bab2))
   (label "+12V_SNARE"
     (at 288.29 209.55 0)
     (fields_autoplaced yes)
     (effects (font (size 1.016 1.016)) (justify bottom))
-    (uuid 781b2c20-8b59-5a54-b54f-b462d61f4985))
+    (uuid 3084c138-555d-5b52-8df1-a4826c4529e3))
   (label "TUNE_NODE"
     (at 370.84 207.01 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid a83f8978-702c-58e9-ad3a-eec18c70f421))
+    (uuid 855cd608-4a93-53ec-a623-29567f509e13))
   (text "5. OUTPUT MIXER & JACK"
     (exclude_from_sim no)
     (at 160.02 251.46 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 2def62f4-317c-533d-a629-76ebe0cd1637))
+    (uuid 4ef9c9ac-4e62-5b83-93ce-025ffb7d4cd6))
   (label "NOISE_OUT"
     (at 161.29 262.89 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid d85b3eda-5331-51e7-a54e-49e3a6e3596d))
+    (uuid a6f89e3e-30ba-534f-90f5-7927a755d304))
   (label "BODY_OUT"
     (at 161.29 274.32 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 06423085-cfd6-5dcd-97d5-390499052171))
+    (uuid bae15ec3-3c7a-522b-a6e1-270943fcdcf3))
   (hierarchical_label "SNARE_PRE_OUT"
     (shape output)
     (at 227.33 279.4 180)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid ea755343-76d6-5c95-acb2-5c1fb9d700d3))
+    (uuid 2f9ca7db-3e5b-51ab-8aa3-8aeb194a736b))
   (text "4. SNARE IC POWER & DECOUPLING (+-12V_SNARE)"
     (exclude_from_sim no)
     (at 20.32 184.15 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 3565e150-9329-536d-999f-e809d669f792))
+    (uuid 0b78a17c-0e46-548c-af97-d3b6ed316d58))
   (hierarchical_label "+12V_SNARE"
     (shape passive)
     (at 44.45 212.09 180)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 15211038-25e4-526b-ae28-cf937c390718))
+    (uuid 84263e2e-bda5-5d66-81a8-d52c3fb893f4))
   (label "+12V_SNARE"
     (at 64.77 212.09 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid d230eeef-e7ef-5415-a462-cca74900154f))
+    (uuid ec0ad74d-4111-5393-9867-8c45fd0a0167))
   (hierarchical_label "-12V_SNARE"
     (shape passive)
     (at 44.45 237.49 180)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 0104a1a2-e197-52ed-ade1-87d7a7476fb4))
+    (uuid 6b4be7ff-c285-5441-9dc6-757b25e5a2db))
   (label "-12V_SNARE"
     (at 64.77 237.49 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid f99d9aa3-bdfc-5d26-a91e-59104f8ff290))
+    (uuid 846001ff-0690-588a-bb7e-073e1b2968ca))
   (label "+12V_SNARE"
     (at 81.28 212.09 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e3973d47-472a-51db-8347-66fb7f9e6c61))
+    (uuid 5b92bbb1-de35-5210-b362-a5ded4840e23))
   (label "-12V_SNARE"
     (at 81.28 237.49 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e26f470d-218f-5a34-bbcf-e10313c53274))
+    (uuid 2e85ce43-15ba-5bc6-acd5-085fef77afed))
   (label "+12V_SNARE"
     (at 119.38 212.09 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 4e8f133d-0bdd-574e-acea-eeb071a5adcf))
+    (uuid 7ada106b-c2ab-574b-beb7-e75d6aa80c79))
   (label "-12V_SNARE"
     (at 119.38 237.49 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e184cb13-056b-5f7f-9ecb-7bc52559f606))
+    (uuid 1e27813c-3fd3-5f1c-9b60-ca6b9de5df7c))
   (symbol
     (lib_id "Switch:SW_Push")
     (at 33.02 35.56 0)
@@ -3359,6 +3423,9 @@
     (property "MPN" "A-4812"
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-4812"
+      (at 33.02 35.56 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Tayda"
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -3369,12 +3436,6 @@
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Pair with snap-on round cap (A-4814/A-4819/A-4817)"
-      (at 33.02 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_SW1"
-      (at 33.02 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:630"
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3418,12 +3479,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 46.99 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R43"
-      (at 46.99 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 46.99 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 672a9bb9-1ecb-57da-9c25-b29d9765947f))
     (pin "2"
@@ -3463,12 +3518,6 @@
       (at 55.88 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 55.88 45.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R44"
-      (at 55.88 45.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 55.88 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3539,12 +3588,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 64.77 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C1B"
-      (at 64.77 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:222"
-      (at 64.77 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 96c5f78b-8915-5beb-871e-53ffa534fe0f))
     (pin "2"
@@ -3584,12 +3627,6 @@
       (at 73.66 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 73.66 45.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD10"
-      (at 73.66 45.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:385"
       (at 73.66 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3660,12 +3697,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 82.55 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD11"
-      (at 82.55 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:385"
-      (at 82.55 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 53eaa37e-6ddb-5ec0-ad10-37b1661a8ae9))
     (pin "2"
@@ -3695,7 +3726,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 27.94 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 27.94 69.85 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 27.94 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -3707,10 +3741,7 @@
     (property "Silkscreen" "TRIG"
       (at 27.94 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_XS4"
-      (at 27.94 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:556"
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -3810,12 +3841,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 44.45 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R6"
-      (at 44.45 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 44.45 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid b849e651-68b7-5b71-8fe0-84a7d6b19be5))
     (pin "2"
@@ -3884,12 +3909,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 53.34 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C1"
-      (at 53.34 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:222"
-      (at 53.34 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d1e562ba-6058-5f29-95d5-8204e2e7fc4a))
     (pin "2"
@@ -3929,12 +3948,6 @@
       (at 63.5 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 63.5 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R7"
-      (at 63.5 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 63.5 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4003,12 +4016,6 @@
       (at 73.66 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 73.66 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD3"
-      (at 73.66 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:385"
       (at 73.66 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4082,12 +4089,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 99.06 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U2"
-      (at 99.06 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
-      (at 99.06 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 28dba62e-9530-57ed-ae19-157ffd5769de))
     (pin "2"
@@ -4131,12 +4132,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 107.95 92.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R11"
-      (at 107.95 92.71 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 107.95 92.71 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 5356dcf6-bd93-5e13-8f63-45739bc6dc4c))
     (pin "2"
@@ -4176,12 +4171,6 @@
       (at 107.95 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 107.95 105.41 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R8"
-      (at 107.95 105.41 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 107.95 105.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4252,12 +4241,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 116.84 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R13"
-      (at 116.84 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 116.84 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 34e35fec-dc8e-5483-adae-30ed86f39963))
     (pin "2"
@@ -4297,12 +4280,6 @@
       (at 121.92 83.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 121.92 83.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R16"
-      (at 121.92 83.82 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 121.92 83.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4376,12 +4353,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 129.54 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VT3"
-      (at 129.54 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:420"
-      (at 129.54 69.85 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 11f9e6b8-fe05-502f-8581-5bdf21a44c1b))
     (pin "2"
@@ -4428,10 +4399,7 @@
     (property "Silkscreen" "TRIG_PULSE"
       (at 137.16 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_S_TRIG"
-      (at 137.16 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:684"
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 137.16 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4462,7 +4430,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 27.94 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 27.94 118.11 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 27.94 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -4474,10 +4445,7 @@
     (property "Silkscreen" "ACC"
       (at 27.94 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_XS1"
-      (at 27.94 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:556"
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -4550,12 +4518,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 44.45 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R12"
-      (at 44.45 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 44.45 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 8925a5f7-9343-5e02-8892-8994959ba4b0))
     (pin "2"
@@ -4598,12 +4560,6 @@
       (at 62.23 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Alt: BAT54S,215 (C47546)"
-      (at 62.23 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD4"
-      (at 62.23 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:398"
       (at 62.23 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4680,12 +4636,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 78.74 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VT1"
-      (at 78.74 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:456"
-      (at 78.74 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 4bddf0dd-91be-5cce-bf65-b8fce5aa3ec8))
     (pin "2"
@@ -4756,12 +4706,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 92.71 113.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R14"
-      (at 92.71 113.03 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 92.71 113.03 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 0d752c6d-cd31-5030-b18f-0be5a8c59842))
     (pin "2"
@@ -4803,12 +4747,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 38.1 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD9"
-      (at 38.1 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:385"
-      (at 38.1 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 5f7726e2-62cd-51d2-9d32-75b4ec601366))
     (pin "2"
@@ -4848,12 +4786,6 @@
       (at 46.99 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Extended"
-      (at 46.99 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C_LED"
-      (at 46.99 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:207"
       (at 46.99 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4922,12 +4854,6 @@
       (at 63.5 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 63.5 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R_LED_DIS"
-      (at 63.5 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 63.5 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5001,12 +4927,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 90.17 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U2"
-      (at 90.17 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
-      (at 90.17 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "5"
       (uuid c78263fd-0f5b-580d-8d28-f112133b55b6))
     (pin "6"
@@ -5048,12 +4968,6 @@
       (at 78.74 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 78.74 165.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R_LED_G"
-      (at 78.74 165.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 78.74 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5124,12 +5038,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 95.25 165.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R_LED_F"
-      (at 95.25 165.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 95.25 165.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 99370a6d-7c1e-58e8-b21c-aef0b60c9aff))
     (pin "2"
@@ -5171,12 +5079,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 111.76 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R_LED"
-      (at 111.76 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 111.76 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e26c194f-3b21-5544-818f-8a82927d0055))
     (pin "2"
@@ -5206,16 +5108,16 @@
     (property "Description" "Light emitting diode"
       (at 125.73 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-261"
+      (at 125.73 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Manual THT"
       (at 125.73 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TRIG"
       (at 125.73 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_D_TRIG"
-      (at 125.73 152.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:649"
+    (property "Notes" "Tayda A-261 3mm red diffused LED (or color-matched 3mm diffused equivalent)"
       (at 125.73 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5286,12 +5188,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 168.91 36.83 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R15"
-      (at 168.91 36.83 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 168.91 36.83 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2dc45a01-cfc9-5af5-aa9d-39c249a3596c))
     (pin "2"
@@ -5335,12 +5231,6 @@
       (at 179.07 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Explicit B gain bin"
-      (at 179.07 50.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VT2"
-      (at 179.07 50.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:420"
       (at 179.07 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5405,19 +5295,16 @@
     (property "MPN" "BC548B"
       (at 194.31 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "onsemi"
+    (property "Tayda" "A-141"
+      (at 194.31 50.8 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "KEC"
       (at 194.31 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "DNP THT"
       (at 194.31 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "DNP TO-92 avalanche fallback in parallel with VT2 (C=NC)"
-      (at 194.31 50.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VT2_THT"
-      (at 194.31 50.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:436"
       (at 194.31 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5487,10 +5374,10 @@
     (property "JLCPCB_Class" "Manual THT"
       (at 212.09 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C10"
+    (property "Tayda" "A-933"
       (at 212.09 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:331"
+    (property "Notes" "Alt: A-3290 (50V 10%)"
       (at 212.09 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5532,12 +5419,6 @@
       (at 219.71 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 219.71 55.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R17"
-      (at 219.71 55.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 219.71 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5612,12 +5493,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 245.11 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U1"
-      (at 245.11 43.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
-      (at 245.11 43.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2ef53002-0980-5fdd-904d-01ad3edbb07a))
     (pin "2"
@@ -5661,12 +5536,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 245.11 29.21 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R20"
-      (at 245.11 29.21 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 245.11 29.21 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 4d60d008-c52d-5aaa-bc58-7b72c037228d))
     (pin "2"
@@ -5708,12 +5577,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 233.68 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R18A"
-      (at 233.68 55.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 233.68 55.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid f8978dec-8dc0-5877-8bfb-a0f07a2041b0))
     (pin "2"
@@ -5722,6 +5585,7 @@
   (symbol
     (lib_id "Device:R_Potentiometer_Trim")
     (at 233.68 68.58 0)
+    (mirror x)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -5729,10 +5593,10 @@
     (dnp no)
     (uuid b399e460-5b78-5df1-b831-e10eef862a95)
     (property "Reference" "S_RV_NOISE"
-      (at 238.76 66.04 0)
+      (at 240.03 64.77 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "50k"
-      (at 238.76 68.58 0)
+      (at 240.03 67.31 0)
       (effects (font (size 1.27 1.27)) (justify left)))
     (property "Footprint" "Potentiometer_SMD:Potentiometer_Bourns_TC33X_Vertical"
       (at 233.68 68.58 0)
@@ -5756,12 +5620,6 @@
       (at 233.68 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "3x3 mm SMD cermet trimmer; TC33X-compatible pad layout"
-      (at 233.68 68.58 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_RV_NOISE"
-      (at 233.68 68.58 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:267"
       (at 233.68 68.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5837,10 +5695,7 @@
     (property "Silkscreen" "NOISE_AMP_OUT"
       (at 264.16 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_S_NOISE"
-      (at 264.16 50.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:684"
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 264.16 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5882,12 +5737,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 273.05 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C12"
-      (at 273.05 43.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:237"
-      (at 273.05 43.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 3b4b92d9-1a8e-5769-b82d-2c4a3fb89e14))
     (pin "2"
@@ -5927,12 +5776,6 @@
       (at 280.67 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 280.67 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R27"
-      (at 280.67 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 280.67 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5977,12 +5820,6 @@
       (at 292.1 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Explicit B gain bin"
-      (at 292.1 43.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VT4"
-      (at 292.1 43.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:420"
       (at 292.1 43.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6055,12 +5892,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 302.26 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C15"
-      (at 302.26 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:222"
-      (at 302.26 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d362a687-c111-5802-82e5-049e02f3e692))
     (pin "2"
@@ -6129,12 +5960,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 312.42 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD7"
-      (at 312.42 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:385"
-      (at 312.42 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid bc4e8238-41c2-55fa-8a30-ca7d85f43b20))
     (pin "2"
@@ -6174,12 +5999,6 @@
       (at 322.58 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 322.58 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C16"
-      (at 322.58 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:222"
       (at 322.58 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6250,12 +6069,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 332.74 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C17"
-      (at 332.74 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:222"
-      (at 332.74 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e27ff398-9b84-50d4-91c7-e166bfa947e5))
     (pin "2"
@@ -6297,12 +6110,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 345.44 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C19"
-      (at 345.44 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:222"
-      (at 345.44 33.02 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d662b42b-2a71-5e4f-8a2e-024ea5ab5a08))
     (pin "2"
@@ -6342,12 +6149,6 @@
       (at 351.79 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 351.79 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R37"
-      (at 351.79 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 351.79 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6421,12 +6222,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 365.76 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U1"
-      (at 365.76 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
-      (at 365.76 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "5"
       (uuid c4815e18-be08-583e-8ca1-787732f0b530))
     (pin "6"
@@ -6468,12 +6263,6 @@
       (at 356.87 24.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 356.87 24.13 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R35"
-      (at 356.87 24.13 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 356.87 24.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6520,10 +6309,7 @@
     (property "Silkscreen" "HPF_OUT"
       (at 381 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_S_HPF"
-      (at 381 27.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:684"
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 381 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6565,12 +6351,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 387.35 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C20"
-      (at 387.35 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:222"
-      (at 387.35 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 989fc0dc-a82f-5174-b767-c5cc5810cc05))
     (pin "2"
@@ -6610,12 +6390,6 @@
       (at 179.07 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 179.07 93.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD5"
-      (at 179.07 93.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:385"
       (at 179.07 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6660,12 +6434,6 @@
       (at 193.04 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Alt: 1206B474K500NT (C1871)"
-      (at 193.04 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C14"
-      (at 193.04 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:252"
       (at 193.04 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6736,12 +6504,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 214.63 93.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R29"
-      (at 214.63 93.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 214.63 93.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid c885e2f5-cc60-5183-b8e9-5f7e781be0a8))
     (pin "2"
@@ -6787,12 +6549,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 228.6 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VT5"
-      (at 228.6 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:456"
-      (at 228.6 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e8f3fd8a-3c98-5772-80f9-541cee8ff06f))
     (pin "2"
@@ -6828,7 +6584,7 @@
       (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR026") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 322.58 80.01 180)
     (unit 1)
     (exclude_from_sim no)
@@ -6837,21 +6593,24 @@
     (dnp no)
     (uuid 0e398ecf-5bb9-578f-ba98-56c80953b036)
     (property "Reference" "S_R5"
-      (at 326.39 78.74 0)
+      (at 330.2 76.2 0)
       (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "A100k"
-      (at 326.39 81.28 0)
+      (at 330.2 78.74 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 322.58 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 322.58 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 322.58 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-A100k"
+    (property "MPN" "RD901F-40-15R1-A100K"
+      (at 322.58 80.01 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1855"
       (at 322.58 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -6863,19 +6622,42 @@
     (property "Silkscreen" "SNAPPY"
       (at 322.58 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R5"
-      (at 322.58 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:593"
-      (at 322.58 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid b7ed0b23-75cf-576d-a394-bed47cc202c2))
     (pin "2"
       (uuid da4a51ee-2f1e-5815-af1d-137addd59723))
     (pin "3"
       (uuid 067114f3-abde-5b90-af6a-919c9a7b12e5))
+    (pin "MP"
+      (uuid bd0fbcc4-e4d3-5fbd-a8f8-7b192edf4874))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R5") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 327.66 86.36 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid a80f275d-a217-56a3-a3d1-ba986958b3df)
+    (property "Reference" "#PWR027"
+      (at 327.66 86.36 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 327.66 90.17 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 327.66 86.36 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 327.66 86.36 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 327.66 86.36 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid bce83719-9c10-55c2-8310-98689c287243))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR027") (unit 1)))))
   (symbol
     (lib_id "Connector_Audio:AudioJack2_SwitchT")
     (at 275.59 118.11 0)
@@ -6901,7 +6683,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 275.59 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 275.59 118.11 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 275.59 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -6913,10 +6698,7 @@
     (property "Silkscreen" "SNAPPY CV"
       (at 275.59 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_XS3"
-      (at 275.59 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:556"
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 275.59 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -6962,12 +6744,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 292.1 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R46"
-      (at 292.1 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 292.1 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 79da5094-41ad-5e26-8b98-137cf34f3a04))
     (pin "2"
@@ -6981,8 +6757,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 67e895a0-8ffd-5550-9975-8d41a4349625)
-    (property "Reference" "#PWR027"
+    (uuid 0bdf0057-8e29-5eb0-8b53-e949fa2b4b90)
+    (property "Reference" "#PWR028"
       (at 283.21 128.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6998,8 +6774,8 @@
       (at 283.21 128.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bce83719-9c10-55c2-8310-98689c287243))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR027") (unit 1)))))
+      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR028") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 292.1 118.11 90)
@@ -7034,12 +6810,6 @@
       (at 292.1 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 292.1 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R26"
-      (at 292.1 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 292.1 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7086,12 +6856,6 @@
     (property "Notes" "Alt: BAT54S,215 (C47546)"
       (at 309.88 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD6"
-      (at 309.88 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:398"
-      (at 309.88 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 311a269e-0b59-5dbc-a739-6893ccba6f01))
     (pin "2"
@@ -7107,8 +6871,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b5146ef1-94c3-5c53-be65-e8442ae913b6)
-    (property "Reference" "#PWR028"
+    (uuid c3f36a3f-0440-51e8-b717-ba1c327e4c16)
+    (property "Reference" "#PWR029"
       (at 309.88 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7124,8 +6888,8 @@
       (at 309.88 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR028") (unit 1)))))
+      (uuid 8b163376-88be-522f-9572-39d7d309c379))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR029") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 177.8 175.26 90)
@@ -7160,12 +6924,6 @@
       (at 177.8 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 177.8 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R19"
-      (at 177.8 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 177.8 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7209,12 +6967,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 186.69 186.69 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R21"
-      (at 186.69 186.69 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 186.69 186.69 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid bda7ed3d-7a5d-5635-afe9-e15cb29b4c48))
     (pin "2"
@@ -7228,8 +6980,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 3878ddf7-c673-53b9-b730-ea430bd232e1)
-    (property "Reference" "#PWR029"
+    (uuid 42a24584-7514-5414-9fbc-582611625514)
+    (property "Reference" "#PWR030"
       (at 186.69 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7245,8 +6997,8 @@
       (at 186.69 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8b163376-88be-522f-9572-39d7d309c379))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR029") (unit 1)))))
+      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR030") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 213.36 172.72 0)
@@ -7285,12 +7037,6 @@
       (at 213.36 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
-      (at 213.36 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U2"
-      (at 213.36 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
       (at 213.36 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "8"
@@ -7336,12 +7082,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 203.2 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C11"
-      (at 203.2 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:237"
-      (at 203.2 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid cebc5451-0a16-56a5-8b7d-49f5a37328b1))
     (pin "2"
@@ -7383,12 +7123,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 223.52 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C13"
-      (at 223.52 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:237"
-      (at 223.52 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid fe495238-6ce1-54d5-8723-4dadb0e5ad4d))
     (pin "2"
@@ -7428,12 +7162,6 @@
       (at 213.36 151.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Extended"
-      (at 213.36 151.13 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R22"
-      (at 213.36 151.13 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 213.36 151.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7480,19 +7208,13 @@
     (property "Notes" "Alt: 0603WAF3300T5E (C23138, Basic)"
       (at 213.36 191.77 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R24"
-      (at 213.36 191.77 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 213.36 191.77 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid b05758ad-c4dc-5c77-9fb7-88b761559b3d))
     (pin "2"
       (uuid 4c08872a-2679-5972-a75e-f78b7c31ebf5))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R24") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 213.36 208.28 180)
     (unit 1)
     (exclude_from_sim no)
@@ -7501,21 +7223,24 @@
     (dnp no)
     (uuid 8504e9cf-e774-591a-9126-f935044da0d9)
     (property "Reference" "S_R1"
-      (at 217.17 207.01 0)
+      (at 220.98 204.47 0)
       (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "B1k"
-      (at 217.17 209.55 0)
+      (at 220.98 207.01 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 213.36 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 213.36 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 213.36 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B1k"
+    (property "MPN" "RD901F-40-15R1-B1K"
+      (at 213.36 208.28 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1841"
       (at 213.36 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -7527,19 +7252,42 @@
     (property "Silkscreen" "TUNE"
       (at 213.36 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R1"
-      (at 213.36 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:593"
-      (at 213.36 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d92a82ff-19db-5b75-81a4-1f83b2d5ddb3))
     (pin "2"
       (uuid 1cf4ad05-5cd0-5bf1-a2e9-82b367aae265))
     (pin "3"
       (uuid b8d912c6-4a91-54b5-9870-b24c537a47f1))
+    (pin "MP"
+      (uuid 3124f159-eb90-582b-b081-75aa92291c4c))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R1") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 218.44 214.63 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 9c41517b-ef9d-5e9d-96c3-5f6988ed3c98)
+    (property "Reference" "#PWR031"
+      (at 218.44 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 218.44 218.44 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 218.44 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 218.44 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 218.44 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR031") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 213.36 222.25 0)
@@ -7576,12 +7324,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 213.36 222.25 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R25"
-      (at 213.36 222.25 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 213.36 222.25 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 66aae33d-b1f2-5ace-91b4-0c73a5e8c4ee))
     (pin "2"
@@ -7595,8 +7337,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 2b0ec4c1-5c79-5627-80fc-27eaaa1a87b2)
-    (property "Reference" "#PWR030"
+    (uuid 39ec3a10-bf1f-57e3-9aff-21b217b11ce5)
+    (property "Reference" "#PWR032"
       (at 213.36 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7612,8 +7354,8 @@
       (at 213.36 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR030") (unit 1)))))
+      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR032") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 261.62 172.72 90)
@@ -7648,12 +7390,6 @@
       (at 261.62 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 261.62 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R28"
-      (at 261.62 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 261.62 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7701,12 +7437,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 287.02 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U2"
-      (at 287.02 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
-      (at 287.02 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "12"
       (uuid 4bfd82af-0e14-59d4-ac6f-76523287a7e5))
     (pin "13"
@@ -7722,8 +7452,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 0404ceff-a4a0-5b5b-9dae-1f4632e7c725)
-    (property "Reference" "#PWR031"
+    (uuid c6d0847f-7e96-510d-8ba0-31c4bff91bab)
+    (property "Reference" "#PWR033"
       (at 274.32 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7739,8 +7469,8 @@
       (at 274.32 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR031") (unit 1)))))
+      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR033") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 287.02 162.56 90)
@@ -7777,19 +7507,13 @@
     (property "JLCPCB_Class" "Basic"
       (at 287.02 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R30"
-      (at 287.02 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 287.02 162.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d97bb2b8-07fb-5ccd-b203-c74efc860c75))
     (pin "2"
       (uuid f8b0e425-7644-538b-9e52-34f035c4c8db))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R30") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 287.02 149.86 270)
     (unit 1)
     (exclude_from_sim no)
@@ -7798,21 +7522,24 @@
     (dnp no)
     (uuid c9fce0ae-8235-541a-ac9b-28e8a9a1bb76)
     (property "Reference" "S_R3"
-      (at 287.02 145.415 90)
-      (effects (font (size 1.27 1.27))))
+      (at 281.94 146.05 90)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "B250k"
-      (at 292.1 147.32 90)
+      (at 292.1 146.05 90)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 287.02 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 287.02 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 287.02 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B250k"
+    (property "MPN" "RD901F-40-15R1-B250K"
+      (at 287.02 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1843"
       (at 287.02 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -7824,19 +7551,42 @@
     (property "Silkscreen" "DECAY"
       (at 287.02 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R3"
-      (at 287.02 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:593"
-      (at 287.02 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d1e6fc35-8ad6-5322-8215-b695ab6be0e1))
     (pin "2"
       (uuid fdf5a0cb-2c0f-5814-8cd0-ec19a2b81616))
     (pin "3"
       (uuid d3c2f159-1235-54a0-88cb-04966d5fab72))
+    (pin "MP"
+      (uuid afc2d469-c01c-5a9f-ad04-16bea73b534b))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R3") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 287.02 142.24 180)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 1b0a0ed3-d8f0-544a-b68f-27ef4702aced)
+    (property "Reference" "#PWR034"
+      (at 287.02 142.24 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 287.02 138.43 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 287.02 142.24 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 287.02 142.24 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 287.02 142.24 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR034") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 317.5 175.26 90)
@@ -7871,12 +7621,6 @@
       (at 317.5 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 317.5 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R23"
-      (at 317.5 175.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 317.5 175.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7920,12 +7664,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 347.98 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD8"
-      (at 347.98 158.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:385"
-      (at 347.98 158.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 6336982f-1107-506b-be44-7396c5cfae5c))
     (pin "2"
@@ -7967,19 +7705,13 @@
     (property "JLCPCB_Class" "Basic"
       (at 360.68 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R33"
-      (at 360.68 158.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 360.68 158.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 87d3658a-fafb-5f7b-8b25-113a6c2ed256))
     (pin "2"
       (uuid 402f93ca-155f-5d0a-b847-0b40ccefad8e))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R33") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 373.38 158.75 270)
     (unit 1)
     (exclude_from_sim no)
@@ -7988,21 +7720,24 @@
     (dnp no)
     (uuid 8a7b03f0-f966-599a-b70d-93d9df800d99)
     (property "Reference" "S_R2"
-      (at 373.38 154.305 90)
-      (effects (font (size 1.27 1.27))))
+      (at 368.3 154.94 90)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "B5k"
-      (at 378.46 161.29 90)
+      (at 378.46 154.94 90)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 373.38 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 373.38 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 373.38 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B5k"
+    (property "MPN" "RD901F-40-15R1-B5K"
+      (at 373.38 158.75 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1859"
       (at 373.38 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -8014,19 +7749,42 @@
     (property "Silkscreen" "ATTACK"
       (at 373.38 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R2"
-      (at 373.38 158.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:593"
-      (at 373.38 158.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 40416f9c-f13b-5c4c-8ea3-6a65817e9c82))
     (pin "2"
       (uuid b139eb39-63d3-54ce-89ab-4b5821dc8c0c))
     (pin "3"
       (uuid a351efef-4581-5c96-aee7-c18021b1a19c))
+    (pin "MP"
+      (uuid 8d061bab-d1cc-5cd5-8762-8040558786ab))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R2") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 373.38 149.86 180)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 24d9102c-a8d5-5594-8227-c3ba9b912f93)
+    (property "Reference" "#PWR035"
+      (at 373.38 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 373.38 146.05 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 373.38 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 373.38 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 373.38 149.86 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR035") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 384.81 170.18 0)
@@ -8066,12 +7824,6 @@
     (property "Notes" "Alt: 1206B474K500NT (C1871)"
       (at 384.81 170.18 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C18"
-      (at 384.81 170.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:252"
-      (at 384.81 170.18 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 81abf98a-7c3a-5152-ba69-5105f207657d))
     (pin "2"
@@ -8085,8 +7837,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 649eb55d-7ce9-5d95-a221-02c8f7162ee2)
-    (property "Reference" "#PWR032"
+    (uuid 0d758f29-0f0f-5d23-80c4-515ff9ab7792)
+    (property "Reference" "#PWR036"
       (at 384.81 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8102,8 +7854,8 @@
       (at 384.81 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR032") (unit 1)))))
+      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR036") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 373.38 187.96 270)
@@ -8140,12 +7892,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 373.38 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R32"
-      (at 373.38 187.96 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 373.38 187.96 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 6a2f8cc6-63d5-5471-8807-f02380ad2684))
     (pin "2"
@@ -8175,7 +7921,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 245.11 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 245.11 220.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 245.11 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -8187,10 +7936,7 @@
     (property "Silkscreen" "TUNE CV"
       (at 245.11 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_XS2"
-      (at 245.11 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:556"
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 245.11 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -8208,8 +7954,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 1a059f79-f2be-5886-aba3-5852d249ce59)
-    (property "Reference" "#PWR033"
+    (uuid 079a6e33-c4af-5254-96dd-e3c57658995f)
+    (property "Reference" "#PWR037"
       (at 255.27 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8225,8 +7971,8 @@
       (at 255.27 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR033") (unit 1)))))
+      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR037") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 252.73 229.87 0)
@@ -8235,8 +7981,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid c8b5df79-dfa4-5a49-af14-7f5c08f150c8)
-    (property "Reference" "#PWR034"
+    (uuid 4e1971a6-4331-506f-978d-e7d0131685ea)
+    (property "Reference" "#PWR038"
       (at 252.73 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8252,10 +7998,10 @@
       (at 252.73 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR034") (unit 1)))))
+      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR038") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 266.7 220.98 0)
     (mirror x)
     (unit 1)
@@ -8265,21 +8011,24 @@
     (dnp no)
     (uuid 4dd58aad-dd95-54ba-8f7c-7dc530536d23)
     (property "Reference" "S_R4"
-      (at 264.16 219.71 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 266.7 209.55 0)
+      (effects (font (size 1.27 1.27))))
     (property "Value" "B100k"
-      (at 264.16 222.25 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 266.7 212.09 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 266.7 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 266.7 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 266.7 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B100k"
+    (property "MPN" "RD901F-40-15R1-B100K-00D"
+      (at 266.7 220.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1848"
       (at 266.7 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -8291,18 +8040,14 @@
     (property "Silkscreen" "TUNE CV"
       (at 266.7 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R4"
-      (at 266.7 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:593"
-      (at 266.7 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 78fe6946-ed41-586e-90f4-cb6271668498))
     (pin "2"
       (uuid 3e28dd6c-724c-5bc3-ad80-4a6a530f38c7))
     (pin "3"
       (uuid 81ff5346-5192-53d8-b50f-a977807b69dc))
+    (pin "MP"
+      (uuid c44006e1-3687-5879-8528-109338c5b761))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "S_R4") (unit 1)))))
   (symbol
     (lib_id "power:GND")
@@ -8312,8 +8057,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid ae134621-e6e5-5594-b8ea-0c8944c1b995)
-    (property "Reference" "#PWR035"
+    (uuid c9880eda-6d24-5fd1-b826-8c8c4a378e40)
+    (property "Reference" "#PWR039"
       (at 266.7 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8329,8 +8074,35 @@
       (at 266.7 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR035") (unit 1)))))
+      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR039") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 261.62 229.87 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid fd6b0742-e723-54b3-9eea-63b32607e135)
+    (property "Reference" "#PWR040"
+      (at 261.62 229.87 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 261.62 233.68 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 261.62 229.87 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 261.62 229.87 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 261.62 229.87 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR040") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 276.86 220.98 90)
@@ -8365,12 +8137,6 @@
       (at 276.86 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 276.86 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R36"
-      (at 276.86 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 276.86 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8417,12 +8183,6 @@
     (property "Notes" "Alt: BAT54S,215 (C47546)"
       (at 288.29 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VD_TCV"
-      (at 288.29 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:398"
-      (at 288.29 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 10948439-ce9c-5ccd-9ee7-6b94e15de14e))
     (pin "2"
@@ -8438,8 +8198,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 3fa92905-b4ae-57eb-b433-87969715d65c)
-    (property "Reference" "#PWR036"
+    (uuid 777cc393-925f-5bb1-b09b-a900dfe50ac5)
+    (property "Reference" "#PWR041"
       (at 288.29 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8455,8 +8215,8 @@
       (at 288.29 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR036") (unit 1)))))
+      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR041") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 312.42 218.44 0)
@@ -8494,12 +8254,6 @@
       (at 312.42 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
-      (at 312.42 218.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U1"
-      (at 312.42 218.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
       (at 312.42 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "12"
@@ -8545,12 +8299,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 312.42 231.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R34"
-      (at 312.42 231.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 312.42 231.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 532bd5ff-b8bc-59be-aada-f317409c29f2))
     (pin "2"
@@ -8590,12 +8338,6 @@
       (at 332.74 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 332.74 218.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R31"
-      (at 332.74 218.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 332.74 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8642,12 +8384,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 360.68 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_VT6"
-      (at 360.68 218.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:420"
-      (at 360.68 218.44 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 5861c89f-88d1-5b79-a499-462d3bbf8f65))
     (pin "2"
@@ -8663,8 +8399,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 25886d7f-24dd-5781-b5f0-7016df332d22)
-    (property "Reference" "#PWR037"
+    (uuid 801525f7-f300-55f8-b4f7-67a6929e24cf)
+    (property "Reference" "#PWR042"
       (at 363.22 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8680,8 +8416,8 @@
       (at 363.22 229.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR037") (unit 1)))))
+      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR042") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 182.88 262.89 90)
@@ -8716,12 +8452,6 @@
       (at 182.88 262.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 182.88 262.89 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R39"
-      (at 182.88 262.89 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 182.88 262.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8763,12 +8493,6 @@
       (at 182.88 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 182.88 274.32 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R40"
-      (at 182.88 274.32 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 182.88 274.32 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8816,12 +8540,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 214.63 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U1"
-      (at 214.63 269.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
-      (at 214.63 269.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "8"
       (uuid 50c2d2b2-d2c4-5a1b-acab-61bdf2eb4e45))
     (pin "9"
@@ -8837,8 +8555,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5ad1980f-8a84-5d44-9a99-35fc49bc9597)
-    (property "Reference" "#PWR038"
+    (uuid 4057f4ce-0aaf-5c35-bbf1-976820e614e8)
+    (property "Reference" "#PWR043"
       (at 203.2 278.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8854,8 +8572,8 @@
       (at 203.2 278.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR038") (unit 1)))))
+      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR043") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 214.63 255.27 90)
@@ -8890,12 +8608,6 @@
       (at 214.63 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 214.63 255.27 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R41"
-      (at 214.63 255.27 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
       (at 214.63 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8939,12 +8651,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 243.84 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_R42"
-      (at 243.84 269.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:167"
-      (at 243.84 269.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2fa3a5fa-25c9-51df-ad50-a9e40c720597))
     (pin "2"
@@ -8974,7 +8680,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 269.24 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 269.24 269.24 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 269.24 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -8986,10 +8695,7 @@
     (property "Silkscreen" "OUT"
       (at 269.24 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_XS5"
-      (at 269.24 269.24 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:556"
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 269.24 269.24 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -9007,8 +8713,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 1986a3da-49a8-53ab-835e-aa672049064e)
-    (property "Reference" "#PWR039"
+    (uuid d2074dfc-8670-5124-bedd-96658c7c611c)
+    (property "Reference" "#PWR044"
       (at 260.35 278.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9024,8 +8730,8 @@
       (at 260.35 278.13 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR039") (unit 1)))))
+      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR044") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 99.06 224.79 0)
@@ -9063,12 +8769,6 @@
       (at 99.06 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
-      (at 99.06 224.79 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U1"
-      (at 99.06 224.79 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
       (at 99.06 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "4"
@@ -9112,12 +8812,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 88.9 217.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C2"
-      (at 88.9 217.17 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:192"
-      (at 88.9 217.17 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 794cc0fc-c572-56d9-bb5e-9fab510b2711))
     (pin "2"
@@ -9159,12 +8853,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 88.9 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C3"
-      (at 88.9 232.41 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:192"
-      (at 88.9 232.41 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 4621e5e7-4f34-5c6e-b940-0c698274cb52))
     (pin "2"
@@ -9178,8 +8866,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid cc2cf69a-f45f-5f60-997c-a0e7e5a17f97)
-    (property "Reference" "#PWR040"
+    (uuid 473fad70-3213-5f46-8b63-bc6d9c56872a)
+    (property "Reference" "#PWR045"
       (at 88.9 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9195,8 +8883,8 @@
       (at 88.9 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR040") (unit 1)))))
+      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR045") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 137.16 224.79 0)
@@ -9234,12 +8922,6 @@
       (at 137.16 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
-      (at 137.16 224.79 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_U2"
-      (at 137.16 224.79 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:472"
       (at 137.16 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "4"
@@ -9283,12 +8965,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 127 217.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C4"
-      (at 127 217.17 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:192"
-      (at 127 217.17 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2001112f-d726-5213-a90b-a3df13daece2))
     (pin "2"
@@ -9330,12 +9006,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 127 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "S_C5"
-      (at 127 232.41 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:192"
-      (at 127 232.41 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 7096b15b-2ab3-51b8-bcf0-7a003f7b4659))
     (pin "2"
@@ -9349,8 +9019,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4b6c5e31-31ee-56c6-bf6a-e13b8deeecfe)
-    (property "Reference" "#PWR041"
+    (uuid 583a9de2-f5f2-5ae5-846c-7f0e5a9993d3)
+    (property "Reference" "#PWR046"
       (at 127 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9366,6 +9036,6 @@
       (at 127 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
-    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR041") (unit 1)))))
+      (uuid 1448899d-c948-5df9-bf88-d685c33adde5))
+    (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/0afcdc06-6276-54a8-8f08-ab2424ebc6bb" (reference "#PWR046") (unit 1)))))
   (embedded_fonts no))

@@ -67,7 +67,7 @@ def pitch_envelope(
     sw1[3] += pitch_env_cap
 
     r18 = r_0603("10k", ref=r("r18", "R18"))
-    r5 = pot_9mm("B100k", "TUNE DECAY", ref=r("r5", "R5"))
+    r5 = pot_9mm("B100k", "TUNE DECAY", ref=r("r5", "R5"), gnd=gnd)
     vt3 = q_bc858b(ref=r("vt3", "VT3"))
     r18[1, 2] += pitch_env_cap, tune_decay_top
     r5[1] += tune_decay_top
@@ -80,7 +80,7 @@ def pitch_envelope(
     xs3 = jack_mono_switched("PITCH CV", ref=r("xs3", "XS3"))
     r20 = r_0603("1k", ref=r("r20", "R20"))
     vd5 = d_bat54s(ref=r("vd5", "VD5"))
-    r3 = pot_9mm("B100k", "PITCH CV", ref=r("r3", "R3"))
+    r3 = pot_9mm("B100k", "PITCH CV", ref=r("r3", "R3"), gnd=gnd)
     xs3["S"] += gnd
     xs3["TN"] += gnd
     xs3["T"] += pitch_cv_in
@@ -113,7 +113,7 @@ def pitch_envelope(
     r19 = r_0603("100k", ref=r("r19", "R19"))
     vt5 = q_bc848b(ref=r("vt5", "VT5"))
     r24 = r_0603("2k", ref=r("r24", "R24"))
-    r4 = pot_9mm("B10k", "TUNE DEPTH", ref=r("r4", "R4"))
+    r4 = pot_9mm("B10k", "TUNE DEPTH", ref=r("r4", "R4"), gnd=gnd)
     r19[1, 2] += pitch_env_out, vt5_base
     vt5["B"] += vt5_base
     vt5["C"] += t_mid
@@ -156,7 +156,7 @@ def resonator_decay(
     c10 = c_0805_c0g("15nF", ref=r("c10", "C10"))
     c11 = c_0805_c0g("15nF", ref=r("c11", "C11"))
     r25 = r_0603("1M", ref=r("r25", "R25"))
-    r2 = pot_9mm("B250k", "PITCH", ref=r("r2", "R2"))
+    r2 = pot_9mm("B250k", "PITCH", ref=r("r2", "R2"), gnd=gnd)
     r27 = r_0603("10k", ref=r("r27", "R27"))
 
     c10[1, 2] += res_inv_in, t_mid
@@ -174,7 +174,7 @@ def resonator_decay(
 
     r29 = r_0603("47k", ref=r("r29", "R29"))
     r30 = r_0603("47k", ref=r("r30", "R30"))
-    r1 = pot_9mm("B1M", "DECAY", ref=r("r1", "R1"))
+    r1 = pot_9mm("B1M", "DECAY", ref=r("r1", "R1"), gnd=gnd)
     r28 = r_0603("470k", ref=r("r28", "R28"))
 
     r29[1, 2] += res_out, decay_inv_in
@@ -212,7 +212,7 @@ def tone_distortion_output(
 
     audio_out = scoped_net("AUDIO_OUT", np)
 
-    r6 = pot_9mm("B50k", "TONE", ref=r("r6", "R6"))
+    r6 = pot_9mm("B50k", "TONE", ref=r("r6", "R6"), gnd=gnd)
     c12 = c_0805_c0g("15nF", ref=r("c12", "C12"))
     r6[1] += res_out
     r6[2] += res_out
@@ -220,7 +220,7 @@ def tone_distortion_output(
     c12[1, 2] += tone_out, gnd
 
     r31 = r_0603("33k", ref=r("r31", "R31"))
-    r7 = pot_9mm("A100k", "DISTORTION", ref=r("r7", "R7"))
+    r7 = pot_9mm("A100k", "DISTORTION", ref=r("r7", "R7"), gnd=gnd)
     c13 = c_0805_c0g("3.3nF", ref=r("c13", "C13"))
     vd7 = d_1n4148w(ref=r("vd7", "VD7"))
     vd8 = d_1n4148w(ref=r("vd8", "VD8"))

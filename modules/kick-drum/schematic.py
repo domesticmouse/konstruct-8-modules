@@ -338,6 +338,9 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
     b.wire(b.pin("R18", "2"), b.pin("R5", "1"))
     b.wire(b.pin("R5", "2"), (220.98, 83.82), (217.17, 83.82))
     b.wire(b.pin("R5", "3"), (217.17, 83.82))
+    r5_mp = b.pin("R5", "MP")
+    b.power("GND", r5_mp[0], round(r5_mp[1] + 6.35, 4), angle=0)
+    b.wire(r5_mp, (r5_mp[0], round(r5_mp[1] + 6.35, 4)))
 
     b.place("VT3", 214.63, 96.52, mirror="x", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
     b.power("GND", 217.17, 105.41, angle=0)
@@ -406,6 +409,9 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
     b.power("GND", 220.98, 143.51, angle=0)
     b.wire((208.28, 132.08), b.pin("R3", "3"))
     b.wire(b.pin("R3", "1"), (220.98, 143.51))
+    r3_mp = b.pin("R3", "MP")
+    b.power("GND", r3_mp[0], 143.51, angle=0)
+    b.wire(r3_mp, (r3_mp[0], 143.51))
     b.wire(
         b.pin("R3", "2"),
         (229.87, 135.89),
@@ -502,16 +508,19 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
         261.62,
         101.60,
         angle=0,
-        ref_offset=(-3.81, -1.27),
-        val_offset=(-3.81, 1.27),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -1.27),
+        val_offset=(5.08, 1.27),
+        ref_justify="left",
+        val_justify="left",
     )
-    b.text("TUNE DEPTH", 257.81, 105.41, size=1.27, bold=True, justify="right")
+    b.text("TUNE DEPTH", 266.70, 105.41, size=1.27, bold=True, justify="left")
     b.power("GND", 261.62, 109.22, angle=0)
     b.wire(b.pin("R24", "2"), (261.62, 93.98), b.pin("R4", "1"))
     b.wire(b.pin("R4", "2"), (265.43, 93.98), (261.62, 93.98))
     b.wire(b.pin("R4", "3"), (261.62, 109.22))
+    r4_mp = b.pin("R4", "MP")
+    b.power("GND", r4_mp[0], 109.22, angle=0)
+    b.wire(r4_mp, (r4_mp[0], 109.22))
 
 
 def _place_zone_3_resonator_decay(b: SchematicBuilder) -> None:
@@ -562,15 +571,18 @@ def _place_zone_3_resonator_decay(b: SchematicBuilder) -> None:
         358.14,
         31.75,
         angle=270,
-        ref_offset=(0.0, -5.715),
-        val_offset=(0.0, -3.175),
-        ref_justify="center",
-        val_justify="center",
+        ref_offset=(-5.08, -3.81),
+        val_offset=(5.08, -3.81),
+        ref_justify="right",
+        val_justify="left",
     )
-    b.text("DECAY", 358.14, 23.495, size=1.27, bold=True, justify="center")
+    b.text("DECAY", 363.22, 24.13, size=1.27, bold=True, justify="left")
     b.wire((345.44, 55.88), (345.44, 31.75), b.pin("R1", "3"))
     b.wire(b.pin("R1", "2"), (351.79, 35.56), (351.79, 31.75))
     b.wire((345.44, 44.45), b.pin("R30", "1"))
+    r1_mp = b.pin("R1", "MP")
+    b.power("GND", r1_mp[0], round(r1_mp[1] - 2.54, 4), angle=180)
+    b.wire(r1_mp, (r1_mp[0], round(r1_mp[1] - 2.54, 4)))
 
     b.wire(b.pin("U1", "7", unit=2), (370.84, 58.42), (370.84, 31.75), b.pin("R1", "1"))
     b.wire(b.pin("R30", "2"), (370.84, 44.45))
@@ -688,14 +700,17 @@ def _place_zone_3_resonator_decay(b: SchematicBuilder) -> None:
         337.82,
         129.54,
         angle=0,
-        ref_offset=(-3.81, -1.27),
-        val_offset=(-3.81, 1.27),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -1.27),
+        val_offset=(5.08, 1.27),
+        ref_justify="left",
+        val_justify="left",
     )
-    b.text("PITCH", 334.01, 133.35, size=1.27, bold=True, justify="right")
+    b.text("PITCH", 342.90, 133.35, size=1.27, bold=True, justify="left")
     b.wire((342.90, 96.52), (342.90, 123.19), (337.82, 123.19), b.pin("R2", "1"))
     b.wire(b.pin("R2", "2"), (341.63, 123.19), (337.82, 123.19))
+    r2_mp = b.pin("R2", "MP")
+    b.power("GND", r2_mp[0], round(r2_mp[1] + 6.35, 4), angle=0)
+    b.wire(r2_mp, (r2_mp[0], round(r2_mp[1] + 6.35, 4)))
 
     b.place("R27", 337.82, 142.24, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
     b.power("GND", 337.82, 149.86, angle=0)
@@ -716,14 +731,17 @@ def _place_zone_4_tone_distortion(
         288.29,
         213.36,
         angle=90,
-        ref_offset=(0.0, -6.35),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
+        ref_offset=(-3.81, -6.35),
+        val_offset=(-3.81, -3.81),
+        ref_justify="right",
+        val_justify="right",
     )
-    b.text("TONE", 288.29, 219.71, size=1.27, bold=True, justify="center")
+    b.text("TONE", 288.29, 203.20, size=1.27, bold=True, justify="center")
     b.wire((270.51, 213.36), b.pin("R6", "1"))
     b.label("RES_OUT", 270.51, 213.36, justify="left bottom")
+    r6_mp = b.pin("R6", "MP")
+    b.power("GND", r6_mp[0], round(r6_mp[1] + 5.08, 4), angle=0)
+    b.wire(r6_mp, (r6_mp[0], round(r6_mp[1] + 5.08, 4)))
 
     b.place(
         "C12",
@@ -773,6 +791,9 @@ def _place_zone_4_tone_distortion(
         val_justify="right",
     )
     b.text("DISTORTION", 327.66, 167.64, size=1.27, bold=True, justify="center")
+    r7_mp = b.pin("R7", "MP")
+    b.power("GND", 321.31, 179.07, angle=0)
+    b.wire(r7_mp, (321.31, 179.07))
 
     b.wire((313.69, 208.28), (313.69, 173.99), b.pin("R7", "1"))
     b.wire((313.69, 182.88), b.pin("C13", "1"))

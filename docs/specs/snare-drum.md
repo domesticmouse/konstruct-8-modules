@@ -73,27 +73,27 @@ All improvements remain strictly inside the preservation envelope—the bridged-
 - **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
   - **Op-Amps (`U1`, `U2`)**: `2× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
   - **NPN Transistors (`VT2`, `VT3`, `VT4`, `VT6`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
-  - **Avalanche Fallback (`VT2_THT`)**: Parallel DNP `TO-92` 3-pin footprint (`C`=`NC`) wired in parallel with `VT2` (`E` to `NOISE_RAW`, `B` to `GND`; excluded from SMD CPL).
+  - **Avalanche Fallback (`VT2_THT`)**: Parallel DNP `TO-92` 3-pin footprint (`C`=`NC`, KEC `BC548B` Tayda `A-141`) wired in parallel with `VT2` (`E` to `NOISE_RAW`, `B` to `GND`; excluded from SMD CPL).
   - **PNP Transistors (`VT1`, `VT5`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
   - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD1`, `VD2`; `BAT54S` (`SOT-23`) for `VD4`, `VD6`, `VD_TCV`; `1N4148W` (`SOD-323`) for `VD3`, `VD5`, `VD7`–`VD11`.
 - **Capacitors**:
   - **Audio / VCA HF / HPF / Differentiator (`<= 10 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C1` (`10nF`), `C1B` (`10nF`), `C15` (`2.2nF`), `C16` (`2.2nF`), `C17` (`1nF`), `C19` (`1nF`), and `C20` (`10nF`).
   - **Bridged-T Tank & VCA Coupling (`33 nF`)**: **`1206` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C11` (`33nF`), `C12` (`33nF`), and `C13` (`33nF`) — zero microphonics or DC-bias drift under full JLCPCB PCBA.
-  - **Avalanche Noise Preamp Coupling (`C10`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 50V/63V`)** mounted on `B.Cu` (eliminates microphonics ahead of `U1A`; marked `DNP` in JLCPCB CPL).
+  - **Avalanche Noise Preamp Coupling (`C10`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (eliminates microphonics ahead of `U1A`; marked `DNP` in JLCPCB CPL).
   - **Envelope Timing (`C14`, `C18`)**: **`1206` `50V` X7R** SMD MLCCs for `C14` (`470nF` Snappy env) and `C18` (`470nF` Attack env) — DC-only paths (`0–5.5V` swing) with negligible bias loss on a `50V` `1206` dielectric.
   - **Power Reservoirs (`C6`, `C7`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
   - **Decoupling & LED Stretcher**: `0603`/`0805` `100nF 50V X7R` (`C2`–`C5`, `C8`, `C9`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
 - **Resistors & Trimmer**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
   - **Power Series (`R9`, `R10`)**: `1206` `10Ω` `0.25 W` SMD.
-  - **Noise Preamp Trimmer (`RV_NOISE`)**: `50k` SMD trimmer (`3×3 mm`, e.g., Bourns `TC33X-2-503E` or JLCPCB equivalent) on `B.Cu` in series with `R18A` (`10k`).
+  - **Noise Preamp Trimmer (`RV_NOISE`)**: `50k` SMD trimmer (`3×3 mm`, e.g., Bourns `TC33X-2-503E` / `JER33X-1-54` `C48997890`) on `B.Cu` in series with `R18A` (`10k`), wired **`CW` = higher gain** (`17.7×` CCW → `101×` CW).
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
-  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
-  - **Potentiometers (`R1`–`R5`)**: `5×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 5 original tapers** (`B1k`, `B5k`, `B250k`, `B100k`, `A100k`).
+  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
+  - **Potentiometers (`R1`–`R5`)**: `5×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 5 original tapers** via Tayda SKUs: `B1k` (`A-1841`), `B5k` (`A-1859`), `B250k` (`A-1843`), `B100k` (`A-1848`), and `A100k` (`A-1855`).
   - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
-  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
+  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (Tayda `A-261`, `LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
-  - `10×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801`, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
+  - `10×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801` — optional DNP, not stocked at Tayda; unstuffed `1.0 mm` PTH holes or wire loops work as bench alternatives, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
     - `TP_P12` (`+12V` post-filter rail)
     - `TP_N12` (`-12V` post-filter rail)
     - `TP_GND` (`GND` scope ground clip)

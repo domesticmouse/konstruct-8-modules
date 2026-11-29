@@ -152,11 +152,17 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 
 | Component | Standard Part / MPN | KiCad Footprint | Bushing / Shaft Offset (`rot=0`) | Panel Drill | Keepout OD |
 | --- | --- | --- | --- | --- | --- |
-| **3.5mm Mono Jack** | QingPu `WQP-PJ398SM` | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` | `(0.00, +6.48 mm)` from Pad `S` | `6.2 mm` (PTH GND) | `9.5 mm` |
-| **9mm Vertical Pot (`pot_9mm`)** | Alpha `RD901F-40-15R1-*` *(M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft)* | `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical` | `(+7.50, +2.50 mm)` (`(+2.50, -7.50 mm)` at `rot=90°`, per `fp_circle`) | `7.2 mm` (PTH GND) | `11.0 mm` |
-| **Sub-Mini Toggle (`10-48`)** | Dailywell `2MS1` / Tayda `A-6087` | `Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1` | `(0.00, 0.00 mm)` | `5.2 mm` (PTH GND) | `8.2 mm` |
-| **3mm THT LED** | Standard `3 mm` or Tayda `A-1076` (2-pin R/G) | `LED_THT:LED_D3.0mm` | `(+1.27, 0.00 mm)` | `3.2 mm` (NPTH) | `4.0 mm` |
+| **3.5mm Mono Jack** | QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` | `(0.00, +6.48 mm)` from Pad `S` | `6.2 mm` (PTH GND) | `9.5 mm` |
+| **9mm Vertical Pot (`pot_9mm`)** | Alpha `RD901F-40-15R1-*` *(M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, Tayda `A-1841`..`A-1882`)* | `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` *(`9.6 mm` c-to-c `1.8 mm` `MP` drills grounded to `GND` via `Device:R_Potentiometer_MountingPin`)* | `(+7.50, +2.50 mm)` (`(+2.50, -7.50 mm)` at `rot=90°`, per `fp_circle`) | `7.2 mm` (PTH GND) | `11.0 mm` |
+| **Sub-Mini Toggle (`10-48`)** | Dailywell `2MS1T1B1M2QES` / Tayda `A-6087` | `Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1` | `(0.00, 0.00 mm)` | `5.2 mm` (PTH GND) | `8.2 mm` |
+| **3mm THT LED** | Tayda `A-261` (`3 mm` diffused) or Tayda `A-1076` (2-pin R/G) | `LED_THT:LED_D3.0mm` | `(+1.27, 0.00 mm)` | `3.2 mm` (NPTH) | `4.0 mm` |
 
+- **Verified Tayda Electronics THT Sourcing Table** (all manual THT parts except `RH-5001` test points):
+  - **9 mm Pots (`pot_9mm`, `RD901F-40-15R1-*`)**: `B1k` (`A-1841`, `RD901F-40-15R1-B1K`), `B5k` (`A-1859`, `RD901F-40-15R1-B5K`), `B10k` (`A-1847`, `RD901F-40-15R1-B10K` — non-detented; `A-8401` is the `-0CD` center-detent sibling), `B50k` (`A-1858`, `RD901F-40-15R1-B50K`), `B100k` (`A-1848`, `RD901F-40-15R1-B100K-00D`), `A100k` (`A-1855`, `RD901F-40-15R1-A100K`), `B250k` (`A-1843`, `RD901F-40-15R1-B250K`), `A500k` (`A-1661`, `RD901F-40-15R1-A500K`), `B1M` (`A-1882`, `RD901F-40-15R1-B1M`).
+  - **Jacks & Hardware**: Mono switched `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896`), Stereo TRS `WQP-WQP419GR` (`WQP-PJ366ST`, Tayda `A-7897`) — both sold without nuts, pair with Tayda `A-7899` (hex) or `A-7900` (knurled).
+  - **Switches & LEDs**: SPDT `10-48` toggle (`A-6087`), `12×12×7.3 mm` tact (`A-4812`) + round caps (`A-4814` black / `A-4819` red / `A-4817` white), `3 mm` unipolar diffused LED (`A-261`), `3 mm` bipolar R/G LED (`A-1076`).
+  - **B.Cu THT Film Caps, Power Header & Fallback**: `WIMA MKS2` `1µF` (`A-933` `63V 5%` / alt `A-3290` `50V 10%`), `WIMA MKS2` `220nF` (`A-934` `63V 5%`), `2×5` `2.54 mm` shrouded IDC box header (`A-2939`, LCSC alt `C53207560`), KEC `BC548B` TO-92 (`A-141`, DNP Snare avalanche fallback).
+  - **Test Points (`RH-5001`)**: Ronghe `RH-5001` (`LCSC C5199801`) / Keystone `5001` are **not stocked at Tayda** (optional DNP; unstuffed `1.0 mm` PTH holes or Tayda wire/pin loops work as bench alternatives).
 - **Potentiometer Taper Substitution Rule**: If a scarce 9 mm vertical taper (`B1M`, `A500k`, `B250k`) lacks reliable stock, the **Voice**'s **Design spec** may authorize equivalent RC rescaling (e.g., scaling pot resistance down while scaling the paired timing capacitor up) to preserve the original time constants.
 
 ### 6.3 `B.Cu` SMD Baseline & Analog-Sensitive Exceptions

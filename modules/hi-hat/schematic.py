@@ -49,14 +49,18 @@ def _place_zone_1_tune_and_oscillators(b: SchematicBuilder) -> None:
         46.99,
         44.45,
         mirror="x",
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("TUNE CV", 52.07, 36.83, size=1.27, bold=True, justify="left")
     b.wire(b.pin("XS2", "T"), b.pin("R2", "3"))
     b.power("GND", 46.99, 53.34, angle=0)
     b.wire(b.pin("R2", "1"), (46.99, 53.34))
+    r2_mp = b.pin("R2", "MP")
+    b.power("GND", r2_mp[0], 53.34, angle=0)
+    b.wire(r2_mp, (r2_mp[0], 53.34))
 
     b.place(
         "R18",
@@ -99,15 +103,19 @@ def _place_zone_1_tune_and_oscillators(b: SchematicBuilder) -> None:
         46.99,
         80.01,
         angle=0,
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("TUNE", 52.07, 72.39, size=1.27, bold=True, justify="left")
     b.power("+12V", 46.99, 69.85, angle=0)
     b.wire(b.pin("R1", "1"), (46.99, 69.85))
     b.power("GND", 46.99, 90.17, angle=0)
     b.wire(b.pin("R1", "3"), (46.99, 90.17))
+    r1_mp = b.pin("R1", "MP")
+    b.power("GND", r1_mp[0], 90.17, angle=0)
+    b.wire(r1_mp, (r1_mp[0], 90.17))
 
     b.place(
         "R19",
@@ -415,13 +423,17 @@ def _place_zone_2_bpf_vca_hpf(
         336.55,
         39.37,
         angle=0,
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("TONE", 341.63, 31.75, size=1.27, bold=True, justify="left")
     b.wire((304.80, 49.53), (304.80, 43.18), (336.55, 43.18), b.pin("R3", "3"))
     b.wire(b.pin("R3", "1"), (342.90, 35.56), (342.90, 39.37), b.pin("R3", "2"))
+    r3_mp = b.pin("R3", "MP")
+    b.power("GND", r3_mp[0], round(r3_mp[1] - 7.62, 4), angle=180)
+    b.wire(r3_mp, (r3_mp[0], round(r3_mp[1] - 7.62, 4)))
 
     b.place("R29", 349.25, 48.26, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
     b.power("GND", 349.25, 55.88, angle=0)
@@ -1184,14 +1196,18 @@ def _place_zone_4_decay_envelope(b: SchematicBuilder) -> None:
         228.60,
         207.01,
         angle=0,
-        ref_offset=(-3.81, -2.54),
-        val_offset=(-3.81, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -3.81),
+        val_offset=(5.08, -1.27),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("DECAY", 233.68, 200.66, size=1.27, bold=True, justify="left")
     b.wire((210.82, 172.72), (210.82, 203.20), (228.60, 203.20), b.pin("R4", "1"))
     b.wire(b.pin("R4", "2"), (234.95, 207.01), (234.95, 210.82), b.pin("R4", "3"))
     b.wire(b.pin("R4", "3"), (228.60, 224.79), b.pin("R41", "1"))
+    r4_mp = b.pin("R4", "MP")
+    b.power("GND", r4_mp[0], 214.63, angle=0)
+    b.wire(r4_mp, (r4_mp[0], 214.63))
 
 
 def _place_zone_5_power_supply(b: SchematicBuilder) -> None:

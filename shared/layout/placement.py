@@ -180,11 +180,11 @@ def _panel_bushing_local(fp: pcbnew.FOOTPRINT, x0: float, y0: float) -> tuple[fl
                 c = item.GetCenter()
                 return (pcbnew.ToMM(c.x) - x0, pcbnew.ToMM(c.y) - y0)
 
-    if "Potentiometer" in fp_id or "RK09K" in fp_id or "RV09AF" in fp_id:
+    if "Potentiometer" in fp_id or "RK09K" in fp_id or "RV09AF" in fp_id or "RD901F" in fp_id:
         rot = fp.GetOrientationDegrees()
         rad = math.radians(rot)
-        dx = 2.5 * math.cos(rad) + (-7.5) * math.sin(rad)
-        dy = -2.5 * math.sin(rad) + (-7.5) * math.cos(rad)
+        dx = 7.5 * math.cos(rad) + 2.5 * math.sin(rad)
+        dy = -7.5 * math.sin(rad) + 2.5 * math.cos(rad)
         return (ox + dx, oy + dy)
     if "WQP-PJ398SM" in fp_id or "WQP-PJ366ST" in fp_id:
         rot = fp.GetOrientationDegrees()

@@ -99,8 +99,8 @@ def tune_oscillator_bank(
     dd1_vdd.drive = POWER
 
     xs2 = jack_mono_switched("TUNE CV", ref=r("xs2", "XS2"))
-    r2 = pot_9mm("B10k", "TUNE CV", ref=r("r2", "R2"))
-    r1 = pot_9mm("B100k", "TUNE", ref=r("r1", "R1"))
+    r2 = pot_9mm("B10k", "TUNE CV", ref=r("r2", "R2"), gnd=gnd)
+    r1 = pot_9mm("B100k", "TUNE", ref=r("r1", "R1"), gnd=gnd)
     r19 = r_0603("100k", ref=r("r19", "R19"))
     r21 = r_0603("100k", ref=r("r21", "R21"))
     r18 = r_0603("100k", ref=r("r18", "R18"))
@@ -214,7 +214,7 @@ def bandpass_filter(
     c9 = c_0805_c0g("330pF", ref=r("c9", "C9"))
     c11 = c_0805_c0g("330pF", ref=r("c11", "C11"))
     r26 = r_0603("820k", ref=r("r26", "R26"))
-    r3 = pot_9mm("B10k", "TONE", ref=r("r3", "R3"))
+    r3 = pot_9mm("B10k", "TONE", ref=r("r3", "R3"), gnd=gnd)
     r29 = r_0603("4.7k", ref=r("r29", "R29"))
 
     c7[1, 2] += osc_mix, bp_in_r
@@ -261,7 +261,7 @@ def decay_envelope(
     vd8 = d_1n4148w(ref=r("vd8", "VD8"))
     c22 = c_1206_x7r("470nF", ref=r("c22", "C22"))
     r40 = r_0603("470k", ref=r("r40", "R40"))
-    r4 = pot_9mm("B250k", "DECAY", ref=r("r4", "R4"))
+    r4 = pot_9mm("B250k", "DECAY", ref=r("r4", "R4"), gnd=gnd)
     r41 = r_0603("10k", ref=r("r41", "R41"))
     vt5 = q_bc858b(ref=r("vt5", "VT5"))
     xs3 = jack_mono_switched("DECAY CV", ref=r("xs3", "XS3"))

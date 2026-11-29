@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/circuit.py</source>
-    <date>11/28/2026 06:36 PM</date>
+    <date>11/29/2026 09:06 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -10,6 +10,7 @@
       <value>"Eurorack_Power_2x5"</value>
       <footprint>Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical</footprint>
       <fields>
+        (field (name "Tayda") "A-2939")
         (field (name "LCSC") "C53207560")
         (field (name "MPN") "IDC2.54-2*5PZ")
         (field (name "JLCPCB_Class") "Manual THT")
@@ -120,6 +121,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "+12V")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -132,6 +134,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "-12V")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -144,6 +147,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "GND")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -185,10 +189,12 @@
       <value>"TRIG"</value>
       <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
       <fields>
-        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "MPN") "WQP-WQP518MA")
+        (field (name "Tayda") "A-7896")
         (field (name "Manufacturer") "QingPu")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TRIG")
+        (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
     </comp>
@@ -241,6 +247,7 @@
       <footprint>Button_Switch_THT:SW_PUSH-12mm</footprint>
       <fields>
         (field (name "MPN") "A-4812")
+        (field (name "Tayda") "A-4812")
         (field (name "Manufacturer") "Tayda")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TRIG")
@@ -334,6 +341,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "TRIG_COMP_OUT")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -341,10 +349,12 @@
       <value>"ACC"</value>
       <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
       <fields>
-        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "MPN") "WQP-WQP518MA")
+        (field (name "Tayda") "A-7896")
         (field (name "Manufacturer") "QingPu")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "ACC")
+        (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
     </comp>
@@ -448,6 +458,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "TRIG_PULSE")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -534,8 +545,10 @@
       <value>"LED_3mm"</value>
       <footprint>LED_THT:LED_D3.0mm</footprint>
       <fields>
+        (field (name "Tayda") "A-261")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TRIG")
+        (field (name "Notes") "Tayda A-261 3mm red diffused LED (or color-matched 3mm diffused equivalent)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""LED""/>
     </comp>
@@ -543,34 +556,38 @@
       <value>"TUNE CV"</value>
       <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
       <fields>
-        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "MPN") "WQP-WQP518MA")
+        (field (name "Tayda") "A-7896")
         (field (name "Manufacturer") "QingPu")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TUNE CV")
+        (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R2">
       <value>"B10k"</value>
-      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <footprint>Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP</footprint>
       <fields>
-        (field (name "MPN") "RV09AF-40-20K-B10k")
+        (field (name "MPN") "RD901F-40-15R1-B10K")
+        (field (name "Tayda") "A-1847")
         (field (name "Manufacturer") "Alpha")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TUNE CV")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R1">
       <value>"B100k"</value>
-      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <footprint>Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP</footprint>
       <fields>
-        (field (name "MPN") "RV09AF-40-20K-B100k")
+        (field (name "MPN") "RD901F-40-15R1-B100K-00D")
+        (field (name "Tayda") "A-1848")
         (field (name "Manufacturer") "Alpha")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TUNE")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R19">
       <value>"100k"</value>
@@ -693,6 +710,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "DD1_VDD")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -981,14 +999,15 @@
     </comp>
     <comp ref="R3">
       <value>"B10k"</value>
-      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <footprint>Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP</footprint>
       <fields>
-        (field (name "MPN") "RV09AF-40-20K-B10k")
+        (field (name "MPN") "RD901F-40-15R1-B10K")
+        (field (name "Tayda") "A-1847")
         (field (name "Manufacturer") "Alpha")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TONE")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R29">
       <value>"4.7k"</value>
@@ -1010,6 +1029,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "BP_OUT")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -1049,14 +1069,15 @@
     </comp>
     <comp ref="R4">
       <value>"B250k"</value>
-      <footprint>Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical</footprint>
+      <footprint>Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP</footprint>
       <fields>
-        (field (name "MPN") "RV09AF-40-20K-B250k")
+        (field (name "MPN") "RD901F-40-15R1-B250K")
+        (field (name "Tayda") "A-1843")
         (field (name "Manufacturer") "Alpha")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "DECAY")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer""/>
+      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R41">
       <value>"10k"</value>
@@ -1085,10 +1106,12 @@
       <value>"DECAY CV"</value>
       <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
       <fields>
-        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "MPN") "WQP-WQP518MA")
+        (field (name "Tayda") "A-7896")
         (field (name "Manufacturer") "QingPu")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "DECAY CV")
+        (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
     </comp>
@@ -1147,6 +1170,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "ENV_BUF_OUT")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -1157,6 +1181,8 @@
         (field (name "MPN") "MKS2C041001F00")
         (field (name "Manufacturer") "WIMA")
         (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Tayda") "A-933")
+        (field (name "Notes") "Alt: A-3290 (50V 10%)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
     </comp>
@@ -1225,6 +1251,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "VCA_OUT")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -1309,10 +1336,12 @@
       <value>"OUT"</value>
       <footprint>Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles</footprint>
       <fields>
-        (field (name "MPN") "WQP-PJ398SM")
+        (field (name "MPN") "WQP-WQP518MA")
+        (field (name "Tayda") "A-7896")
         (field (name "Manufacturer") "QingPu")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "OUT")
+        (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
     </comp>
@@ -1325,6 +1354,7 @@
         (field (name "Manufacturer") "Ronghe")
         (field (name "JLCPCB_Class") "DNP THT")
         (field (name "Silkscreen") "HP_OUT")
+        (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
     </comp>
@@ -1333,23 +1363,23 @@
     <net code="0" name="+12V">
       <node ref="C14" pin="1"/>
       <node ref="VD5" pin="2"/>
-      <node ref="VT1" pin="3"/>
-      <node ref="VD7" pin="2"/>
       <node ref="TP_P12" pin="1"/>
       <node ref="R27" pin="2"/>
+      <node ref="VT6" pin="3"/>
       <node ref="R50" pin="2"/>
       <node ref="C12" pin="1"/>
       <node ref="R_LED_C" pin="2"/>
+      <node ref="VD_TCV" pin="2"/>
       <node ref="SW1" pin="1"/>
+      <node ref="VT1" pin="3"/>
+      <node ref="R33" pin="1"/>
+      <node ref="U1" pin="4"/>
       <node ref="R23" pin="1"/>
       <node ref="R1" pin="1"/>
-      <node ref="U1" pin="4"/>
-      <node ref="VT6" pin="3"/>
+      <node ref="VD7" pin="2"/>
       <node ref="R32" pin="1"/>
       <node ref="C17" pin="1"/>
       <node ref="VT4" pin="3"/>
-      <node ref="VD_TCV" pin="2"/>
-      <node ref="R33" pin="1"/>
     </net>
     <net code="1" name="-12V">
       <node ref="C15" pin="1"/>
@@ -1361,67 +1391,71 @@
     </net>
     <net code="2" name="GND">
       <node ref="R30" pin="2"/>
-      <node ref="XS5" pin="S"/>
-      <node ref="VD7" pin="1"/>
-      <node ref="XS4" pin="S"/>
-      <node ref="J_PWR" pin="4"/>
-      <node ref="R_LED_E" pin="2"/>
-      <node ref="C6" pin="2"/>
-      <node ref="C14" pin="2"/>
-      <node ref="R31" pin="2"/>
-      <node ref="C5" pin="2"/>
-      <node ref="C4" pin="2"/>
-      <node ref="R2" pin="1"/>
-      <node ref="R44" pin="2"/>
-      <node ref="C22" pin="2"/>
-      <node ref="J_PWR" pin="5"/>
-      <node ref="C18" pin="2"/>
-      <node ref="R21" pin="2"/>
-      <node ref="C3" pin="2"/>
-      <node ref="C_LED" pin="2"/>
-      <node ref="J_PWR" pin="6"/>
-      <node ref="XS4" pin="TN"/>
-      <node ref="C2" pin="2"/>
-      <node ref="C15" pin="2"/>
-      <node ref="C1" pin="2"/>
-      <node ref="XS1" pin="S"/>
-      <node ref="C8" pin="2"/>
-      <node ref="VT5" pin="3"/>
-      <node ref="C12" pin="2"/>
-      <node ref="J_PWR" pin="7"/>
-      <node ref="TP_GND" pin="1"/>
-      <node ref="U1" pin="3"/>
-      <node ref="VD9" pin="2"/>
-      <node ref="R40" pin="2"/>
       <node ref="R43" pin="2"/>
-      <node ref="VD4" pin="2"/>
-      <node ref="XS2" pin="S"/>
-      <node ref="R_LED_DIS" pin="2"/>
-      <node ref="XS3" pin="S"/>
-      <node ref="J_PWR" pin="8"/>
-      <node ref="C13" pin="1"/>
-      <node ref="R25" pin="2"/>
-      <node ref="R36" pin="2"/>
-      <node ref="VT3" pin="3"/>
-      <node ref="XS2" pin="TN"/>
-      <node ref="XS3" pin="TN"/>
-      <node ref="R38" pin="2"/>
       <node ref="R1" pin="3"/>
+      <node ref="XS3" pin="S"/>
+      <node ref="J_PWR" pin="5"/>
+      <node ref="XS4" pin="S"/>
+      <node ref="R_LED_E" pin="2"/>
+      <node ref="C14" pin="2"/>
+      <node ref="R1" pin="MP"/>
+      <node ref="R31" pin="2"/>
       <node ref="R11" pin="2"/>
       <node ref="DD1" pin="7"/>
       <node ref="R20" pin="2"/>
+      <node ref="R3" pin="MP"/>
       <node ref="VD_TCV" pin="1"/>
-      <node ref="VD5" pin="1"/>
+      <node ref="J_PWR" pin="6"/>
+      <node ref="C18" pin="2"/>
+      <node ref="C_LED" pin="2"/>
+      <node ref="R36" pin="2"/>
+      <node ref="XS3" pin="TN"/>
+      <node ref="J_PWR" pin="7"/>
+      <node ref="XS4" pin="TN"/>
+      <node ref="R2" pin="1"/>
+      <node ref="C15" pin="2"/>
       <node ref="R29" pin="2"/>
+      <node ref="XS1" pin="S"/>
+      <node ref="R4" pin="MP"/>
+      <node ref="C12" pin="2"/>
+      <node ref="J_PWR" pin="8"/>
+      <node ref="TP_GND" pin="1"/>
+      <node ref="U1" pin="3"/>
+      <node ref="VD9" pin="2"/>
+      <node ref="C6" pin="2"/>
+      <node ref="VD4" pin="2"/>
+      <node ref="XS2" pin="S"/>
+      <node ref="R_LED_DIS" pin="2"/>
+      <node ref="C5" pin="2"/>
       <node ref="C21" pin="2"/>
+      <node ref="C4" pin="2"/>
+      <node ref="C13" pin="1"/>
+      <node ref="R25" pin="2"/>
+      <node ref="R21" pin="2"/>
+      <node ref="C3" pin="2"/>
+      <node ref="XS5" pin="S"/>
+      <node ref="VD7" pin="1"/>
+      <node ref="R2" pin="MP"/>
+      <node ref="C2" pin="2"/>
+      <node ref="C22" pin="2"/>
+      <node ref="VT3" pin="3"/>
+      <node ref="XS2" pin="TN"/>
+      <node ref="C1" pin="2"/>
+      <node ref="C8" pin="2"/>
+      <node ref="R38" pin="2"/>
+      <node ref="R44" pin="2"/>
       <node ref="J_PWR" pin="3"/>
+      <node ref="R40" pin="2"/>
+      <node ref="VD5" pin="1"/>
+      <node ref="VT5" pin="3"/>
+      <node ref="J_PWR" pin="4"/>
       <node ref="C17" pin="2"/>
       <node ref="R49" pin="2"/>
     </net>
     <net code="3" name="PWR_IN_POS">
-      <node ref="J_PWR" pin="9"/>
       <node ref="J_PWR" pin="10"/>
       <node ref="VD2" pin="2"/>
+      <node ref="J_PWR" pin="9"/>
     </net>
     <net code="4" name="PWR_PROT_POS">
       <node ref="R27" pin="1"/>
@@ -1454,10 +1488,10 @@
       <node ref="R35" pin="1"/>
     </net>
     <net code="10" name="TRIG_PULSE">
-      <node ref="VD8" pin="2"/>
+      <node ref="R_LED_CHG" pin="1"/>
       <node ref="TP4" pin="1"/>
       <node ref="VT4" pin="2"/>
-      <node ref="R_LED_CHG" pin="1"/>
+      <node ref="VD8" pin="2"/>
     </net>
     <net code="11" name="TUNE_DIFF_POS">
       <node ref="U1" pin="5"/>
@@ -1465,61 +1499,61 @@
       <node ref="R19" pin="2"/>
     </net>
     <net code="12" name="TUNE_DIFF_NEG">
-      <node ref="VD_TCV" pin="3"/>
       <node ref="R22" pin="1"/>
       <node ref="R18" pin="2"/>
+      <node ref="VD_TCV" pin="3"/>
       <node ref="U1" pin="6"/>
     </net>
     <net code="13" name="TUNE_DIFF_OUT">
       <node ref="R22" pin="2"/>
-      <node ref="U1" pin="7"/>
       <node ref="VD1" pin="2"/>
+      <node ref="U1" pin="7"/>
     </net>
     <net code="14" name="OSC_MIX">
+      <node ref="R20" pin="1"/>
+      <node ref="R15" pin="2"/>
+      <node ref="R14" pin="2"/>
       <node ref="C7" pin="1"/>
       <node ref="R13" pin="2"/>
       <node ref="R17" pin="2"/>
       <node ref="R12" pin="2"/>
       <node ref="R16" pin="2"/>
-      <node ref="R15" pin="2"/>
-      <node ref="R20" pin="1"/>
-      <node ref="R14" pin="2"/>
     </net>
     <net code="15" name="BP_INV_IN">
       <node ref="U1" pin="2"/>
-      <node ref="R26" pin="1"/>
       <node ref="C9" pin="1"/>
       <node ref="R24" pin="2"/>
+      <node ref="R26" pin="1"/>
     </net>
     <net code="16" name="BP_OUT">
-      <node ref="TP2" pin="1"/>
+      <node ref="C16" pin="1"/>
       <node ref="R26" pin="2"/>
       <node ref="C11" pin="2"/>
       <node ref="U1" pin="1"/>
-      <node ref="C16" pin="1"/>
+      <node ref="TP2" pin="1"/>
     </net>
     <net code="17" name="VCA_OUT">
-      <node ref="C23" pin="1"/>
       <node ref="R42" pin="2"/>
-      <node ref="VD6" pin="2"/>
+      <node ref="C23" pin="1"/>
       <node ref="TP3" pin="1"/>
+      <node ref="VD6" pin="2"/>
     </net>
     <net code="18" name="HP_POS_IN">
+      <node ref="C24" pin="2"/>
       <node ref="U1" pin="10"/>
       <node ref="R44" pin="1"/>
-      <node ref="C24" pin="2"/>
     </net>
     <net code="19" name="HP_INV_IN">
+      <node ref="R45" pin="1"/>
       <node ref="R43" pin="1"/>
       <node ref="U1" pin="9"/>
-      <node ref="R45" pin="1"/>
     </net>
     <net code="20" name="HP_OUT">
-      <node ref="R47" pin="1"/>
-      <node ref="TP7" pin="1"/>
-      <node ref="U1" pin="8"/>
       <node ref="R45" pin="2"/>
       <node ref="R46" pin="2"/>
+      <node ref="R47" pin="1"/>
+      <node ref="U1" pin="8"/>
+      <node ref="TP7" pin="1"/>
     </net>
     <net code="21" name="TRIG_IN">
       <node ref="XS4" pin="T"/>
@@ -1590,8 +1624,8 @@
       <node ref="R2" pin="3"/>
     </net>
     <net code="36" name="TUNE_CV_WIPER">
-      <node ref="R2" pin="2"/>
       <node ref="R18" pin="1"/>
+      <node ref="R2" pin="2"/>
     </net>
     <net code="37" name="TUNE_WIPER">
       <node ref="R19" pin="1"/>
@@ -1599,40 +1633,40 @@
     </net>
     <net code="38" name="VDD_CTRL">
       <node ref="VD1" pin="1"/>
+      <node ref="R23" pin="2"/>
       <node ref="VT1" pin="1"/>
       <node ref="R11" pin="1"/>
-      <node ref="R23" pin="2"/>
     </net>
     <net code="39" name="DD1_VDD">
-      <node ref="TP5" pin="1"/>
       <node ref="C8" pin="1"/>
       <node ref="DD1" pin="14"/>
       <node ref="VT1" pin="2"/>
+      <node ref="TP5" pin="1"/>
     </net>
     <net code="40" name="OSC1_IN">
       <node ref="DD1" pin="1"/>
-      <node ref="C1" pin="1"/>
       <node ref="R5" pin="1"/>
+      <node ref="C1" pin="1"/>
     </net>
     <net code="41" name="OSC1_OUT">
-      <node ref="DD1" pin="2"/>
       <node ref="R12" pin="1"/>
       <node ref="R5" pin="2"/>
+      <node ref="DD1" pin="2"/>
     </net>
     <net code="42" name="OSC2_IN">
-      <node ref="C2" pin="1"/>
       <node ref="DD1" pin="3"/>
+      <node ref="C2" pin="1"/>
       <node ref="R6" pin="1"/>
     </net>
     <net code="43" name="OSC2_OUT">
-      <node ref="DD1" pin="4"/>
       <node ref="R13" pin="1"/>
+      <node ref="DD1" pin="4"/>
       <node ref="R6" pin="2"/>
     </net>
     <net code="44" name="OSC3_IN">
-      <node ref="C3" pin="1"/>
       <node ref="DD1" pin="5"/>
       <node ref="R7" pin="1"/>
+      <node ref="C3" pin="1"/>
     </net>
     <net code="45" name="OSC3_OUT">
       <node ref="DD1" pin="6"/>
@@ -1640,9 +1674,9 @@
       <node ref="R7" pin="2"/>
     </net>
     <net code="46" name="OSC4_IN">
+      <node ref="R8" pin="1"/>
       <node ref="C4" pin="1"/>
       <node ref="DD1" pin="9"/>
-      <node ref="R8" pin="1"/>
     </net>
     <net code="47" name="OSC4_OUT">
       <node ref="DD1" pin="8"/>
@@ -1650,14 +1684,14 @@
       <node ref="R8" pin="2"/>
     </net>
     <net code="48" name="OSC5_IN">
-      <node ref="DD1" pin="11"/>
       <node ref="R9" pin="1"/>
       <node ref="C5" pin="1"/>
+      <node ref="DD1" pin="11"/>
     </net>
     <net code="49" name="OSC5_OUT">
+      <node ref="DD1" pin="10"/>
       <node ref="R16" pin="1"/>
       <node ref="R9" pin="2"/>
-      <node ref="DD1" pin="10"/>
     </net>
     <net code="50" name="OSC6_IN">
       <node ref="R10" pin="1"/>
@@ -1665,9 +1699,9 @@
       <node ref="DD1" pin="13"/>
     </net>
     <net code="51" name="OSC6_OUT">
+      <node ref="DD1" pin="12"/>
       <node ref="R17" pin="1"/>
       <node ref="R10" pin="2"/>
-      <node ref="DD1" pin="12"/>
     </net>
     <net code="52" name="BP_IN_R">
       <node ref="R24" pin="1"/>
@@ -1679,58 +1713,58 @@
       <node ref="R3" pin="3"/>
     </net>
     <net code="54" name="BP_TONE_BOT">
-      <node ref="R3" pin="1"/>
       <node ref="R29" pin="1"/>
       <node ref="R3" pin="2"/>
+      <node ref="R3" pin="1"/>
     </net>
     <net code="55" name="ENV_CAP">
       <node ref="R4" pin="1"/>
       <node ref="R40" pin="1"/>
+      <node ref="VT6" pin="1"/>
       <node ref="C22" pin="1"/>
       <node ref="VD8" pin="1"/>
-      <node ref="VT6" pin="1"/>
     </net>
     <net code="56" name="DECAY_POT_BOT">
-      <node ref="R41" pin="1"/>
       <node ref="R4" pin="3"/>
       <node ref="R4" pin="2"/>
+      <node ref="R41" pin="1"/>
     </net>
     <net code="57" name="DECAY_EMIT">
       <node ref="VT5" pin="2"/>
       <node ref="R41" pin="2"/>
     </net>
     <net code="58" name="DECAY_CV_IN">
-      <node ref="R39" pin="1"/>
       <node ref="XS3" pin="T"/>
+      <node ref="R39" pin="1"/>
     </net>
     <net code="59" name="DECAY_CV_BASE">
+      <node ref="VD7" pin="3"/>
       <node ref="VT5" pin="1"/>
       <node ref="R39" pin="2"/>
-      <node ref="VD7" pin="3"/>
     </net>
     <net code="60" name="ENV_BUF_OUT">
-      <node ref="VT6" pin="2"/>
-      <node ref="R42" pin="1"/>
       <node ref="TP6" pin="1"/>
+      <node ref="R42" pin="1"/>
+      <node ref="VT6" pin="2"/>
     </net>
     <net code="61" name="VCA_BASE">
+      <node ref="C16" pin="2"/>
       <node ref="VT2" pin="1"/>
       <node ref="R33" pin="2"/>
-      <node ref="C16" pin="2"/>
     </net>
     <net code="62" name="VCA_EMIT">
       <node ref="R36" pin="1"/>
       <node ref="VT2" pin="2"/>
     </net>
     <net code="63" name="VCA_COL">
+      <node ref="C21" pin="1"/>
       <node ref="VT2" pin="3"/>
       <node ref="VD6" pin="1"/>
-      <node ref="C21" pin="1"/>
     </net>
     <net code="64" name="HP_MID">
-      <node ref="C23" pin="2"/>
       <node ref="R46" pin="1"/>
       <node ref="C24" pin="1"/>
+      <node ref="C23" pin="2"/>
     </net>
     <net code="65" name="AUDIO_OUT">
       <node ref="XS5" pin="T"/>

@@ -245,7 +245,7 @@ def pitch_control_and_envelope(
     xs3 = jack_mono_switched("TUNE CV", ref=r("xs3", "XS3"))
     r65 = r_0603("1k", ref=r("r65", "R65"))
     vd_tcv = d_bat54s(ref=r("vd_tcv", "VD_TCV"))
-    r5 = pot_9mm("B100k", "TUNE CV", ref=r("r5", "R5"))
+    r5 = pot_9mm("B100k", "TUNE CV", ref=r("r5", "R5"), gnd=gnd)
 
     xs3["S"] += gnd
     xs3["TN"] += gnd
@@ -273,9 +273,9 @@ def pitch_control_and_envelope(
     vt5["C"] += gnd
     vt5["E"] += tune1_bot
 
-    r2 = pot_9mm("A100k", "TUNE 2", ref=r("r2", "R2"))
+    r2 = pot_9mm("A100k", "TUNE 2", ref=r("r2", "R2"), gnd=gnd)
     r23 = r_0603("33k", ref=r("r23", "R23"))
-    r1 = pot_9mm("A100k", "TUNE 1", ref=r("r1", "R1"))
+    r1 = pot_9mm("A100k", "TUNE 1", ref=r("r1", "R1"), gnd=gnd)
     r28 = r_0603("33k", ref=r("r28", "R28"))
 
     r2[3] += vp
@@ -290,10 +290,10 @@ def pitch_control_and_envelope(
     r19 = r_0603("470R", ref=r("r19", "R19"))
     vd3 = d_1n4148w(ref=r("vd3", "VD3"))
     c3 = c_1206_x7r("470nF", ref=r("c3", "C3"))
-    r4 = pot_9mm("B250k", "TUNE DECAY", ref=r("r4", "R4"))
+    r4 = pot_9mm("B250k", "TUNE DECAY", ref=r("r4", "R4"), gnd=gnd)
     r25 = r_0603("1k", ref=r("r25", "R25"))
     vd5 = d_1n4148w(ref=r("vd5", "VD5"))
-    r3 = pot_9mm("B1M", "TUNE DEPTH", ref=r("r3", "R3"))
+    r3 = pot_9mm("B1M", "TUNE DEPTH", ref=r("r3", "R3"), gnd=gnd)
     r30 = r_0603("47k", ref=r("r30", "R30"))
 
     r19[1, 2] += penv_chg, trig_raw
@@ -635,7 +635,7 @@ def decay_vca_output(
         footprint="Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
         mpn="MKS2C041001F00",
     )
-    r6 = pot_9mm("A500k", "DECAY", ref=r("r6", "R6"))
+    r6 = pot_9mm("A500k", "DECAY", ref=r("r6", "R6"), gnd=gnd)
     r55 = r_0603("470k", ref=r("r55", "R55"))
     r57 = r_0603("4.7k", ref=r("r57", "R57"))
     vt13 = q_bc858b(ref=r("vt13", "VT13"))

@@ -2,7 +2,7 @@
 
 from typing import NamedTuple
 
-from skidl import Part
+from skidl import Net, Part
 
 
 class CatalogSpec(NamedTuple):
@@ -137,6 +137,18 @@ TRIMMER_3X3_CATALOG: dict[str, CatalogSpec] = {
         "Extended",
         "3x3 mm SMD cermet trimmer; Bourns TC33X",
     ),
+}
+
+POT_9MM_TAYDA_CATALOG: dict[str, tuple[str, str]] = {
+    "B1k": ("RD901F-40-15R1-B1K", "A-1841"),
+    "B5k": ("RD901F-40-15R1-B5K", "A-1859"),
+    "B10k": ("RD901F-40-15R1-B10K", "A-1847"),
+    "B50k": ("RD901F-40-15R1-B50K", "A-1858"),
+    "B100k": ("RD901F-40-15R1-B100K-00D", "A-1848"),
+    "A100k": ("RD901F-40-15R1-A100K", "A-1855"),
+    "B250k": ("RD901F-40-15R1-B250K", "A-1843"),
+    "A500k": ("RD901F-40-15R1-A500K", "A-1661"),
+    "B1M": ("RD901F-40-15R1-B1M", "A-1882"),
 }
 
 
@@ -332,6 +344,15 @@ def c_film_wima(
     part.fields["MPN"] = mpn
     part.fields["Manufacturer"] = "WIMA"
     part.fields["JLCPCB_Class"] = "Manual THT"
+    tayda_map = {
+        "220nF": ("A-934", ""),
+        "1uF": ("A-933", "Alt: A-3290 (50V 10%)"),
+    }
+    if value in tayda_map:
+        sku, note = tayda_map[value]
+        part.fields["Tayda"] = sku
+        if note:
+            part.fields["Notes"] = note
     part.exclude_from_pos_files = True
     return part
 
@@ -442,7 +463,8 @@ def q_bc548_tht_dnp(*, ref: str, tag: str = "") -> Part:
         tag=tag or ref,
     )
     part.fields["MPN"] = "BC548B"
-    part.fields["Manufacturer"] = "onsemi"
+    part.fields["Tayda"] = "A-141"
+    part.fields["Manufacturer"] = "KEC"
     part.fields["JLCPCB_Class"] = "DNP THT"
     part.fields["Notes"] = "DNP TO-92 avalanche fallback in parallel with VT2 (C=NC)"
     part.dnp = True
@@ -543,6 +565,7 @@ def power_header_2x5(*, ref: str = "J_PWR", tag: str = "") -> Part:
         footprint="Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical",
         tag=tag or ref,
     )
+    part.fields["Tayda"] = "A-2939"
     part.fields["LCSC"] = "C53207560"
     part.fields["MPN"] = "IDC2.54-2*5PZ"
     part.fields["JLCPCB_Class"] = "Manual THT"
@@ -552,7 +575,7 @@ def power_header_2x5(*, ref: str = "J_PWR", tag: str = "") -> Part:
 
 
 def jack_mono_switched(label: str, *, ref: str, tag: str = "") -> Part:
-    """Instantiate a QingPu WQP-PJ398SM 3.5 mm switched mono jack (manual THT on F.Cu)."""
+    """Instantiate a QingPu WQP-WQP518MA (PJ398SM) 3.5 mm mono jack (manual THT on F.Cu)."""
     part = Part(
         "Connector_Audio",
         "AudioJack2_SwitchT",
@@ -561,16 +584,20 @@ def jack_mono_switched(label: str, *, ref: str, tag: str = "") -> Part:
         footprint="Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles",
         tag=tag or ref,
     )
-    part.fields["MPN"] = "WQP-PJ398SM"
+    part.fields["MPN"] = "WQP-WQP518MA"
+    part.fields["Tayda"] = "A-7896"
     part.fields["Manufacturer"] = "QingPu"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
+    part.fields["Notes"] = (
+        "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
+    )
     part.exclude_from_pos_files = True
     return part
 
 
 def jack_trs_non_switching(label: str, *, ref: str, tag: str = "") -> Part:
-    """Instantiate a QingPu WQP-PJ366ST 3.5 mm non-switching TRS jack (manual THT on F.Cu)."""
+    """Instantiate a QingPu WQP-WQP419GR (PJ366ST) 3.5 mm TRS jack (manual THT on F.Cu)."""
     part = Part(
         "Connector_Audio",
         "AudioJack3",
@@ -579,30 +606,47 @@ def jack_trs_non_switching(label: str, *, ref: str, tag: str = "") -> Part:
         footprint="Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical",
         tag=tag or ref,
     )
-    part.fields["MPN"] = "WQP-PJ366ST"
+    part.fields["MPN"] = "WQP-WQP419GR"
+    part.fields["Tayda"] = "A-7897"
     part.fields["Manufacturer"] = "QingPu"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
-    part.fields["Notes"] = "WQP419GR non-switching 3.5mm TRS; 10.0mm body width"
+    part.fields["Notes"] = (
+        "WQP-PJ366ST; 10.0mm body width; sold without nut — pair with Tayda A-7899 or A-7900"
+    )
     part.exclude_from_pos_files = True
     return part
 
 
-def pot_9mm(value: str, label: str, *, ref: str, tag: str = "") -> Part:
+def pot_9mm(
+    value: str,
+    label: str,
+    *,
+    ref: str,
+    gnd: Net | None = None,
+    tag: str = "",
+) -> Part:
     """Instantiate an Alpha RD901F-40-15R1 9 mm vertical pot (manual THT on F.Cu)."""
+    if value not in POT_9MM_TAYDA_CATALOG:
+        raise KeyError(f"Unverified 9mm pot value/taper {value!r}")
+    mpn, tayda_sku = POT_9MM_TAYDA_CATALOG[value]
+    fp = "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
     part = Part(
         "Device",
-        "R_Potentiometer",
+        "R_Potentiometer_MountingPin",
         value=value,
         ref=ref,
-        footprint="Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical",
+        footprint=fp,
         tag=tag or ref,
     )
-    part.fields["MPN"] = f"RD901F-40-15R1-{value.upper()}"
+    part.fields["MPN"] = mpn
+    part.fields["Tayda"] = tayda_sku
     part.fields["Manufacturer"] = "Alpha"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
     part.exclude_from_pos_files = True
+    if gnd is not None:
+        part["MP"] += gnd
     return part
 
 
@@ -617,6 +661,7 @@ def sw_toggle_spdt(label: str, *, ref: str, tag: str = "") -> Part:
         tag=tag or ref,
     )
     part.fields["MPN"] = "2MS1T1B1M2QES"
+    part.fields["Tayda"] = "A-6087"
     part.fields["Manufacturer"] = "Dailywell"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
@@ -636,6 +681,7 @@ def sw_tact_12mm(label: str, *, ref: str, tag: str = "") -> Part:
         tag=tag or ref,
     )
     part.fields["MPN"] = "A-4812"
+    part.fields["Tayda"] = "A-4812"
     part.fields["Manufacturer"] = "Tayda"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
@@ -654,8 +700,12 @@ def led_3mm(label: str, *, ref: str, value: str = "LED_3mm", tag: str = "") -> P
         footprint="LED_THT:LED_D3.0mm",
         tag=tag or ref,
     )
+    part.fields["Tayda"] = "A-261"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
+    part.fields["Notes"] = (
+        "Tayda A-261 3mm red diffused LED (or color-matched 3mm diffused equivalent)"
+    )
     part.exclude_from_pos_files = True
     return part
 
@@ -671,6 +721,7 @@ def led_3mm_bipolar(label: str, *, ref: str, value: str = "Tayda_A-1076", tag: s
         tag=tag or ref,
     )
     part.fields["MPN"] = "3ARG4HWC"
+    part.fields["Tayda"] = "A-1076"
     part.fields["Manufacturer"] = "Kento / Tayda"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
@@ -694,6 +745,9 @@ def test_point(signal_name: str, *, ref: str, tag: str = "") -> Part:
     part.fields["Manufacturer"] = "Ronghe"
     part.fields["JLCPCB_Class"] = "DNP THT"
     part.fields["Silkscreen"] = signal_name
+    part.fields["Notes"] = (
+        "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+    )
     part.dnp = True
     part.exclude_from_bom = True
     part.exclude_from_pos_files = True

@@ -1257,7 +1257,7 @@
           (number "2"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
-    (symbol "Device:R_Potentiometer"
+    (symbol "Device:R_Potentiometer_MountingPin"
       (pin_names
         (offset 1.016)
         (hide yes))
@@ -1267,12 +1267,12 @@
       (in_pos_files yes)
       (duplicate_pin_numbers_are_jumpers no)
       (property "Reference" "RV"
-        (at -4.445 0 90)
+        (at -8.255 0 90)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
-      (property "Value" "R_Potentiometer"
-        (at -2.54 0 90)
+      (property "Value" "R_Potentiometer_MountingPin"
+        (at -6.35 0 90)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
@@ -1288,7 +1288,7 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (property "Description" "Potentiometer"
+      (property "Description" "Potentiometer with a mounting pin"
         (at 0 0 0)
         (show_name no)
         (do_not_autoplace no)
@@ -1324,21 +1324,28 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (symbol "R_Potentiometer_0_1"
+      (symbol "R_Potentiometer_MountingPin_0_1"
         (rectangle
           (start 1.016 2.54)
           (end -1.016 -2.54)
           (stroke (width 0.254) (type default))
           (fill (type none)))
         (polyline
-          (pts (xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508) (xy 1.143 0))
+          (pts (xy 1.143 0) (xy 2.286 0.508) (xy 2.286 -0.508))
           (stroke (width 0) (type default))
           (fill (type outline)))
         (polyline
           (pts (xy 2.54 0) (xy 1.524 0))
           (stroke (width 0) (type default))
           (fill (type none))))
-      (symbol "R_Potentiometer_1_1"
+      (symbol "R_Potentiometer_MountingPin_1_1"
+        (polyline
+          (pts (xy -2.032 1.016) (xy -2.032 -1.016))
+          (stroke (width 0.1524) (type default))
+          (fill (type none)))
+        (text "Mounting"
+          (at -1.651 0 900)
+          (effects (font (size 0.381 0.381))))
         (pin passive line
           (at 0 3.81 270)
           (length 1.27)
@@ -1359,6 +1366,13 @@
           (name "3"
             (effects (font (size 1.27 1.27))))
           (number "3"
+            (effects (font (size 1.27 1.27)))))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 3.048)
+          (name "MountPin"
+            (effects (font (size 1.27 1.27))))
+          (number "MP"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
     (symbol "Diode:BAT54S"
@@ -2462,6 +2476,10 @@
     (stroke (width 0) (type default))
     (uuid ceb8deaa-82f4-5a6f-a3f6-6ef54fa5d251))
   (wire
+    (pts (xy 41.91 44.45) (xy 41.91 53.34))
+    (stroke (width 0) (type default))
+    (uuid 575ffe18-40c2-5f72-b36f-5b5371f61c01))
+  (wire
     (pts (xy 50.8 44.45) (xy 55.88 44.45))
     (stroke (width 0) (type default))
     (uuid 4aae8795-1d19-5a18-a252-ead488b4ac30))
@@ -2497,6 +2515,10 @@
     (pts (xy 46.99 83.82) (xy 46.99 90.17))
     (stroke (width 0) (type default))
     (uuid 6a6af2bf-1747-5cd1-926b-95c354bdc15c))
+  (wire
+    (pts (xy 41.91 80.01) (xy 41.91 90.17))
+    (stroke (width 0) (type default))
+    (uuid 42336897-403d-5d61-a31e-bc0017032fbd))
   (wire
     (pts (xy 50.8 80.01) (xy 55.88 80.01))
     (stroke (width 0) (type default))
@@ -2973,6 +2995,10 @@
     (pts (xy 342.9 39.37) (xy 340.36 39.37))
     (stroke (width 0) (type default))
     (uuid 2a804162-bad7-595b-8235-d7475e49af95))
+  (wire
+    (pts (xy 331.47 39.37) (xy 331.47 31.75))
+    (stroke (width 0) (type default))
+    (uuid 0d4700ee-238b-504f-bbd5-a84f7018ec2b))
   (wire
     (pts (xy 342.9 39.37) (xy 349.25 39.37))
     (stroke (width 0) (type default))
@@ -3634,6 +3660,10 @@
     (stroke (width 0) (type default))
     (uuid 471a53e1-19c9-58d6-8571-859c49aa1b24))
   (wire
+    (pts (xy 223.52 207.01) (xy 223.52 214.63))
+    (stroke (width 0) (type default))
+    (uuid eb0c08c5-58fb-5777-be93-3e755bbbac81))
+  (wire
     (pts (xy 299.72 190.5) (xy 298.45 190.5))
     (stroke (width 0) (type default))
     (uuid bf41ff3a-f3b5-51f4-90b7-901930df5e4e))
@@ -3900,81 +3930,101 @@
     (at 20.32 21.59 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
     (uuid 85e8a6aa-9a23-5a25-905c-95c367266e69))
+  (text "TUNE CV"
+    (exclude_from_sim no)
+    (at 52.07 36.83 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 5878efc8-b575-5ff7-ba35-f60acb5572cb))
+  (text "TUNE"
+    (exclude_from_sim no)
+    (at 52.07 72.39 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 0a62baba-f4e0-5b6d-bd1f-ab167b2bdc2c))
   (label "DD1_VDD"
     (at 124.46 118.11 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 96747b35-a25c-59b6-a8c2-2a7091f6d1c2))
+    (uuid b5477643-da13-5155-8776-ae3d9f78dadc))
   (label "OSC_MIX"
     (at 240.03 127 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 7c66514d-28db-5bc4-8994-9f6744568206))
+    (uuid f3da27d1-a3db-50f3-8beb-28ee293aa30a))
   (text "2. ACTIVE BANDPASS FILTER, BJT VCA & SALLEN-KEY HPF OUTPUT"
     (exclude_from_sim no)
     (at 248.92 21.59 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 3f06cd32-732a-5412-b375-c86d0b12086d))
+    (uuid 41fcf596-1228-5e8b-b784-54883f359b4c))
   (label "OSC_MIX"
     (at 248.92 62.23 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 1f665485-ca5a-54a2-8dfb-7e7c8a5d4acd))
+    (uuid 50f67d25-0e7b-5820-9ca7-9e0cc328c2c1))
+  (text "TONE"
+    (exclude_from_sim no)
+    (at 341.63 31.75 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 53f7becd-da65-59c0-8887-41414419e861))
   (label "BP_OUT"
     (at 345.44 64.77 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid f549eb76-d5a6-5bf8-ad17-3ebbee6eb675))
+    (uuid 5d721b75-4774-5c3e-a17d-ae68ac2ab665))
   (label "BP_OUT"
     (at 248.92 111.76 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid e223541c-8248-5f7e-9283-55d3b6f39d31))
+    (uuid a367e41b-338d-5d6a-b38d-a25ba8f8e6bd))
   (label "VCA_OUT"
     (at 299.72 120.65 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 29b66c89-4e86-55cb-826d-cdd6d3c67d2a))
+    (uuid 0ed13c3c-0e18-5c88-9084-cef35c6ee121))
   (text "3. TRIGGER, MANUAL TRIG, ACCENT & LED DRIVER"
     (exclude_from_sim no)
     (at 20.32 152.4 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid f676fca3-d9c8-589b-8b4d-4c0c3e5b97ff))
+    (uuid c2ed99f2-e0e8-5ec1-9611-c34998771779))
   (label "TRIG_PULSE"
     (at 153.67 203.2 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid a291d2f6-eedd-5d50-aac1-874acece7f06))
+    (uuid 314e5600-5ee8-5ab1-9039-98e66f5e1300))
   (label "TRIG_PULSE"
     (at 19.05 264.16 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 3063b289-8fa2-5877-bf08-708182a534cc))
+    (uuid e3f0e940-5e23-5dcf-9e6b-8eec4ee6514b))
   (text "4. DECAY ENVELOPE & DECAY CV CLAMP"
     (exclude_from_sim no)
     (at 162.56 152.4 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid c7032623-efe0-5d43-b945-cd1d6a8f0c53))
+    (uuid cc2d0209-5a93-5592-a650-5d3222fbc666))
   (label "TRIG_PULSE"
     (at 162.56 172.72 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 2e665a02-439c-5adf-a480-5ab80e69711b))
+    (uuid abb18cbd-fee6-5cc6-a8aa-064bf6244456))
   (label "VCA_OUT"
     (at 284.48 177.8 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 9f8d1caf-7fdb-5684-9215-c3021c1d0ca3))
+    (uuid fed4c17c-1b0d-5e57-ad2c-403dae4a0c25))
+  (text "DECAY"
+    (exclude_from_sim no)
+    (at 233.68 200.66 0)
+    (effects (font (size 1.27 1.27) (bold yes)) (justify left))
+    (uuid 9849dff3-11e1-574e-88b2-6be7a799af90))
   (text "5. POWER ENTRY, IC POWER UNITS & TEST POINTS"
     (exclude_from_sim no)
     (at 294.64 152.4 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 03519f56-243a-51eb-8fe3-6ea89d57f8a8))
+    (uuid 15920386-b8e8-5f38-8cf6-0ba8925fa8be))
   (label "DD1_VDD"
     (at 396.24 175.26 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid f6aa0db6-aced-5eba-ba01-969d4a23eb83))
+    (uuid 080accf9-132d-553c-91f3-785b7af575f1))
   (symbol
     (lib_id "Connector_Audio:AudioJack2_SwitchT")
     (at 27.94 40.64 0)
@@ -4000,7 +4050,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 27.94 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 27.94 40.64 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 27.94 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -4010,6 +4063,9 @@
       (at 27.94 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TUNE CV"
+      (at 27.94 40.64 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -4074,7 +4130,7 @@
       (uuid 5d19dbc1-c75d-5b26-bdc5-faa7d0f47ed3))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR002") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 46.99 44.45 0)
     (mirror x)
     (unit 1)
@@ -4084,21 +4140,24 @@
     (dnp no)
     (uuid e5167d2d-522d-5a56-a98d-be70e85949ac)
     (property "Reference" "R2"
-      (at 44.45 41.91 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 52.07 39.37 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "B10k"
-      (at 44.45 44.45 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 52.07 41.91 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 46.99 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 46.99 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 46.99 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B10k"
+    (property "MPN" "RD901F-40-15R1-B10K"
+      (at 46.99 44.45 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1847"
       (at 46.99 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -4116,6 +4175,8 @@
       (uuid cb1aa879-a357-5b8c-b391-30cc3cd73892))
     (pin "3"
       (uuid 1d9d1329-148c-5605-a5b9-87b3ab95ebf5))
+    (pin "MP"
+      (uuid 05fdcc3e-6246-5185-8933-f42981987dff))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "R2") (unit 1)))))
   (symbol
     (lib_id "power:GND")
@@ -4144,6 +4205,33 @@
     (pin "1"
       (uuid 0c2678ad-a094-5edc-91fb-80c8fda77f7c))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR003") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 41.91 53.34 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 63398482-0785-5163-bc04-d1c7f7d1b1fb)
+    (property "Reference" "#PWR004"
+      (at 41.91 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 41.91 57.15 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 41.91 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 41.91 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 41.91 53.34 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid bcbe856f-2bfc-5f8c-a1b5-66ebc4b63c93))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR004") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 59.69 44.45 90)
@@ -4239,8 +4327,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 45a4bba8-e6a1-5cf4-b5e3-0c6f1fc12427)
-    (property "Reference" "#PWR004"
+    (uuid a292be33-89fe-594b-a966-dee3889ad65e)
+    (property "Reference" "#PWR005"
       (at 72.39 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -4256,8 +4344,8 @@
       (at 72.39 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bcbe856f-2bfc-5f8c-a1b5-66ebc4b63c93))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR004") (unit 1)))))
+      (uuid b61278ca-c94b-5eee-8dcc-8c92be35ee62))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR005") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 72.39 57.15 0)
@@ -4266,8 +4354,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 097fbb62-12a2-5472-ad89-f7f1134a0862)
-    (property "Reference" "#PWR005"
+    (uuid 7ce444f4-4c09-514c-beff-65856d73883d)
+    (property "Reference" "#PWR006"
       (at 72.39 57.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -4283,10 +4371,10 @@
       (at 72.39 57.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b61278ca-c94b-5eee-8dcc-8c92be35ee62))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR005") (unit 1)))))
+      (uuid 1c48363b-2cb7-5a0f-9b93-f57f2f168671))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR006") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 46.99 80.01 0)
     (unit 1)
     (exclude_from_sim no)
@@ -4295,21 +4383,24 @@
     (dnp no)
     (uuid aceb3b6c-f240-501b-a6ba-82155bf94b2a)
     (property "Reference" "R1"
-      (at 44.45 77.47 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 52.07 74.93 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "B100k"
-      (at 44.45 80.01 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 52.07 77.47 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 46.99 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 46.99 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 46.99 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B100k"
+    (property "MPN" "RD901F-40-15R1-B100K-00D"
+      (at 46.99 80.01 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1848"
       (at 46.99 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -4327,6 +4418,8 @@
       (uuid c38608c5-f80c-5d47-9824-7f159b22ea5a))
     (pin "3"
       (uuid aed33e28-bc1b-5994-baca-e4dbc98bff3d))
+    (pin "MP"
+      (uuid 47872555-1109-56e9-a85e-b01aee400574))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "R1") (unit 1)))))
   (symbol
     (lib_id "power:+12V")
@@ -4336,8 +4429,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 6c588fd8-4042-54c8-b4b5-6f3f0062b7a6)
-    (property "Reference" "#PWR006"
+    (uuid 7d027344-d429-5a84-9c62-0894b8824f2b)
+    (property "Reference" "#PWR007"
       (at 46.99 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -4353,8 +4446,8 @@
       (at 46.99 69.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1c48363b-2cb7-5a0f-9b93-f57f2f168671))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR006") (unit 1)))))
+      (uuid 5b8f733e-6561-5280-971a-baf0b987826d))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR007") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 46.99 90.17 0)
@@ -4363,8 +4456,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid dc8a61fe-7e04-52b0-8774-4c2f9132d24f)
-    (property "Reference" "#PWR007"
+    (uuid a5100083-0d10-573a-a643-5c11eda5d11e)
+    (property "Reference" "#PWR008"
       (at 46.99 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -4380,8 +4473,35 @@
       (at 46.99 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 5b8f733e-6561-5280-971a-baf0b987826d))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR007") (unit 1)))))
+      (uuid 42b89111-0e0e-583c-b800-99f866d93188))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR008") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 41.91 90.17 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid 9ad406f6-5aa5-5726-92b5-f8b9383a6389)
+    (property "Reference" "#PWR009"
+      (at 41.91 90.17 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 41.91 93.98 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 41.91 90.17 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 41.91 90.17 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 41.91 90.17 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 1f6f9d81-5545-52a0-80d4-b9c21d805522))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR009") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 59.69 80.01 90)
@@ -4472,8 +4592,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 75f3208f-9a90-5f02-b5db-b2b3d20cb80a)
-    (property "Reference" "#PWR008"
+    (uuid 792093ed-0ffc-5c09-ab5e-7866f36f2d81)
+    (property "Reference" "#PWR010"
       (at 72.39 97.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -4489,8 +4609,8 @@
       (at 72.39 97.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 42b89111-0e0e-583c-b800-99f866d93188))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR008") (unit 1)))))
+      (uuid ec524f80-8b50-52d8-b66f-4d0bded80a9a))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR010") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 93.98 46.99 0)
@@ -4669,8 +4789,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b06baeb7-d484-548f-8611-4aaf308aa462)
-    (property "Reference" "#PWR009"
+    (uuid 645989ef-06f9-5be1-844c-f09fc981d85e)
+    (property "Reference" "#PWR011"
       (at 121.92 26.67 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -4686,8 +4806,8 @@
       (at 121.92 26.67 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1f6f9d81-5545-52a0-80d4-b9c21d805522))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR009") (unit 1)))))
+      (uuid fd151e51-6ef5-5188-a869-855c5f7a89b9))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR011") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 121.92 58.42 0)
@@ -4737,8 +4857,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid d2fbcd82-ee7d-5f31-97dc-95bc0f0e45ed)
-    (property "Reference" "#PWR010"
+    (uuid b0fd5a17-41b3-5ade-b602-6b493be6cadd)
+    (property "Reference" "#PWR012"
       (at 121.92 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -4754,8 +4874,8 @@
       (at 121.92 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid ec524f80-8b50-52d8-b66f-4d0bded80a9a))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR010") (unit 1)))))
+      (uuid d98d8c49-d6c8-5ab3-9ed2-740cf73a6d93))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR012") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC848")
     (at 134.62 46.99 0)
@@ -4810,8 +4930,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 0ff1a186-0de7-58cc-9ca3-bd9cfd04e7d8)
-    (property "Reference" "#PWR011"
+    (uuid 35230c61-9258-509e-a8c3-a16811f65dec)
+    (property "Reference" "#PWR013"
       (at 137.16 36.83 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -4827,8 +4947,8 @@
       (at 137.16 36.83 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fd151e51-6ef5-5188-a869-855c5f7a89b9))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR011") (unit 1)))))
+      (uuid c960fc30-4707-511e-b13d-b4c7c02c7648))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR013") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 137.16 74.93 0)
@@ -4878,8 +4998,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e8d62f85-20c4-5527-8ed1-5df18a54ec9c)
-    (property "Reference" "#PWR012"
+    (uuid 22978fa8-6e92-5ea7-a439-c20bc57c6e36)
+    (property "Reference" "#PWR014"
       (at 137.16 82.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -4895,8 +5015,8 @@
       (at 137.16 82.55 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d98d8c49-d6c8-5ab3-9ed2-740cf73a6d93))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR012") (unit 1)))))
+      (uuid 2f5371c8-f84c-597d-9a76-f13f7eea55e4))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR014") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 137.16 99.06 0)
@@ -4934,6 +5054,9 @@
       (at 137.16 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "DD1_VDD"
+      (at 137.16 99.06 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 137.16 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4991,8 +5114,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5c50fdcc-2f76-5c71-82e4-b4f7930e2438)
-    (property "Reference" "#PWR013"
+    (uuid 2d075459-07b4-50d1-aa59-f93fbe57cf97)
+    (property "Reference" "#PWR015"
       (at 154.94 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5008,8 +5131,8 @@
       (at 154.94 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c960fc30-4707-511e-b13d-b4c7c02c7648))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR013") (unit 1)))))
+      (uuid 178c0883-44b4-5848-ac62-73f9391876d2))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR015") (unit 1)))))
   (symbol
     (lib_id "4xxx:40106")
     (at 166.37 38.1 0)
@@ -5188,8 +5311,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 43eb77a8-3e28-578b-8779-8ad3369270f2)
-    (property "Reference" "#PWR014"
+    (uuid 1b0c9d23-b652-5fd2-a8b0-fb62d13131a0)
+    (property "Reference" "#PWR016"
       (at 154.94 86.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5205,8 +5328,8 @@
       (at 154.94 86.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 2f5371c8-f84c-597d-9a76-f13f7eea55e4))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR014") (unit 1)))))
+      (uuid 636d599b-ba63-5df4-9083-9ebd74f803ac))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR016") (unit 1)))))
   (symbol
     (lib_id "4xxx:40106")
     (at 166.37 72.39 0)
@@ -5385,8 +5508,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 38f8f699-a380-5b69-ba27-13c84398744e)
-    (property "Reference" "#PWR015"
+    (uuid 699d9624-c387-599d-b4b4-65d169bf8fe5)
+    (property "Reference" "#PWR017"
       (at 154.94 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5402,8 +5525,8 @@
       (at 154.94 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 178c0883-44b4-5848-ac62-73f9391876d2))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR015") (unit 1)))))
+      (uuid 9c0a44ed-ae54-5c42-a32a-0dd47e0895bb))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR017") (unit 1)))))
   (symbol
     (lib_id "4xxx:40106")
     (at 166.37 106.68 0)
@@ -5582,8 +5705,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8e025311-a92a-5b47-8f52-46b5b11be5bc)
-    (property "Reference" "#PWR016"
+    (uuid 51ba8468-a19a-5548-9aa5-ba56a85e6f8d)
+    (property "Reference" "#PWR018"
       (at 201.93 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5599,8 +5722,8 @@
       (at 201.93 52.07 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 636d599b-ba63-5df4-9083-9ebd74f803ac))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR016") (unit 1)))))
+      (uuid c06274d3-2fee-5a47-bbef-be5b66e2b811))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR018") (unit 1)))))
   (symbol
     (lib_id "4xxx:40106")
     (at 213.36 38.1 0)
@@ -5779,8 +5902,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 2b265279-3010-513c-9ea6-f60b5f92771b)
-    (property "Reference" "#PWR017"
+    (uuid 60da7c84-8e2f-5a43-be20-ba1719fdb9bc)
+    (property "Reference" "#PWR019"
       (at 201.93 86.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5796,8 +5919,8 @@
       (at 201.93 86.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9c0a44ed-ae54-5c42-a32a-0dd47e0895bb))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR017") (unit 1)))))
+      (uuid bcae635c-0dbd-589c-828a-43932fafdf6f))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR019") (unit 1)))))
   (symbol
     (lib_id "4xxx:40106")
     (at 213.36 72.39 0)
@@ -5976,8 +6099,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 2fc36f16-c644-5971-a8af-d5189bb35929)
-    (property "Reference" "#PWR018"
+    (uuid 106d74d5-026e-5a10-b2fd-d8c5eebe83db)
+    (property "Reference" "#PWR020"
       (at 201.93 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -5993,8 +6116,8 @@
       (at 201.93 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c06274d3-2fee-5a47-bbef-be5b66e2b811))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR018") (unit 1)))))
+      (uuid 54c00c2d-02f3-5627-94f0-ef82c122b107))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR020") (unit 1)))))
   (symbol
     (lib_id "4xxx:40106")
     (at 213.36 106.68 0)
@@ -6170,8 +6293,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid dd164d7f-b78f-5565-8c1e-5f40f4812dfa)
-    (property "Reference" "#PWR019"
+    (uuid a0e1c014-50eb-56be-9ae4-65bfdd191fae)
+    (property "Reference" "#PWR021"
       (at 213.36 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6187,8 +6310,8 @@
       (at 213.36 139.7 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bcae635c-0dbd-589c-828a-43932fafdf6f))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR019") (unit 1)))))
+      (uuid b72654ce-8d5f-52b2-9e37-f959b44cd129))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR021") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 261.62 62.23 90)
@@ -6326,8 +6449,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 17f02335-93f6-59ab-a472-f830f49c7838)
-    (property "Reference" "#PWR020"
+    (uuid 25fac45b-067d-5764-8324-67f81f1115b4)
+    (property "Reference" "#PWR022"
       (at 293.37 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6343,8 +6466,8 @@
       (at 293.37 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 54c00c2d-02f3-5627-94f0-ef82c122b107))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR020") (unit 1)))))
+      (uuid 06c7e612-0763-5798-ba11-7a6b9b225375))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR022") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 295.91 49.53 90)
@@ -6472,7 +6595,7 @@
       (uuid 538227dd-3c9a-5eb1-888b-687bc0956e62))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "R26") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 336.55 39.37 0)
     (unit 1)
     (exclude_from_sim no)
@@ -6481,21 +6604,24 @@
     (dnp no)
     (uuid 6fbcaab8-feb4-5fb8-b64c-d10999f5dc3b)
     (property "Reference" "R3"
-      (at 334.01 36.83 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 341.63 34.29 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "B10k"
-      (at 334.01 39.37 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 341.63 36.83 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 336.55 39.37 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 336.55 39.37 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 336.55 39.37 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B10k"
+    (property "MPN" "RD901F-40-15R1-B10K"
+      (at 336.55 39.37 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1847"
       (at 336.55 39.37 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -6513,7 +6639,36 @@
       (uuid 08bfa8a7-b2ad-5e7a-8e3e-893322d942af))
     (pin "3"
       (uuid 2a11a450-5359-5f5e-9f55-6b110fcfde3b))
+    (pin "MP"
+      (uuid a4b75317-ee48-55b4-9dab-599b7c89001b))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "R3") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 331.47 31.75 180)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid f8778db1-114e-5322-b709-3613fd208ee6)
+    (property "Reference" "#PWR023"
+      (at 331.47 31.75 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 331.47 27.94 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 331.47 31.75 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 331.47 31.75 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 331.47 31.75 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 4403ec3f-a87e-549b-baa1-685428c129f9))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR023") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 349.25 48.26 0)
@@ -6563,8 +6718,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid ab8f145f-91cb-5015-a6d2-3d20d803ae73)
-    (property "Reference" "#PWR021"
+    (uuid 9b99436c-23a6-5887-8f71-09a689237653)
+    (property "Reference" "#PWR024"
       (at 349.25 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6580,8 +6735,8 @@
       (at 349.25 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b72654ce-8d5f-52b2-9e37-f959b44cd129))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR021") (unit 1)))))
+      (uuid fb3c6a38-97b6-5bcb-a259-f9f41f6e378e))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR024") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 331.47 57.15 0)
@@ -6621,6 +6776,9 @@
     (property "Silkscreen" "BP_OUT"
       (at 331.47 57.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 331.47 57.15 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 3767affc-9de8-5328-8086-fe7f6eeff5cf))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "TP2") (unit 1)))))
@@ -6655,6 +6813,12 @@
       (at 261.62 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Manual THT"
+      (at 261.62 111.76 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-933"
+      (at 261.62 111.76 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Alt: A-3290 (50V 10%)"
       (at 261.62 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6711,8 +6875,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid fd41ef6c-8862-5b57-b210-3f2bccf80124)
-    (property "Reference" "#PWR022"
+    (uuid 3aa3c00b-eb2e-59e2-a4d8-66d5e894a1f0)
+    (property "Reference" "#PWR025"
       (at 267.97 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -6728,8 +6892,8 @@
       (at 267.97 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 06c7e612-0763-5798-ba11-7a6b9b225375))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR022") (unit 1)))))
+      (uuid 6a306e01-08e0-5fc4-8066-db7a0236983a))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR025") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC848")
     (at 278.13 111.76 0)
@@ -6825,8 +6989,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 6d8b0301-95ee-52a8-bf58-642ed115da0f)
-    (property "Reference" "#PWR023"
+    (uuid 42a409a0-3c5f-5076-8aa4-51e8b168e86f)
+    (property "Reference" "#PWR026"
       (at 280.67 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6842,8 +7006,8 @@
       (at 280.67 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 4403ec3f-a87e-549b-baa1-685428c129f9))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR023") (unit 1)))))
+      (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR026") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 289.56 116.84 0)
@@ -6893,8 +7057,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f2baf6a5-ddd1-5ccf-88aa-fb7087021fe7)
-    (property "Reference" "#PWR024"
+    (uuid 325cead8-5d11-51e2-bd92-5390c500efa6)
+    (property "Reference" "#PWR027"
       (at 289.56 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -6910,8 +7074,8 @@
       (at 289.56 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fb3c6a38-97b6-5bcb-a259-f9f41f6e378e))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR024") (unit 1)))))
+      (uuid bce83719-9c10-55c2-8310-98689c287243))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR027") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 299.72 106.68 0)
@@ -6990,6 +7154,9 @@
       (at 307.34 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "VCA_OUT"
+      (at 307.34 96.52 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 307.34 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7126,8 +7293,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid af75ffca-dfcb-5bd6-a001-26631047e2c6)
-    (property "Reference" "#PWR025"
+    (uuid 63856a0c-d302-58c0-89c3-af523f4829a8)
+    (property "Reference" "#PWR028"
       (at 339.09 125.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7143,8 +7310,8 @@
       (at 339.09 125.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 6a306e01-08e0-5fc4-8066-db7a0236983a))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR025") (unit 1)))))
+      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR028") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 353.06 109.22 0)
@@ -7281,8 +7448,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5f5d251b-f96e-5e00-b0d0-09744ce12fee)
-    (property "Reference" "#PWR026"
+    (uuid 5fa98a6f-fadd-5972-aac1-4a74632d3cee)
+    (property "Reference" "#PWR029"
       (at 345.44 138.43 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7298,8 +7465,8 @@
       (at 345.44 138.43 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid fe94f093-445b-5cb0-80a5-b7e0cf335509))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR026") (unit 1)))))
+      (uuid 8b163376-88be-522f-9572-39d7d309c379))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR029") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 355.6 121.92 90)
@@ -7380,6 +7547,9 @@
     (property "Silkscreen" "HP_OUT"
       (at 367.03 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 367.03 99.06 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d45d0395-6d30-50b3-b34b-6a9c34d2d2d3))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "TP7") (unit 1)))))
@@ -7448,7 +7618,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 393.7 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 393.7 109.22 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 393.7 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -7458,6 +7631,9 @@
       (at 393.7 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "OUT"
+      (at 393.7 109.22 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 393.7 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -7475,8 +7651,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b3aa3818-92f7-59fa-aaa4-9c2a7865de8a)
-    (property "Reference" "#PWR027"
+    (uuid 6bf1f85d-bcbc-5e86-b106-78030f46d67a)
+    (property "Reference" "#PWR030"
       (at 386.08 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7492,8 +7668,8 @@
       (at 386.08 120.65 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bce83719-9c10-55c2-8310-98689c287243))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR027") (unit 1)))))
+      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR030") (unit 1)))))
   (symbol
     (lib_id "Switch:SW_Push")
     (at 33.02 167.64 0)
@@ -7521,6 +7697,9 @@
     (property "MPN" "A-4812"
       (at 33.02 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-4812"
+      (at 33.02 167.64 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Tayda"
       (at 33.02 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7546,8 +7725,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 03b4e2ac-4fa4-5c16-8f69-b42510088dd0)
-    (property "Reference" "#PWR028"
+    (uuid c180351f-09dd-5755-8344-d05bf0037700)
+    (property "Reference" "#PWR031"
       (at 24.13 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -7563,8 +7742,8 @@
       (at 24.13 160.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 419ca50f-b741-55c3-abac-ca7b12f9d819))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR028") (unit 1)))))
+      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR031") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 46.99 167.64 90)
@@ -7655,8 +7834,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e8eb8c1f-971f-53ce-9c67-e4174fd83987)
-    (property "Reference" "#PWR029"
+    (uuid c4b5cd94-a96d-5328-95de-2b9d1bc99c0e)
+    (property "Reference" "#PWR032"
       (at 55.88 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7672,8 +7851,8 @@
       (at 55.88 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8b163376-88be-522f-9572-39d7d309c379))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR029") (unit 1)))))
+      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR032") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 64.77 167.64 90)
@@ -7764,8 +7943,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5ceb32f1-bce3-5613-a186-8f2a50a40930)
-    (property "Reference" "#PWR030"
+    (uuid 49a37e90-c568-53f2-9e5e-0248d120db1b)
+    (property "Reference" "#PWR033"
       (at 73.66 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7781,8 +7960,8 @@
       (at 73.66 185.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8e83858e-2ded-515d-99b8-f9ba64faf357))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR030") (unit 1)))))
+      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR033") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 82.55 167.64 180)
@@ -7848,7 +8027,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 27.94 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 27.94 198.12 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 27.94 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -7858,6 +8040,9 @@
       (at 27.94 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TRIG"
+      (at 27.94 198.12 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -7875,8 +8060,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid fb4647c3-37cc-575b-ab02-1a17f855d57a)
-    (property "Reference" "#PWR031"
+    (uuid ce37d2fe-6261-5e94-aef8-d4854b835410)
+    (property "Reference" "#PWR034"
       (at 38.1 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7892,8 +8077,8 @@
       (at 38.1 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 12c4bb23-731d-5af9-b86b-9107c75cac13))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR031") (unit 1)))))
+      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR034") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 35.56 208.28 0)
@@ -7902,8 +8087,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 844d70ba-1400-5e94-9352-9c64bd59d4b2)
-    (property "Reference" "#PWR032"
+    (uuid d868e316-6caf-5758-b2b4-0b9f03bcf0d4)
+    (property "Reference" "#PWR035"
       (at 35.56 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7919,8 +8104,8 @@
       (at 35.56 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid d6f05bea-2ff9-51a1-a1ae-a96e4681d9ae))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR032") (unit 1)))))
+      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR035") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 44.45 208.28 0)
@@ -7970,8 +8155,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 6c6d3115-7cb9-5fb0-9ab7-582253941b9b)
-    (property "Reference" "#PWR033"
+    (uuid 8ab829c8-0dd2-57f9-b90a-f30eded972a4)
+    (property "Reference" "#PWR036"
       (at 44.45 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -7987,8 +8172,8 @@
       (at 44.45 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 07a1e8d5-a9ab-53f4-a3fb-0ab0d43b9660))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR033") (unit 1)))))
+      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR036") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 53.34 198.12 90)
@@ -8079,8 +8264,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid d1e00774-6484-5d74-bad6-8d4c6e234239)
-    (property "Reference" "#PWR034"
+    (uuid 429a6ef3-5d7e-5732-b212-d54d527e6565)
+    (property "Reference" "#PWR037"
       (at 63.5 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8096,8 +8281,8 @@
       (at 63.5 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f1cd7b27-c7eb-5323-becb-7d191aa7aea6))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR034") (unit 1)))))
+      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR037") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 73.66 208.28 270)
@@ -8147,8 +8332,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid ced31f1f-531f-529b-8a42-fdd5829c430c)
-    (property "Reference" "#PWR035"
+    (uuid aa37056a-1924-596d-9c46-a5e57ce78459)
+    (property "Reference" "#PWR038"
       (at 73.66 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8164,8 +8349,8 @@
       (at 73.66 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1892b073-7f5b-5151-be44-368615556b1e))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR035") (unit 1)))))
+      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR038") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 99.06 198.12 0)
@@ -8261,8 +8446,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 5aa109f2-6f62-5e56-b7ad-3504d258eb3b)
-    (property "Reference" "#PWR036"
+    (uuid ed830465-492b-5e75-bf88-680127d8ff6b)
+    (property "Reference" "#PWR039"
       (at 107.95 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -8278,8 +8463,8 @@
       (at 107.95 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8f79d9a6-0877-50af-b83e-6bf24ef6f541))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR036") (unit 1)))))
+      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR039") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 107.95 226.06 0)
@@ -8329,8 +8514,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f25f9c4b-ea3f-5938-81db-c5490acd216a)
-    (property "Reference" "#PWR037"
+    (uuid 9fe5a9d9-87bf-5c8b-8cf0-5de2c399ff3b)
+    (property "Reference" "#PWR040"
       (at 107.95 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8346,8 +8531,8 @@
       (at 107.95 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c130c4d0-2586-5412-ad66-2d251ce8d1fa))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR037") (unit 1)))))
+      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR040") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 109.22 190.5 0)
@@ -8385,6 +8570,9 @@
       (at 109.22 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TRIG_COMP_OUT"
+      (at 109.22 190.5 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 109.22 190.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8480,8 +8668,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid aca4b387-d5c8-5fd8-8107-b4ed291ab7c5)
-    (property "Reference" "#PWR038"
+    (uuid a6f57ad4-7fe3-5040-990a-3bd35c6ceeb1)
+    (property "Reference" "#PWR041"
       (at 124.46 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8497,8 +8685,8 @@
       (at 124.46 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid b15fd3a1-bae1-5280-a211-f2e359aa776b))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR038") (unit 1)))))
+      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR041") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC848")
     (at 132.08 198.12 0)
@@ -8553,8 +8741,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e87f532c-6ba5-52a5-8d0f-e9ab3178f6a4)
-    (property "Reference" "#PWR039"
+    (uuid babfcd26-15e5-5b88-9734-b9febd2b0780)
+    (property "Reference" "#PWR042"
       (at 134.62 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -8570,8 +8758,8 @@
       (at 134.62 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3037ea42-c785-50f3-94ac-d4247f71c6ee))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR039") (unit 1)))))
+      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR042") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 139.7 194.31 0)
@@ -8611,6 +8799,9 @@
     (property "Silkscreen" "TRIG_PULSE"
       (at 139.7 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 139.7 194.31 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 93a2354e-4000-59e7-ad18-c82ae7461d9d))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "TP4") (unit 1)))))
@@ -8639,7 +8830,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 27.94 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 27.94 238.76 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 27.94 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -8649,6 +8843,9 @@
       (at 27.94 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "ACC"
+      (at 27.94 238.76 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -8707,8 +8904,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 0b65dbe3-ea44-59ac-b13b-9ae913ed42cc)
-    (property "Reference" "#PWR040"
+    (uuid 4370826a-a222-50f0-a1a9-8a26a0b8224d)
+    (property "Reference" "#PWR043"
       (at 50.8 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -8724,8 +8921,8 @@
       (at 50.8 219.71 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid afcadd70-9831-5931-8405-0d13ec5c3153))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR040") (unit 1)))))
+      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR043") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 35.56 248.92 0)
@@ -8734,8 +8931,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f1469849-09e1-56cd-950d-e7636599b11e)
-    (property "Reference" "#PWR041"
+    (uuid 274738be-6372-5cf2-8422-7a113ff76fdb)
+    (property "Reference" "#PWR044"
       (at 35.56 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8751,8 +8948,8 @@
       (at 35.56 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f19a295c-a049-523b-87ec-f00f5cb811ef))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR041") (unit 1)))))
+      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR044") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 44.45 238.76 90)
@@ -8848,8 +9045,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 099a3063-3852-5d8f-9d08-aefb22b06546)
-    (property "Reference" "#PWR042"
+    (uuid 09c3f27c-c1a2-581a-8ded-ca4ff5929ece)
+    (property "Reference" "#PWR045"
       (at 62.23 227.33 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -8865,8 +9062,8 @@
       (at 62.23 227.33 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a06df2cf-f3e2-571e-bcf1-a7f5811230ab))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR042") (unit 1)))))
+      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR045") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 62.23 250.19 0)
@@ -8875,8 +9072,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8056b865-8090-5bd0-9977-2aecd731c099)
-    (property "Reference" "#PWR043"
+    (uuid e55e9f66-784c-5964-8f38-08bd3c0a6037)
+    (property "Reference" "#PWR046"
       (at 62.23 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8892,8 +9089,8 @@
       (at 62.23 250.19 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9deb9274-8d22-581a-b5a4-8284732d1dc1))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR043") (unit 1)))))
+      (uuid 1448899d-c948-5df9-bf88-d685c33adde5))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR046") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC858")
     (at 82.55 238.76 0)
@@ -8949,8 +9146,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 214e04e5-8ad5-5126-af01-f2e74901f3ce)
-    (property "Reference" "#PWR044"
+    (uuid 87594457-97c1-5c16-b6ae-64d8e3ce42b7)
+    (property "Reference" "#PWR047"
       (at 85.09 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -8966,8 +9163,8 @@
       (at 85.09 248.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 6294b19f-17bc-52dc-842b-01190c73eef8))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR044") (unit 1)))))
+      (uuid 3736f89a-79ec-53fb-a56c-23f2fc77bf17))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR047") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 96.52 233.68 90)
@@ -9140,8 +9337,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8cd18b32-2fc8-50fa-8742-16c04892bbcd)
-    (property "Reference" "#PWR045"
+    (uuid 94f82ead-e574-5822-9c82-157ab89d98ff)
+    (property "Reference" "#PWR048"
       (at 55.88 276.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9157,8 +9354,8 @@
       (at 55.88 276.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid f038c8f9-2d7b-51e5-b268-4eae51dbfe71))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR045") (unit 1)))))
+      (uuid a13a4db4-9cc7-580d-a0b2-964236354175))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR048") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 72.39 270.51 0)
@@ -9208,8 +9405,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4899b6c6-38b2-50bd-a355-6234433f7076)
-    (property "Reference" "#PWR046"
+    (uuid 9032b222-e7c0-5692-b9b6-3273138d39ac)
+    (property "Reference" "#PWR049"
       (at 72.39 276.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9225,8 +9422,8 @@
       (at 72.39 276.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 1448899d-c948-5df9-bf88-d685c33adde5))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR046") (unit 1)))))
+      (uuid 0f8470eb-673b-5d7b-9957-19da490b0d69))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR049") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC848")
     (at 91.44 264.16 0)
@@ -9322,8 +9519,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 32680619-91e1-5179-ae31-9fb86ba7d3a7)
-    (property "Reference" "#PWR047"
+    (uuid a3e2f38d-beeb-5e76-97b4-a5b885ebeb82)
+    (property "Reference" "#PWR050"
       (at 93.98 276.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9339,8 +9536,8 @@
       (at 93.98 276.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 3736f89a-79ec-53fb-a56c-23f2fc77bf17))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR047") (unit 1)))))
+      (uuid 9c22d500-f691-5649-8696-9e3675b8f841))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR050") (unit 1)))))
   (symbol
     (lib_id "Device:LED")
     (at 119.38 259.08 0)
@@ -9365,10 +9562,16 @@
     (property "Description" "Light emitting diode"
       (at 119.38 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-261"
+      (at 119.38 259.08 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Manual THT"
       (at 119.38 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TRIG"
+      (at 119.38 259.08 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Tayda A-261 3mm red diffused LED (or color-matched 3mm diffused equivalent)"
       (at 119.38 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9428,8 +9631,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8e532fc4-01b7-50ec-a190-e715b083f34a)
-    (property "Reference" "#PWR048"
+    (uuid efa1b0ca-20b4-51a9-b5ea-8f79c46755ad)
+    (property "Reference" "#PWR051"
       (at 143.51 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -9445,8 +9648,8 @@
       (at 143.51 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a13a4db4-9cc7-580d-a0b2-964236354175))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR048") (unit 1)))))
+      (uuid 54ff463f-114c-5fba-9652-e4704881bf63))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR051") (unit 1)))))
   (symbol
     (lib_id "Device:D")
     (at 176.53 172.72 180)
@@ -9540,8 +9743,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid eab41d3c-4421-5c91-8991-6492d1bc957c)
-    (property "Reference" "#PWR049"
+    (uuid cf305dd6-2a13-5c47-9cec-fb643c577f34)
+    (property "Reference" "#PWR052"
       (at 184.15 191.77 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9557,8 +9760,8 @@
       (at 184.15 191.77 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 0f8470eb-673b-5d7b-9957-19da490b0d69))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR049") (unit 1)))))
+      (uuid 56c384eb-a44d-5cee-91b1-bca44608dadd))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR052") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 198.12 184.15 0)
@@ -9608,8 +9811,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e6988a1e-2275-59a8-9e3b-af2256d226ae)
-    (property "Reference" "#PWR050"
+    (uuid b0ad382f-0682-5445-8f39-38ac57ba6293)
+    (property "Reference" "#PWR053"
       (at 198.12 191.77 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9625,8 +9828,8 @@
       (at 198.12 191.77 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 9c22d500-f691-5649-8696-9e3675b8f841))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR050") (unit 1)))))
+      (uuid 7da3d9b4-9712-5371-93a7-1c94ed5fec28))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR053") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC848")
     (at 227.33 172.72 0)
@@ -9681,8 +9884,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 3b617051-c785-55b6-95dd-671bd84fac16)
-    (property "Reference" "#PWR051"
+    (uuid 97da474e-fe49-50e7-af76-5d769f563f19)
+    (property "Reference" "#PWR054"
       (at 229.87 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -9698,8 +9901,8 @@
       (at 229.87 162.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 54ff463f-114c-5fba-9652-e4704881bf63))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR051") (unit 1)))))
+      (uuid ad08287a-c9ae-5ef1-8b70-cf93708342cd))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR054") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 236.22 168.91 0)
@@ -9737,6 +9940,9 @@
       (at 236.22 168.91 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "ENV_BUF_OUT"
+      (at 236.22 168.91 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 236.22 168.91 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9807,7 +10013,10 @@
     (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
       (at 170.18 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "WQP-PJ398SM"
+    (property "MPN" "WQP-WQP518MA"
+      (at 170.18 245.11 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-7896"
       (at 170.18 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "QingPu"
@@ -9817,6 +10026,9 @@
       (at 170.18 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "DECAY CV"
+      (at 170.18 245.11 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 170.18 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -9834,8 +10046,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 6b4e9daf-c2c8-534b-b644-1fdb0140ce2f)
-    (property "Reference" "#PWR052"
+    (uuid c2357725-beeb-5147-b62b-bfcbea3d7e56)
+    (property "Reference" "#PWR055"
       (at 180.34 237.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9851,8 +10063,8 @@
       (at 180.34 237.49 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 56c384eb-a44d-5cee-91b1-bca44608dadd))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR052") (unit 1)))))
+      (uuid e6f764a9-facb-5058-90f8-ff37e2cc785b))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR055") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 177.8 255.27 0)
@@ -9861,8 +10073,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4bb9ccf2-ca5b-5e7e-a476-b7b7e1efbbe3)
-    (property "Reference" "#PWR053"
+    (uuid 3e99bbc6-3ca8-5385-bd9a-a1a204c89401)
+    (property "Reference" "#PWR056"
       (at 177.8 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -9878,8 +10090,8 @@
       (at 177.8 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 7da3d9b4-9712-5371-93a7-1c94ed5fec28))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR053") (unit 1)))))
+      (uuid c3bcb0e7-2a3b-538c-a7d6-82d875a45b41))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR056") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 187.96 245.11 90)
@@ -9975,8 +10187,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid b42201f0-d540-5fd3-90c6-e44bf3151d32)
-    (property "Reference" "#PWR054"
+    (uuid 4fc57f32-b670-5a88-9cd9-0e32f58c9aed)
+    (property "Reference" "#PWR057"
       (at 205.74 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -9992,8 +10204,8 @@
       (at 205.74 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid ad08287a-c9ae-5ef1-8b70-cf93708342cd))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR054") (unit 1)))))
+      (uuid 00333ff1-4fb7-5a5d-9ce0-0e1774d0c8bc))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR057") (unit 1)))))
   (symbol
     (lib_id "power:GND")
     (at 205.74 256.54 0)
@@ -10002,8 +10214,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 4b82e96d-af88-510b-9bf8-ba1043d507f3)
-    (property "Reference" "#PWR055"
+    (uuid f28459d2-eba1-5b3f-b4e6-933b66ce0f9b)
+    (property "Reference" "#PWR058"
       (at 205.74 256.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10019,8 +10231,8 @@
       (at 205.74 256.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid e6f764a9-facb-5058-90f8-ff37e2cc785b))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR055") (unit 1)))))
+      (uuid bde39c92-ae10-5ac6-ae4b-54de1c2a262d))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR058") (unit 1)))))
   (symbol
     (lib_id "Transistor_BJT:BC858")
     (at 226.06 245.11 0)
@@ -10076,8 +10288,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8a2d8c75-2b8a-5135-a155-a5b151dd7966)
-    (property "Reference" "#PWR056"
+    (uuid af4b8b1a-caac-5b67-b171-180252047986)
+    (property "Reference" "#PWR059"
       (at 228.6 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10093,8 +10305,8 @@
       (at 228.6 255.27 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid c3bcb0e7-2a3b-538c-a7d6-82d875a45b41))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR056") (unit 1)))))
+      (uuid 98ddee77-455d-5651-9016-52bfc6a1005a))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR059") (unit 1)))))
   (symbol
     (lib_id "Device:R")
     (at 228.6 228.6 0)
@@ -10137,7 +10349,7 @@
       (uuid 7328b8e5-712b-5769-a4d2-a40577e1d550))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "R41") (unit 1)))))
   (symbol
-    (lib_id "Device:R_Potentiometer")
+    (lib_id "Device:R_Potentiometer_MountingPin")
     (at 228.6 207.01 0)
     (unit 1)
     (exclude_from_sim no)
@@ -10146,21 +10358,24 @@
     (dnp no)
     (uuid 0c7ae483-1939-5c7b-8d64-c811680d0b28)
     (property "Reference" "R4"
-      (at 224.79 204.47 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
+      (at 233.68 203.2 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "B250k"
-      (at 224.79 207.01 0)
-      (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
+      (at 233.68 205.74 0)
+      (effects (font (size 1.27 1.27)) (justify left)))
+    (property "Footprint" "Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP"
       (at 228.6 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
       (at 228.6 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Potentiometer"
+    (property "Description" "Potentiometer with a mounting pin"
       (at 228.6 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RV09AF-40-20K-B250k"
+    (property "MPN" "RD901F-40-15R1-B250K"
+      (at 228.6 207.01 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-1843"
       (at 228.6 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "Alpha"
@@ -10178,7 +10393,36 @@
       (uuid 03d12bfb-3dc2-5348-a3e1-e6af96406ad4))
     (pin "3"
       (uuid 9eeaeb35-225b-58c6-9d54-310f38807e9a))
+    (pin "MP"
+      (uuid ca746eae-468c-505e-9774-e4506579d46c))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "R4") (unit 1)))))
+  (symbol
+    (lib_id "power:GND")
+    (at 223.52 214.63 0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid f25d54ee-dd16-5230-a0a9-ca98f576b170)
+    (property "Reference" "#PWR060"
+      (at 223.52 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Value" "GND"
+      (at 223.52 218.44 0)
+      (effects (font (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 223.52 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" ""
+      (at 223.52 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" ""
+      (at 223.52 214.63 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1"
+      (uuid 355d8626-bf99-57e9-a88d-29c2fd34cc85))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR060") (unit 1)))))
   (symbol
     (lib_id "Connector_Generic:Conn_02x05_Odd_Even")
     (at 304.8 195.58 0)
@@ -10202,6 +10446,9 @@
       (at 304.8 195.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+      (at 304.8 195.58 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Tayda" "A-2939"
       (at 304.8 195.58 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C53207560"
@@ -10245,8 +10492,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 3ca98abe-2384-56cf-8593-9cfdefe206dc)
-    (property "Reference" "#PWR057"
+    (uuid 8493877e-edca-598c-b165-96881140ad38)
+    (property "Reference" "#PWR061"
       (at 295.91 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10262,8 +10509,8 @@
       (at 295.91 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 00333ff1-4fb7-5a5d-9ce0-0e1774d0c8bc))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR057") (unit 1)))))
+      (uuid 76f313a7-0b70-5d7c-99c5-5d67029b712e))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR061") (unit 1)))))
   (symbol
     (lib_id "Device:D_Schottky")
     (at 321.31 166.37 180)
@@ -10404,8 +10651,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 26226353-32c4-55f0-8a2b-67187679f3e9)
-    (property "Reference" "#PWR058"
+    (uuid 907beb0c-13c5-5fc2-9f20-289c492a7ef2)
+    (property "Reference" "#PWR062"
       (at 340.36 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10421,8 +10668,8 @@
       (at 340.36 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid bde39c92-ae10-5ac6-ae4b-54de1c2a262d))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR058") (unit 1)))))
+      (uuid a7eea6a2-63b1-5a06-901c-2344e355bccb))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR062") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 353.06 175.26 0)
@@ -10472,8 +10719,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid f584c374-79a7-55c6-801f-7775769afef1)
-    (property "Reference" "#PWR059"
+    (uuid ccea3662-1548-54a7-94c9-b1662843872a)
+    (property "Reference" "#PWR063"
       (at 353.06 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10489,8 +10736,8 @@
       (at 353.06 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 98ddee77-455d-5651-9016-52bfc6a1005a))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR059") (unit 1)))))
+      (uuid 8bad1b22-7b32-5ad4-a792-34cb7dcd818f))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR063") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 364.49 175.26 0)
@@ -10540,8 +10787,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 18bc3f08-502a-5401-98fe-8c4c03bd0756)
-    (property "Reference" "#PWR060"
+    (uuid daf8f030-b886-5a9f-a82c-f4272b1e4959)
+    (property "Reference" "#PWR064"
       (at 364.49 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10557,8 +10804,8 @@
       (at 364.49 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 355d8626-bf99-57e9-a88d-29c2fd34cc85))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR060") (unit 1)))))
+      (uuid 8dc4d17f-a63b-5caa-9304-3f42cd43ad74))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR064") (unit 1)))))
   (symbol
     (lib_id "Amplifier_Operational:TL074")
     (at 378.46 193.04 0)
@@ -10611,8 +10858,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 995fdbe6-05e3-5291-a5ac-798a8c64dca7)
-    (property "Reference" "#PWR061"
+    (uuid ac9b7bc0-8af1-5ca5-9239-36dea9629f26)
+    (property "Reference" "#PWR065"
       (at 384.81 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -10628,8 +10875,8 @@
       (at 384.81 158.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 76f313a7-0b70-5d7c-99c5-5d67029b712e))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR061") (unit 1)))))
+      (uuid 08b7364b-501a-50e1-b6bc-3adda2990c92))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR065") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 389.89 158.75 0)
@@ -10797,8 +11044,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid cdd0d00a-a45f-5a40-a148-e55dcc7e0374)
-    (property "Reference" "#PWR062"
+    (uuid b19a9175-e9d7-571d-94a2-ba408dacfa40)
+    (property "Reference" "#PWR066"
       (at 340.36 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10814,8 +11061,8 @@
       (at 340.36 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid a7eea6a2-63b1-5a06-901c-2344e355bccb))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR062") (unit 1)))))
+      (uuid 64c98c71-1f08-5427-8b42-76b851815408))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR066") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 353.06 209.55 180)
@@ -10865,8 +11112,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 0a6e026e-1e0c-5eeb-a9a1-c2d1ac669ae6)
-    (property "Reference" "#PWR063"
+    (uuid ffb68c81-6885-5db6-a526-c2737701b983)
+    (property "Reference" "#PWR067"
       (at 353.06 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10882,8 +11129,8 @@
       (at 353.06 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8bad1b22-7b32-5ad4-a792-34cb7dcd818f))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR063") (unit 1)))))
+      (uuid daff54c7-5d46-583b-82e0-cf66a2353e17))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR067") (unit 1)))))
   (symbol
     (lib_id "Device:C")
     (at 364.49 209.55 180)
@@ -10933,8 +11180,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 8478fb53-2d57-5367-a622-a0bfda21634b)
-    (property "Reference" "#PWR064"
+    (uuid 696daacd-47d9-58bd-bdee-ba7dcf5ba2ea)
+    (property "Reference" "#PWR068"
       (at 364.49 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -10950,8 +11197,8 @@
       (at 364.49 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 8dc4d17f-a63b-5caa-9304-3f42cd43ad74))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR064") (unit 1)))))
+      (uuid ea9528a5-875c-5105-baba-c27ef43fde00))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR068") (unit 1)))))
   (symbol
     (lib_id "power:-12V")
     (at 384.81 224.79 180)
@@ -10960,8 +11207,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid 22d44fcf-8bf7-5edc-b20e-45ba8e92ba05)
-    (property "Reference" "#PWR065"
+    (uuid 0be02305-d23a-5e31-8fd9-52001cc2a854)
+    (property "Reference" "#PWR069"
       (at 384.81 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -10977,8 +11224,8 @@
       (at 384.81 224.79 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 08b7364b-501a-50e1-b6bc-3adda2990c92))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR065") (unit 1)))))
+      (uuid 644f4d6a-b1c3-5ca5-80ee-80ad3bf0d884))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR069") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 389.89 224.79 180)
@@ -11085,8 +11332,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid ce496d1a-7c90-574d-9a85-0b728f01d32f)
-    (property "Reference" "#PWR066"
+    (uuid ed586137-7c34-5f93-8678-4e3bac8b019e)
+    (property "Reference" "#PWR070"
       (at 396.24 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11102,8 +11349,8 @@
       (at 396.24 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 64c98c71-1f08-5427-8b42-76b851815408))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR066") (unit 1)))))
+      (uuid b94d196c-9091-58ad-9305-5624e86827b9))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR070") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 304.8 236.22 180)
@@ -11143,6 +11390,9 @@
     (property "Silkscreen" "+12V"
       (at 304.8 236.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 304.8 236.22 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e577ae3e-0fa1-5191-8d76-03b4acf176e3))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "TP_P12") (unit 1)))))
@@ -11154,8 +11404,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid a7ad93b9-a83d-501a-9e02-403aaac03e96)
-    (property "Reference" "#PWR067"
+    (uuid b5f61931-4c44-5b6f-952c-cb44c5fbda39)
+    (property "Reference" "#PWR071"
       (at 304.8 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "+12V"
@@ -11171,8 +11421,8 @@
       (at 304.8 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid daff54c7-5d46-583b-82e0-cf66a2353e17))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR067") (unit 1)))))
+      (uuid 3692355f-7149-5d7b-8dd2-bafd89beb06d))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR071") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 328.93 232.41 0)
@@ -11212,6 +11462,9 @@
     (property "Silkscreen" "-12V"
       (at 328.93 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 328.93 232.41 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 1b96b8fb-463e-5ba5-a080-84b575f5ea55))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "TP_N12") (unit 1)))))
@@ -11223,8 +11476,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid e6630d72-4b0f-579e-bfa6-2a42df5630ae)
-    (property "Reference" "#PWR068"
+    (uuid 21c149eb-6b6c-5058-9ade-fa2a8ee73d19)
+    (property "Reference" "#PWR072"
       (at 328.93 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "-12V"
@@ -11240,8 +11493,8 @@
       (at 328.93 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid ea9528a5-875c-5105-baba-c27ef43fde00))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR068") (unit 1)))))
+      (uuid 697dda6b-8f41-54d8-800f-7d3d905c9852))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR072") (unit 1)))))
   (symbol
     (lib_id "Connector:TestPoint")
     (at 353.06 232.41 0)
@@ -11281,6 +11534,9 @@
     (property "Silkscreen" "GND"
       (at 353.06 232.41 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 353.06 232.41 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 7fca34fe-e068-595d-9347-74b5dad5fe2a))
     (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "TP_GND") (unit 1)))))
@@ -11292,8 +11548,8 @@
     (in_bom no)
     (on_board no)
     (dnp no)
-    (uuid a84079f4-b1cb-59f7-90b3-51fa265f82b5)
-    (property "Reference" "#PWR069"
+    (uuid e3a29ed8-c1bc-5453-8996-e49119a19061)
+    (property "Reference" "#PWR073"
       (at 353.06 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Value" "GND"
@@ -11309,8 +11565,8 @@
       (at 353.06 240.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
-      (uuid 644f4d6a-b1c3-5ca5-80ee-80ad3bf0d884))
-    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR069") (unit 1)))))
+      (uuid b904aa4f-c46e-55bd-b3e6-5fb7687fe30f))
+    (instances (project "hi_hat" (path "/55d78eef-d946-58f6-8442-b78fef2fc511" (reference "#PWR073") (unit 1)))))
   (symbol
     (lib_id "power:PWR_FLAG")
     (at 358.14 240.03 0)

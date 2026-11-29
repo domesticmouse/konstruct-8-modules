@@ -505,14 +505,18 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
         212.09,
         44.45,
         mirror="x",
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(0.0, -8.89),
+        val_offset=(0.0, -6.35),
+        ref_justify="center",
+        val_justify="center",
     )
+    b.text("TUNE CV", 212.09, 33.02, size=1.27, bold=True, justify="center")
     b.wire((201.93, 40.64), b.pin("R5", "3"))
     b.power("GND", 212.09, 53.34, angle=0)
     b.wire(b.pin("R5", "1"), (212.09, 53.34))
+    r5_mp = b.pin("R5", "MP")
+    b.power("GND", r5_mp[0], 53.34, angle=0)
+    b.wire(r5_mp, (r5_mp[0], 53.34))
 
     b.place(
         "VD2",
@@ -560,14 +564,18 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
         259.08,
         36.83,
         mirror="x",
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -3.81),
+        val_offset=(5.08, -1.27),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("TUNE 2", 264.16, 30.48, size=1.27, bold=True, justify="left")
     b.power("+12V", 259.08, 27.94, angle=0)
     b.wire(b.pin("R2", "3"), (259.08, 27.94))
     b.wire(b.pin("VT1", "2"), (247.65, 35.56), (255.27, 35.56), (255.27, 40.64), b.pin("R2", "1"))
+    r2_mp = b.pin("R2", "MP")
+    b.power("GND", r2_mp[0], round(r2_mp[1] + 7.62, 4), angle=0)
+    b.wire(r2_mp, (r2_mp[0], round(r2_mp[1] + 7.62, 4)))
 
     b.place(
         "VT5",
@@ -592,13 +600,17 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
         236.22,
         74.93,
         mirror="x",
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("TUNE 1", 241.30, 67.31, size=1.27, bold=True, justify="left")
     b.wire(b.pin("R23", "2"), b.pin("R1", "3"))
     b.wire(b.pin("VT5", "2"), (223.52, 69.85), (232.41, 69.85), (232.41, 78.74), b.pin("R1", "1"))
+    r1_mp = b.pin("R1", "MP")
+    b.power("GND", r1_mp[0], round(r1_mp[1] + 8.89, 4), angle=0)
+    b.wire(r1_mp, (r1_mp[0], round(r1_mp[1] + 8.89, 4)))
 
     b.place(
         "R28",
@@ -661,13 +673,17 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
         201.93,
         119.38,
         angle=0,
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -3.81),
+        val_offset=(5.08, -1.27),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("TUNE DECAY", 207.01, 120.65, size=1.27, bold=True, justify="left")
     b.wire((191.77, 107.95), (201.93, 107.95), b.pin("R4", "1"))
     b.wire(b.pin("R4", "2"), (205.74, 123.19), b.pin("R4", "3"))
+    r4_mp = b.pin("R4", "MP")
+    b.power("GND", r4_mp[0], round(r4_mp[1] + 7.62, 4), angle=0)
+    b.wire(r4_mp, (r4_mp[0], round(r4_mp[1] + 7.62, 4)))
 
     b.place("R25", 201.93, 132.08, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
     b.power("GND", 201.93, 139.70, angle=0)
@@ -691,13 +707,17 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
         228.60,
         111.76,
         angle=0,
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("TUNE DEPTH", 233.68, 104.14, size=1.27, bold=True, justify="left")
     b.wire(b.pin("VD5", "1"), (224.79, 107.95), (224.79, 111.76), b.pin("R3", "2"))
     b.wire((224.79, 107.95), (228.60, 107.95), b.pin("R3", "1"))
+    r3_mp = b.pin("R3", "MP")
+    b.power("GND", r3_mp[0], round(r3_mp[1] + 7.62, 4), angle=0)
+    b.wire(r3_mp, (r3_mp[0], round(r3_mp[1] + 7.62, 4)))
 
     b.place(
         "R30",
@@ -1543,13 +1563,17 @@ def _place_zone_4_decay_vca_output(
         196.85,
         179.07,
         angle=0,
-        ref_offset=(-2.54, -2.54),
-        val_offset=(-2.54, 0.0),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("DECAY", 201.93, 171.45, size=1.27, bold=True, justify="left")
     b.wire((185.42, 165.10), (196.85, 165.10), b.pin("R6", "1"))
     b.wire(b.pin("R6", "2"), (200.66, 182.88), b.pin("R6", "3"))
+    r6_mp = b.pin("R6", "MP")
+    b.power("GND", r6_mp[0], round(r6_mp[1] + 7.62, 4), angle=0)
+    b.wire(r6_mp, (r6_mp[0], round(r6_mp[1] + 7.62, 4)))
 
     b.place(
         "R55",
@@ -1719,6 +1743,7 @@ def _place_zone_4_decay_vca_output(
         ref_justify="right",
         val_justify="right",
     )
+    b.text("VCA NULL", 259.08, 198.12, size=1.27, bold=True, justify="right")
     b.wire((242.57, 167.64), (242.57, 187.96), (261.62, 187.96), b.pin("R61", "1"))
     b.wire((284.48, 170.18), (284.48, 203.20), (261.62, 203.20), b.pin("R61", "3"))
 

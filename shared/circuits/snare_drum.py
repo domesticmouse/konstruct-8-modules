@@ -148,9 +148,9 @@ def avalanche_noise_preamp(
     r17[1, 2] += noise_in, gnd
 
     r18a[1, 2] += noise_fb, noise_r18_trim
-    rv_noise[1] += noise_r18_trim
+    rv_noise[3] += noise_r18_trim
+    rv_noise[1] += gnd
     rv_noise[2] += gnd
-    rv_noise[3] += gnd
     r20[1, 2] += noise_fb, noise_amp_out
 
     tp4_ref = resolve_tp_ref("noise_amp", "TP4", ref_prefix=ref_prefix, test_points=test_points)
@@ -198,7 +198,7 @@ def snappy_vca_hpf(
     r46 = r_0603("100k", ref=r("r46", "R46"))
     r26 = r_0603("1k", ref=r("r26", "R26"))
     vd6 = d_bat54s(ref=r("vd6", "VD6"))
-    r5 = pot_9mm("A100k", "SNAPPY", ref=r("r5", "R5"))
+    r5 = pot_9mm("A100k", "SNAPPY", ref=r("r5", "R5"), gnd=gnd)
 
     vd5["A"] += trig_pulse
     vd5["K"] += snappy_env
@@ -307,7 +307,7 @@ def body_resonator_pitch_decay(
     c13 = c_1206_c0g("33nF", ref=r("c13", "C13"))
     r22 = r_0603("910k", ref=r("r22", "R22"))
     r24 = r_0603("330R", ref=r("r24", "R24"))
-    r1 = pot_9mm("B1k", "TUNE", ref=r("r1", "R1"))
+    r1 = pot_9mm("B1k", "TUNE", ref=r("r1", "R1"), gnd=gnd)
     r25 = r_0603("470R", ref=r("r25", "R25"))
 
     c11[1, 2] += body_inv_in, t_mid
@@ -326,7 +326,7 @@ def body_resonator_pitch_decay(
 
     r28 = r_0603("47k", ref=r("r28", "R28"))
     r30 = r_0603("47k", ref=r("r30", "R30"))
-    r3 = pot_9mm("B250k", "DECAY", ref=r("r3", "R3"))
+    r3 = pot_9mm("B250k", "DECAY", ref=r("r3", "R3"), gnd=gnd)
     r23 = r_0603("470k", ref=r("r23", "R23"))
 
     r28[1, 2] += body_out, decay_inv_in
@@ -344,7 +344,7 @@ def body_resonator_pitch_decay(
 
     vd8 = d_1n4148w(ref=r("vd8", "VD8"))
     r33 = r_0603("1k", ref=r("r33", "R33"))
-    r2 = pot_9mm("B5k", "ATTACK", ref=r("r2", "R2"))
+    r2 = pot_9mm("B5k", "ATTACK", ref=r("r2", "R2"), gnd=gnd)
     c18 = c_1206_x7r("470nF", ref=r("c18", "C18"))
     r32 = r_0603("27k", ref=r("r32", "R32"))
     vt6 = q_bc848b(ref=r("vt6", "VT6"))
@@ -362,7 +362,7 @@ def body_resonator_pitch_decay(
     vt6["E"] += gnd
 
     xs2 = jack_mono_switched("TUNE CV", ref=r("xs2", "XS2"))
-    r4 = pot_9mm("B100k", "TUNE CV", ref=r("r4", "R4"))
+    r4 = pot_9mm("B100k", "TUNE CV", ref=r("r4", "R4"), gnd=gnd)
     r36 = r_0603("1k", ref=r("r36", "R36"))
     vd_tcv = d_bat54s(ref=r("vd_tcv", "VD_TCV"))
     r34 = r_0603("1k", ref=r("r34", "R34"))

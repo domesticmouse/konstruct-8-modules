@@ -80,7 +80,7 @@ All improvements remain strictly within the preservation envelope—both hard-sy
 - **Capacitors**:
   - **VCO Cores / HPF / Sine Shaper / Differentiators (`<= 15 nF`)**: **`0805` `50V` `5%` C0G/NP0** SMD MLCCs for `C8` (`330pF`), `C11` (`470pF`), `C16` (`470pF`), `C2` (`2.2nF`), `C17` (`5.6nF`), `C1` (`10nF`), `C1B` (`10nF`), and `C18` (`15nF`) — eliminates DC-bias collapse, drift, and piezoelectric microphonics.
   - **Pitch-Sweep Envelope Timing (`C3`)**: **`1206` `50V` X7R** `470nF` SMD MLCC (DC-only path with negligible bias loss on `50V` `1206` dielectric).
-  - **Main VCA Decay Envelope (`C19`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 50V/63V`)** mounted on `B.Cu` (marked `DNP` in JLCPCB CPL).
+  - **Main VCA Decay Envelope (`C19`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (marked `DNP` in JLCPCB CPL).
   - **Power Reservoirs (`C4`, `C5`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
   - **Decoupling & LED Stretcher**: `0603`/`0805` `100nF 50V X7R` (`C6`, `C7`, `C9`, `C10`, `C12`, `C13`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
 - **Resistors & Trimmer**:
@@ -88,13 +88,13 @@ All improvements remain strictly within the preservation envelope—both hard-sy
   - **Power Series (`R34`, `R35`)**: `1206` `10Ω` `0.25 W` SMD.
   - **VCA Offset Trimmer (`R61`)**: `100k` SMD trimmer (`3×3 mm`, e.g., Bourns `TC33X-2-104E` or JLCPCB equivalent) on `B.Cu`.
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
-  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
-  - **Potentiometers (`R1`–`R6`)**: `6×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 6 original tapers**: `A100k ×2` (`R1`, `R2`), `B1M` (`R3`), `B250k` (`R4`), `B100k` (`R5`), and `A500k` (`R6`, verified in stock at Tayda as SKU `A-1661` `RD901F-40-15R1-A500K`).
+  - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
+  - **Potentiometers (`R1`–`R6`)**: `6×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 6 original tapers** via Tayda SKUs: `A100k ×2` (`A-1855`, `R1`, `R2`), `B1M` (`A-1882`, `R3`), `B250k` (`A-1843`, `R4`), `B100k` (`A-1848`, `R5`), and `A500k` (`A-1661`, `R6`).
   - **Toggles (`SW1`, `SW2`)**: `2×` `10-48` SPDT `ON-ON` sub-miniature toggles (`Dailywell 2MS1` / Tayda `A-6087`, `5.2 mm` PTH GND drill, `8.2 mm` keepout).
   - **Manual `TRIG` Push-Button (`SW3`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
-  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
+  - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (Tayda `A-261`, `LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
-  - **`15×` Ronghe `RH-5001` miniature loop test points** (`LCSC C5199801`, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls). *(Note: `TP3`, `TP8`, and `TP9` are designated as first optional cuts only if Stage 1 placement proves tight.)*
+  - **`15×` Ronghe `RH-5001` miniature loop test points** (`LCSC C5199801` — optional DNP, not stocked at Tayda; unstuffed `1.0 mm` PTH holes or wire loops work as bench alternatives, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls). *(Note: `TP3`, `TP8`, and `TP9` are designated as first optional cuts only if Stage 1 placement proves tight.)*
     - **Power & Trigger (`5×`)**: `TP_P12` (`+12V` post-filter), `TP_N12` (`-12V` post-filter), `TP_GND` (`GND` scope clip), `TP_TRIG` (`TRIG_RAW`, `U2A.1`), `TP_ACC` (`TRIG_ACC_PULSE`, `VT6.E`).
     - **Stock `TP1–TP9` (`9×`, preserving manual numbering)**: `TP1` (`PENV_CAP` `C3.1`), `TP2` (`VCO2_TRI` `U1C.8`), `TP3` (`VCO2_SQR` `U1B.7`), `TP4` (`VCO1_TRI` `U1D.14`), `TP5` (`SINE_OUT`), `TP6` (`HP_OUT` `C18.2`), `TP7` (`DECAY_ENV_BUF` — moved to **`U2B.7` buffered output** with zero loading on `C19`), `TP8` (`VCO1_SQR` `U1A.1`), `TP9` (`RM_OUT`).
     - **VCA Calibration (`1×`)**: `TP_VCA` (`VCA_OUT`, `U2D.7` pre-`R60`, for `R61` `0V` DC-offset nulling).

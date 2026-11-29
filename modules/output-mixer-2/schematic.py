@@ -39,7 +39,7 @@ def _place_zone_1_inputs(
         (3, 87.63, "XS3", "R3", "R16", "R7", "R20"),
         (4, 114.30, "XS4", "R4", "R17", "R8", "R21"),
     )
-    for _ch, sy, xs_ref, r_lvl_ref, r_main_ref, r_snd_ref, r_send_ref in ch_rows:
+    for ch, sy, xs_ref, r_lvl_ref, r_main_ref, r_snd_ref, r_send_ref in ch_rows:
         b.place(
             xs_ref,
             24.13,
@@ -64,7 +64,7 @@ def _place_zone_1_inputs(
                 (26.67, round(sy + 11.43, 4)),
             )
             b.hierarchical_label(
-                in_norm_labels[_ch - 1],
+                in_norm_labels[ch - 1],
                 26.67,
                 round(sy + 11.43, 4),
                 shape="input",
@@ -79,14 +79,18 @@ def _place_zone_1_inputs(
             49.53,
             pot_y,
             mirror="x",
-            ref_offset=(-3.81, -1.27),
-            val_offset=(-3.81, 1.27),
-            ref_justify="right",
-            val_justify="right",
+            ref_offset=(5.08, -5.08),
+            val_offset=(5.08, -2.54),
+            ref_justify="left",
+            val_justify="left",
         )
+        b.text(f"LVL {ch}", 54.61, round(pot_y - 7.62, 4), size=1.27, bold=True, justify="left")
         b.wire(b.pin(xs_ref, "T"), b.pin(r_lvl_ref, "3"))
         b.power("GND", 49.53, round(sy + 11.43, 4), angle=0)
         b.wire(b.pin(r_lvl_ref, "1"), (49.53, round(sy + 11.43, 4)))
+        r_lvl_mp = b.pin(r_lvl_ref, "MP")
+        b.power("GND", r_lvl_mp[0], round(sy + 11.43, 4), angle=0)
+        b.wire(r_lvl_mp, (r_lvl_mp[0], round(sy + 11.43, 4)))
 
         b.place(
             r_main_ref,
@@ -108,14 +112,18 @@ def _place_zone_1_inputs(
             96.52,
             pot_y,
             mirror="x",
-            ref_offset=(-3.81, -1.27),
-            val_offset=(-3.81, 1.27),
-            ref_justify="right",
-            val_justify="right",
+            ref_offset=(5.08, -5.08),
+            val_offset=(5.08, -2.54),
+            ref_justify="left",
+            val_justify="left",
         )
+        b.text(f"SEND {ch}", 101.60, round(pot_y - 7.62, 4), size=1.27, bold=True, justify="left")
         b.wire(b.pin(r_lvl_ref, "3"), b.pin(r_snd_ref, "3"))
         b.power("GND", 96.52, round(sy + 11.43, 4), angle=0)
         b.wire(b.pin(r_snd_ref, "1"), (96.52, round(sy + 11.43, 4)))
+        r_snd_mp = b.pin(r_snd_ref, "MP")
+        b.power("GND", r_snd_mp[0], round(sy + 11.43, 4), angle=0)
+        b.wire(r_snd_mp, (r_snd_mp[0], round(sy + 11.43, 4)))
 
         b.place(
             r_send_ref,
@@ -154,14 +162,18 @@ def _place_zone_1_inputs(
         49.53,
         ret_pot_y,
         mirror="x",
-        ref_offset=(-3.81, -1.27),
-        val_offset=(-3.81, 1.27),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("RETURN", 54.61, round(ret_pot_y - 7.62, 4), size=1.27, bold=True, justify="left")
     b.wire(b.pin("XS7", "T"), b.pin("R9", "3"))
     b.power("GND", 49.53, round(ret_y + 11.43, 4), angle=0)
     b.wire(b.pin("R9", "1"), (49.53, round(ret_y + 11.43, 4)))
+    r9_mp = b.pin("R9", "MP")
+    b.power("GND", r9_mp[0], round(ret_y + 11.43, 4), angle=0)
+    b.wire(r9_mp, (r9_mp[0], round(ret_y + 11.43, 4)))
 
     b.place(
         "R13",
@@ -450,13 +462,17 @@ def _place_zone_3_overdrive(b: SchematicBuilder) -> None:
         345.44,
         93.98,
         mirror="x",
-        ref_offset=(-3.81, -1.27),
-        val_offset=(-3.81, 1.27),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(5.08, -5.08),
+        val_offset=(5.08, -2.54),
+        ref_justify="left",
+        val_justify="left",
     )
+    b.text("DRIVE", 350.52, 86.36, size=1.27, bold=True, justify="left")
     b.wire((355.60, 43.18), (355.60, 81.28), (345.44, 81.28), b.pin("R10", "3"))
     b.wire((293.37, 40.64), (293.37, 97.79), b.pin("R10", "1"))
+    r10_mp = b.pin("R10", "MP")
+    b.power("GND", r10_mp[0], round(r10_mp[1] - 7.62, 4), angle=180)
+    b.wire(r10_mp, (r10_mp[0], round(r10_mp[1] - 7.62, 4)))
 
     b.place(
         "U2",

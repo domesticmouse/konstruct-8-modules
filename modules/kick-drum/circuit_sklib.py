@@ -45,7 +45,7 @@ circuit = SchLib(tool=SKIDL).add_parts(*[
             Pin(num='13',name='-',func=pin_types.INPUT,unit=4),
             Pin(num='14',func=pin_types.OUTPUT,unit=4),
             Pin(num='4',name='V+',func=pin_types.PWRIN,unit=5),
-            Pin(num='11',name='V-',func=pin_types.PWRIN,unit=5)], 'unit_defs':[{'label': 'uA', 'num': 1, 'pin_nums': ['3', '2', '1']},{'label': 'uB', 'num': 2, 'pin_nums': ['7', '6', '5']},{'label': 'uC', 'num': 3, 'pin_nums': ['9', '8', '10']},{'label': 'uD', 'num': 4, 'pin_nums': ['14', '13', '12']},{'label': 'uE', 'num': 5, 'pin_nums': ['11', '4']}] }),
+            Pin(num='11',name='V-',func=pin_types.PWRIN,unit=5)], 'unit_defs':[{'label': 'uA', 'num': 1, 'pin_nums': ['3', '2', '1']},{'label': 'uB', 'num': 2, 'pin_nums': ['7', '6', '5']},{'label': 'uC', 'num': 3, 'pin_nums': ['10', '9', '8']},{'label': 'uD', 'num': 4, 'pin_nums': ['14', '13', '12']},{'label': 'uE', 'num': 5, 'pin_nums': ['11', '4']}] }),
         Part(**{ 'name':'AudioJack2_SwitchT', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'AudioJack2_SwitchT'}), 'ref_prefix':'J', 'fplist':[''], 'footprint':'Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles', 'keywords':'audio jack receptacle mono headphones phone TS connector', 'description':'Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)', 'datasheet':'', 'pins':[
             Pin(num='S',func=pin_types.PASSIVE,unit=1),
             Pin(num='T',func=pin_types.PASSIVE,unit=1),
@@ -75,7 +75,8 @@ circuit = SchLib(tool=SKIDL).add_parts(*[
             Pin(num='1',name='A',func=pin_types.PASSIVE,unit=1),
             Pin(num='2',name='B',func=pin_types.PASSIVE,unit=1),
             Pin(num='3',name='C',func=pin_types.PASSIVE,unit=1)], 'unit_defs':[] }),
-        Part(**{ 'name':'R_Potentiometer', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'R_Potentiometer'}), 'ref_prefix':'RV', 'fplist':[''], 'footprint':'Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical', 'keywords':'resistor variable', 'description':'Potentiometer', 'datasheet':'', 'pins':[
+        Part(**{ 'name':'R_Potentiometer_MountingPin', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'R_Potentiometer_MountingPin'}), 'ref_prefix':'RV', 'fplist':[''], 'footprint':'Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP', 'keywords':'resistor variable', 'description':'Potentiometer with a mounting pin', 'datasheet':'', 'pins':[
             Pin(num='1',name='1',func=pin_types.PASSIVE,unit=1),
             Pin(num='2',name='2',func=pin_types.PASSIVE,unit=1),
-            Pin(num='3',name='3',func=pin_types.PASSIVE,unit=1)], 'unit_defs':[] })])
+            Pin(num='3',name='3',func=pin_types.PASSIVE,unit=1),
+            Pin(num='MP',name='MountPin',func=pin_types.PASSIVE,unit=1)], 'unit_defs':[] })])
