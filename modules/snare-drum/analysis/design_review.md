@@ -208,6 +208,7 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 ### Ordering Notes
 
 - `2`-layer `1.6 mm` FR-4, `1 oz` copper, `B.Cu`-only JLCPCB SMT assembly using `snare_drum_jlcpcb_bom.csv` and `cpl_check.csv` (`86/86` exact parity; all THT, `VT2_THT`, `TP*`, and `FID*` excluded).
+- **Manual THT & Panel Hardware:** Live-verified Tayda sourcing (`14` active THT components + mating `A-7899`/`A-7900` jack nuts and `A-4814`/`A-4817`/`A-4819` tact caps + optional DNP `VT2_THT` `A-141` fallback) is documented in [tayda_tht_bom.md](../production/tayda_tht_bom.md). For Front Panel (`#31`), use the tightened `12.0 mm` `SW1` cutout (`Ø11.5 mm` cap upper OD / `Ø12.8 mm` captive retention flange).
 
 ---
 
