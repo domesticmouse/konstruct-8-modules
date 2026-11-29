@@ -70,7 +70,7 @@ All improvements remain strictly within the preservation envelope—the 5-channe
   - **Post-Insert DC-Blocking (`C11`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (`DNP` in SMD CPL) — avoids MLCC piezoelectric microphonics and DC-bias capacitance shift on `1.59 Hz` corner, matching Snare (`C10`), Hi-Hat (`C16`), and FM Drum (`C19`).
   - **Feedback HF Compensation (`C12`, `C13` `220pF`; `C14` `22pF`)**: **`0805` `50V` `5%` C0G/NP0** SMD MLCCs (zero voltage coefficient, zero audio distortion).
   - **Split Power Reservoirs (`C1`, `C2`, `C1B`, `C2B`)**: `4×` **`47µF / 35V`** SMD aluminum electrolytic (`B.Cu`).
-  - **Decoupling (`C3`–`C10`)**: `8×` `0603`/`0805` `100nF 50V X7R` (`C3`/`C4` entry, `C5`/`C6` `U1`, `C7`/`C8` `U2`, `C9`/`C10` `U3`).
+  - **Decoupling (`C3`–`C10`)**: `8×` `0603` `100nF 50V X7R` (`C3`/`C4` entry, `C5`/`C6` `U1`, `C7`/`C8` `U2`, `C9`/`C10` `U3`).
 - **Resistors**:
   - **General & Audio Signal (`R13`–`R37`, `R40`–`R41`, `R_INS_PROT`, `R_LED`)**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
   - **Power Rail Series Filters (`R11`, `R12`, `R11B`, `R12B`)**: `4×` **`1206` `10Ω` `0.5 W` surge-rated** SMD resistors.

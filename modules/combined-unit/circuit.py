@@ -22,7 +22,7 @@ from shared.circuits.hi_hat import hi_hat_voice  # noqa: E402
 from shared.circuits.kick_drum import kick_drum_voice  # noqa: E402
 from shared.circuits.output_mixer_2 import output_mixer_2  # noqa: E402
 from shared.circuits.parts import (  # noqa: E402
-    c_0805_x7r,
+    c_0603_x7r,
     c_elec_47u_35v,
     c_elec_100u_35v,
     d_schottky_ss34,
@@ -77,10 +77,10 @@ def combined_power_input(
     c_bulk_n[1] += gnd
     c_bulk_n[2] += pwr_prot_neg
 
-    c_ent_p = c_0805_x7r("100nF", ref="C_ENT_P")
+    c_ent_p = c_0603_x7r("100nF", ref="C_ENT_P")
     c_ent_p[1, 2] += pwr_prot_pos, gnd
 
-    c_ent_n = c_0805_x7r("100nF", ref="C_ENT_N")
+    c_ent_n = c_0603_x7r("100nF", ref="C_ENT_N")
     c_ent_n[1, 2] += pwr_prot_neg, gnd
 
     tp_p12_raw = test_point("+12V_RAW", ref="TP_P12_RAW")
@@ -106,8 +106,8 @@ def combined_power_input(
         r_n = r_builder("10R", ref=f"R_PWR_{code}_N")
         c_p = c_elec_47u_35v(ref=f"C_PWR_{code}_P")
         c_n = c_elec_47u_35v(ref=f"C_PWR_{code}_N")
-        c_dp = c_0805_x7r("100nF", ref=f"C_DEC_{code}_P")
-        c_dn = c_0805_x7r("100nF", ref=f"C_DEC_{code}_N")
+        c_dp = c_0603_x7r("100nF", ref=f"C_DEC_{code}_P")
+        c_dn = c_0603_x7r("100nF", ref=f"C_DEC_{code}_N")
 
         r_p[1, 2] += pwr_prot_pos, vp_branch
         c_p[1] += vp_branch

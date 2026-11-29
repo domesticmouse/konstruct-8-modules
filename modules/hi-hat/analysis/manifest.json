@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "hi_hat.kicad_pro",
-  "current": "2026-11-28_1824",
+  "current": "2026-11-30_0634",
   "runs": {
     "2026-11-28_1824": {
       "source_hashes": {
@@ -14,6 +14,19 @@
         "schematic": "analyze_schematic.py hi_hat.kicad_sch"
       },
       "generated": "2026-11-28T18:36:54+11:00",
+      "pinned": false
+    },
+    "2026-11-30_0634": {
+      "source_hashes": {
+        "hi_hat.kicad_sch": "sha256:a83adb5ab38c7229cb6cec3a69e06d431edd2080f4897b2e69b61e180c13a9ca"
+      },
+      "outputs": {
+        "schematic": "schematic.json"
+      },
+      "scripts": {
+        "schematic": "analyze_schematic.py hi_hat.kicad_sch"
+      },
+      "generated": "2026-11-30T06:34:59+11:00",
       "pinned": false
     }
   }

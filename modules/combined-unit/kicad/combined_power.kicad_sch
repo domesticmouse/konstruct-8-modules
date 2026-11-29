@@ -1959,6 +1959,9 @@
     (property "Silkscreen" "-12V / RED STRIPE"
       (at 33.02 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Tayda A-2939: ULO Group BHD10PHZT (9.0mm shroud)"
+      (at 33.02 76.2 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 9afe83b0-a780-5628-8cee-d9f62311d8f1))
     (pin "2"
@@ -2137,7 +2140,7 @@
     (property "Value" "100nF"
       (at 91.44 67.31 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -2146,10 +2149,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -2347,7 +2350,7 @@
     (property "Value" "100nF"
       (at 91.44 105.41 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -2356,10 +2359,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -2818,7 +2821,7 @@
     (property "Value" "100nF"
       (at 201.93 41.91 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -2827,10 +2830,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -3073,7 +3076,7 @@
     (property "Value" "100nF"
       (at 201.93 64.77 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3082,10 +3085,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -3328,7 +3331,7 @@
     (property "Value" "100nF"
       (at 201.93 113.03 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3337,10 +3340,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -3583,7 +3586,7 @@
     (property "Value" "100nF"
       (at 201.93 135.89 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3592,10 +3595,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -3838,7 +3841,7 @@
     (property "Value" "100nF"
       (at 201.93 184.15 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3847,10 +3850,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -4093,7 +4096,7 @@
     (property "Value" "100nF"
       (at 201.93 207.01 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -4102,10 +4105,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -4348,7 +4351,7 @@
     (property "Value" "100nF"
       (at 331.47 41.91 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -4357,10 +4360,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -4603,7 +4606,7 @@
     (property "Value" "100nF"
       (at 331.47 64.77 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -4612,10 +4615,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -4858,7 +4861,7 @@
     (property "Value" "100nF"
       (at 331.47 113.03 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -4867,10 +4870,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -5113,7 +5116,7 @@
     (property "Value" "100nF"
       (at 331.47 135.89 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -5122,10 +5125,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -5368,7 +5371,7 @@
     (property "Value" "100nF"
       (at 331.47 184.15 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -5377,10 +5380,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -5623,7 +5626,7 @@
     (property "Value" "100nF"
       (at 331.47 207.01 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -5632,10 +5635,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"

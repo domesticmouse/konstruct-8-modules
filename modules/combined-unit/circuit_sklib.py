@@ -23,7 +23,7 @@ circuit = SchLib(tool=SKIDL).add_parts(*[
         Part(**{ 'name':'C_Polarized', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'C_Polarized'}), 'ref_prefix':'C', 'fplist':[''], 'footprint':'Capacitor_SMD:CP_Elec_6.3x7.7', 'keywords':'cap capacitor', 'description':'Polarized capacitor', 'datasheet':'', 'pins':[
             Pin(num='1',func=pin_types.PASSIVE,unit=1),
             Pin(num='2',func=pin_types.PASSIVE,unit=1)], 'unit_defs':[] }),
-        Part(**{ 'name':'C', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'C'}), 'ref_prefix':'C', 'fplist':[''], 'footprint':'Capacitor_SMD:C_0805_2012Metric', 'keywords':'cap capacitor', 'description':'Unpolarized capacitor', 'datasheet':'', 'pins':[
+        Part(**{ 'name':'C', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'C'}), 'ref_prefix':'C', 'fplist':[''], 'footprint':'Capacitor_SMD:C_0603_1608Metric', 'keywords':'cap capacitor', 'description':'Unpolarized capacitor', 'datasheet':'', 'pins':[
             Pin(num='1',func=pin_types.PASSIVE,unit=1),
             Pin(num='2',func=pin_types.PASSIVE,unit=1)], 'unit_defs':[] }),
         Part(**{ 'name':'TestPoint', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'TestPoint'}), 'ref_prefix':'TP', 'fplist':[''], 'footprint':'TestPoint:TestPoint_Keystone_5000-5004_Miniature', 'keywords':'test point tp', 'description':'test point', 'datasheet':'', 'pins':[
@@ -111,7 +111,7 @@ circuit = SchLib(tool=SKIDL).add_parts(*[
             Pin(num='6',name='-',func=pin_types.INPUT,unit=2),
             Pin(num='7',func=pin_types.OUTPUT,unit=2),
             Pin(num='4',name='V-',func=pin_types.PWRIN,unit=3),
-            Pin(num='8',name='V+',func=pin_types.PWRIN,unit=3)], 'unit_defs':[{'label': 'uA', 'num': 1, 'pin_nums': ['3', '2', '1']},{'label': 'uB', 'num': 2, 'pin_nums': ['7', '6', '5']},{'label': 'uC', 'num': 3, 'pin_nums': ['8', '4']}] }),
+            Pin(num='8',name='V+',func=pin_types.PWRIN,unit=3)], 'unit_defs':[{'label': 'uA', 'num': 1, 'pin_nums': ['3', '2', '1']},{'label': 'uB', 'num': 2, 'pin_nums': ['5', '7', '6']},{'label': 'uC', 'num': 3, 'pin_nums': ['8', '4']}] }),
         Part(**{ 'name':'AudioJack3', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'AudioJack3'}), 'ref_prefix':'J', 'fplist':[''], 'footprint':'Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical', 'keywords':'audio jack receptacle stereo headphones phones TRS connector', 'description':'Audio Jack, 3 Poles (Stereo / TRS)', 'datasheet':'', 'pins':[
             Pin(num='R',func=pin_types.PASSIVE,unit=1),
             Pin(num='S',func=pin_types.PASSIVE,unit=1),

@@ -6039,7 +6039,7 @@
     (property "Tayda" "A-933"
       (at 261.62 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: A-3290 (50V 10%)"
+    (property "Notes" "Alt: A-8409 (Faratronic), A-4755 (KEMET)"
       (at 261.62 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6843,7 +6843,7 @@
     (property "Description" "Push button switch, generic, two pins"
       (at 33.02 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "A-4812"
+    (property "MPN" "TS-1112F"
       (at 33.02 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Tayda" "A-4812"
@@ -6858,7 +6858,7 @@
     (property "Silkscreen" "TRIG"
       (at 33.02 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Pair with snap-on round cap (A-4814/A-4819/A-4817)"
+    (property "Notes" "Pair with snap-on red round cap (Tayda A-4819)"
       (at 33.02 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8490,7 +8490,13 @@
     (property "Description" "Light emitting diode"
       (at 119.38 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "A-261"
+      (at 119.38 259.08 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Tayda" "A-261"
+      (at 119.38 259.08 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Tayda"
       (at 119.38 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Manual THT"

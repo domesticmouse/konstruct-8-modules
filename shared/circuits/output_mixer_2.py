@@ -11,7 +11,6 @@ from .blocks import resolve_ref, resolve_tp_ref, scoped_net
 from .parts import (
     c_0603_x7r,
     c_0805_c0g,
-    c_0805_x7r,
     c_elec_47u_35v,
     c_film_wima,
     d_1n4148w,
@@ -72,8 +71,8 @@ def mixer_power_input(
     r12 = r_1206_05w("10R", ref=r("r12", "R12"))
     c1 = c_elec_47u_35v(ref=r("c1", "C1"))
     c2 = c_elec_47u_35v(ref=r("c2", "C2"))
-    c3 = c_0805_x7r("100nF", ref=r("c3", "C3"))
-    c4 = c_0805_x7r("100nF", ref=r("c4", "C4"))
+    c3 = c_0603_x7r("100nF", ref=r("c3", "C3"))
+    c4 = c_0603_x7r("100nF", ref=r("c4", "C4"))
 
     r11[1, 2] += pwr_prot_pos, vp_mix
     r12[1, 2] += pwr_prot_neg, vm_mix

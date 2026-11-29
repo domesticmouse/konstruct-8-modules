@@ -2876,7 +2876,7 @@
     (property "Description" "Push button switch, generic, two pins"
       (at 35.56 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "A-4812"
+    (property "MPN" "TS-1112F"
       (at 35.56 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Tayda" "A-4812"
@@ -2891,7 +2891,7 @@
     (property "Silkscreen" "TRIG"
       (at 35.56 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Pair with snap-on round cap (A-4814/A-4819/A-4817)"
+    (property "Notes" "Pair with snap-on red round cap (Tayda A-4819)"
       (at 35.56 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3712,11 +3712,11 @@
     (dnp no)
     (uuid 132cff2c-e555-5154-87cf-5b1c2f6e8885)
     (property "Reference" "K_R17"
-      (at 125.73 90.17 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 120.65 90.17 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Value" "120k"
-      (at 125.73 92.71 0)
-      (effects (font (size 1.27 1.27)) (justify left)))
+      (at 120.65 92.71 0)
+      (effects (font (size 1.27 1.27)) (justify right)))
     (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
       (at 123.19 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
@@ -7083,7 +7083,13 @@
     (property "Description" "Light emitting diode"
       (at 240.03 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "A-261"
+      (at 240.03 212.09 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Tayda" "A-261"
+      (at 240.03 212.09 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Tayda"
       (at 240.03 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Manual THT"
