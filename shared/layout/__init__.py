@@ -24,6 +24,7 @@ else:
     from .board import (
         add_fiducials,
         add_keepout_guides,
+        add_mounting_holes,
         assign_nets,
         create_base_board,
         get_footprint_field,
@@ -32,6 +33,7 @@ else:
     )
     from .placement import (
         load_placement,
+        mounting_holes_to_board_coords,
         placement_to_board_coords,
         save_placement,
         sync_placement_from_pcb,
@@ -55,6 +57,7 @@ else:
         "KICAD_PYTHON",
         "add_fiducials",
         "add_keepout_guides",
+        "add_mounting_holes",
         "add_track",
         "add_via",
         "apply_value_silkscreen",
@@ -68,6 +71,7 @@ else:
         "inspect_pcb_silkscreen",
         "load_footprint",
         "load_placement",
+        "mounting_holes_to_board_coords",
         "parse_netlist",
         "parse_schematic_unit1_uuids",
         "parse_sexpr",

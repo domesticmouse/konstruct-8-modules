@@ -1,9 +1,11 @@
-"""2-layer A* router, DFM keepouts, and GND zone pour helpers (Python 3.9 compatible)."""
+"""2/4-layer A* router, DFM keepouts, and GND zone pour helpers (Python 3.9 compatible)."""
 
 from __future__ import annotations
 
 import heapq
 import math
+import time
+from collections import deque
 from collections.abc import Sequence
 
 import pcbnew
@@ -22,8 +24,9 @@ def _rect_bbox(
 
 def extract_pad_geometry(
     pad: pcbnew.PAD,
+    routing_layers: Sequence[int] = (pcbnew.F_Cu, pcbnew.B_Cu),
 ) -> tuple[float, float, float, float, float, float, set[int]]:
-    """Return (cx, cy, x0, y0, x1, y1, copper_layers) in mm for a pad."""
+    """Return (cx, cy, x0, y0, x1, y1, router_layer_indices) in mm for a pad."""
     pos = pad.GetPosition()
     cx = pcbnew.ToMM(pos.x)
     cy = pcbnew.ToMM(pos.y)
@@ -31,28 +34,30 @@ def extract_pad_geometry(
     x0, y0, x1, y1 = _rect_bbox(
         cx, cy, pcbnew.ToMM(sz.x), pcbnew.ToMM(sz.y), pad.GetOrientation().AsDegrees()
     )
-    layers: set[int] = set()
     lset = pad.GetLayerSet()
-    if lset.Contains(pcbnew.F_Cu):
-        layers.add(0)
-    if lset.Contains(pcbnew.B_Cu):
-        layers.add(1)
+    layers: set[int] = {idx for idx, pcb_lid in enumerate(routing_layers) if lset.Contains(pcb_lid)}
     return cx, cy, x0, y0, x1, y1, layers
 
 
 def extract_keepout_circles(
     footprints: dict[str, pcbnew.FOOTPRINT],
+    routing_layers: Sequence[int] = (pcbnew.F_Cu, pcbnew.B_Cu),
 ) -> list[tuple[int, float, float, float]]:
-    """Extract F.Cu/B.Cu internal footprint keepout circles (e.g. WQP-PJ398SM jack)."""
+    """Extract footprint keepout circles mapped to active routing layer indices."""
     keepouts: list[tuple[int, float, float, float]] = []
     for fp in footprints.values():
         for zone in fp.Zones():
             lset = zone.GetLayerSet()
-            lids: list[int] = []
-            if lset.Contains(pcbnew.F_Cu):
-                lids.append(0)
-            if lset.Contains(pcbnew.B_Cu):
-                lids.append(1)
+            lids: list[int] = [
+                idx for idx, pcb_lid in enumerate(routing_layers) if lset.Contains(pcb_lid)
+            ]
+            if (
+                len(routing_layers) >= 3
+                and lset.Contains(pcbnew.F_Cu)
+                and lset.Contains(pcbnew.B_Cu)
+                and 2 not in lids
+            ):
+                lids.append(2)
             if not lids:
                 continue
             bbox = zone.GetBoundingBox()
@@ -66,7 +71,7 @@ def extract_keepout_circles(
 
 
 class GridRouter:
-    """2-layer A* router with exact SMD via keepouts and free THT layer transitions."""
+    """Multi-layer A* router with exact SMD via keepouts and free THT layer transitions."""
 
     def __init__(
         self,
@@ -78,23 +83,27 @@ class GridRouter:
         edge_clearance: float = 0.40,
         track_width: float = 0.25,
         clearance: float = 0.20,
+        num_layers: int = 2,
     ) -> None:
         self.x0 = x0
         self.y0 = y0
         self.step = step
         self.track_width = track_width
         self.clearance = clearance
+        self.num_layers = num_layers
         self.nx = round((x1 - x0) / step) + 1
         self.ny = round((y1 - y0) / step) + 1
-        self.static_block = [bytearray(self.nx * self.ny), bytearray(self.nx * self.ny)]
-        self.owner = [[-1] * (self.nx * self.ny), [-1] * (self.nx * self.ny)]
-        self.pad_net = [[-1] * (self.nx * self.ny), [-1] * (self.nx * self.ny)]
+        self.static_block = [bytearray(self.nx * self.ny) for _ in range(num_layers)]
+        self.owner = [[-1] * (self.nx * self.ny) for _ in range(num_layers)]
+        self.pad_net = [[-1] * (self.nx * self.ny) for _ in range(num_layers)]
+        self.power_pad_net = [[-1] * (self.nx * self.ny) for _ in range(num_layers)]
         self.via_block = bytearray(self.nx * self.ny)
         self.smd_via_block = bytearray(self.nx * self.ny)
         self.tht_pad_grid: dict[tuple[int, int], int] = {}
+        self.last_hit_limit: bool = False
 
         edge_cells = math.ceil((edge_clearance + track_width * 0.5) / step)
-        for layer in (0, 1):
+        for layer in range(num_layers):
             for gy in range(self.ny):
                 for gx in range(self.nx):
                     if (
@@ -164,12 +173,13 @@ class GridRouter:
         y1: float,
         margin: float,
         net_code: int,
+        power: bool = False,
     ) -> None:
         gx0 = max(0, math.floor((x0 - margin - self.x0) / self.step))
         gx1 = min(self.nx - 1, math.ceil((x1 + margin - self.x0) / self.step))
         gy0 = max(0, math.floor((y0 - margin - self.y0) / self.step))
         gy1 = min(self.ny - 1, math.ceil((y1 + margin - self.y0) / self.step))
-        arr = self.pad_net[layer]
+        arr = self.power_pad_net[layer] if power else self.pad_net[layer]
         r2 = margin * margin
         for gy in range(gy0, gy1 + 1):
             py = self.y0 + gy * self.step
@@ -186,25 +196,66 @@ class GridRouter:
                     elif cur != net_code:
                         arr[row + gx] = -2
 
+    def mark_via_block_circle(self, cx: float, cy: float, radius: float) -> None:
+        """Prevent vias too close to any THT drill hole; same-net pads stay passable."""
+        gx0 = max(0, math.floor((cx - radius - self.x0) / self.step))
+        gx1 = min(self.nx - 1, math.ceil((cx + radius - self.x0) / self.step))
+        gy0 = max(0, math.floor((cy - radius - self.y0) / self.step))
+        gy1 = min(self.ny - 1, math.ceil((cy + radius - self.y0) / self.step))
+        r2 = radius * radius
+        for gy in range(gy0, gy1 + 1):
+            dy2 = (self.y0 + gy * self.step - cy) ** 2
+            row = gy * self.nx
+            for gx in range(gx0, gx1 + 1):
+                if (self.x0 + gx * self.step - cx) ** 2 + dy2 <= r2:
+                    self.via_block[row + gx] = 1
+
     def mark_smd_via_block(
         self, x0: float, y0: float, x1: float, y1: float, margin: float = 0.32
     ) -> None:
         """Block exact grid coordinates inside an SMD pad from receiving vias (prevents VP-001)."""
-        for gy in range(self.ny):
+        gx0 = max(0, math.floor((x0 - margin - self.x0) / self.step))
+        gx1 = min(self.nx - 1, math.ceil((x1 + margin - self.x0) / self.step))
+        gy0 = max(0, math.floor((y0 - margin - self.y0) / self.step))
+        gy1 = min(self.ny - 1, math.ceil((y1 + margin - self.y0) / self.step))
+        for gy in range(gy0, gy1 + 1):
             py = self.y0 + gy * self.step
             if py < y0 - margin or py > y1 + margin:
                 continue
             row = gy * self.nx
-            for gx in range(self.nx):
+            for gx in range(gx0, gx1 + 1):
                 px = self.x0 + gx * self.step
                 if x0 - margin <= px <= x1 + margin:
                     self.smd_via_block[row + gx] = 1
 
-    def mark_via_obstacle(self, cx: float, cy: float, radius: float, net_code: int) -> None:
+    def mark_via_obstacle(
+        self,
+        cx: float,
+        cy: float,
+        radius: float,
+        net_code: int,
+        rec_l0: set[int] | None = None,
+        rec_l1: set[int] | None = None,
+        rec_via: set[int] | None = None,
+        rec_layers: Sequence[set[int]] | None = None,
+    ) -> None:
         gx, gy = self.to_grid(cx, cy)
         idx = gy * self.nx + gx
-        self.owner[0][idx] = net_code
-        self.owner[1][idx] = net_code
+        for layer in range(self.num_layers):
+            if self.owner[layer][idx] == -1:
+                self.owner[layer][idx] = net_code
+            elif self.owner[layer][idx] != net_code:
+                self.owner[layer][idx] = -2
+            rec = (
+                rec_layers[layer]
+                if rec_layers is not None
+                else (rec_l0 if layer == 0 else (rec_l1 if layer == 1 else None))
+            )
+            if rec is not None:
+                rec.add(idx)
+        self.via_block[idx] = 1
+        if rec_via is not None:
+            rec_via.add(idx)
         gx0 = max(0, math.floor((cx - radius - self.x0) / self.step))
         gx1 = min(self.nx - 1, math.ceil((cx + radius - self.x0) / self.step))
         gy0 = max(0, math.floor((cy - radius - self.y0) / self.step))
@@ -215,12 +266,21 @@ class GridRouter:
             for nx_i in range(gx0, gx1 + 1):
                 if (self.x0 + nx_i * self.step - cx) ** 2 + dy2 <= r2:
                     nidx = ny_i * self.nx + nx_i
-                    for layer in (0, 1):
+                    for layer in range(self.num_layers):
                         if self.owner[layer][nidx] == -1:
                             self.owner[layer][nidx] = net_code
                         elif self.owner[layer][nidx] != net_code:
                             self.owner[layer][nidx] = -2
+                        rec = (
+                            rec_layers[layer]
+                            if rec_layers is not None
+                            else (rec_l0 if layer == 0 else (rec_l1 if layer == 1 else None))
+                        )
+                        if rec is not None:
+                            rec.add(nidx)
                     self.via_block[nidx] = 1
+                    if rec_via is not None:
+                        rec_via.add(nidx)
 
     def mark_segment(
         self,
@@ -231,6 +291,7 @@ class GridRouter:
         by: float,
         width: float,
         net_code: int,
+        rec_cells: set[int] | None = None,
     ) -> None:
         r = width * 0.5 + self.clearance + self.track_width * 0.5
         gx0 = max(0, math.floor((min(ax, bx) - r - self.x0) / self.step))
@@ -257,8 +318,12 @@ class GridRouter:
                         own[idx] = net_code
                     elif own[idx] != net_code:
                         own[idx] = -2
+                    if rec_cells is not None:
+                        rec_cells.add(idx)
 
-    def is_passable(self, layer: int, gx: int, gy: int, net_code: int) -> bool:
+    def is_passable(
+        self, layer: int, gx: int, gy: int, net_code: int, use_power: bool = False
+    ) -> bool:
         if gx < 0 or gx >= self.nx or gy < 0 or gy >= self.ny:
             return False
         idx = gy * self.nx + gx
@@ -267,7 +332,7 @@ class GridRouter:
         own = self.owner[layer][idx]
         if own != -1 and own != net_code:
             return False
-        pnet = self.pad_net[layer][idx]
+        pnet = self.power_pad_net[layer][idx] if use_power else self.pad_net[layer][idx]
         return not (pnet != -1 and pnet != net_code)
 
     def can_place_via(self, gx: int, gy: int, net_code: int) -> bool:
@@ -282,7 +347,7 @@ class GridRouter:
                 if nx_i < 0 or nx_i >= self.nx or ny_i < 0 or ny_i >= self.ny:
                     return False
                 nidx = ny_i * self.nx + nx_i
-                for layer in (0, 1):
+                for layer in range(self.num_layers):
                     if self.static_block[layer][nidx]:
                         return False
                     own = self.owner[layer][nidx]
@@ -314,25 +379,100 @@ class GridRouter:
         targets: set[tuple[int, int, int]],
         net_code: int,
         preferred_layer: int | None = None,
+        max_expansions: int = 0,
+        *,
+        heuristic_targets: list[tuple[int, int]] | None = None,
+        own_vias: set[tuple[int, int]] | None = None,
+        base_owner: list[list[int]] | None = None,
+        base_via_block: bytearray | None = None,
+        history_cost: dict[int, int] | None = None,
+        cell_penalty: dict[tuple[int, int], float] | None = None,
+        max_net_ripups: int = 10,
+        h_weight: float | None = None,
+        dyn_owner: Sequence[dict[int, set[int]]] | None = None,
+        use_power_pad_net: bool = False,
     ) -> list[tuple[int, int, int]] | None:
-        target_coords = list(targets)
+        self.last_hit_limit = False
+        h_coords = heuristic_targets if heuristic_targets else [(tx, ty) for _, tx, ty in targets]
+        probe_mode = base_owner is not None and base_via_block is not None
+        hist = history_cost or {}
+        cpen = cell_penalty or {}
+        pad_net_grid = self.power_pad_net if use_power_pad_net else self.pad_net
 
-        def heuristic(gx: int, gy: int) -> float:
-            best = 1e9
-            for _, tx, ty in target_coords:
-                dx, dy = abs(gx - tx), abs(gy - ty)
-                d = max(dx, dy) + 0.414 * min(dx, dy)
-                best = min(best, d)
-            return best
+        def _probe_cell_cost(layer: int, gx: int, gy: int) -> float | None:
+            if gx < 0 or gx >= self.nx or gy < 0 or gy >= self.ny:
+                return None
+            idx = gy * self.nx + gx
+            if self.static_block[layer][idx]:
+                return None
+            pnet = pad_net_grid[layer][idx]
+            if pnet != -1 and pnet != net_code:
+                return None
+            assert base_owner is not None
+            bown = base_owner[layer][idx]
+            if bown != -1 and bown != net_code:
+                return None
+            own = self.owner[layer][idx]
+            if own == -1 or own == net_code:
+                return 0.0
+            if own == -2:
+                if dyn_owner is not None:
+                    owners = dyn_owner[layer].get(idx)
+                    if not owners:
+                        return None
+                    rcnt = max(hist.get(c, 0) for c in owners)
+                else:
+                    rcnt = 2
+            else:
+                rcnt = hist.get(own, 0)
+            return 35.0 + 10.0 * min(rcnt, 8)
 
-        pq: list[tuple[float, float, int, int, int, int]] = []
-        best_g: dict[tuple[int, int, int], float] = {}
-        parent: dict[tuple[int, int, int], tuple[int, int, int] | None] = {}
-        for s in starts:
-            best_g[s] = 0.0
-            parent[s] = None
-            heapq.heappush(pq, (heuristic(s[1], s[2]), 0.0, s[0], s[1], s[2], -1))
+        def _probe_via_cost(gx: int, gy: int) -> float | None:
+            idx = gy * self.nx + gx
+            assert base_via_block is not None and base_owner is not None
+            if base_via_block[idx] or self.smd_via_block[idx]:
+                return None
+            for dy in (-2, -1, 0, 1, 2):
+                for dx in (-2, -1, 0, 1, 2):
+                    if dx * dx + dy * dy > 4:
+                        continue
+                    nx_i, ny_i = gx + dx, gy + dy
+                    if nx_i < 0 or nx_i >= self.nx or ny_i < 0 or ny_i >= self.ny:
+                        return None
+                    nidx = ny_i * self.nx + nx_i
+                    for layer in range(self.num_layers):
+                        if self.static_block[layer][nidx]:
+                            return None
+                        pnet = pad_net_grid[layer][nidx]
+                        if pnet != -1 and pnet != net_code:
+                            return None
+                        bown = base_owner[layer][nidx]
+                        if bown != -1 and bown != net_code:
+                            return None
+            return 12.0 if self.can_place_via(gx, gy, net_code) else 45.0
 
+        hw = h_weight if h_weight is not None else (1.15 if probe_mode else 1.25)
+        nx = self.nx
+        ny = self.ny
+        plane = nx * ny
+        n_ly = self.num_layers
+        static_block = self.static_block
+        owner = self.owner
+        pad_net = pad_net_grid
+        tht_pad_grid = self.tht_pad_grid
+        can_place_via = self.can_place_via
+        targets_id = {cl * plane + ty * nx + tx for cl, tx, ty in targets}
+        starts_id = {cl * plane + sy * nx + sx for cl, sx, sy in starts}
+        if not starts_id or not targets_id:
+            return None
+        common_id = starts_id & targets_id
+        if common_id:
+            sid0 = next(iter(common_id))
+            cl0, rem0 = divmod(sid0, plane)
+            cy0, cx0 = divmod(rem0, nx)
+            return [(cl0, cx0, cy0)]
+
+        h_coords = list(dict.fromkeys(h_coords))
         dirs = (
             (1, 0, 1.0),
             (-1, 0, 1.0),
@@ -343,64 +483,373 @@ class GridRouter:
             (-1, 1, 1.414),
             (-1, -1, 1.414),
         )
+
+        # Bidirectional A* for non-probe edges with <=16 target cells so enclosed
+        # pockets on either endpoint terminate immediately instead of exhausting A*.
+        if not probe_mode and len(targets_id) <= 16:
+            tx0, ty0 = h_coords[0]
+            sx0, sy0 = starts[0][1], starts[0][2]
+            pq_f: list[tuple[float, float, int, int]] = []
+            pq_b: list[tuple[float, float, int, int]] = []
+            best_g_f: dict[int, float] = {}
+            best_g_b: dict[int, float] = {}
+            parent_f: dict[int, int] = {}
+            parent_b: dict[int, int] = {}
+
+            for cl, sx, sy in starts:
+                ssid = cl * plane + sy * nx + sx
+                best_g_f[ssid] = 0.0
+                parent_f[ssid] = -1
+                ddx = abs(sx - tx0)
+                ddy = abs(sy - ty0)
+                h0 = hw * (ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx)
+                heapq.heappush(pq_f, (h0, 0.0, ssid, -1))
+
+            for tcl, tx, ty in targets:
+                tsid = tcl * plane + ty * nx + tx
+                best_g_b[tsid] = 0.0
+                parent_b[tsid] = -1
+                ddx = abs(tx - sx0)
+                ddy = abs(ty - sy0)
+                h0 = hw * (ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx)
+                heapq.heappush(pq_b, (h0, 0.0, tsid, -1))
+
+            expansions = 0
+            while pq_f and pq_b:
+                if len(pq_f) <= len(pq_b):
+                    pq = pq_f
+                    best_g = best_g_f
+                    parent = parent_f
+                    opp_seeds = targets_id
+                    htx, hty = tx0, ty0
+                    other_g = best_g_b
+                    other_parent = parent_b
+                    is_fwd = True
+                else:
+                    pq = pq_b
+                    best_g = best_g_b
+                    parent = parent_b
+                    opp_seeds = starts_id
+                    htx, hty = sx0, sy0
+                    other_g = best_g_f
+                    other_parent = parent_f
+                    is_fwd = False
+
+                _, cg, sid, cdir = heapq.heappop(pq)
+                if cg > best_g.get(sid, 1e18):
+                    continue
+                expansions += 1
+                if max_expansions > 0 and expansions > max_expansions:
+                    self.last_hit_limit = True
+                    return None
+                if sid in other_g:
+                    p_fwd = parent if is_fwd else other_parent
+                    p_bwd = other_parent if is_fwd else parent
+                    path: list[tuple[int, int, int]] = []
+                    cur = sid
+                    while cur != -1:
+                        cl_r, rem_r = divmod(cur, plane)
+                        cy_r, cx_r = divmod(rem_r, nx)
+                        path.append((cl_r, cx_r, cy_r))
+                        cur = p_fwd[cur]
+                    path.reverse()
+                    cur = p_bwd[sid]
+                    while cur != -1:
+                        cl_r, rem_r = divmod(cur, plane)
+                        cy_r, cx_r = divmod(rem_r, nx)
+                        path.append((cl_r, cx_r, cy_r))
+                        cur = p_bwd[cur]
+                    return path
+
+                cl, rem = divmod(sid, plane)
+                cy, cx = divmod(rem, nx)
+                l_off = cl * plane
+                row = cy * nx
+                s_l = static_block[cl]
+                o_l = owner[cl]
+                p_l = pad_net[cl]
+
+                for d_i, (dx, dy, step_cost) in enumerate(dirs):
+                    nx_i, ny_i = cx + dx, cy + dy
+                    if nx_i < 0 or nx_i >= nx or ny_i < 0 or ny_i >= ny:
+                        continue
+                    nidx = ny_i * nx + nx_i
+                    nsid = l_off + nidx
+                    if nsid not in opp_seeds:
+                        if s_l[nidx]:
+                            continue
+                        ov = o_l[nidx]
+                        if ov != -1 and ov != net_code:
+                            continue
+                        pv = p_l[nidx]
+                        if pv != -1 and pv != net_code:
+                            continue
+                    if dx != 0 and dy != 0:
+                        c1_idx = row + nx_i
+                        c2_idx = ny_i * nx + cx
+                        c1_sid = l_off + c1_idx
+                        c2_sid = l_off + c2_idx
+                        if c1_sid not in opp_seeds:
+                            if s_l[c1_idx]:
+                                continue
+                            ov1 = o_l[c1_idx]
+                            if ov1 != -1 and ov1 != net_code:
+                                continue
+                            pv1 = p_l[c1_idx]
+                            if pv1 != -1 and pv1 != net_code:
+                                continue
+                        if c2_sid not in opp_seeds:
+                            if s_l[c2_idx]:
+                                continue
+                            ov2 = o_l[c2_idx]
+                            if ov2 != -1 and ov2 != net_code:
+                                continue
+                            pv2 = p_l[c2_idx]
+                            if pv2 != -1 and pv2 != net_code:
+                                continue
+                    bend = 0.25 if (cdir != -1 and cdir != d_i) else 0.0
+                    layer_pen = (
+                        0.12 if (preferred_layer is not None and cl != preferred_layer) else 0.0
+                    )
+                    if n_ly == 2:
+                        hv_pen = 0.30 if ((cl == 0 and dy != 0) or (cl == 1 and dx != 0)) else 0.0
+                    elif cl == 0 and dy != 0:
+                        hv_pen = 0.30
+                    elif cl == 2 and dx != 0:
+                        hv_pen = 0.25
+                    elif cl == 1 and dx != 0:
+                        hv_pen = 0.20
+                    else:
+                        hv_pen = 0.0
+                    hist_pen = cpen.get((cl, nidx), 0.0) if cpen else 0.0
+                    ng = cg + step_cost + bend + layer_pen + hv_pen + hist_pen
+                    if ng < best_g.get(nsid, 1e18):
+                        best_g[nsid] = ng
+                        parent[nsid] = sid
+                        ddx = abs(nx_i - htx)
+                        ddy = abs(ny_i - hty)
+                        h_val = hw * (ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx)
+                        heapq.heappush(pq, (ng + h_val, ng, nsid, d_i))
+
+                is_tht_pad = tht_pad_grid.get((cx, cy)) == net_code or (
+                    own_vias is not None and (cx, cy) in own_vias
+                )
+                via_ng: float | None = None
+                if is_tht_pad:
+                    via_ng = cg
+                elif can_place_via(cx, cy, net_code):
+                    via_ng = cg + 12.0
+
+                if via_ng is not None:
+                    ddx = abs(cx - htx)
+                    ddy = abs(cy - hty)
+                    h_here = hw * (ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx)
+                    idx_c = row + cx
+                    for nl in range(n_ly):
+                        if nl == cl:
+                            continue
+                        vsid = nl * plane + idx_c
+                        if vsid not in opp_seeds:
+                            if static_block[nl][idx_c]:
+                                continue
+                            ovn = owner[nl][idx_c]
+                            if ovn != -1 and ovn != net_code:
+                                continue
+                            pvn = pad_net[nl][idx_c]
+                            if pvn != -1 and pvn != net_code:
+                                continue
+                        if via_ng < best_g.get(vsid, 1e18):
+                            best_g[vsid] = via_ng
+                            parent[vsid] = sid
+                            heapq.heappush(pq, (via_ng + h_here, via_ng, vsid, -1))
+
+            return None
+
+        single_h = len(h_coords) == 1
+        tx0, ty0 = h_coords[0]
+
+        pq = []
+        best_g = {}
+        parent = {}
+        for cl, sx, sy in starts:
+            ssid = cl * plane + sy * nx + sx
+            best_g[ssid] = 0.0
+            parent[ssid] = -1
+            if single_h:
+                ddx = abs(sx - tx0)
+                ddy = abs(sy - ty0)
+                h0 = hw * (ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx)
+            else:
+                h_best = 1e9
+                for tx, ty in h_coords:
+                    ddx = abs(sx - tx)
+                    ddy = abs(sy - ty)
+                    hd = ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx
+                    if hd < h_best:
+                        h_best = hd
+                h0 = hw * h_best
+            heapq.heappush(pq, (h0, 0.0, ssid, -1))
+
+        expansions = 0
         while pq:
-            _, cg, cl, cx, cy, cdir = heapq.heappop(pq)
-            state = (cl, cx, cy)
-            if cg > best_g.get(state, 1e18):
+            _, cg, sid, cdir = heapq.heappop(pq)
+            if cg > best_g.get(sid, 1e18):
                 continue
-            if state in targets:
+            expansions += 1
+            if max_expansions > 0 and expansions > max_expansions:
+                self.last_hit_limit = True
+                return None
+            if sid in targets_id:
                 path: list[tuple[int, int, int]] = []
-                cur: tuple[int, int, int] | None = state
-                while cur is not None:
-                    path.append(cur)
+                cur = sid
+                while cur != -1:
+                    cl_r, rem_r = divmod(cur, plane)
+                    cy_r, cx_r = divmod(rem_r, nx)
+                    path.append((cl_r, cx_r, cy_r))
                     cur = parent[cur]
                 path.reverse()
                 return path
 
+            cl, rem = divmod(sid, plane)
+            cy, cx = divmod(rem, nx)
+            l_off = cl * plane
+            row = cy * nx
+            s_l = static_block[cl]
+            o_l = owner[cl]
+            p_l = pad_net[cl]
+
             for d_i, (dx, dy, step_cost) in enumerate(dirs):
                 nx_i, ny_i = cx + dx, cy + dy
-                nstate = (cl, nx_i, ny_i)
-                if nstate not in targets and not self.is_passable(cl, nx_i, ny_i, net_code):
+                if nx_i < 0 or nx_i >= nx or ny_i < 0 or ny_i >= ny:
                     continue
-                if (
-                    dx != 0
-                    and dy != 0
-                    and (
-                        (
-                            (cl, cx + dx, cy) not in targets
-                            and not self.is_passable(cl, cx + dx, cy, net_code)
-                        )
-                        or (
-                            (cl, cx, cy + dy) not in targets
-                            and not self.is_passable(cl, cx, cy + dy, net_code)
-                        )
-                    )
-                ):
-                    continue
+                nidx = ny_i * nx + nx_i
+                nsid = l_off + nidx
+                rip_cost = 0.0
+                if nsid not in targets_id:
+                    if probe_mode:
+                        pc = _probe_cell_cost(cl, nx_i, ny_i)
+                        if pc is None:
+                            continue
+                        rip_cost = pc
+                    else:
+                        if s_l[nidx]:
+                            continue
+                        ov = o_l[nidx]
+                        if ov != -1 and ov != net_code:
+                            continue
+                        pv = p_l[nidx]
+                        if pv != -1 and pv != net_code:
+                            continue
+                if dx != 0 and dy != 0:
+                    c1_idx = row + nx_i
+                    c2_idx = ny_i * nx + cx
+                    c1_sid = l_off + c1_idx
+                    c2_sid = l_off + c2_idx
+                    if probe_mode:
+                        c1 = 0.0 if c1_sid in targets_id else _probe_cell_cost(cl, cx + dx, cy)
+                        c2 = 0.0 if c2_sid in targets_id else _probe_cell_cost(cl, cx, cy + dy)
+                        if c1 is None or c2 is None or c1 > 0.0 or c2 > 0.0:
+                            continue
+                    else:
+                        if c1_sid not in targets_id:
+                            if s_l[c1_idx]:
+                                continue
+                            ov1 = o_l[c1_idx]
+                            if ov1 != -1 and ov1 != net_code:
+                                continue
+                            pv1 = p_l[c1_idx]
+                            if pv1 != -1 and pv1 != net_code:
+                                continue
+                        if c2_sid not in targets_id:
+                            if s_l[c2_idx]:
+                                continue
+                            ov2 = o_l[c2_idx]
+                            if ov2 != -1 and ov2 != net_code:
+                                continue
+                            pv2 = p_l[c2_idx]
+                            if pv2 != -1 and pv2 != net_code:
+                                continue
                 bend = 0.25 if (cdir != -1 and cdir != d_i) else 0.0
                 layer_pen = 0.12 if (preferred_layer is not None and cl != preferred_layer) else 0.0
-                ng = cg + step_cost + bend + layer_pen
-                if ng < best_g.get(nstate, 1e18):
-                    best_g[nstate] = ng
-                    parent[nstate] = state
-                    heapq.heappush(pq, (ng + heuristic(nx_i, ny_i), ng, cl, nx_i, ny_i, d_i))
+                if n_ly == 2:
+                    hv_pen = 0.30 if ((cl == 0 and dy != 0) or (cl == 1 and dx != 0)) else 0.0
+                elif cl == 0 and dy != 0:
+                    hv_pen = 0.30
+                elif cl == 2 and dx != 0:
+                    hv_pen = 0.25
+                elif cl == 1 and dx != 0:
+                    hv_pen = 0.20
+                else:
+                    hv_pen = 0.0
+                hist_pen = 0.0 if probe_mode else (cpen.get((cl, nidx), 0.0) if cpen else 0.0)
+                ng = cg + step_cost + bend + layer_pen + hv_pen + rip_cost + hist_pen
+                if ng < best_g.get(nsid, 1e18):
+                    best_g[nsid] = ng
+                    parent[nsid] = sid
+                    if single_h:
+                        ddx = abs(nx_i - tx0)
+                        ddy = abs(ny_i - ty0)
+                        h_val = hw * (ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx)
+                    else:
+                        h_best = 1e9
+                        for tx, ty in h_coords:
+                            ddx = abs(nx_i - tx)
+                            ddy = abs(ny_i - ty)
+                            hd = ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx
+                            if hd < h_best:
+                                h_best = hd
+                        h_val = hw * h_best
+                    heapq.heappush(pq, (ng + h_val, ng, nsid, d_i))
 
-            nl = 1 - cl
-            vstate = (nl, cx, cy)
-            is_tht_pad = self.tht_pad_grid.get((cx, cy)) == net_code
-            if is_tht_pad and (vstate in targets or self.is_passable(nl, cx, cy, net_code)):
-                if cg < best_g.get(vstate, 1e18):
-                    best_g[vstate] = cg
-                    parent[vstate] = state
-                    heapq.heappush(pq, (cg + heuristic(cx, cy), cg, nl, cx, cy, -1))
-            elif self.can_place_via(cx, cy, net_code) and (
-                vstate in targets or self.is_passable(nl, cx, cy, net_code)
-            ):
-                ng = cg + 10.0
-                if ng < best_g.get(vstate, 1e18):
-                    best_g[vstate] = ng
-                    parent[vstate] = state
-                    heapq.heappush(pq, (ng + heuristic(cx, cy), ng, nl, cx, cy, -1))
+            is_tht_pad = tht_pad_grid.get((cx, cy)) == net_code or (
+                own_vias is not None and (cx, cy) in own_vias
+            )
+            via_ng: float | None = None
+            if is_tht_pad:
+                via_ng = cg
+            elif probe_mode:
+                vc = _probe_via_cost(cx, cy)
+                if vc is not None:
+                    via_ng = cg + vc
+            elif can_place_via(cx, cy, net_code):
+                via_ng = cg + 12.0
+
+            if via_ng is not None:
+                if single_h:
+                    ddx = abs(cx - tx0)
+                    ddy = abs(cy - ty0)
+                    h_here = hw * (ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx)
+                else:
+                    h_best = 1e9
+                    for tx, ty in h_coords:
+                        ddx = abs(cx - tx)
+                        ddy = abs(cy - ty)
+                        hd = ddx + 0.414 * ddy if ddx >= ddy else ddy + 0.414 * ddx
+                        if hd < h_best:
+                            h_best = hd
+                    h_here = hw * h_best
+                idx_c = row + cx
+                for nl in range(n_ly):
+                    if nl == cl:
+                        continue
+                    vsid = nl * plane + idx_c
+                    if vsid not in targets_id:
+                        if probe_mode:
+                            if _probe_cell_cost(nl, cx, cy) is None:
+                                continue
+                        else:
+                            if static_block[nl][idx_c]:
+                                continue
+                            ovn = owner[nl][idx_c]
+                            if ovn != -1 and ovn != net_code:
+                                continue
+                            pvn = pad_net[nl][idx_c]
+                            if pvn != -1 and pvn != net_code:
+                                continue
+                    if via_ng < best_g.get(vsid, 1e18):
+                        best_g[vsid] = via_ng
+                        parent[vsid] = sid
+                        heapq.heappush(pq, (via_ng + h_here, via_ng, vsid, -1))
 
         return None
 
@@ -478,18 +927,39 @@ def pour_gnd_zones(
     y1: float,
     edge_clearance: float = 0.40,
     clearance: float = 0.20,
+    gnd_layers: Sequence[int] | None = None,
 ) -> None:
-    """Add F.Cu and B.Cu GND zones and rebuild connectivity before and after filling."""
+    """Add GND zones across copper layers (4-layer pours In1.Cu solid + outer/In2) and fill."""
     zx0, zy0 = x0 + edge_clearance, y0 + edge_clearance
     zx1, zy1 = x1 - edge_clearance, y1 - edge_clearance
-    for layer_id in (pcbnew.F_Cu, pcbnew.B_Cu):
+    layers = (
+        tuple(gnd_layers)
+        if gnd_layers is not None
+        else (
+            (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu)
+            if board.GetCopperLayerCount() >= 4
+            else (pcbnew.F_Cu, pcbnew.B_Cu)
+        )
+    )
+    for layer_id in layers:
         zone = pcbnew.ZONE(board)
         zone.SetLayer(layer_id)
         zone.SetNet(gnd_net)
         zone.SetLocalClearance(pcbnew.FromMM(clearance))
-        zone.SetMinThickness(pcbnew.FromMM(0.20))
-        zone.SetThermalReliefGap(pcbnew.FromMM(0.25))
-        zone.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.30))
+        min_th = (
+            0.25
+            if (layer_id in (pcbnew.F_Cu, pcbnew.B_Cu) and board.GetCopperLayerCount() >= 4)
+            else 0.20
+        )
+        zone.SetMinThickness(pcbnew.FromMM(min_th))
+        zone.SetThermalReliefGap(pcbnew.FromMM(0.18))
+        zone.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.20))
+        if (
+            layer_id == getattr(pcbnew, "In2_Cu", -1)
+            and board.GetCopperLayerCount() >= 4
+            and hasattr(pcbnew, "ZONE_CONNECTION_FULL")
+        ):
+            zone.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL)
         if hasattr(pcbnew, "ISLAND_REMOVAL_MODE_ALWAYS"):
             zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         outline = zone.Outline()
@@ -520,8 +990,17 @@ def _attempt_route(
     edge_clearance: float,
     clearance: float,
     promoted_nets: list[str],
-) -> tuple[GridRouter, str | None, str]:
-    """Run one full routing attempt; return (router, failed_net_name, error_msg)."""
+    max_expansions: int = 0,
+    initial_cell_penalty: dict[tuple[int, int], float] | None = None,
+) -> tuple[GridRouter, str | None, str, dict[tuple[int, int], float]]:
+    """Run one full routing attempt; return (router, failed_net_name, error_msg, cell_penalty)."""
+    copper_layers = board.GetCopperLayerCount()
+    routing_pcb_layers = (
+        (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In2_Cu)
+        if copper_layers >= 4
+        else (pcbnew.F_Cu, pcbnew.B_Cu)
+    )
+    n_ly = len(routing_pcb_layers)
     router = GridRouter(
         x0,
         y0,
@@ -531,44 +1010,77 @@ def _attempt_route(
         edge_clearance=edge_clearance,
         track_width=signal_width,
         clearance=clearance,
+        num_layers=n_ly,
     )
 
-    for layer_id, cx, cy, radius in extract_keepout_circles(footprints):
+    for layer_id, cx, cy, radius in extract_keepout_circles(footprints, routing_pcb_layers):
         router.mark_static_circle(layer_id, cx, cy, radius + 0.25, block_via=True)
 
     for layer_id, qx0, qy0, qx1, qy1 in qr_rects:
         router.mark_static_rect(layer_id, qx0, qy0, qx1, qy1, margin=0.50, block_via=True)
 
     net_pads: dict[str, list[tuple[str, str, float, float, set[int]]]] = {}
-    gnd_smd_pads: list[tuple[int, float, float]] = []
+    cdec_gnd_pads: list[tuple[int, float, float]] = []
+    priority_gnd_pads: list[tuple[int, float, float]] = []
+    deferred_gnd_pads: list[tuple[int, float, float]] = []
 
     for ref, fp in footprints.items():
-        for pad in fp.Pads():
+        pads_in_fp = list(fp.Pads())
+        is_ic_or_cap = len(pads_in_fp) >= 8 or (
+            (ref.startswith("C") or ("_" in ref and ref.split("_", 1)[1].startswith("C")))
+            and len(pads_in_fp) == 2
+        )
+        for pad in pads_in_fp:
             ncode = pad.GetNetCode()
             nname = pad.GetNetname()
-            cx, cy, px0, py0, px1, py1, layers = extract_pad_geometry(pad)
+            cx, cy, px0, py0, px1, py1, layers = extract_pad_geometry(pad, routing_pcb_layers)
             is_tht = (0 in layers) and (1 in layers)
-            margin = (0.45 if is_tht else 0.325) if nname else (0.45 if is_tht else 0.25)
+            margin_sig = 0.45 if is_tht else 0.33
+            margin_pwr = 0.50 if is_tht else 0.39
             for layer in layers:
-                router.mark_pad_box(layer, px0, py0, px1, py1, margin, ncode)
+                router.mark_pad_box(layer, px0, py0, px1, py1, margin_sig, ncode)
+                router.mark_pad_box(layer, px0, py0, px1, py1, margin_pwr, ncode, power=True)
             if is_tht:
                 gx, gy = router.to_grid(cx, cy)
+                drill_mm = max(
+                    pcbnew.ToMM(pad.GetDrillSize().x),
+                    pcbnew.ToMM(pad.GetDrillSize().y),
+                )
+                r_hole = max(max(px1 - px0, py1 - py0) * 0.5 + 0.30, drill_mm * 0.5 + 0.65)
+                router.mark_via_block_circle(cx, cy, r_hole)
                 if ncode > 0:
                     router.tht_pad_grid[(gx, gy)] = ncode
                 else:
-                    router.mark_static_circle(
-                        0, cx, cy, max(px1 - px0, py1 - py0) * 0.5 + 0.3, block_via=True
-                    )
-                    router.mark_static_circle(
-                        1, cx, cy, max(px1 - px0, py1 - py0) * 0.5 + 0.3, block_via=True
-                    )
+                    for ly in range(n_ly):
+                        router.mark_static_circle(ly, cx, cy, r_hole, block_via=True)
             else:
                 router.mark_smd_via_block(px0, py0, px1, py1, margin=0.32)
                 if nname == "GND" and 1 in layers:
-                    gnd_smd_pads.append((ncode, cx, cy))
+                    if ref.startswith("C_DEC_"):
+                        cdec_gnd_pads.append((ncode, cx, cy))
+                    elif is_ic_or_cap:
+                        priority_gnd_pads.append((ncode, cx, cy))
+                    else:
+                        deferred_gnd_pads.append((ncode, cx, cy))
 
             if nname and nname != "GND":
                 net_pads.setdefault(nname, []).append((ref, pad.GetNumber(), cx, cy, layers))
+
+    for fp in board.GetFootprints():
+        ref = fp.GetReference().strip()
+        if ref in footprints:
+            continue
+        for pad in fp.Pads():
+            cx, cy, px0, py0, px1, py1, layers = extract_pad_geometry(pad, routing_pcb_layers)
+            is_tht = (0 in layers) and (1 in layers)
+            if is_tht:
+                radius = max(px1 - px0, py1 - py0) * 0.5 + 0.55
+                for ly in range(n_ly):
+                    router.mark_static_circle(ly, cx, cy, radius, block_via=True)
+            else:
+                radius = max(1.50, max(px1 - px0, py1 - py0) * 0.5 + 0.50)
+                for layer in layers:
+                    router.mark_static_circle(layer, cx, cy, radius, block_via=True)
 
     # Reserve outward escape stubs for dense multi-pin SMD ICs (>= 8 pads)
     # and pre-route adjacent SMD decoupling caps to matching IC power pins.
@@ -577,7 +1089,7 @@ def _attempt_route(
     decoupling_caps = [
         (ref, fp)
         for ref, fp in footprints.items()
-        if ref.startswith("C")
+        if (ref.startswith("C") or ("_" in ref and ref.split("_", 1)[1].startswith("C")))
         and len(list(fp.Pads())) == 2
         and all(
             not ((0 in extract_pad_geometry(p)[6]) and (1 in extract_pad_geometry(p)[6]))
@@ -596,13 +1108,14 @@ def _attempt_route(
             continue
         ic_cx = sum(pcbnew.ToMM(p.GetPosition().x) for p in pads_list) / len(pads_list)
         ic_cy = sum(pcbnew.ToMM(p.GetPosition().y) for p in pads_list) / len(pads_list)
-        for pad in pads_list:
+        for pad in sorted(pads_list, key=lambda p: 0 if p.GetNetname() in power_nets else 1):
             nname = pad.GetNetname()
             ncode = pad.GetNetCode()
-            if not nname or nname == "GND":
+            if not nname:
                 continue
             cx, cy, px0, py0, px1, py1, _ = extract_pad_geometry(pad)
-            ic_pads.append((ref, pad, cx, cy, px0, py0, px1, py1))
+            if nname != "GND":
+                ic_pads.append((ref, pad, cx, cy, px0, py0, px1, py1))
             if nname in power_nets:
                 best_cap_pad = None
                 best_dist = 4.5
@@ -613,8 +1126,11 @@ def _attempt_route(
                             ccy = pcbnew.ToMM(cpad.GetPosition().y)
                             d = math.hypot(ccx - cx, ccy - cy)
                             if d < best_dist:
-                                best_dist = d
-                                best_cap_pad = (ccx, ccy)
+                                gx_a, gy_a = router.to_grid(cx, cy)
+                                gx_b, gy_b = router.to_grid(ccx, ccy)
+                                if router.line_passable(1, gx_a, gy_a, gx_b, gy_b, ncode):
+                                    best_dist = d
+                                    best_cap_pad = (ccx, ccy)
                 if best_cap_pad is not None:
                     ccx, ccy = best_cap_pad
                     add_track(board, pcbnew.B_Cu, cx, cy, ccx, ccy, power_width, net_items[nname])
@@ -629,7 +1145,7 @@ def _attempt_route(
 
             dx_c = cx - ic_cx
             dy_c = cy - ic_cy
-            if abs(dy_c) >= abs(dx_c):
+            if (py1 - py0) >= (px1 - px0):
                 ey = (py0 - 0.55) if dy_c < 0 else (py1 + 0.55)
                 ex = cx
             else:
@@ -642,7 +1158,14 @@ def _attempt_route(
                 w_stub = power_width if nname in power_nets else signal_width
                 add_track(board, pcbnew.B_Cu, cx, cy, sx, sy, w_stub, net_items[nname])
                 router.mark_segment(1, cx, cy, sx, sy, w_stub, ncode)
-                if len(net_pads.get(nname, [])) >= 2:
+                if nname == "GND":
+                    priority_gnd_pads = [
+                        (nc, sx, sy)
+                        if (nc == ncode and abs(px_p - cx) < 0.01 and abs(py_p - cy) < 0.01)
+                        else (nc, px_p, py_p)
+                        for nc, px_p, py_p in priority_gnd_pads
+                    ]
+                elif len(net_pads.get(nname, [])) >= 2:
                     net_pads[nname] = [
                         (ref, pad.GetNumber(), sx, sy, {1})
                         if (item[0] == ref and item[1] == pad.GetNumber())
@@ -654,40 +1177,7 @@ def _attempt_route(
                     if nname in net_pads:
                         net_pads[nname].append((ref, pad.GetNumber(), sx, sy, {1}))
 
-    # Immediate B.Cu SMD GND stitching vias before signal tracks box them in.
     gnd_net = net_items.get("GND")
-    if gnd_net is not None:
-        gnd_code = gnd_net.GetNetCode()
-        for _, px, py in gnd_smd_pads:
-            pgx, pgy = router.to_grid(px, py)
-            placed = False
-            for r in range(3, 12):
-                for dx, dy in (
-                    (0, r),
-                    (0, -r),
-                    (r, 0),
-                    (-r, 0),
-                    (r, r),
-                    (-r, r),
-                    (r, -r),
-                    (-r, -r),
-                ):
-                    vgx, vgy = pgx + dx, pgy + dy
-                    if (
-                        2 <= vgx < router.nx - 2
-                        and 2 <= vgy < router.ny - 2
-                        and router.can_place_via(vgx, vgy, gnd_code)
-                        and router.line_passable(1, pgx, pgy, vgx, vgy, gnd_code)
-                    ):
-                        vx, vy = router.to_mm(vgx, vgy)
-                        add_via(board, vx, vy, gnd_net)
-                        add_track(board, pcbnew.B_Cu, px, py, vx, vy, 0.25, gnd_net)
-                        router.mark_via_obstacle(vx, vy, 0.72, gnd_code)
-                        router.mark_segment(1, px, py, vx, vy, 0.25, gnd_code)
-                        placed = True
-                        break
-                if placed:
-                    break
 
     ic_nets = {pad.GetNetname() for _, pad, *_ in ic_pads if pad.GetNetname() not in power_nets}
     ic_cap_dist: dict[str, float] = {}
@@ -708,21 +1198,273 @@ def _attempt_route(
 
     promoted_rank = {name: idx for idx, name in enumerate(promoted_nets)}
 
-    def _net_sort_key(name: str) -> tuple[int, float, str]:
+    def _voice_group(name: str) -> int:
+        if name.startswith("S_") or name.endswith("_SNARE"):
+            return 0
+        if name.startswith("F_") or name.endswith("_FM"):
+            return 1
+        if name.startswith("H_") or name.endswith("_HHAT"):
+            return 2
+        if name.startswith("K_") or name.endswith("_KICK"):
+            return 3
+        if name.startswith("M_") or name.endswith("_MIX"):
+            return 4
+        return 5
+
+    def _net_sort_key(name: str) -> tuple[int, int, float, str]:
         pts = net_pads[name]
         xs = [p[2] for p in pts]
         ys = [p[3] for p in pts]
         span = (max(xs) - min(xs)) + (max(ys) - min(ys))
         if name in promoted_rank:
-            return (-3, float(promoted_rank[name]), name)
+            return (-1, -3, float(promoted_rank[name]), name)
+        vg = _voice_group(name)
+        if n_ly >= 3:
+            if name not in power_nets and span <= 22.0:
+                return (vg, -2, span, name)
+            if name in ic_nets and span <= 65.0:
+                cap_d = round(ic_cap_dist.get(name, 99.0), 1)
+                return (vg, -1, cap_d * 100.0 + span, name)
+            if name in power_nets:
+                return (vg, 1, span, name)
+            return (vg, 0, span, name)
         if name in ic_nets and span <= 65.0:
             cap_d = round(ic_cap_dist.get(name, 99.0), 1)
-            return (-1, cap_d * 100.0 + span, name)
+            return (vg, -1, cap_d * 100.0 + span, name)
         if name in power_nets:
-            return (0, span, name)
-        return (1, span, name)
+            return (vg, 0, span, name)
+        return (vg, 1, span, name)
 
-    for net_name in sorted(net_pads, key=_net_sort_key):
+    gnd_anchors: set[tuple[int, int]] = set()
+    if gnd_net is not None:
+        gnd_code = gnd_net.GetNetCode()
+        gnd_anchors = {gp for gp, nc in router.tht_pad_grid.items() if nc == gnd_code}
+
+    def _link_smd_gnd_pads(
+        pads_to_link: Sequence[tuple[int, float, float]],
+        max_steps: int,
+        max_visited: int,
+    ) -> tuple[int, list[tuple[int, float, float]]]:
+        if gnd_net is None or not pads_to_link:
+            return (0, [])
+        gnd_code = gnd_net.GetNetCode()
+        bfs_dirs = (
+            (1, 0),
+            (-1, 0),
+            (0, 1),
+            (0, -1),
+            (1, 1),
+            (1, -1),
+            (-1, 1),
+            (-1, -1),
+        )
+        linked = 0
+        unlinked: list[tuple[int, float, float]] = []
+        for ncode_g, px, py in pads_to_link:
+            pgx, pgy = router.to_grid(px, py)
+            q: deque[tuple[int, int, int]] = deque([(pgx, pgy, 0)])
+            parent_g: dict[tuple[int, int], tuple[int, int] | None] = {(pgx, pgy): None}
+            found_via: tuple[int, int] | None = None
+            found_existing: tuple[int, int] | None = None
+            visited = 0
+            while q and visited < max_visited:
+                cx_g, cy_g, dist_s = q.popleft()
+                visited += 1
+                if (cx_g, cy_g) != (pgx, pgy):
+                    if (cx_g, cy_g) in gnd_anchors:
+                        found_existing = (cx_g, cy_g)
+                        break
+                    if (
+                        2 <= cx_g < router.nx - 2
+                        and 2 <= cy_g < router.ny - 2
+                        and router.can_place_via(cx_g, cy_g, gnd_code)
+                    ):
+                        found_via = (cx_g, cy_g)
+                        break
+                if dist_s >= max_steps:
+                    continue
+                for dx, dy in bfs_dirs:
+                    nx_g, ny_g = cx_g + dx, cy_g + dy
+                    if (nx_g, ny_g) in parent_g:
+                        continue
+                    if not router.is_passable(1, nx_g, ny_g, gnd_code):
+                        continue
+                    if (
+                        dx != 0
+                        and dy != 0
+                        and (
+                            not router.is_passable(1, cx_g + dx, cy_g, gnd_code)
+                            or not router.is_passable(1, cx_g, cy_g + dy, gnd_code)
+                        )
+                    ):
+                        continue
+                    parent_g[(nx_g, ny_g)] = (cx_g, cy_g)
+                    q.append((nx_g, ny_g, dist_s + 1))
+
+            target_cell = found_via or found_existing
+            if target_cell is None:
+                unlinked.append((ncode_g, px, py))
+                continue
+            raw_pts: list[tuple[int, int, int]] = []
+            cur_c: tuple[int, int] | None = target_cell
+            while cur_c is not None:
+                raw_pts.append((1, cur_c[0], cur_c[1]))
+                cur_c = parent_g[cur_c]
+            raw_pts.reverse()
+            merged_g = _merge_collinear_path(raw_pts)
+            _, x0_g, y0_g = merged_g[0]
+            sx0, sy0 = router.to_mm(x0_g, y0_g)
+            if math.hypot(px - sx0, py - sy0) > 0.01:
+                add_track(board, pcbnew.B_Cu, px, py, sx0, sy0, 0.25, gnd_net)
+                router.mark_segment(1, px, py, sx0, sy0, power_width, gnd_code)
+            for idx_g in range(len(merged_g) - 1):
+                _, ax_g, ay_g = merged_g[idx_g]
+                _, bx_g, by_g = merged_g[idx_g + 1]
+                ax_m, ay_m = router.to_mm(ax_g, ay_g)
+                bx_m, by_m = router.to_mm(bx_g, by_g)
+                add_track(board, pcbnew.B_Cu, ax_m, ay_m, bx_m, by_m, 0.25, gnd_net)
+                router.mark_segment(1, ax_m, ay_m, bx_m, by_m, power_width, gnd_code)
+            for _, gx_m, gy_m in raw_pts[1:]:
+                gnd_anchors.add((gx_m, gy_m))
+            if found_via is not None:
+                vx, vy = router.to_mm(found_via[0], found_via[1])
+                add_via(board, vx, vy, gnd_net)
+                router.mark_via_obstacle(vx, vy, 0.72, gnd_code)
+            linked += 1
+        return (linked, unlinked)
+
+    remaining_gnd_pads: list[tuple[int, float, float]] = [
+        *cdec_gnd_pads,
+        *priority_gnd_pads,
+        *deferred_gnd_pads,
+    ]
+    if n_ly >= 3 and gnd_net is not None:
+        gnd_code = gnd_net.GetNetCode()
+        radial_dirs = (
+            (1, 0),
+            (-1, 0),
+            (0, 1),
+            (0, -1),
+            (1, 1),
+            (1, -1),
+            (-1, 1),
+            (-1, -1),
+        )
+        cdec_fallback: list[tuple[int, float, float]] = []
+        cdec_linked = 0
+        for ncode_g, px_g, py_g in cdec_gnd_pads:
+            pgx, pgy = router.to_grid(px_g, py_g)
+            placed_cdec = False
+            for r in range(4, 11):
+                for dx, dy in radial_dirs:
+                    vgx, vgy = pgx + dx * r, pgy + dy * r
+                    if (
+                        2 <= vgx < router.nx - 2
+                        and 2 <= vgy < router.ny - 2
+                        and router.can_place_via(vgx, vgy, gnd_code)
+                        and router.line_passable(1, pgx, pgy, vgx, vgy, gnd_code)
+                    ):
+                        vx, vy = router.to_mm(vgx, vgy)
+                        add_via(board, vx, vy, gnd_net)
+                        add_track(board, pcbnew.B_Cu, px_g, py_g, vx, vy, 0.25, gnd_net)
+                        router.mark_via_obstacle(vx, vy, 0.72, gnd_code)
+                        router.mark_segment(1, px_g, py_g, vx, vy, power_width, gnd_code)
+                        gnd_anchors.add((vgx, vgy))
+                        cdec_linked += 1
+                        placed_cdec = True
+                        break
+                if placed_cdec:
+                    break
+            if not placed_cdec:
+                cdec_fallback.append((ncode_g, px_g, py_g))
+
+        pre_queue = [*cdec_fallback, *priority_gnd_pads, *deferred_gnd_pads]
+        pre_linked, remaining_gnd_pads = _link_smd_gnd_pads(
+            pre_queue, max_steps=28, max_visited=2500
+        )
+        tot_gnd = len(cdec_gnd_pads) + len(priority_gnd_pads) + len(deferred_gnd_pads)
+        print(
+            f"  Pre-linked {cdec_linked + pre_linked}/{tot_gnd} B.Cu SMD GND pads via local BFS.",
+            flush=True,
+        )
+
+    base_owner = [router.owner[ly].copy() for ly in range(n_ly)]
+    base_via_block = bytearray(router.via_block)
+
+    routed_net_data: dict[
+        str,
+        tuple[
+            int,
+            float,
+            list[list[tuple[int, int, int]]],
+            set[int],
+            set[tuple[int, int, int]],
+            list[tuple[float, float, set[int], tuple[int, int]]],
+        ],
+    ] = {}
+    net_marks: dict[str, tuple[int, list[set[int]], set[int]]] = {}
+    pending = sorted(net_pads, key=_net_sort_key)
+    ripup_counts: dict[int, int] = {}
+    boost_nets: dict[str, int] = {}
+    seed_override: dict[str, int] = {}
+    accepted_probe_edge: dict[str, list[tuple[int, int, int]]] = {}
+    pair_hits: dict[tuple[str, tuple[str, ...]], int] = {}
+    cell_penalty: dict[tuple[int, int], float] = (
+        dict(initial_cell_penalty) if initial_cell_penalty else {}
+    )
+    total_ripups = 0
+    max_ripups = 600
+    max_net_ripups = 16
+
+    dyn_l: list[dict[int, set[int]]] = [{} for _ in range(n_ly)]
+    dyn_via: dict[int, int] = {}
+
+    def _sync_owner(layer: int, idx_c: int) -> None:
+        base = base_owner[layer][idx_c]
+        s = dyn_l[layer].get(idx_c)
+        if not s:
+            router.owner[layer][idx_c] = base
+        elif len(s) == 1:
+            only = next(iter(s))
+            router.owner[layer][idx_c] = only if (base == -1 or base == only) else -2
+        else:
+            router.owner[layer][idx_c] = -2
+
+    def _register_cells(nc: int, new_layers: Sequence[set[int]], new_via: set[int]) -> None:
+        for ly in range(n_ly):
+            dly = dyn_l[ly]
+            for idx_c in new_layers[ly]:
+                s = dly.get(idx_c)
+                if s is None:
+                    dly[idx_c] = {nc}
+                else:
+                    s.add(nc)
+                _sync_owner(ly, idx_c)
+        for idx_v in new_via:
+            dyn_via[idx_v] = dyn_via.get(idx_v, 0) + 1
+            router.via_block[idx_v] = 1
+
+    def _unregister_cells(nc: int, cl_layers: Sequence[set[int]], cvia: set[int]) -> None:
+        for ly in range(n_ly):
+            dly = dyn_l[ly]
+            for idx_c in cl_layers[ly]:
+                s = dly.get(idx_c)
+                if s is not None:
+                    s.discard(nc)
+                    if not s:
+                        dly.pop(idx_c, None)
+                _sync_owner(ly, idx_c)
+        for idx_v in cvia:
+            cnt = dyn_via.get(idx_v, 0) - 1
+            if cnt <= 0:
+                dyn_via.pop(idx_v, None)
+                router.via_block[idx_v] = base_via_block[idx_v]
+            else:
+                dyn_via[idx_v] = cnt
+
+    t_start = time.monotonic()
+    while pending:
+        net_name = pending.pop(0)
         pads = net_pads[net_name]
         if len(pads) < 2:
             continue
@@ -761,72 +1503,453 @@ def _attempt_route(
             if ia_list and ib_list:
                 _uf_union(ia_list[0], ib_list[0])
 
-        edges: list[tuple[int, int]] = []
-        while len({_uf_find(i) for i in range(n_pts)}) > 1:
+        # Seed Prim tree with closest distinct-UF pair (or anchor 0 if all already united)
+        best_seed_u = 0
+        best_seed_d = 1e18
+        for u in range(n_pts):
+            ru = _uf_find(u)
+            for v in range(u + 1, n_pts):
+                if _uf_find(v) == ru:
+                    continue
+                d = math.hypot(anchors[u][0] - anchors[v][0], anchors[u][1] - anchors[v][1])
+                if d < best_seed_d:
+                    best_seed_d = d
+                    best_seed_u = u
+
+        all_paths: list[list[tuple[int, int, int]]] = []
+        junctions: set[tuple[int, int, int]] = set()
+        used_anchors: set[int] = set()
+        cur_l: list[set[int]] = [set() for _ in range(n_ly)]
+        cur_via: set[int] = set()
+        cur_own_vias: set[tuple[int, int]] = set()
+
+        if net_name in seed_override and 0 <= seed_override[net_name] < n_pts:
+            best_seed_u = seed_override[net_name]
+        seed_root = _uf_find(best_seed_u)
+        tree_comp: set[int] = {i for i in range(n_pts) if _uf_find(i) == seed_root}
+        connected_cells: set[tuple[int, int, int]] = {
+            (ly, anchors[i][3][0], anchors[i][3][1]) for i in tree_comp for ly in anchors[i][2]
+        }
+        heuristic_pts: list[tuple[int, int]] = [
+            (anchors[i][3][0], anchors[i][3][1]) for i in tree_comp
+        ]
+        failed_edge: (
+            tuple[
+                int,
+                int,
+                list[tuple[int, int, int]],
+                set[tuple[int, int, int]],
+                list[tuple[int, int]],
+            ]
+            | None
+        ) = None
+
+        while len(tree_comp) < n_pts:
             best_d = 1e18
-            best_pair = (0, 1)
-            for u in range(n_pts):
-                ru = _uf_find(u)
-                for v in range(u + 1, n_pts):
-                    if _uf_find(v) == ru:
+            best_pair = (0, 0)
+            for u in tree_comp:
+                for v in range(n_pts):
+                    if v in tree_comp:
                         continue
                     d = math.hypot(anchors[u][0] - anchors[v][0], anchors[u][1] - anchors[v][1])
                     if d < best_d:
                         best_d = d
                         best_pair = (u, v)
-            _uf_union(best_pair[0], best_pair[1])
-            edges.append(best_pair)
-
-        all_paths: list[list[tuple[int, int, int]]] = []
-        junctions: set[tuple[int, int, int]] = set()
-        used_anchors: set[int] = set()
-
-        for u, v in edges:
-            _, _, ulayers, (ugx, ugy) = anchors[u]
+            u_closest, v = best_pair
             _, _, vlayers, (vgx, vgy) = anchors[v]
-            starts = [(ly, ugx, ugy) for ly in sorted(ulayers)]
-            targets = {(ly, vgx, vgy) for ly in sorted(vlayers)}
-            if any(s in targets for s in starts):
-                used_anchors.add(u)
-                used_anchors.add(v)
+            v_root = _uf_find(v)
+            v_group = {i for i in range(n_pts) if _uf_find(i) == v_root}
+            starts = [(ly, vgx, vgy) for ly in sorted(vlayers)]
+
+            if any(s in connected_cells for s in starts):
+                used_anchors.update(v_group)
+                used_anchors.add(u_closest)
+                tree_comp.update(v_group)
+                for gi in v_group:
+                    for ly in anchors[gi][2]:
+                        connected_cells.add((ly, anchors[gi][3][0], anchors[gi][3][1]))
+                    heuristic_pts.append((anchors[gi][3][0], anchors[gi][3][1]))
                 continue
 
-            dist_uv = math.hypot(anchors[u][0] - anchors[v][0], anchors[u][1] - anchors[v][1])
-            if (net_name in power_nets and dist_uv > 10.0) or (
-                net_name in ic_nets and dist_uv > 12.0
+            if n_ly >= 3:
+                if net_name in power_nets and best_d > 6.5:
+                    pref = 2
+                elif (1 in vlayers and 1 in anchors[u_closest][2]) and best_d <= 8.0:
+                    pref = 1
+                else:
+                    pref = None
+            elif (
+                (net_name in power_nets and best_d > 6.5)
+                or (net_name in ic_nets and best_d > 6.5)
+                or best_d > 8.0
             ):
                 pref = 0
-            elif (1 in ulayers and 1 in vlayers) and dist_uv <= 15.0:
+            elif (1 in vlayers and 1 in anchors[u_closest][2]) and best_d <= 8.0:
                 pref = 1
             else:
                 pref = None
-            path = router.route(starts, targets, ncode, preferred_layer=pref)
-            if path is None:
-                path = router.route(starts, targets, ncode, preferred_layer=None)
-            if path is None:
-                return (
-                    router,
-                    net_name,
-                    f"Failed to route net {net_name}: {anchors[u]} -> {anchors[v]}",
-                )
 
-            used_anchors.add(u)
-            used_anchors.add(v)
+            best_ht = min(
+                heuristic_pts,
+                key=lambda p: (p[0] - vgx) * (p[0] - vgx) + (p[1] - vgy) * (p[1] - vgy),
+            )
+            boost_lvl = boost_nets.get(net_name, 0)
+            if boost_lvl == 0:
+                edge_exp = (
+                    min(max_expansions, max(45_000, int(best_d * 1_600)))
+                    if max_expansions > 0
+                    else 0
+                )
+                edge_hw = 1.5 if best_d > 35.0 else 1.25
+                edge_cpen = cell_penalty
+            elif boost_lvl == 1:
+                edge_exp = min(max_expansions, 150_000) if max_expansions > 0 else 150_000
+                edge_hw = 2.2
+                edge_cpen = cell_penalty
+            elif boost_lvl == 2:
+                edge_exp = min(max_expansions, 200_000) if max_expansions > 0 else 200_000
+                edge_hw = 3.0
+                edge_cpen = None
+            else:
+                edge_exp = max(max_expansions, 250_000) if max_expansions > 0 else 250_000
+                edge_hw = 3.8
+                edge_cpen = None
+            cand_edge = accepted_probe_edge.pop(net_name, None) if not all_paths else None
+            if (
+                cand_edge is not None
+                and cand_edge[0] in set(starts)
+                and cand_edge[-1] in connected_cells
+            ):
+                path = cand_edge
+            else:
+                path = router.route(
+                    starts,
+                    connected_cells,
+                    ncode,
+                    preferred_layer=None if boost_lvl > 0 else pref,
+                    max_expansions=edge_exp,
+                    heuristic_targets=[best_ht],
+                    own_vias=cur_own_vias,
+                    cell_penalty=edge_cpen,
+                    h_weight=edge_hw,
+                    use_power_pad_net=width > signal_width,
+                )
+            if path is None and router.last_hit_limit:
+                path = router.route(
+                    starts,
+                    connected_cells,
+                    ncode,
+                    preferred_layer=None,
+                    max_expansions=45_000,
+                    heuristic_targets=[best_ht],
+                    own_vias=cur_own_vias,
+                    cell_penalty=None,
+                    h_weight=3.2,
+                    use_power_pad_net=width > signal_width,
+                )
+            if (
+                path is None
+                and router.last_hit_limit
+                and not all_paths
+                and len(connected_cells) > 16
+            ):
+                rev_path = router.route(
+                    sorted(connected_cells),
+                    set(starts),
+                    ncode,
+                    preferred_layer=None,
+                    max_expansions=45_000,
+                    heuristic_targets=[(vgx, vgy)],
+                    own_vias=cur_own_vias,
+                    cell_penalty=None,
+                    h_weight=3.2,
+                    use_power_pad_net=width > signal_width,
+                )
+                if rev_path is not None:
+                    rev_path.reverse()
+                    path = rev_path
+            if path is None:
+                failed_hit_limit = router.last_hit_limit
+                u_root_targets = {
+                    (ly, anchors[u_closest][3][0], anchors[u_closest][3][1])
+                    for ly in sorted(anchors[u_closest][2])
+                }
+                u_hpts = [(anchors[u_closest][3][0], anchors[u_closest][3][1])]
+                failed_edge = (v, u_closest, starts, u_root_targets, u_hpts)
+                break
+
+            used_anchors.update(v_group)
+            used_anchors.add(u_closest)
             junctions.add(path[0])
             junctions.add(path[-1])
             all_paths.append(path)
+            for idx_step, cell in enumerate(path):
+                connected_cells.add(cell)
+                if idx_step % 4 == 0:
+                    heuristic_pts.append((cell[1], cell[2]))
 
+            edge_l: list[set[int]] = [set() for _ in range(n_ly)]
+            edge_via: set[int] = set()
             for idx_p in range(len(path) - 1):
                 l1, gx1, gy1 = path[idx_p]
                 l2, gx2, gy2 = path[idx_p + 1]
                 ax, ay = router.to_mm(gx1, gy1)
                 bx, by = router.to_mm(gx2, gy2)
                 if l1 != l2:
-                    if router.tht_pad_grid.get((gx1, gy1)) != ncode:
-                        router.mark_via_obstacle(ax, ay, 0.72, ncode)
+                    if (
+                        router.tht_pad_grid.get((gx1, gy1)) != ncode
+                        and (gx1, gy1) not in cur_own_vias
+                    ):
+                        router.mark_via_obstacle(
+                            ax, ay, 0.72, ncode, rec_layers=edge_l, rec_via=edge_via
+                        )
+                        cur_own_vias.add((gx1, gy1))
+                        heuristic_pts.append((gx1, gy1))
                 else:
-                    router.mark_segment(l1, ax, ay, bx, by, width, ncode)
+                    router.mark_segment(l1, ax, ay, bx, by, width, ncode, rec_cells=edge_l[l1])
+            _register_cells(
+                ncode, [edge_l[ly] - cur_l[ly] for ly in range(n_ly)], edge_via - cur_via
+            )
+            for ly in range(n_ly):
+                cur_l[ly] |= edge_l[ly]
+            cur_via |= edge_via
 
+            tree_comp.update(v_group)
+            for gi in v_group:
+                for ly in anchors[gi][2]:
+                    connected_cells.add((ly, anchors[gi][3][0], anchors[gi][3][1]))
+                heuristic_pts.append((anchors[gi][3][0], anchors[gi][3][1]))
+
+        if failed_edge is not None:
+            u, v, starts, probe_targets, probe_hpts = failed_edge
+            err_msg = f"Failed to route net {net_name}: {anchors[u]} -> {anchors[v]}"
+            _unregister_cells(ncode, cur_l, cur_via)
+            if total_ripups >= max_ripups:
+                return (router, net_name, f"{err_msg} [max_ripups={total_ripups}]", cell_penalty)
+
+            rev_starts = sorted(probe_targets)
+            rev_targets = set(starts)
+            rev_hpts = [(starts[0][1], starts[0][2])]
+            probe_attempts = (
+                [
+                    (rev_starts, rev_targets, rev_hpts, 25_000, 1.3),
+                    (starts, probe_targets, probe_hpts, 50_000, 2.0),
+                    (rev_starts, rev_targets, rev_hpts, 100_000, 3.0),
+                    (starts, probe_targets, probe_hpts, 200_000, 4.0),
+                ]
+                if failed_hit_limit
+                else [
+                    (starts, probe_targets, probe_hpts, 25_000, 1.3),
+                    (rev_starts, rev_targets, rev_hpts, 50_000, 2.0),
+                    (starts, probe_targets, probe_hpts, 100_000, 3.0),
+                    (rev_starts, rev_targets, rev_hpts, 200_000, 4.0),
+                ]
+            )
+            probe = None
+            probe_is_rev = False
+            for p_starts, p_targets, p_hpts, p_exp, p_hw in probe_attempts:
+                probe_is_rev = p_starts == rev_starts
+                probe = router.route(
+                    p_starts,
+                    p_targets,
+                    ncode,
+                    preferred_layer=None,
+                    max_expansions=p_exp,
+                    heuristic_targets=p_hpts,
+                    base_owner=base_owner,
+                    base_via_block=base_via_block,
+                    history_cost=ripup_counts,
+                    cell_penalty=cell_penalty,
+                    max_net_ripups=max_net_ripups,
+                    h_weight=p_hw,
+                    dyn_owner=dyn_l,
+                    use_power_pad_net=width > signal_width,
+                )
+                if probe is not None:
+                    break
+            if probe is None:
+                return (
+                    router,
+                    net_name,
+                    f"{err_msg} [probe_none hit_limit={router.last_hit_limit}]",
+                    cell_penalty,
+                )
+
+            probe_l: list[set[int]] = [set() for _ in range(n_ly)]
+            probe_via: set[int] = set()
+            for idx_p in range(len(probe)):
+                pl_i, pgx, pgy = probe[idx_p]
+                pidx = pgy * router.nx + pgx
+                probe_l[pl_i].add(pidx)
+                if (
+                    idx_p < len(probe) - 1
+                    and probe[idx_p][0] != probe[idx_p + 1][0]
+                    and router.tht_pad_grid.get((pgx, pgy)) != ncode
+                ):
+                    for dy_v in (-2, -1, 0, 1, 2):
+                        for dx_v in (-2, -1, 0, 1, 2):
+                            if dx_v * dx_v + dy_v * dy_v <= 4:
+                                vx_i, vy_i = pgx + dx_v, pgy + dy_v
+                                if 0 <= vx_i < router.nx and 0 <= vy_i < router.ny:
+                                    probe_via.add(vy_i * router.nx + vx_i)
+
+            blockers: list[tuple[int, int, str]] = []
+            for bname, (bcode, b_layers, bvia) in net_marks.items():
+                b_all = set(bvia)
+                hits = 0
+                for ly in range(n_ly):
+                    hits += len(probe_l[ly] & b_layers[ly])
+                    b_all |= b_layers[ly]
+                hits += len(probe_via & b_all)
+                if hits > 0:
+                    blockers.append((ripup_counts.get(bcode, 0), -hits, bname))
+            if not blockers:
+                if not all_paths:
+                    cand = list(reversed(probe)) if probe_is_rev else list(probe)
+                    starts_set = set(starts)
+                    use_pwr = width > signal_width
+                    legal = len(cand) >= 2 and cand[0] in starts_set and cand[-1] in connected_cells
+                    if legal:
+                        for c_ly, c_gx, c_gy in cand[1:-1]:
+                            if not router.is_passable(c_ly, c_gx, c_gy, ncode, use_power=use_pwr):
+                                legal = False
+                                break
+                    if legal:
+                        for idx_p in range(len(cand) - 1):
+                            l1, gx1, gy1 = cand[idx_p]
+                            l2, gx2, gy2 = cand[idx_p + 1]
+                            if l1 == l2:
+                                if gx2 != gx1 and gy2 != gy1:
+                                    c1 = (l1, gx2, gy1)
+                                    c2 = (l1, gx1, gy2)
+                                    if (
+                                        c1 not in starts_set
+                                        and c1 not in connected_cells
+                                        and not router.is_passable(
+                                            l1, gx2, gy1, ncode, use_power=use_pwr
+                                        )
+                                    ) or (
+                                        c2 not in starts_set
+                                        and c2 not in connected_cells
+                                        and not router.is_passable(
+                                            l1, gx1, gy2, ncode, use_power=use_pwr
+                                        )
+                                    ):
+                                        legal = False
+                                        break
+                            elif (
+                                gx1 != gx2
+                                or gy1 != gy2
+                                or (
+                                    router.tht_pad_grid.get((gx1, gy1)) != ncode
+                                    and (gx1, gy1) not in cur_own_vias
+                                    and not router.can_place_via(gx1, gy1, ncode)
+                                )
+                            ):
+                                legal = False
+                                break
+                    if legal:
+                        accepted_probe_edge[net_name] = cand
+                        pending.insert(0, net_name)
+                        continue
+                if boost_nets.get(net_name, 0) < 3:
+                    boost_nets[net_name] = boost_nets.get(net_name, 0) + 1
+                    if all_paths:
+                        seed_override[net_name] = u
+                        for ly in range(n_ly):
+                            for idx_h in cur_l[ly]:
+                                cell_penalty[(ly, idx_h)] = cell_penalty.get((ly, idx_h), 0.0) + 6.0
+                    pending.insert(0, net_name)
+                    continue
+                detail = f"probe_len={len(probe)} partial_edges={len(all_paths)}"
+                return (
+                    router,
+                    net_name,
+                    f"{err_msg} [no_blockers {detail}]",
+                    cell_penalty,
+                )
+
+            blockers.sort()
+            chosen_blockers = [bname for _, _, bname in blockers[:4]]
+            pair_key = (net_name, tuple(chosen_blockers))
+            pair_hits[pair_key] = pair_hits.get(pair_key, 0) + 1
+            ping_pong = pair_hits[pair_key] >= 8
+            bump_trace = 15.0 if ping_pong else 8.0
+            cap_trace = 1e9 if ping_pong else 60.0
+            nx_g = router.nx
+            n_cells = nx_g * router.ny
+            for bname in chosen_blockers:
+                bcode, b_layers, bvia = net_marks.pop(bname)
+                b_all = set(bvia)
+                for layer_h in range(n_ly):
+                    b_all |= b_layers[layer_h]
+                    for idx_h in probe_l[layer_h] & b_layers[layer_h]:
+                        cell_penalty[(layer_h, idx_h)] = min(
+                            cap_trace, cell_penalty.get((layer_h, idx_h), 0.0) + bump_trace
+                        )
+                        row_start = (idx_h // nx_g) * nx_g
+                        if idx_h > row_start:
+                            n_h = idx_h - 1
+                            cell_penalty[(layer_h, n_h)] = min(
+                                24.0, cell_penalty.get((layer_h, n_h), 0.0) + 2.5
+                            )
+                        if idx_h + 1 < row_start + nx_g:
+                            n_h = idx_h + 1
+                            cell_penalty[(layer_h, n_h)] = min(
+                                24.0, cell_penalty.get((layer_h, n_h), 0.0) + 2.5
+                            )
+                        if idx_h >= nx_g:
+                            n_h = idx_h - nx_g
+                            cell_penalty[(layer_h, n_h)] = min(
+                                24.0, cell_penalty.get((layer_h, n_h), 0.0) + 2.5
+                            )
+                        if idx_h + nx_g < n_cells:
+                            n_h = idx_h + nx_g
+                            cell_penalty[(layer_h, n_h)] = min(
+                                24.0, cell_penalty.get((layer_h, n_h), 0.0) + 2.5
+                            )
+                for idx_h in probe_via & b_all:
+                    for layer_v in range(n_ly):
+                        cell_penalty[(layer_v, idx_h)] = min(
+                            cap_trace, cell_penalty.get((layer_v, idx_h), 0.0) + 12.0
+                        )
+                routed_net_data.pop(bname, None)
+                ripup_counts[bcode] = ripup_counts.get(bcode, 0) + 1
+                _unregister_cells(bcode, b_layers, bvia)
+            total_ripups += 1
+            if total_ripups == 1 or total_ripups % 25 == 0:
+                elapsed = time.monotonic() - t_start
+                print(
+                    f"  Rip-up #{total_ripups} ({elapsed:.1f}s, pending={len(pending)}): "
+                    f"'{net_name}' cleared {chosen_blockers}",
+                    flush=True,
+                )
+            if ping_pong:
+                for bname in chosen_blockers:
+                    if bname not in pending:
+                        pending.append(bname)
+            else:
+                for bname in reversed(chosen_blockers):
+                    if bname not in pending:
+                        pending.insert(0, bname)
+            pending.insert(0, net_name)
+            continue
+
+        routed_net_data[net_name] = (ncode, width, all_paths, used_anchors, junctions, anchors)
+        net_marks[net_name] = (ncode, cur_l, cur_via)
+
+    if total_ripups > 0:
+        print(f"  Completed routing cleanly after {total_ripups} local rip-up(s).", flush=True)
+
+    for net_name, (
+        ncode,
+        width,
+        all_paths,
+        used_anchors,
+        junctions,
+        anchors,
+    ) in routed_net_data.items():
+        net_item = net_items[net_name]
         for idx_a in used_anchors:
             cx, cy, layers, (gx, gy) = anchors[idx_a]
             sx, sy = router.to_mm(gx, gy)
@@ -850,10 +1973,20 @@ def _attempt_route(
                         add_via(board, ax, ay, net_item)
                         emitted_vias.add((gx1, gy1))
                 else:
-                    ly_id = pcbnew.F_Cu if l1 == 0 else pcbnew.B_Cu
+                    ly_id = routing_pcb_layers[l1]
                     add_track(board, ly_id, ax, ay, bx, by, width, net_item)
 
-    return router, None, ""
+    if gnd_net is not None and remaining_gnd_pads:
+        linked_post, unlinked_post = _link_smd_gnd_pads(
+            remaining_gnd_pads, max_steps=56, max_visited=4000
+        )
+        print(
+            f"  Post-linked {linked_post}/{len(remaining_gnd_pads)} B.Cu SMD GND pads via local BFS"
+            f" ({len(unlinked_post)} remaining).",
+            flush=True,
+        )
+
+    return router, None, "", cell_penalty
 
 
 def route_and_pour_board(
@@ -879,15 +2012,24 @@ def route_and_pour_board(
     signal_width: float = 0.25,
     edge_clearance: float = 0.40,
     clearance: float = 0.20,
+    max_retries: int = 12,
+    stitch_grid_mm: float = 9.0,
+    max_expansions: int = 0,
 ) -> None:
-    """Route all non-GND nets with DFM rules, stitch GND vias, and pour F.Cu/B.Cu GND zones."""
+    """Route all non-GND nets with DFM rules, stitch GND vias, and pour GND zones."""
     promoted_nets: list[str] = []
+    seen_orders: set[tuple[str, ...]] = {()}
+    carry_penalty: dict[tuple[int, int], float] = {}
     router: GridRouter | None = None
     last_err = ""
-    for _ in range(6):
+    for attempt in range(max_retries):
+        print(
+            f"Routing attempt {attempt + 1}/{max_retries} (promoted={promoted_nets})...",
+            flush=True,
+        )
         for trk in list(board.GetTracks()):
             board.Delete(trk)
-        router, failed_net, last_err = _attempt_route(
+        router, failed_net, last_err, ret_penalty = _attempt_route(
             board,
             footprints,
             net_items,
@@ -902,31 +2044,123 @@ def route_and_pour_board(
             edge_clearance=edge_clearance,
             clearance=clearance,
             promoted_nets=promoted_nets,
+            max_expansions=max_expansions,
+            initial_cell_penalty=carry_penalty,
         )
         if failed_net is None:
+            print(f"Routing succeeded on attempt {attempt + 1}.", flush=True)
             break
-        if failed_net not in promoted_nets:
-            promoted_nets.append(failed_net)
-        else:
+        print(f"  Attempt {attempt + 1} failed on net '{failed_net}': {last_err}", flush=True)
+        carry_penalty = {k: v * 0.5 for k, v in ret_penalty.items() if v >= 1.0}
+        if failed_net in promoted_nets:
+            promoted_nets.remove(failed_net)
+        promoted_nets.insert(0, failed_net)
+        order_key = tuple(promoted_nets)
+        if order_key in seen_orders:
             break
+        seen_orders.add(order_key)
     else:
         raise RuntimeError(last_err)
 
     if failed_net is not None or router is None:
         raise RuntimeError(last_err)
 
-    # Board-wide GND stitching vias on a 9 mm grid (skipping keepouts/pads/tracks).
+    # Board-wide GND stitching vias on a regular grid (skipping keepouts/pads/tracks).
     gnd_net = net_items.get("GND")
     if gnd_net is not None:
         gnd_code = gnd_net.GetNetCode()
-        gx_step = round(9.0 / router.step)
+        eff_stitch_mm = (
+            min(stitch_grid_mm, 5.0) if board.GetCopperLayerCount() >= 4 else stitch_grid_mm
+        )
+        gx_step = max(4, round(eff_stitch_mm / router.step))
+        stitched_vias: list[pcbnew.PCB_VIA] = []
         for gy in range(8, router.ny - 8, gx_step):
             for gx in range(8, router.nx - 8, gx_step):
                 if router.can_place_via(gx, gy, gnd_code):
                     vx, vy = router.to_mm(gx, gy)
-                    add_via(board, vx, vy, gnd_net)
+                    stitched_vias.append(add_via(board, vx, vy, gnd_net))
                     router.mark_via_obstacle(vx, vy, 0.70, gnd_code)
 
         pour_gnd_zones(
             board, gnd_net, x0, y0, x1, y1, edge_clearance=edge_clearance, clearance=clearance
         )
+        zones_list = list(board.Zones())
+        removed_dangling = 0
+        for via in stitched_vias:
+            vpos = via.GetPosition()
+            connected_layers = sum(
+                1 for z in zones_list if z.HitTestFilledArea(z.GetFirstLayer(), vpos)
+            )
+            if connected_layers < 2:
+                board.Delete(via)
+                removed_dangling += 1
+        if removed_dangling > 0:
+            board.BuildConnectivity()
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+            board.BuildConnectivity()
+
+        if board.GetCopperLayerCount() >= 4:
+            in1_zone = next((z for z in zones_list if z.GetFirstLayer() == pcbnew.In1_Cu), None)
+            if in1_zone is not None:
+                gnd_via_pts = [
+                    t.GetPosition()
+                    for t in board.GetTracks()
+                    if isinstance(t, pcbnew.PCB_VIA) and t.GetNetCode() == gnd_code
+                ]
+                added_island_vias = 0
+                for z in zones_list:
+                    ly_id = z.GetFirstLayer()
+                    if ly_id == pcbnew.In1_Cu:
+                        continue
+                    polys = z.GetFilledPolysList(ly_id)
+                    for idx_o in range(polys.OutlineCount()):
+                        o = polys.Outline(idx_o)
+                        ps = pcbnew.SHAPE_POLY_SET()
+                        ps.AddOutline(o)
+                        if any(ps.Contains(pt_v) for pt_v in gnd_via_pts):
+                            continue
+                        bb = o.BBox()
+                        cx_bb = pcbnew.ToMM(bb.GetCenter().x)
+                        cy_bb = pcbnew.ToMM(bb.GetCenter().y)
+                        bx0_g = max(
+                            2, math.floor((pcbnew.ToMM(bb.GetLeft()) - router.x0) / router.step)
+                        )
+                        bx1_g = min(
+                            router.nx - 3,
+                            math.ceil((pcbnew.ToMM(bb.GetRight()) - router.x0) / router.step),
+                        )
+                        by0_g = max(
+                            2, math.floor((pcbnew.ToMM(bb.GetTop()) - router.y0) / router.step)
+                        )
+                        by1_g = min(
+                            router.ny - 3,
+                            math.ceil((pcbnew.ToMM(bb.GetBottom()) - router.y0) / router.step),
+                        )
+                        cands: list[tuple[float, int, int]] = []
+                        for gy_i in range(by0_g, by1_g + 1):
+                            vm = router.y0 + gy_i * router.step
+                            for gx_i in range(bx0_g, bx1_g + 1):
+                                um = router.x0 + gx_i * router.step
+                                pt_c = pcbnew.VECTOR2I(pcbnew.FromMM(um), pcbnew.FromMM(vm))
+                                if ps.Contains(pt_c) and router.can_place_via(gx_i, gy_i, gnd_code):
+                                    cands.append(
+                                        ((um - cx_bb) ** 2 + (vm - cy_bb) ** 2, gx_i, gy_i)
+                                    )
+                        cands.sort()
+                        for _, gx_i, gy_i in cands:
+                            vx, vy = router.to_mm(gx_i, gy_i)
+                            pt_c = pcbnew.VECTOR2I(pcbnew.FromMM(vx), pcbnew.FromMM(vy))
+                            if in1_zone.HitTestFilledArea(pcbnew.In1_Cu, pt_c):
+                                add_via(board, vx, vy, gnd_net)
+                                router.mark_via_obstacle(vx, vy, 0.70, gnd_code)
+                                gnd_via_pts.append(pt_c)
+                                added_island_vias += 1
+                                break
+                if added_island_vias > 0:
+                    board.BuildConnectivity()
+                    pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+                    board.BuildConnectivity()
+                    print(
+                        f"  Added {added_island_vias} targeted GND island stitching via(s).",
+                        flush=True,
+                    )

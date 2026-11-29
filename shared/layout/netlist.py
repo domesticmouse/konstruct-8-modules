@@ -171,10 +171,9 @@ def parse_netlist(
     return components, nets
 
 
-def parse_schematic_unit1_uuids(sch_path: pathlib.Path) -> dict[str, str]:
-    """Extract unit-1 symbol UUIDs from a flat single-sheet schematic."""
+def _collect_unit1_uuids(sch_path: pathlib.Path, prefix: str, out: dict[str, str]) -> None:
+    """Recursively collect unit-1 hierarchical path UUIDs from a KiCad schematic."""
     tree = parse_sexpr(sch_path.read_text(encoding="utf-8"))
-    uuids: dict[str, str] = {}
     for sym in _find_children(tree, "symbol"):
         ref = None
         for prop in _find_children(sym, "property"):
@@ -184,5 +183,23 @@ def parse_schematic_unit1_uuids(sch_path: pathlib.Path) -> dict[str, str]:
         unit_n = _find_child(sym, "unit")
         uuid_n = _find_child(sym, "uuid")
         if ref and not ref.startswith("#") and unit_n and uuid_n and unit_n[1] == "1":
-            uuids[ref] = uuid_n[1]
+            out[ref] = f"{prefix}{uuid_n[1]}"
+
+    for sheet in _find_children(tree, "sheet"):
+        sheet_uuid_n = _find_child(sheet, "uuid")
+        sheetfile = None
+        for prop in _find_children(sheet, "property"):
+            if len(prop) >= 3 and prop[1] == "Sheetfile":
+                sheetfile = prop[2]
+                break
+        if sheet_uuid_n and sheetfile:
+            sub_path = sch_path.parent / sheetfile
+            if sub_path.exists():
+                _collect_unit1_uuids(sub_path, f"{prefix}{sheet_uuid_n[1]}/", out)
+
+
+def parse_schematic_unit1_uuids(sch_path: pathlib.Path) -> dict[str, str]:
+    """Extract unit-1 symbol UUID paths from flat or hierarchical KiCad schematics."""
+    uuids: dict[str, str] = {}
+    _collect_unit1_uuids(sch_path, "", uuids)
     return uuids

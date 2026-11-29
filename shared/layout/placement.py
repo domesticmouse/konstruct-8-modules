@@ -41,6 +41,15 @@ def placement_to_board_coords(
     return parts, fiducials
 
 
+def mounting_holes_to_board_coords(data: dict) -> dict[str, tuple[float, float]]:
+    """Convert board-local placement.json mounting_holes to absolute KiCad canvas coordinates."""
+    x0, y0 = (float(v) for v in data["board_origin_mm"])
+    holes: dict[str, tuple[float, float]] = {}
+    for ref, entry in data.get("mounting_holes", {}).items():
+        holes[ref] = (x0 + float(entry["x"]), y0 + float(entry["y"]))
+    return holes
+
+
 def sync_placement_from_pcb(pcb_path: pathlib.Path, placement_path: pathlib.Path) -> int:
     """Sync manual KiCad GUI footprint moves from `pcb_path` back into `placement.json`."""
     data = load_placement(placement_path)
@@ -50,6 +59,7 @@ def sync_placement_from_pcb(pcb_path: pathlib.Path, placement_path: pathlib.Path
     changed = 0
     parts = data["parts"]
     fids = data.get("fiducials", {})
+    holes = data.get("mounting_holes", {})
 
     for fp in board.GetFootprints():
         ref = fp.GetReference().strip()
@@ -80,6 +90,17 @@ def sync_placement_from_pcb(pcb_path: pathlib.Path, placement_path: pathlib.Path
                 round(float(entry["x"]), 3) != lx
                 or round(float(entry["y"]), 3) != ly
                 or str(entry.get("side", "B.Cu")) != side
+            ):
+                changed += 1
+            entry["x"] = lx
+            entry["y"] = ly
+            entry["side"] = side
+        elif ref in holes:
+            entry = holes[ref]
+            if (
+                round(float(entry["x"]), 3) != lx
+                or round(float(entry["y"]), 3) != ly
+                or str(entry.get("side", "F.Cu")) != side
             ):
                 changed += 1
             entry["x"] = lx
@@ -165,7 +186,7 @@ def _panel_bushing_local(fp: pcbnew.FOOTPRINT, x0: float, y0: float) -> tuple[fl
         dx = 2.5 * math.cos(rad) + (-7.5) * math.sin(rad)
         dy = -2.5 * math.sin(rad) + (-7.5) * math.cos(rad)
         return (ox + dx, oy + dy)
-    if "WQP-PJ398SM" in fp_id:
+    if "WQP-PJ398SM" in fp_id or "WQP-PJ366ST" in fp_id:
         rot = fp.GetOrientationDegrees()
         rad = math.radians(rot)
         return (ox + 6.48 * math.sin(rad), oy + 6.48 * math.cos(rad))
@@ -184,8 +205,11 @@ def validate_placement(
     x0, y0 = (float(v) for v in placement_data["board_origin_mm"])
     bw, bh = (float(v) for v in placement_data["board_size_mm"])
     panel_hp = int(placement_data.get("panel_hp", round(bw / 5.08)))
-    panel_w_table = {8: 40.30, 10: 50.50, 12: 60.60, 14: 70.80, 16: 80.90}
-    panel_w = panel_w_table.get(panel_hp, round(panel_hp * 5.08 - 0.3, 2))
+    panel_w_table = {8: 40.30, 10: 50.50, 12: 60.60, 14: 70.80, 16: 80.90, 54: 274.00}
+    if "panel_size_mm" in placement_data:
+        panel_w = float(placement_data["panel_size_mm"][0])
+    else:
+        panel_w = panel_w_table.get(panel_hp, round(panel_hp * 5.08 - 0.3, 2))
     panel_x_off = (panel_w - bw) * 0.5
     panel_y_off = (128.50 - bh) * 0.5
 
@@ -196,9 +220,13 @@ def validate_placement(
         ref = fp.GetReference().strip()
         board_fps[ref] = fp
 
-    placed_non_fid = {r for r in board_fps if not r.upper().startswith("FID")}
-    missing = sorted(set(components) - placed_non_fid)
-    extra = sorted(placed_non_fid - set(components))
+    placed_non_board_only = {
+        r
+        for r, fp in board_fps.items()
+        if not r.upper().startswith("FID") and not (hasattr(fp, "IsBoardOnly") and fp.IsBoardOnly())
+    }
+    missing = sorted(set(components) - placed_non_board_only)
+    extra = sorted(placed_non_board_only - set(components))
     if missing:
         errors.append(f"Missing components in placement: {', '.join(missing)}")
     if extra:

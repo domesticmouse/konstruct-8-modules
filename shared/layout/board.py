@@ -39,15 +39,20 @@ def create_base_board(
     revision: str = "Rev 1.0",
     date: str = "2026-11",
     company: str = "",
+    paper: str = "A4",
     track_width: float = 0.25,
     clearance: float = 0.20,
     via_diam: float = 0.60,
     via_drill: float = 0.30,
     edge_clearance: float = 0.40,
     set_board_origin: bool = True,
+    copper_layers: int = 2,
 ) -> pcbnew.BOARD:
     """Create a fresh KiCad 10 PCB via LoadBoard() shell with rectangular Edge.Cuts outline."""
-    minimal_pcb = """(kicad_pcb
+    if copper_layers not in (2, 4):
+        raise ValueError(f"Unsupported copper_layers={copper_layers}; expected 2 or 4")
+    inner_layers = '\t\t(4 "In1.Cu" power)\n\t\t(6 "In2.Cu" signal)\n' if copper_layers == 4 else ""
+    minimal_pcb = f"""(kicad_pcb
 \t(version 20240108)
 \t(generator "pcbnew")
 \t(generator_version "10.0")
@@ -55,10 +60,10 @@ def create_base_board(
 \t\t(thickness 1.6)
 \t\t(legacy_teardrops no)
 \t)
-\t(paper "A4")
+\t(paper "{paper}")
 \t(layers
 \t\t(0 "F.Cu" signal)
-\t\t(2 "B.Cu" signal)
+{inner_layers}\t\t(2 "B.Cu" signal)
 \t\t(9 "F.Adhes" user "F.Adhesive")
 \t\t(11 "B.Adhes" user "B.Adhesive")
 \t\t(13 "F.Paste" user)
@@ -250,6 +255,42 @@ def add_fiducials(
             pad.SetNetCode(0)
         fids[ref] = fp
     return fids
+
+
+def add_mounting_holes(
+    board: pcbnew.BOARD,
+    mounting_holes: dict[str, tuple[float, float]],
+    *,
+    fp_name: str = "MountingHole_3.2mm_M3",
+    fp_dir: pathlib.Path = FP_DIR,
+) -> dict[str, pcbnew.FOOTPRINT]:
+    """Load and place board-only M3 mounting holes (not in netlist) with DNP/BOM/Pos exclusions."""
+    holes: dict[str, pcbnew.FOOTPRINT] = {}
+    lib_path = str(fp_dir / "MountingHole.pretty")
+    for ref, (mx, my) in mounting_holes.items():
+        fp = pcbnew.FootprintLoad(lib_path, fp_name)
+        if fp is None:
+            raise RuntimeError(f"Failed to load MountingHole:{fp_name} from {lib_path}")
+        board.Add(fp)
+        fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(mx), pcbnew.FromMM(my)))
+        fp.SetOrientationDegrees(0.0)
+        fp.SetReference(ref)
+        fp.SetValue("M3 Standoff")
+        if hasattr(fp, "SetBoardOnly"):
+            fp.SetBoardOnly(True)
+        fp.SetDNP(True)
+        fp.SetExcludedFromBOM(True)
+        fp.SetExcludedFromPosFiles(True)
+        for fld in fp.GetFields():
+            fld.SetVisible(False)
+        fp.Reference().SetLayer(pcbnew.F_Fab)
+        fp.Reference().SetVisible(False)
+        fp.Value().SetLayer(pcbnew.F_Fab)
+        fp.Value().SetVisible(False)
+        for pad in fp.Pads():
+            pad.SetNetCode(0)
+        holes[ref] = fp
+    return holes
 
 
 def assign_nets(

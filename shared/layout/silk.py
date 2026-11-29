@@ -98,9 +98,10 @@ def apply_value_silkscreen(
         fp = footprints[ref]
         pos = fp.GetPosition()
         px, py = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
+        base = ref.split("_", 1)[1] if "_" in ref else ref
         if ref == "J_PWR":
             tier = 0
-        elif ref.startswith(("U", "C1", "C2", "C8")):
+        elif ref.startswith(("C_BULK", "C_PWR")) or base.startswith(("U", "DD", "C1", "C2", "C8")):
             tier = 1
         elif ref.startswith("TP"):
             tier = 2
