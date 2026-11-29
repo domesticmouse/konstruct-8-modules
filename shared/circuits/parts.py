@@ -589,7 +589,7 @@ def jack_trs_non_switching(label: str, *, ref: str, tag: str = "") -> Part:
 
 
 def pot_9mm(value: str, label: str, *, ref: str, tag: str = "") -> Part:
-    """Instantiate an Alpha RV09AF-40 / Alps RK09K 9 mm vertical pot (manual THT on F.Cu)."""
+    """Instantiate an Alpha RD901F-40-15R1 9 mm vertical pot (manual THT on F.Cu)."""
     part = Part(
         "Device",
         "R_Potentiometer",
@@ -598,7 +598,7 @@ def pot_9mm(value: str, label: str, *, ref: str, tag: str = "") -> Part:
         footprint="Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical",
         tag=tag or ref,
     )
-    part.fields["MPN"] = f"RV09AF-40-20K-{value}"
+    part.fields["MPN"] = f"RD901F-40-15R1-{value.upper()}"
     part.fields["Manufacturer"] = "Alpha"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label

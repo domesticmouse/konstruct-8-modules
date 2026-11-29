@@ -77,7 +77,7 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
   - **Power Series (`R14`, `R15`)**: `1206` `10Ω` `0.25 W` SMD.
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
   - **Jacks (`XS1`–`XS4`)**: `4×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
-  - **Potentiometers (`R1`–`R7`)**: `7×` Alpha `RV09AF-40` 9 mm vertical pots preserving **all 7 original tapers** (`B1M`, `B250k`, `B100k ×2`, `B50k`, `B10k`, `A100k`; `7.2 mm` PTH GND drill, `11.0 mm` keepout). *Note: keeping `B1M` on `DECAY` (`R1 || R30 = 47k`) preserves the characteristic rapid-rise / smooth-near-oscillation feedback law.*
+  - **Potentiometers (`R1`–`R7`)**: `7×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 7 original tapers** (`B1M`, `B250k`, `B100k ×2`, `B50k`, `B10k`, `A100k`). *Note: keeping `B1M` on `DECAY` (`R1 || R30 = 47k`) preserves the characteristic rapid-rise / smooth-near-oscillation feedback law.*
   - **`SWEEP` Toggle (`SW1`)**: `1×` Tayda `A-6087` (`Dailywell 2MS1` `10-48` SPDT `ON-ON`, `5.2 mm` PTH GND drill, `8.2 mm` keepout).
   - **Manual `TRIG` Push-Button (`SW2`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` black / `A-4819` red / `A-4817` white, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
   - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).

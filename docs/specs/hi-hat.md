@@ -84,7 +84,7 @@ All improvements stay strictly within the preservation envelope—the six-oscill
   - **Power Series (`R27`, `R28`)**: `1206` `10Ω` `0.25 W` SMD.
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
   - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-PJ398SM` vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
-  - **Potentiometers (`R1`–`R4`)**: `4×` Alpha `RV09AF-40` 9 mm vertical pots preserving **all 4 stock tapers** (`B100k`, `B10k ×2` with `R2` permanently locked to `B10k`, `B250k`; `7.2 mm` PTH GND drill, `11.0 mm` keepout).
+  - **Potentiometers (`R1`–`R4`)**: `4×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 4 stock tapers** (`B100k`, `B10k ×2` with `R2` permanently locked to `B10k`, `B250k`).
   - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`12×12×7.3 mm` THT tactile switch, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` / `A-4819` / `A-4817`, `~12.5 mm` NPTH panel cutout — verify physical cap OD and protrusion height above `10.5 mm + 1.6 mm` stack before panel Gerber freeze).
   - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:

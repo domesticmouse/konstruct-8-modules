@@ -153,7 +153,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 | Component | Standard Part / MPN | KiCad Footprint | Bushing / Shaft Offset (`rot=0`) | Panel Drill | Keepout OD |
 | --- | --- | --- | --- | --- | --- |
 | **3.5mm Mono Jack** | QingPu `WQP-PJ398SM` | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` | `(0.00, +6.48 mm)` from Pad `S` | `6.2 mm` (PTH GND) | `9.5 mm` |
-| **9mm Vertical Pot** | Alpha `RV09AF-40` / Alps `RK09K` | `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical` | `(+2.50, -7.00 mm)` *(verify `fp_circle`)* | `7.2 mm` (PTH GND) | `11.0 mm` |
+| **9mm Vertical Pot (`pot_9mm`)** | Alpha `RD901F-40-15R1-*` *(M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft)* | `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical` | `(+7.50, +2.50 mm)` (`(+2.50, -7.50 mm)` at `rot=90°`, per `fp_circle`) | `7.2 mm` (PTH GND) | `11.0 mm` |
 | **Sub-Mini Toggle (`10-48`)** | Dailywell `2MS1` / Tayda `A-6087` | `Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1` | `(0.00, 0.00 mm)` | `5.2 mm` (PTH GND) | `8.2 mm` |
 | **3mm THT LED** | Standard `3 mm` or Tayda `A-1076` (2-pin R/G) | `LED_THT:LED_D3.0mm` | `(+1.27, 0.00 mm)` | `3.2 mm` (NPTH) | `4.0 mm` |
 

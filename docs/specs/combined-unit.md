@@ -109,7 +109,7 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
   - **Headphone Output Isolation (`2×`)**: `1206` `10Ω` `0.25W` (`PHONES OUT` Tip/Ring).
   - **Calibration Trimmers (`2×`, `B.Cu` `3×3 mm` SMD)**: `50k` (`RV_NOISE`, Snare avalanche preamp) and `100k` (`R61`, FM Drum bipolar VCA DC-offset null).
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
-  - **Potentiometers (`32×`)**: Alpha `RV09AF-40` / `RD901F-40` 9 mm vertical (`7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving every stock taper: `13× A100k`, `6× B100k`, `4× B250k`, `3× B10k`, `2× B1M`, `1× B50k`, `1× B5k`, `1× B1k`, `1× A500k`.
+  - **Potentiometers (`32×`)**: `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` shaft, `Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving every stock taper: `13× A100k`, `6× B100k`, `4× B250k`, `3× B10k`, `2× B1M`, `1× B50k`, `1× B5k`, `1× B1k`, `1× A500k`.
   - **Toggle Switches (`3×`)**: Dailywell `2MS1` / Tayda `A-6087` `10-48` SPDT `ON-ON` (`5.2 mm` PTH GND drill, `8.2 mm` keepout — Kick `SWEEP`, FM `FM` & `SHAPE`).
   - **Manual `TRIG` Push-Buttons (`4×`)**: Tayda `A-4812` (`12×12×7.3 mm`, `SW_PUSH-12mm`) + snap-on Round Tactile Cap (`~12.5 mm` NPTH panel cutout).
   - **Indicator LEDs (`5×`)**: `4×` `3 mm` unipolar diffused THT (`D_TRIG`) + `1×` `3 mm` `Tayda A-1076` bipolar Red/Green (`D_SIG`) (`3.2 mm` NPTH drill).
