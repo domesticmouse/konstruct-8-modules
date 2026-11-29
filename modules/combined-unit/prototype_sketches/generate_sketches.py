@@ -176,9 +176,7 @@ def write_spec_md(spec: dict[str, Any], path: Path) -> None:
     path.write_text(body, encoding="utf-8")
 
 
-def init_avionics_document(
-    sb: vpl.StepBuilder, spec: dict[str, Any], title: str
-) -> dict[str, str]:
+def init_avionics_document(sb: vpl.StepBuilder, spec: dict[str, Any], title: str) -> dict[str, str]:
     """Create a 1:1 mm VectorCraft document with Matte Black FR4 + Silver F.Mask + White F.SilkS."""
     canvas = spec["canvas"]
     width_mm = float(canvas["width_mm"])
@@ -352,8 +350,12 @@ def draw_heading_tape(
 
     # White baseline split around 015 + non-center ticks/labels
     sb.set_current_layer(layers["silks"])
-    sb.line_stroke_outlined(x0, y_base, x_015 - gap, y_base, 0.22, vpl.COLOR_SILK_PREVIEW, cap="butt")
-    sb.line_stroke_outlined(x_015 + gap, y_base, x1, y_base, 0.22, vpl.COLOR_SILK_PREVIEW, cap="butt")
+    sb.line_stroke_outlined(
+        x0, y_base, x_015 - gap, y_base, 0.22, vpl.COLOR_SILK_PREVIEW, cap="butt"
+    )
+    sb.line_stroke_outlined(
+        x_015 + gap, y_base, x1, y_base, 0.22, vpl.COLOR_SILK_PREVIEW, cap="butt"
+    )
 
     labels = {0: "330", 15: "345", 30: "N", 45: "015", 60: "030", 75: "045", 90: "060"}
     for step in range(0, 91, 3):
@@ -397,38 +399,94 @@ def draw_pitch_ladder_and_fpv(
     """HUD Pitch Ladder (+10 / 0 horizon / -10 dashed) in F.SilkS + FPV (-o-) in F.Mask."""
     sb.set_current_layer(layers["silks"])
     if framed:
-        pts = vpl.chamfer_rect_points(cx - 11.8, cy - 9.2, cx + 11.8, cy + 9.2, tl=1.8, tr=1.8, br=1.8, bl=1.8)
+        pts = vpl.chamfer_rect_points(
+            cx - 11.8, cy - 9.2, cx + 11.8, cy + 9.2, tl=1.8, tr=1.8, br=1.8, bl=1.8
+        )
         sb.polygon_stroke_outlined(pts, 0.26, vpl.COLOR_SILK_PREVIEW, closed=True, align="inside")
 
     y_top = cy - 5.2
     for sign in (-1, 1):
         pts = [(cx + sign * 3.1, y_top), (cx + sign * 8.2, y_top), (cx + sign * 8.2, y_top + 1.15)]
         sb.polygon_stroke_outlined(pts, 0.28, vpl.COLOR_SILK_PREVIEW, closed=False, cap="butt")
-    draw_centered_text(sb, cx + 9.0, y_top, "10", 1.35, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="left")
+    draw_centered_text(
+        sb,
+        cx + 9.0,
+        y_top,
+        "10",
+        1.35,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="left",
+    )
 
     for sign in (-1, 1):
-        sb.line_stroke_outlined(cx + sign * 4.55, cy, cx + sign * 10.0, cy, 0.30, vpl.COLOR_SILK_PREVIEW, cap="butt")
+        sb.line_stroke_outlined(
+            cx + sign * 4.55, cy, cx + sign * 10.0, cy, 0.30, vpl.COLOR_SILK_PREVIEW, cap="butt"
+        )
 
     y_bot = cy + 5.2
     for sign in (-1, 1):
         xs = [3.1, 4.7, 6.4, 8.2]
         if sign < 0:
-            sb.line_stroke_outlined(cx - xs[0], y_bot, cx - xs[1], y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt")
-            sb.line_stroke_outlined(cx - 5.4, y_bot, cx - 6.9, y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt")
-            sb.polygon_stroke_outlined([(cx - 7.5, y_bot), (cx - xs[3], y_bot), (cx - xs[3], y_bot - 1.15)], 0.26, vpl.COLOR_SILK_PREVIEW, closed=False, cap="butt")
+            sb.line_stroke_outlined(
+                cx - xs[0], y_bot, cx - xs[1], y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt"
+            )
+            sb.line_stroke_outlined(
+                cx - 5.4, y_bot, cx - 6.9, y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt"
+            )
+            sb.polygon_stroke_outlined(
+                [(cx - 7.5, y_bot), (cx - xs[3], y_bot), (cx - xs[3], y_bot - 1.15)],
+                0.26,
+                vpl.COLOR_SILK_PREVIEW,
+                closed=False,
+                cap="butt",
+            )
         else:
-            sb.line_stroke_outlined(cx + xs[0], y_bot, cx + xs[1], y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt")
-            sb.line_stroke_outlined(cx + 5.4, y_bot, cx + 6.9, y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt")
-            sb.polygon_stroke_outlined([(cx + 7.5, y_bot), (cx + xs[3], y_bot), (cx + xs[3], y_bot - 1.15)], 0.26, vpl.COLOR_SILK_PREVIEW, closed=False, cap="butt")
-    draw_centered_text(sb, cx + 8.8, y_bot, "-10", 1.35, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="left")
+            sb.line_stroke_outlined(
+                cx + xs[0], y_bot, cx + xs[1], y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt"
+            )
+            sb.line_stroke_outlined(
+                cx + 5.4, y_bot, cx + 6.9, y_bot, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt"
+            )
+            sb.polygon_stroke_outlined(
+                [(cx + 7.5, y_bot), (cx + xs[3], y_bot), (cx + xs[3], y_bot - 1.15)],
+                0.26,
+                vpl.COLOR_SILK_PREVIEW,
+                closed=False,
+                cap="butt",
+            )
+    draw_centered_text(
+        sb,
+        cx + 8.8,
+        y_bot,
+        "-10",
+        1.35,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="left",
+    )
 
     # Silver Flight Path Vector (-o-) clearing horizon by > 0.9 mm
     sb.set_current_layer(layers["mask"])
     r_fpv = 1.75
     draw_arc_polyline(sb, cx, cy, r_fpv, 0.0, 360.0, 15.0, 0.38, COLOR_MASK_SILVER)
-    sb.line_stroke_outlined(cx, cy - r_fpv, cx, cy - r_fpv - 1.65, 0.38, COLOR_MASK_SILVER, cap="butt")
+    sb.line_stroke_outlined(
+        cx, cy - r_fpv, cx, cy - r_fpv - 1.65, 0.38, COLOR_MASK_SILVER, cap="butt"
+    )
     for sign in (-1, 1):
-        sb.line_stroke_outlined(cx + sign * r_fpv, cy, cx + sign * (r_fpv + 1.85), cy, 0.38, COLOR_MASK_SILVER, cap="butt")
+        sb.line_stroke_outlined(
+            cx + sign * r_fpv,
+            cy,
+            cx + sign * (r_fpv + 1.85),
+            cy,
+            0.38,
+            COLOR_MASK_SILVER,
+            cap="butt",
+        )
     roll_tri = [(cx, cy + 6.95), (cx - 0.85, cy + 8.05), (cx + 0.85, cy + 8.05)]
     sb.polygon_fill(roll_tri, COLOR_MASK_SILVER)
 
@@ -453,16 +511,33 @@ def draw_vertical_hud_tape(
 
     # White spine split +-1.4 mm around 0dB silver mark
     sb.set_current_layer(layers["silks"])
-    sb.line_stroke_outlined(x_spine, y0, x_spine, y_0db - 1.45, 0.24, vpl.COLOR_SILK_PREVIEW, cap="butt")
-    sb.line_stroke_outlined(x_spine, y_0db + 1.45, x_spine, y1, 0.24, vpl.COLOR_SILK_PREVIEW, cap="butt")
+    sb.line_stroke_outlined(
+        x_spine, y0, x_spine, y_0db - 1.45, 0.24, vpl.COLOR_SILK_PREVIEW, cap="butt"
+    )
+    sb.line_stroke_outlined(
+        x_spine, y_0db + 1.45, x_spine, y1, 0.24, vpl.COLOR_SILK_PREVIEW, cap="butt"
+    )
 
     for frac, txt in marks:
         ty = y0 + frac * (y1 - y0)
         is_zero = txt == "0dB"
         sb.set_current_layer(layers["mask"] if is_zero else layers["silks"])
         col = COLOR_MASK_SILVER if is_zero else vpl.COLOR_SILK_PREVIEW
-        sb.line_stroke_outlined(x_spine - 1.8, ty, x_spine, ty, 0.30 if is_zero else 0.20, col, cap="butt")
-        draw_centered_text(sb, x_spine - 2.35, ty, txt, 1.40, col, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="right")
+        sb.line_stroke_outlined(
+            x_spine - 1.8, ty, x_spine, ty, 0.30 if is_zero else 0.20, col, cap="butt"
+        )
+        draw_centered_text(
+            sb,
+            x_spine - 2.35,
+            ty,
+            txt,
+            1.40,
+            col,
+            font="Menlo",
+            style="Bold",
+            cap_ratio=CAP_MENLO,
+            justify="right",
+        )
 
     sb.set_current_layer(layers["mask"])
     ptr = [(x_spine + 0.35, y_0db), (x_spine + 1.85, y_0db - 0.85), (x_spine + 1.85, y_0db + 0.85)]
@@ -494,12 +569,19 @@ def draw_interrupted_box(
 
     pts: list[tuple[float, float]] = [(gap0, y)]
     if chamfer > 0.0:
-        pts.extend([
-            (x_tl, y), (x, y + chamfer),
-            (x, y + h - chamfer), (x + chamfer, y + h),
-            (x_tr, y + h), (x + w, y + h - chamfer),
-            (x + w, y + chamfer), (x_tr, y), (gap1, y),
-        ])
+        pts.extend(
+            [
+                (x_tl, y),
+                (x, y + chamfer),
+                (x, y + h - chamfer),
+                (x + chamfer, y + h),
+                (x_tr, y + h),
+                (x + w, y + h - chamfer),
+                (x + w, y + chamfer),
+                (x_tr, y),
+                (gap1, y),
+            ]
+        )
     else:
         pts.extend([(x, y), (x, y + h), (x + w, y + h), (x + w, y), (gap1, y)])
 
@@ -509,7 +591,19 @@ def draw_interrupted_box(
 
     if not same_layer and silks_layer:
         sb.set_current_layer(silks_layer)
-    draw_centered_text(sb, title_x, y, title, 1.95, title_col, font="DIN Condensed", style="Bold", cap_ratio=CAP_DIN_COND, justify="left", tracking=25)
+    draw_centered_text(
+        sb,
+        title_x,
+        y,
+        title,
+        1.95,
+        title_col,
+        font="DIN Condensed",
+        style="Bold",
+        cap_ratio=CAP_DIN_COND,
+        justify="left",
+        tracking=25,
+    )
 
 
 def draw_dzus_fastener(sb: vpl.StepBuilder, cx: float, cy: float, r: float) -> None:
@@ -527,7 +621,9 @@ def draw_shared_controls(
     for so in variant["standoffs"]:
         sx, sy = float(so["x"]), float(so["y"])
         for a0 in (0, 90, 180, 270):
-            draw_arc_polyline(sb, sx, sy, 3.70, a0 + 12, a0 + 78, 12.0, 0.20, vpl.COLOR_SILK_PREVIEW)
+            draw_arc_polyline(
+                sb, sx, sy, 3.70, a0 + 12, a0 + 78, 12.0, 0.20, vpl.COLOR_SILK_PREVIEW
+            )
 
     for el in variant["elements"]:
         t = el["type"]
@@ -542,29 +638,69 @@ def draw_shared_controls(
             for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
                 bx, by = cx + sx * c_r, cy + sy * c_r
                 pts = [(bx - sx * arm, by), (bx, by), (bx, by - sy * arm)]
-                sb.polygon_stroke_outlined(pts, 0.22, vpl.COLOR_SILK_PREVIEW, closed=False, join="miter", cap="butt")
+                sb.polygon_stroke_outlined(
+                    pts, 0.22, vpl.COLOR_SILK_PREVIEW, closed=False, join="miter", cap="butt"
+                )
 
             if style == "hud":
                 for d in (-120, -90, -60, -30, 30, 60, 90, 120):
                     a = math.radians(d - 90.0)
                     r0 = 6.35 if abs(d) == 90 else 6.60
-                    sb.line_stroke_outlined(cx + r0 * math.cos(a), cy + r0 * math.sin(a), cx + 7.20 * math.cos(a), cy + 7.20 * math.sin(a), 0.20, vpl.COLOR_SILK_PREVIEW, cap="butt")
+                    sb.line_stroke_outlined(
+                        cx + r0 * math.cos(a),
+                        cy + r0 * math.sin(a),
+                        cx + 7.20 * math.cos(a),
+                        cy + 7.20 * math.sin(a),
+                        0.20,
+                        vpl.COLOR_SILK_PREVIEW,
+                        cap="butt",
+                    )
             elif style == "cockpit":
-                draw_arc_polyline(sb, cx, cy, 6.75, -135.0, -18.0, 9.0, 0.22, vpl.COLOR_SILK_PREVIEW)
+                draw_arc_polyline(
+                    sb, cx, cy, 6.75, -135.0, -18.0, 9.0, 0.22, vpl.COLOR_SILK_PREVIEW
+                )
                 draw_arc_polyline(sb, cx, cy, 6.75, 18.0, 135.0, 9.0, 0.22, vpl.COLOR_SILK_PREVIEW)
                 for d in (-135, -108, -81, -54, -27, 27, 54, 81, 108, 135):
                     a = math.radians(d - 90.0)
                     maj = abs(d) == 135
-                    sb.line_stroke_outlined(cx + 6.20 * math.cos(a), cy + 6.20 * math.sin(a), cx + (7.50 if maj else 7.15) * math.cos(a), cy + (7.50 if maj else 7.15) * math.sin(a), 0.26 if maj else 0.18, vpl.COLOR_SILK_PREVIEW, cap="butt")
+                    sb.line_stroke_outlined(
+                        cx + 6.20 * math.cos(a),
+                        cy + 6.20 * math.sin(a),
+                        cx + (7.50 if maj else 7.15) * math.cos(a),
+                        cy + (7.50 if maj else 7.15) * math.sin(a),
+                        0.26 if maj else 0.18,
+                        vpl.COLOR_SILK_PREVIEW,
+                        cap="butt",
+                    )
             else:  # hybrid
-                draw_arc_polyline(sb, cx, cy, 6.85, -120.0, -18.0, 10.0, 0.18, vpl.COLOR_SILK_PREVIEW)
+                draw_arc_polyline(
+                    sb, cx, cy, 6.85, -120.0, -18.0, 10.0, 0.18, vpl.COLOR_SILK_PREVIEW
+                )
                 draw_arc_polyline(sb, cx, cy, 6.85, 18.0, 120.0, 10.0, 0.18, vpl.COLOR_SILK_PREVIEW)
                 for d in (-120, -90, -45, 45, 90, 120):
                     a = math.radians(d - 90.0)
                     maj = abs(d) in (90, 120)
-                    sb.line_stroke_outlined(cx + 6.30 * math.cos(a), cy + 6.30 * math.sin(a), cx + (7.40 if maj else 7.15) * math.cos(a), cy + (7.40 if maj else 7.15) * math.sin(a), 0.24 if maj else 0.18, vpl.COLOR_SILK_PREVIEW, cap="butt")
+                    sb.line_stroke_outlined(
+                        cx + 6.30 * math.cos(a),
+                        cy + 6.30 * math.sin(a),
+                        cx + (7.40 if maj else 7.15) * math.cos(a),
+                        cy + (7.40 if maj else 7.15) * math.sin(a),
+                        0.24 if maj else 0.18,
+                        vpl.COLOR_SILK_PREVIEW,
+                        cap="butt",
+                    )
 
-            draw_centered_text(sb, cx, cy - 8.65, lbl, 1.80, vpl.COLOR_SILK_PREVIEW, font="DIN Condensed", style="Bold", cap_ratio=CAP_DIN_COND)
+            draw_centered_text(
+                sb,
+                cx,
+                cy - 8.65,
+                lbl,
+                1.80,
+                vpl.COLOR_SILK_PREVIEW,
+                font="DIN Condensed",
+                style="Bold",
+                cap_ratio=CAP_DIN_COND,
+            )
 
             # 3 crisp silver HASL target pips (-150, 0, +150 deg)
             sb.set_current_layer(layers["mask"])
@@ -577,45 +713,98 @@ def draw_shared_controls(
             # Open-right arc clearing 6.75 mm NPTH + right LED at X=21.5
             if style == "cockpit":
                 sb.set_current_layer(layers["silks"])
-                draw_arc_polyline(sb, cx, cy, 7.25, 142.0, 398.0, 12.0, 0.30, vpl.COLOR_SILK_PREVIEW)
+                draw_arc_polyline(
+                    sb, cx, cy, 7.25, 142.0, 398.0, 12.0, 0.30, vpl.COLOR_SILK_PREVIEW
+                )
             else:
                 sb.set_current_layer(layers["mask"])
                 draw_arc_polyline(sb, cx, cy, 7.25, 142.0, 398.0, 12.0, 0.36, COLOR_MASK_SILVER)
                 if style == "hud":
                     sb.set_current_layer(layers["silks"])
                     for dx, dy in ((0.0, -1.0), (-1.0, 0.0)):
-                        sb.line_stroke_outlined(cx + dx * 7.85, cy + dy * 7.85, cx + dx * 8.55, cy + dy * 8.55, 0.26, vpl.COLOR_SILK_PREVIEW, cap="butt")
+                        sb.line_stroke_outlined(
+                            cx + dx * 7.85,
+                            cy + dy * 7.85,
+                            cx + dx * 8.55,
+                            cy + dy * 8.55,
+                            0.26,
+                            vpl.COLOR_SILK_PREVIEW,
+                            cap="butt",
+                        )
             sb.set_current_layer(layers["silks"])
-            draw_centered_text(sb, cx, cy + 8.75, "TRIG", 1.75, vpl.COLOR_SILK_PREVIEW, font="DIN Condensed", style="Bold", cap_ratio=CAP_DIN_COND)
+            draw_centered_text(
+                sb,
+                cx,
+                cy + 8.75,
+                "TRIG",
+                1.75,
+                vpl.COLOR_SILK_PREVIEW,
+                font="DIN Condensed",
+                style="Bold",
+                cap_ratio=CAP_DIN_COND,
+            )
 
         elif t == "led":
             sb.set_current_layer(layers["mask"])
             draw_arc_polyline(sb, cx, cy, 2.50, 0.0, 360.0, 18.0, 0.30, COLOR_MASK_SILVER)
             if lbl == "SIG":
                 sb.set_current_layer(layers["silks"])
-                draw_centered_text(sb, cx, cy + 4.15, "SIG", 1.60, vpl.COLOR_SILK_PREVIEW, font="DIN Alternate", style="Bold", cap_ratio=CAP_DIN_ALT)
+                draw_centered_text(
+                    sb,
+                    cx,
+                    cy + 4.15,
+                    "SIG",
+                    1.60,
+                    vpl.COLOR_SILK_PREVIEW,
+                    font="DIN Alternate",
+                    style="Bold",
+                    cap_ratio=CAP_DIN_ALT,
+                )
 
         elif t == "toggle":
             if style in ("cockpit", "hybrid"):
                 sb.set_current_layer(layers["mask"])
                 if lbl == "SWEEP":
                     for sx in (-1, 1):
-                        pts = [(cx + sx * 4.35, cy - 3.2), (cx + sx * 4.85, cy - 3.2), (cx + sx * 4.85, cy + 3.2), (cx + sx * 4.35, cy + 3.2)]
-                        sb.polygon_stroke_outlined(pts, 0.28, COLOR_MASK_SILVER, closed=False, join="miter", cap="butt")
+                        pts = [
+                            (cx + sx * 4.35, cy - 3.2),
+                            (cx + sx * 4.85, cy - 3.2),
+                            (cx + sx * 4.85, cy + 3.2),
+                            (cx + sx * 4.35, cy + 3.2),
+                        ]
+                        sb.polygon_stroke_outlined(
+                            pts, 0.28, COLOR_MASK_SILVER, closed=False, join="miter", cap="butt"
+                        )
                 else:
                     for sy in (-1, 1):
-                        sb.line_stroke_outlined(cx - 2.6, cy + sy * 4.45, cx + 2.6, cy + sy * 4.45, 0.28, COLOR_MASK_SILVER, cap="butt")
+                        sb.line_stroke_outlined(
+                            cx - 2.6,
+                            cy + sy * 4.45,
+                            cx + 2.6,
+                            cy + sy * 4.45,
+                            0.28,
+                            COLOR_MASK_SILVER,
+                            cap="butt",
+                        )
 
             sb.set_current_layer(layers["silks"])
             if lbl == "SWEEP":
                 draw_centered_text(sb, cx, cy - 5.35, "LONG", 1.65, vpl.COLOR_SILK_PREVIEW)
                 draw_centered_text(sb, cx, cy + 5.35, "SHORT", 1.65, vpl.COLOR_SILK_PREVIEW)
             elif lbl == "FM":
-                draw_centered_text(sb, cx - 4.45, cy, "FM", 1.45, vpl.COLOR_SILK_PREVIEW, justify="right")
-                draw_centered_text(sb, cx + 4.45, cy, "ON", 1.45, vpl.COLOR_SILK_PREVIEW, justify="left")
+                draw_centered_text(
+                    sb, cx - 4.45, cy, "FM", 1.45, vpl.COLOR_SILK_PREVIEW, justify="right"
+                )
+                draw_centered_text(
+                    sb, cx + 4.45, cy, "ON", 1.45, vpl.COLOR_SILK_PREVIEW, justify="left"
+                )
             else:
-                draw_centered_text(sb, cx - 4.45, cy, "SHP", 1.45, vpl.COLOR_SILK_PREVIEW, justify="right")
-                draw_centered_text(sb, cx + 4.45, cy, "PLS", 1.45, vpl.COLOR_SILK_PREVIEW, justify="left")
+                draw_centered_text(
+                    sb, cx - 4.45, cy, "SHP", 1.45, vpl.COLOR_SILK_PREVIEW, justify="right"
+                )
+                draw_centered_text(
+                    sb, cx + 4.45, cy, "PLS", 1.45, vpl.COLOR_SILK_PREVIEW, justify="left"
+                )
 
         elif t in ("jack", "trs"):
             is_out = el["id"] in OUT_IDS
@@ -624,17 +813,46 @@ def draw_shared_controls(
                 if style == "hud":
                     for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
                         bx, by = cx + sx * 5.22, cy + sy * 5.22
-                        sb.polygon_stroke_outlined([(bx - sx * 1.35, by), (bx, by), (bx, by - sy * 1.35)], 0.28, COLOR_MASK_SILVER, closed=False, cap="butt")
+                        sb.polygon_stroke_outlined(
+                            [(bx - sx * 1.35, by), (bx, by), (bx, by - sy * 1.35)],
+                            0.28,
+                            COLOR_MASK_SILVER,
+                            closed=False,
+                            cap="butt",
+                        )
                 elif style == "cockpit":
-                    sb.rect_stroke_outlined(cx - 5.20, cy - 5.20, 10.40, 10.40, 0.30, COLOR_MASK_SILVER, align="center", join="miter")
+                    sb.rect_stroke_outlined(
+                        cx - 5.20,
+                        cy - 5.20,
+                        10.40,
+                        10.40,
+                        0.30,
+                        COLOR_MASK_SILVER,
+                        align="center",
+                        join="miter",
+                    )
                 else:
-                    pts = vpl.chamfer_rect_points(cx - 5.20, cy - 5.20, cx + 5.20, cy + 5.20, tl=1.3, tr=1.3, br=1.3, bl=1.3)
-                    sb.polygon_stroke_outlined(pts, 0.30, COLOR_MASK_SILVER, closed=True, align="center", join="miter")
+                    pts = vpl.chamfer_rect_points(
+                        cx - 5.20, cy - 5.20, cx + 5.20, cy + 5.20, tl=1.3, tr=1.3, br=1.3, bl=1.3
+                    )
+                    sb.polygon_stroke_outlined(
+                        pts, 0.30, COLOR_MASK_SILVER, closed=True, align="center", join="miter"
+                    )
 
             sb.set_current_layer(layers["silks"])
             ly = cy - 7.10
             if is_out:
-                draw_inverted_pill(sb, cx, ly, 8.0, 2.15, lbl, 1.58, vpl.COLOR_SILK_PREVIEW, chamfer=(0.45 if style in ("hud", "hybrid") else 0.0))
+                draw_inverted_pill(
+                    sb,
+                    cx,
+                    ly,
+                    8.0,
+                    2.15,
+                    lbl,
+                    1.58,
+                    vpl.COLOR_SILK_PREVIEW,
+                    chamfer=(0.45 if style in ("hud", "hybrid") else 0.0),
+                )
             else:
                 draw_centered_text(sb, cx, ly, lbl, 1.55, vpl.COLOR_SILK_PREVIEW)
 
@@ -652,41 +870,146 @@ def draw_hud_background(sb: vpl.StepBuilder, layers: dict[str, str]) -> None:
     draw_heading_tape(sb, layers, 20.0, 128.0, 5.2)
 
     sb.set_current_layer(layers["silks"])
-    draw_centered_text(sb, 150.0, 3.85, "KONSTRUCT-8 // HUD-01", 2.35, vpl.COLOR_SILK_PREVIEW, justify="left", tracking=25)
+    draw_centered_text(
+        sb,
+        150.0,
+        3.85,
+        "KONSTRUCT-8 // HUD-01",
+        2.35,
+        vpl.COLOR_SILK_PREVIEW,
+        justify="left",
+        tracking=25,
+    )
     sb.set_current_layer(layers["mask"])
-    draw_centered_text(sb, 255.0, 3.85, "C1-AVIONICS // 54HP", 1.55, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="right")
+    draw_centered_text(
+        sb,
+        255.0,
+        3.85,
+        "C1-AVIONICS // 54HP",
+        1.55,
+        COLOR_MASK_SILVER,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="right",
+    )
 
     # Corner tactical optical brackets inside top/bottom rail boundaries (clear of M3 washers)
     sb.set_current_layer(layers["mask"])
-    for bx, by, sx, sy in ((2.4, 8.5, 1, 1), (271.6, 8.5, -1, 1), (2.4, 119.8, 1, -1), (271.6, 119.8, -1, -1)):
-        sb.polygon_stroke_outlined([(bx + sx * 4.5, by), (bx, by), (bx, by + sy * 4.5)], 0.30, COLOR_MASK_SILVER, closed=False, cap="butt")
+    for bx, by, sx, sy in (
+        (2.4, 8.5, 1, 1),
+        (271.6, 8.5, -1, 1),
+        (2.4, 119.8, 1, -1),
+        (271.6, 119.8, -1, -1),
+    ):
+        sb.polygon_stroke_outlined(
+            [(bx + sx * 4.5, by), (bx, by), (bx, by + sy * 4.5)],
+            0.30,
+            COLOR_MASK_SILVER,
+            closed=False,
+            cap="butt",
+        )
 
     # Inter-lane hairline optical datum lines in clean open gutters
     sb.set_current_layer(layers["silks"])
     for y in (35.5, 60.5, 85.5):
         for seg_x in range(4, 146, 6):
-            sb.line_stroke_outlined(float(seg_x), y, float(seg_x + 3.2), y, 0.18, vpl.COLOR_SILK_PREVIEW, cap="butt")
+            sb.line_stroke_outlined(
+                float(seg_x), y, float(seg_x + 3.2), y, 0.18, vpl.COLOR_SILK_PREVIEW, cap="butt"
+            )
 
     # Left tactical callsigns
     sb.set_current_layer(layers["mask"])
     for tag, yy in (("V1 KCK", 13.7), ("V2 SNR", 38.7), ("V3 HHT", 63.7), ("V4 FMD", 88.7)):
-        draw_centered_text(sb, 3.2, yy, tag, 1.65, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="left")
+        draw_centered_text(
+            sb,
+            3.2,
+            yy,
+            tag,
+            1.65,
+            COLOR_MASK_SILVER,
+            font="Menlo",
+            style="Bold",
+            cap_ratio=CAP_MENLO,
+            justify="left",
+        )
 
-    draw_centered_text(sb, 206.0, 11.4, "[ MIXER MASTER // SUM ]", 1.60, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+    draw_centered_text(
+        sb,
+        206.0,
+        11.4,
+        "[ MIXER MASTER // SUM ]",
+        1.60,
+        COLOR_MASK_SILVER,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
 
-    # Clean silver gutter bus bars linking Voice lanes up to X=153.5 (0.9 mm clear of X=154.5 white divider)
+    # Clean silver gutter bus bars linking Voice lanes up to X=153.5
+    # (0.9 mm clear of X=154.5 white divider)
     sb.set_current_layer(layers["mask"])
-    sb.polygon_stroke_outlined([(149.8, 48.0), (152.5, 48.0), (152.5, 78.5), (153.5, 78.5)], 0.28, COLOR_MASK_SILVER, closed=False, cap="butt")
-    sb.polygon_stroke_outlined([(6.0, 82.8), (151.0, 82.8), (153.0, 84.8), (153.0, 94.0), (153.5, 94.0)], 0.28, COLOR_MASK_SILVER, closed=False, cap="butt")
-    sb.polygon_stroke_outlined([(151.8, 98.0), (153.0, 98.0), (153.0, 109.5), (153.5, 109.5)], 0.28, COLOR_MASK_SILVER, closed=False, cap="butt")
+    sb.polygon_stroke_outlined(
+        [(149.8, 48.0), (152.5, 48.0), (152.5, 78.5), (153.5, 78.5)],
+        0.28,
+        COLOR_MASK_SILVER,
+        closed=False,
+        cap="butt",
+    )
+    sb.polygon_stroke_outlined(
+        [(6.0, 82.8), (151.0, 82.8), (153.0, 84.8), (153.0, 94.0), (153.5, 94.0)],
+        0.28,
+        COLOR_MASK_SILVER,
+        closed=False,
+        cap="butt",
+    )
+    sb.polygon_stroke_outlined(
+        [(151.8, 98.0), (153.0, 98.0), (153.0, 109.5), (153.5, 109.5)],
+        0.28,
+        COLOR_MASK_SILVER,
+        closed=False,
+        cap="butt",
+    )
 
     # Snare open bay telemetry
     sb.set_current_layer(layers["silks"])
-    sb.polygon_stroke_outlined([(126.2, 43.2), (124.2, 43.2), (124.2, 52.8), (126.2, 52.8)], 0.26, vpl.COLOR_SILK_PREVIEW, closed=False, cap="butt")
-    sb.polygon_stroke_outlined([(146.2, 43.2), (148.2, 43.2), (148.2, 52.8), (146.2, 52.8)], 0.26, vpl.COLOR_SILK_PREVIEW, closed=False, cap="butt")
-    draw_centered_text(sb, 136.2, 50.4, "NOISE + BODY", 1.32, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+    sb.polygon_stroke_outlined(
+        [(126.2, 43.2), (124.2, 43.2), (124.2, 52.8), (126.2, 52.8)],
+        0.26,
+        vpl.COLOR_SILK_PREVIEW,
+        closed=False,
+        cap="butt",
+    )
+    sb.polygon_stroke_outlined(
+        [(146.2, 43.2), (148.2, 43.2), (148.2, 52.8), (146.2, 52.8)],
+        0.26,
+        vpl.COLOR_SILK_PREVIEW,
+        closed=False,
+        cap="butt",
+    )
+    draw_centered_text(
+        sb,
+        136.2,
+        50.4,
+        "NOISE + BODY",
+        1.32,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
     sb.set_current_layer(layers["mask"])
-    draw_centered_text(sb, 136.2, 46.4, "ATT // V2-SNR", 1.45, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+    draw_centered_text(
+        sb,
+        136.2,
+        46.4,
+        "ATT // V2-SNR",
+        1.45,
+        COLOR_MASK_SILVER,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
 
     draw_pitch_ladder_and_fpv(sb, layers, 136.5, 72.5, framed=False)
 
@@ -694,18 +1017,54 @@ def draw_hud_background(sb: vpl.StepBuilder, layers: dict[str, str]) -> None:
     sb.set_current_layer(layers["silks"])
     sb.line_stroke_outlined(154.5, 51.4, 154.5, 116.8, 0.22, vpl.COLOR_SILK_PREVIEW, cap="butt")
     sb.line_stroke_outlined(154.5, 51.0, 271.2, 51.0, 0.22, vpl.COLOR_SILK_PREVIEW, cap="butt")
-    for hdr, hx0, hx1 in (("[ VOICE IN ]", 156.5, 211.0), ("[ OUT -> IN ]", 214.5, 254.5), ("[ MASTER ]", 257.5, 271.0)):
+    for hdr, hx0, hx1 in (
+        ("[ VOICE IN ]", 156.5, 211.0),
+        ("[ OUT -> IN ]", 214.5, 254.5),
+        ("[ MASTER ]", 257.5, 271.0),
+    ):
         cxh = (hx0 + hx1) * 0.5
-        draw_centered_text(sb, cxh, 52.6, hdr, 1.48, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+        draw_centered_text(
+            sb,
+            cxh,
+            52.6,
+            hdr,
+            1.48,
+            vpl.COLOR_SILK_PREVIEW,
+            font="Menlo",
+            style="Bold",
+            cap_ratio=CAP_MENLO,
+        )
         sb.line_stroke_outlined(hx0, 54.0, hx1, 54.0, 0.20, vpl.COLOR_SILK_PREVIEW, cap="butt")
 
     draw_vertical_hud_tape(sb, layers, 264.5, 57.5, 81.5, accent_hazard=False)
 
     # Bottom rail telemetry (clear of M3 washers at X=7.50, 139.58, 266.58)
     sb.set_current_layer(layers["silks"])
-    draw_centered_text(sb, 20.0, 125.2, "OPTICAL HUD // 4-VOICE SYNTH + MATRIX", 1.50, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="left")
+    draw_centered_text(
+        sb,
+        20.0,
+        125.2,
+        "OPTICAL HUD // 4-VOICE SYNTH + MATRIX",
+        1.50,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="left",
+    )
     sb.set_current_layer(layers["mask"])
-    draw_centered_text(sb, 255.0, 125.2, "GND / +12V / -12V", 1.50, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="right")
+    draw_centered_text(
+        sb,
+        255.0,
+        125.2,
+        "GND / +12V / -12V",
+        1.50,
+        COLOR_MASK_SILVER,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="right",
+    )
 
 
 def draw_cockpit_background(sb: vpl.StepBuilder, layers: dict[str, str]) -> None:
@@ -717,73 +1076,314 @@ def draw_cockpit_background(sb: vpl.StepBuilder, layers: dict[str, str]) -> None
         draw_dzus_fastener(sb, dx, dy, 1.15)
 
     sb.set_current_layer(layers["silks"])
-    draw_centered_text(sb, 32.0, 3.8, "KONSTRUCT-8 // CONSOLE C1", 2.40, vpl.COLOR_SILK_PREVIEW, justify="left", tracking=30)
+    draw_centered_text(
+        sb,
+        32.0,
+        3.8,
+        "KONSTRUCT-8 // CONSOLE C1",
+        2.40,
+        vpl.COLOR_SILK_PREVIEW,
+        justify="left",
+        tracking=30,
+    )
     sb.set_current_layer(layers["mask"])
-    draw_centered_text(sb, 151.0, 3.8, "MIL-SPEC 4-CH DRUM SYNTH", 1.60, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="left")
+    draw_centered_text(
+        sb,
+        151.0,
+        3.8,
+        "MIL-SPEC 4-CH DRUM SYNTH",
+        1.60,
+        COLOR_MASK_SILVER,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="left",
+    )
 
-    # Interrupted sub-panel boundary boxes (clear of X=151.5 PLS label & X=156.75 TRIG jack keepouts)
+    # Interrupted sub-panel boundary boxes
+    # (clear of X=151.5 PLS label & X=156.75 TRIG jack keepouts)
     sb.set_current_layer(layers["silks"])
-    draw_interrupted_box(sb, 2.5, 11.2, 160.5, 23.8, "01 KICK", 8.0, 11.5, 0.0, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
-    draw_interrupted_box(sb, 2.5, 36.2, 150.2, 23.6, "02 SNARE", 8.0, 13.5, 0.0, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
-    draw_interrupted_box(sb, 2.5, 61.2, 150.2, 23.6, "03 HI-HAT", 8.0, 14.5, 0.0, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
-    draw_interrupted_box(sb, 2.5, 86.2, 150.2, 27.6, "04 FM DRUM", 8.0, 16.5, 0.0, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
-    draw_interrupted_box(sb, 164.0, 11.2, 107.5, 39.4, "MIXER CONSOLE", 172.0, 22.5, 0.0, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
+    draw_interrupted_box(
+        sb,
+        2.5,
+        11.2,
+        160.5,
+        23.8,
+        "01 KICK",
+        8.0,
+        11.5,
+        0.0,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
+    draw_interrupted_box(
+        sb,
+        2.5,
+        36.2,
+        150.2,
+        23.6,
+        "02 SNARE",
+        8.0,
+        13.5,
+        0.0,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
+    draw_interrupted_box(
+        sb,
+        2.5,
+        61.2,
+        150.2,
+        23.6,
+        "03 HI-HAT",
+        8.0,
+        14.5,
+        0.0,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
+    draw_interrupted_box(
+        sb,
+        2.5,
+        86.2,
+        150.2,
+        27.6,
+        "04 FM DRUM",
+        8.0,
+        16.5,
+        0.0,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
+    draw_interrupted_box(
+        sb,
+        164.0,
+        11.2,
+        107.5,
+        39.4,
+        "MIXER CONSOLE",
+        172.0,
+        22.5,
+        0.0,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
 
     # Patch Matrix silver border + matching silver headers (no overlapping top title)
     sb.set_current_layer(layers["mask"])
-    sb.rect_stroke_outlined(154.2, 51.4, 117.3, 65.9, 0.30, COLOR_MASK_SILVER, align="center", join="miter")
-    for hdr, hx0, hx1 in (("VOICE IN", 156.5, 211.0), ("OUT -> IN", 214.5, 254.5), ("ARMED OUT", 257.5, 270.4)):
+    sb.rect_stroke_outlined(
+        154.2, 51.4, 117.3, 65.9, 0.30, COLOR_MASK_SILVER, align="center", join="miter"
+    )
+    for hdr, hx0, hx1 in (
+        ("VOICE IN", 156.5, 211.0),
+        ("OUT -> IN", 214.5, 254.5),
+        ("ARMED OUT", 257.5, 270.4),
+    ):
         cxh = (hx0 + hx1) * 0.5
         draw_centered_text(sb, cxh, 52.8, hdr, 1.52, COLOR_MASK_SILVER)
         sb.line_stroke_outlined(hx0, 54.1, hx1, 54.1, 0.22, COLOR_MASK_SILVER, cap="butt")
 
     # Snare open bay placard: white box, inset >= 0.7 mm silver caution bars top & bottom
     sb.set_current_layer(layers["silks"])
-    sb.rect_stroke_outlined(123.8, 40.2, 26.2, 16.5, 0.24, vpl.COLOR_SILK_PREVIEW, align="center", join="miter")
-    draw_centered_text(sb, 136.9, 46.8, "CH-02 // SNARE", 1.50, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
-    draw_centered_text(sb, 136.9, 50.0, "DUAL-T + WHITE", 1.32, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+    sb.rect_stroke_outlined(
+        123.8, 40.2, 26.2, 16.5, 0.24, vpl.COLOR_SILK_PREVIEW, align="center", join="miter"
+    )
+    draw_centered_text(
+        sb,
+        136.9,
+        46.8,
+        "CH-02 // SNARE",
+        1.50,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
+    draw_centered_text(
+        sb,
+        136.9,
+        50.0,
+        "DUAL-T + WHITE",
+        1.32,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
     sb.set_current_layer(layers["mask"])
     draw_hazard_stripes(sb, 124.8, 41.0, 24.2, 2.3, 1.8, 0.52, COLOR_MASK_SILVER)
     draw_hazard_stripes(sb, 124.8, 53.5, 24.2, 2.3, 1.8, 0.52, COLOR_MASK_SILVER)
 
     # Hi-Hat open bay placard: white box, inset silver rivet dots
     sb.set_current_layer(layers["silks"])
-    sb.rect_stroke_outlined(124.2, 64.8, 25.4, 16.4, 0.26, vpl.COLOR_SILK_PREVIEW, align="center", join="miter")
-    draw_centered_text(sb, 136.9, 70.0, "AUX METALLIC", 1.50, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
-    draw_centered_text(sb, 136.9, 73.1, "CH-03 // HAT", 1.38, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
-    draw_centered_text(sb, 136.9, 76.2, "OPEN / CLOSED", 1.25, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+    sb.rect_stroke_outlined(
+        124.2, 64.8, 25.4, 16.4, 0.26, vpl.COLOR_SILK_PREVIEW, align="center", join="miter"
+    )
+    draw_centered_text(
+        sb,
+        136.9,
+        70.0,
+        "AUX METALLIC",
+        1.50,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
+    draw_centered_text(
+        sb,
+        136.9,
+        73.1,
+        "CH-03 // HAT",
+        1.38,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
+    draw_centered_text(
+        sb,
+        136.9,
+        76.2,
+        "OPEN / CLOSED",
+        1.25,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
     sb.set_current_layer(layers["mask"])
     for px, py in ((125.6, 66.2), (148.2, 66.2), (125.6, 79.8), (148.2, 79.8)):
         sb.circle_fill(px, py, 0.90, COLOR_MASK_SILVER)
 
     # Col 8 open area above LINE & PHONES: silver frame + top/bottom hazard stripes + white text
     sb.set_current_layer(layers["mask"])
-    sb.rect_stroke_outlined(258.0, 57.0, 12.2, 25.6, 0.26, COLOR_MASK_SILVER, align="center", join="miter")
+    sb.rect_stroke_outlined(
+        258.0, 57.0, 12.2, 25.6, 0.26, COLOR_MASK_SILVER, align="center", join="miter"
+    )
     draw_hazard_stripes(sb, 258.7, 57.7, 10.8, 3.8, 1.8, 0.56, COLOR_MASK_SILVER)
     draw_hazard_stripes(sb, 258.7, 78.1, 10.8, 3.8, 1.8, 0.56, COLOR_MASK_SILVER)
     sb.set_current_layer(layers["silks"])
     draw_centered_text(sb, 264.1, 66.2, "MASTER", 1.65, vpl.COLOR_SILK_PREVIEW)
     draw_centered_text(sb, 264.1, 69.7, "ARM", 1.65, vpl.COLOR_SILK_PREVIEW)
-    draw_centered_text(sb, 264.1, 73.6, "MAIN / HP", 1.25, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+    draw_centered_text(
+        sb,
+        264.1,
+        73.6,
+        "MAIN / HP",
+        1.25,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
 
     # Footer
     sb.set_current_layer(layers["silks"])
-    draw_centered_text(sb, 20.0, 125.2, "SERIAL // K8-C1-001 // EURORACK 54HP", 1.50, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="left")
+    draw_centered_text(
+        sb,
+        20.0,
+        125.2,
+        "SERIAL // K8-C1-001 // EURORACK 54HP",
+        1.50,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="left",
+    )
     sb.set_current_layer(layers["mask"])
-    draw_centered_text(sb, 255.0, 125.2, "CAUTION: +12V / -12V KEYED", 1.50, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="right")
+    draw_centered_text(
+        sb,
+        255.0,
+        125.2,
+        "CAUTION: +12V / -12V KEYED",
+        1.50,
+        COLOR_MASK_SILVER,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="right",
+    )
 
 
 def draw_hybrid_background(sb: vpl.StepBuilder, layers: dict[str, str]) -> None:
     sb.set_current_layer(layers["silks"])
-    draw_centered_text(sb, 18.0, 3.8, "KONSTRUCT-8 // AVIONICS C1", 2.40, vpl.COLOR_SILK_PREVIEW, justify="left", tracking=30)
+    draw_centered_text(
+        sb,
+        18.0,
+        3.8,
+        "KONSTRUCT-8 // AVIONICS C1",
+        2.40,
+        vpl.COLOR_SILK_PREVIEW,
+        justify="left",
+        tracking=30,
+    )
     draw_heading_tape(sb, layers, 150.0, 255.0, 5.2)
 
     # Chamfered MFD bezels with interrupted titles
     sb.set_current_layer(layers["silks"])
-    draw_interrupted_box(sb, 2.5, 11.2, 160.5, 23.8, "01 KICK", 8.0, 11.5, 1.6, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
-    draw_interrupted_box(sb, 2.5, 36.2, 150.2, 23.6, "02 SNARE", 8.0, 13.5, 1.6, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
-    draw_interrupted_box(sb, 2.5, 61.2, 150.2, 23.6, "03 HI-HAT", 8.0, 14.5, 1.6, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
-    draw_interrupted_box(sb, 2.5, 86.2, 150.2, 27.6, "04 FM DRUM", 8.0, 16.5, 1.6, 0.28, vpl.COLOR_SILK_PREVIEW, vpl.COLOR_SILK_PREVIEW)
+    draw_interrupted_box(
+        sb,
+        2.5,
+        11.2,
+        160.5,
+        23.8,
+        "01 KICK",
+        8.0,
+        11.5,
+        1.6,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
+    draw_interrupted_box(
+        sb,
+        2.5,
+        36.2,
+        150.2,
+        23.6,
+        "02 SNARE",
+        8.0,
+        13.5,
+        1.6,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
+    draw_interrupted_box(
+        sb,
+        2.5,
+        61.2,
+        150.2,
+        23.6,
+        "03 HI-HAT",
+        8.0,
+        14.5,
+        1.6,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
+    draw_interrupted_box(
+        sb,
+        2.5,
+        86.2,
+        150.2,
+        27.6,
+        "04 FM DRUM",
+        8.0,
+        16.5,
+        1.6,
+        0.28,
+        vpl.COLOR_SILK_PREVIEW,
+        vpl.COLOR_SILK_PREVIEW,
+    )
 
     draw_interrupted_box(
         sb,
@@ -803,22 +1403,52 @@ def draw_hybrid_background(sb: vpl.StepBuilder, layers: dict[str, str]) -> None:
     # Chamfered silver Patchbay bezel + clean inner headers
     sb.set_current_layer(layers["mask"])
     pb_pts = vpl.chamfer_rect_points(154.2, 51.4, 271.5, 117.3, tl=1.8, tr=1.8, br=1.8, bl=1.8)
-    sb.polygon_stroke_outlined(pb_pts, 0.30, COLOR_MASK_SILVER, closed=True, align="center", join="miter")
+    sb.polygon_stroke_outlined(
+        pb_pts, 0.30, COLOR_MASK_SILVER, closed=True, align="center", join="miter"
+    )
 
-    for hdr, hx0, hx1 in (("[ VOICE IN ]", 156.5, 211.0), ("[ OUT -> IN ]", 214.5, 254.5), ("ARMED OUT", 257.5, 270.4)):
+    for hdr, hx0, hx1 in (
+        ("[ VOICE IN ]", 156.5, 211.0),
+        ("[ OUT -> IN ]", 214.5, 254.5),
+        ("ARMED OUT", 257.5, 270.4),
+    ):
         cxh = (hx0 + hx1) * 0.5
         armed = "ARMED" in hdr
         sb.set_current_layer(layers["mask"] if armed else layers["silks"])
         col = COLOR_MASK_SILVER if armed else vpl.COLOR_SILK_PREVIEW
-        draw_centered_text(sb, cxh, 52.8, hdr, 1.48, col, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+        draw_centered_text(
+            sb, cxh, 52.8, hdr, 1.48, col, font="Menlo", style="Bold", cap_ratio=CAP_MENLO
+        )
         sb.line_stroke_outlined(hx0, 54.1, hx1, 54.1, 0.20, col, cap="butt")
 
     # Snare open bay chamfered MFD box + inset hazard bar + white text
     sb.set_current_layer(layers["silks"])
     sn_pts = vpl.chamfer_rect_points(124.0, 41.0, 149.8, 55.6, tl=1.4, tr=1.4, br=1.4, bl=1.4)
-    sb.polygon_stroke_outlined(sn_pts, 0.24, vpl.COLOR_SILK_PREVIEW, closed=True, align="center", join="miter")
-    draw_centered_text(sb, 136.9, 47.6, "ATT // SNR-02", 1.45, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
-    draw_centered_text(sb, 136.9, 51.4, "RES + NOISE", 1.30, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO)
+    sb.polygon_stroke_outlined(
+        sn_pts, 0.24, vpl.COLOR_SILK_PREVIEW, closed=True, align="center", join="miter"
+    )
+    draw_centered_text(
+        sb,
+        136.9,
+        47.6,
+        "ATT // SNR-02",
+        1.45,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
+    draw_centered_text(
+        sb,
+        136.9,
+        51.4,
+        "RES + NOISE",
+        1.30,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+    )
     sb.set_current_layer(layers["mask"])
     draw_hazard_stripes(sb, 125.6, 41.8, 22.6, 1.9, 1.8, 0.50, COLOR_MASK_SILVER)
 
@@ -826,9 +1456,31 @@ def draw_hybrid_background(sb: vpl.StepBuilder, layers: dict[str, str]) -> None:
     draw_vertical_hud_tape(sb, layers, 264.5, 57.2, 82.0, accent_hazard=True)
 
     sb.set_current_layer(layers["silks"])
-    draw_centered_text(sb, 20.0, 125.2, "F-C1 HYBRID // MFD CONSOLE + HUD", 1.50, vpl.COLOR_SILK_PREVIEW, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="left")
+    draw_centered_text(
+        sb,
+        20.0,
+        125.2,
+        "F-C1 HYBRID // MFD CONSOLE + HUD",
+        1.50,
+        vpl.COLOR_SILK_PREVIEW,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="left",
+    )
     sb.set_current_layer(layers["mask"])
-    draw_centered_text(sb, 255.0, 125.2, "54HP // 4-VOICE + 4x8", 1.50, COLOR_MASK_SILVER, font="Menlo", style="Bold", cap_ratio=CAP_MENLO, justify="right")
+    draw_centered_text(
+        sb,
+        255.0,
+        125.2,
+        "54HP // 4-VOICE + 4x8",
+        1.50,
+        COLOR_MASK_SILVER,
+        font="Menlo",
+        style="Bold",
+        cap_ratio=CAP_MENLO,
+        justify="right",
+    )
 
 
 def export_composite_sketch_svg(
@@ -893,7 +1545,9 @@ def main() -> int:
     data = load_prototype_data()
     constants = data["constants"]
     variant = data["variants"]["C"]
-    assert len(variant["elements"]) == 73, f"Expected 73 C1 elements, got {len(variant['elements'])}"
+    assert len(variant["elements"]) == 73, (
+        f"Expected 73 C1 elements, got {len(variant['elements'])}"
+    )
 
     if len(sys.argv) == 2 and sys.argv[1] == "--finalize-sketches":
         for style in STYLES:
