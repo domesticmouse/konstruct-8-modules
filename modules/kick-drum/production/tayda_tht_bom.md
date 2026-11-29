@@ -18,25 +18,26 @@
 | `R6` | 1 | `TONE` — Alpha 9 mm vertical pot `B50k` | `RD901F-40-15R1-B50K` | [A-1858](https://www.taydaelectronics.com/50k-ohm-linear-taper-potentiometer-round-shaft-pcb-9mm.html) | In Stock (1,509) | $1.29 | $1.29 | 6.35 mm round shaft, M7×0.75; nut & washer included |
 | `R7` | 1 | `DISTORTION` — Alpha 9 mm vertical pot `A100k` | `RD901F-40-15R1-A100K` | [A-1855](https://www.taydaelectronics.com/100k-ohm-logarithmic-taper-potentiometer-round-shaft-pcb-9mm.html) | In Stock (1,312) | $1.29 | $1.29 | Log/audio taper, 6.35 mm round shaft; nut & washer included |
 | `SW1` | 1 | `SWEEP` — Dailywell `2MS1` SPDT `ON-ON` toggle | `2MS1T1B1M2QES` | [A-6087](https://www.taydaelectronics.com/sub-mini-toggle-switch-2m-series-spdt-on-on-pcb-pins.html) | In Stock (660) | $0.87 | $0.87 | 10-48 UNS-2A bushing (4.95 mm hole); nuts & washers included |
-| `SW2` | 1 | `TRIG` — `12×12×7.3 mm` tact switch | `TS-1112F` | [A-4812](https://www.taydaelectronics.com/tact-switch-12-12mm-7-3mm-through-hole-spst-no-4-pins.html) | In Stock (398,888) | $0.09 | $0.09 | 3.8×3.8 mm square stem; requires snap-on cap below |
+| `SW2` | 1 | `TRIG` — `12×12×7.3 mm` tact switch | `TS-1112F` | [A-4812](https://www.taydaelectronics.com/tact-switch-12-12mm-7-3mm-through-hole-spst-no-4-pins.html) | In Stock (398,888) | $0.09 | $0.09 | 3.8×3.8 mm square stem; pair with **Red Cap `A-4819`** below |
 | `XS1`–`XS4` | 4 | `3.5 mm` mono switched jack (`WQP-PJ398SM`) | `WQP-WQP518MA` | [A-7896](https://www.taydaelectronics.com/wqp-wqp518ma-3-5mm-mono-phone-jack-without-nut.html) | In Stock (13,229) | $0.39 | $1.56 | **Sold without nut** — order 4× nuts below |
 
-## Required Mating Hardware (Choose One Nut Style & One Cap Color)
+## Required Mating Hardware (Selected & Alternative Options)
 
 | For | Qty/Board | Part | MPN | Tayda SKU | Stock (2026-11-29) | Unit (USD) | Ext. (USD) | Notes |
 | --- | :---: | --- | --- | --- | --- | ---: | ---: | --- |
 | `XS1`–`XS4` | 4 | Hex nut for `3.5 mm` jack | `W-QP-NUT-H` | [A-7899](https://www.taydaelectronics.com/hex-nut-for-3-5mm-phone-jack.html) | In Stock (3,499) | $0.04 | $0.16 | Standard hex nut (choose hex **or** knurled) |
 | `XS1`–`XS4` | *(alt 4)* | Knurled nut for `3.5 mm` jack | `W-QP-NUT-K` | [A-7900](https://www.taydaelectronics.com/knurled-nut-for-3-5mm-phone-jack.html) | In Stock (6,990) | $0.04 | $0.16 | Alternative knurled nut |
-| `SW2` | 1 | Round tact cap — **Black** | — | [A-4814](https://www.taydaelectronics.com/42069-dup-tact-switch-smd-12-12mm-7-3mm-through-hole-spst-no-4-pins.html) | In Stock (398,888) | $0.06 | $0.06 | Ø12.8 mm flange / Ø11.5 mm upper / 7.6 mm height (choose 1 color) |
-| `SW2` | *(alt 1)* | Round tact cap — **Red** | — | [A-4819](https://www.taydaelectronics.com/round-tactile-push-button-cap-red-color.html) | In Stock (3,999,998) | $0.08 | $0.08 | Alternative color |
-| `SW2` | *(alt 1)* | Round tact cap — **White** | — | [A-4817](https://www.taydaelectronics.com/round-tactile-push-button-cap-white-color.html) | In Stock (398,888) | $0.08 | $0.08 | Alternative color |
+| `SW2` | **1** | **Round tact cap — Red *(Selected)*** | — | [A-4819](https://www.taydaelectronics.com/round-tactile-push-button-cap-red-color.html) | In Stock (3,999,998) | $0.08 | $0.08 | **Selected**; Ø12.8 mm flange / Ø11.5 mm upper / 7.6 mm height |
+| `SW2` | *(alt 1)* | Round tact cap — Black | — | [A-4814](https://www.taydaelectronics.com/42069-dup-tact-switch-smd-12-12mm-7-3mm-through-hole-spst-no-4-pins.html) | In Stock (398,888) | $0.06 | $0.06 | Alternative color |
+| `SW2` | *(alt 1)* | Round tact cap — White | — | [A-4817](https://www.taydaelectronics.com/round-tactile-push-button-cap-white-color.html) | In Stock (398,888) | $0.08 | $0.08 | Alternative color |
 
 ## Cost Summary
 
 | Configuration | Core THT | Mating Hardware | 1-Board Total | 5-Board Batch (No Spares) |
 | --- | ---: | ---: | ---: | ---: |
-| **With Black Tact Cap (`A-4814`)** | $12.49 | $0.22 | **$12.71** | **$63.55** |
-| **With Red (`A-4819`) or White (`A-4817`) Cap** | $12.49 | $0.24 | **$12.73** | **$63.65** |
+| **Selected: Red Tact Cap (`A-4819`)** | $12.49 | $0.24 | **$12.73** | **$63.65** |
+| **Alt: Black Tact Cap (`A-4814`)** | $12.49 | $0.22 | **$12.71** | **$63.55** |
+| **Alt: White Tact Cap (`A-4817`)** | $12.49 | $0.24 | **$12.73** | **$63.65** |
 
 *All SKUs have MOQ = 1. Totals exclude shipping and non-BOM items below.*
 

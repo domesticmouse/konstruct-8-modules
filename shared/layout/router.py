@@ -995,7 +995,15 @@ def pour_gnd_zones(
             zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         outline = zone.Outline()
         outline.NewOutline()
-        for px, py in ((zx0, zy0), (zx1, zy0), (zx1, zy1), (zx0, zy1)):
+        for (
+            px,
+            py,
+        ) in (
+            (zx0, zy0),
+            (zx1, zy0),
+            (zx1, zy1),
+            (zx0, zy1),
+        ):
             outline.Append(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
         board.Add(zone)
 
@@ -1003,6 +1011,26 @@ def pour_gnd_zones(
     filler = pcbnew.ZONE_FILLER(board)
     filler.Fill(board.Zones())
     board.BuildConnectivity()
+
+
+def add_copper_keepout_zones(
+    board: pcbnew.BOARD,
+    rects: Sequence[tuple[int, float, float, float, float]],
+) -> None:
+    """Add KiCad rule-area keepout zones (no copper pour, tracks, or vias) for QR areas."""
+    for layer_idx, qx0, qy0, qx1, qy1 in rects:
+        layer_id = pcbnew.B_Cu if layer_idx == 1 else pcbnew.F_Cu
+        zone = pcbnew.ZONE(board)
+        zone.SetLayer(layer_id)
+        zone.SetIsRuleArea(True)
+        zone.SetDoNotAllowZoneFills(True)
+        zone.SetDoNotAllowTracks(True)
+        zone.SetDoNotAllowVias(True)
+        outline = zone.Outline()
+        outline.NewOutline()
+        for px, py in ((qx0, qy0), (qx1, qy0), (qx1, qy1), (qx0, qy1)):
+            outline.Append(pcbnew.VECTOR2I(pcbnew.FromMM(px), pcbnew.FromMM(py)))
+        board.Add(zone)
 
 
 def _attempt_route(
@@ -2251,10 +2279,13 @@ def route_and_pour_board(
                     stitched_vias.append(add_via(board, vx, vy, gnd_net))
                     router.mark_via_obstacle(vx, vy, 0.70, gnd_code)
 
+        if qr_rects:
+            add_copper_keepout_zones(board, qr_rects)
+
         pour_gnd_zones(
             board, gnd_net, x0, y0, x1, y1, edge_clearance=edge_clearance, clearance=clearance
         )
-        zones_list = list(board.Zones())
+        zones_list = [z for z in board.Zones() if not z.GetIsRuleArea()]
         removed_dangling = 0
         for via in stitched_vias:
             vpos = via.GetPosition()
@@ -2268,6 +2299,7 @@ def route_and_pour_board(
             board.BuildConnectivity()
             pcbnew.ZONE_FILLER(board).Fill(board.Zones())
             board.BuildConnectivity()
+            zones_list = [z for z in board.Zones() if not z.GetIsRuleArea()]
 
         if len(zones_list) >= 2:
             in1_zone = next((z for z in zones_list if z.GetFirstLayer() == pcbnew.In1_Cu), None)

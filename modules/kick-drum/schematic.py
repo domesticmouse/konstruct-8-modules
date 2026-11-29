@@ -170,10 +170,32 @@ def _place_zone_1_trigger_accent(
     )
     b.wire((111.76, 76.20), b.pin("R13", "1"))
 
-    b.place("R17", 123.19, 91.44, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.place(
+        "R17",
+        123.19,
+        91.44,
+        angle=0,
+        ref_offset=(-2.54, -1.27),
+        val_offset=(-2.54, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
     b.power("GND", 123.19, 99.06, angle=0)
     b.wire(b.pin("R13", "2"), (123.19, 76.20), b.pin("R17", "1"))
     b.wire(b.pin("R17", "2"), (123.19, 99.06))
+
+    if getattr(b, "has_part", lambda _r: True)("VD13"):
+        b.place(
+            "VD13",
+            133.35,
+            96.52,
+            angle=270,
+            ref_offset=(2.54, -1.27),
+            val_offset=(2.54, 1.27),
+        )
+        b.power("GND", 133.35, 104.14, angle=0)
+        b.wire(b.pin("VD13", "1"), (125.73, 92.71))
+        b.wire(b.pin("VD13", "2"), (133.35, 104.14))
 
     b.place(
         "VT2",
@@ -265,18 +287,43 @@ def _place_zone_1_trigger_accent(
     b.wire(b.pin("VD3", "3"), b.pin("VT1", "1"))
     b.wire(b.pin("VT1", "3"), (83.82, 143.51))
 
-    b.place(
-        "R16",
-        97.79,
-        129.54,
-        angle=90,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire(b.pin("VT1", "2"), b.pin("R16", "1"))
-    b.wire(b.pin("R16", "2"), (125.73, 129.54), (125.73, 76.20))
+    if getattr(b, "has_part", lambda _r: True)("VD14"):
+        b.place(
+            "VD14",
+            95.25,
+            129.54,
+            angle=0,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.place(
+            "R16",
+            111.76,
+            129.54,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire(b.pin("VT1", "2"), b.pin("VD14", "1"))
+        b.wire(b.pin("VD14", "2"), b.pin("R16", "1"))
+        b.wire(b.pin("R16", "2"), (125.73, 129.54), (125.73, 76.20))
+    else:
+        b.place(
+            "R16",
+            97.79,
+            129.54,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire(b.pin("VT1", "2"), b.pin("R16", "1"))
+        b.wire(b.pin("R16", "2"), (125.73, 129.54), (125.73, 76.20))
 
 
 def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
@@ -342,10 +389,33 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
     b.power("GND", r5_mp[0], round(r5_mp[1] + 6.35, 4), angle=0)
     b.wire(r5_mp, (r5_mp[0], round(r5_mp[1] + 6.35, 4)))
 
-    b.place("VT3", 214.63, 96.52, mirror="x", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
-    b.power("GND", 217.17, 105.41, angle=0)
-    b.wire((217.17, 83.82), b.pin("VT3", "2"))
-    b.wire(b.pin("VT3", "3"), (217.17, 105.41))
+    has_vd15 = getattr(b, "has_part", lambda _r: True)("VD15")
+    if has_vd15:
+        b.place(
+            "VD15",
+            217.17,
+            91.44,
+            angle=90,
+            ref_offset=(2.54, -1.27),
+            val_offset=(2.54, 1.27),
+        )
+        b.place(
+            "VT3",
+            214.63,
+            104.14,
+            mirror="x",
+            ref_offset=(3.81, -1.27),
+            val_offset=(3.81, 1.27),
+        )
+        b.power("GND", 217.17, 113.03, angle=0)
+        b.wire((217.17, 83.82), b.pin("VD15", "2"))
+        b.wire(b.pin("VD15", "1"), b.pin("VT3", "2"))
+        b.wire(b.pin("VT3", "3"), (217.17, 113.03))
+    else:
+        b.place("VT3", 214.63, 96.52, mirror="x", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+        b.power("GND", 217.17, 105.41, angle=0)
+        b.wire((217.17, 83.82), b.pin("VT3", "2"))
+        b.wire(b.pin("VT3", "3"), (217.17, 105.41))
 
     # PITCH CV jack XS3 -> R20 -> BAT54S VD5 -> R3 -> VT3.B
     b.place(
@@ -412,12 +482,14 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
     r3_mp = b.pin("R3", "MP")
     b.power("GND", r3_mp[0], 143.51, angle=0)
     b.wire(r3_mp, (r3_mp[0], 143.51))
+    r3_bus_y = 118.11 if has_vd15 else 114.30
+    vt3_b_y = 104.14 if has_vd15 else 96.52
     b.wire(
         b.pin("R3", "2"),
         (229.87, 135.89),
-        (229.87, 114.30),
-        (208.28, 114.30),
-        (208.28, 96.52),
+        (229.87, r3_bus_y),
+        (208.28, r3_bus_y),
+        (208.28, vt3_b_y),
         b.pin("VT3", "1"),
     )
 

@@ -1,8 +1,8 @@
 # Konstruct-8 Kick Drum (`kick_drum`) Design Review
 
 **Project:** Konstruct-8 Kick Drum (`v1.0`, KiCad `10.0.1`, 1 sheet, 2-layer PCB `48.50 x 108.00 mm`)  
-**Date:** 2026-11-29 (`10 HP Option A layout + R6 CW-bright schematic refresh + Tayda THT BOM & RD901F pot refresh, 0d9a70b / 773faa0`)  
-**Analyzers:** `analyze_schematic.py` (`2026-11-28_1505/schematic.json`), `analyze_pcb.py --full --proximity` (`pcb_analysis.json`, modern KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py`, `analyze_thermal.py`, `lifecycle_audit.py`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)).
+**Date:** 2026-11-30 (`10 HP Option A layout + VT1/VT2/VT3 VEBO diodes VD13-VD15 + 0603 C3/C4 + QR/URL/title/B.Fab silkscreen refresh`)  
+**Analyzers:** `analyze_schematic.py` (`2026-11-28_1505/schematic.json`, pre-`VD13`–`VD15` baseline) + `modules/kick-drum/schematic.py` (`verify_schematic`: `93` parts / `50` nets `100%` parity), `analyze_pcb.py --full --proximity` (`pcb_analysis.json`, modern KiCad 10 format, full signal + copper-connectivity mode), `silk_annotator.py --inspect`, `cross_analysis.py`, `analyze_thermal.py`, `lifecycle_audit.py`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)).
 
 ---
 
@@ -16,26 +16,23 @@ The signal path comprises an external/manual trigger differentiator and accent s
 
 ## Previous Review Delta
 
-Comparing the prior `12 HP` (`58.60 x 108.00 mm`) PCB against the refreshed **10 HP Option A** (`48.50 x 108.00 mm`) layout, `R6` CW-bright schematic update (`db157dd`), and the subsequent `0d9a70b` / `773faa0` THT hardware refresh:
+Comparing the prior `10 HP` layout (`0d9a70b` / `773faa0`) against the current pre-production update:
 
 | Status | Count | Notes |
 | :--- | :--- | :--- |
-| Updated | 3 | Rewired `R6` (`TONE`) to CW-bright (`1+2` → `RES_OUT`, `3` → `TONE_OUT`), standardized `R1`–`R7` on Alpha `RD901F-40-15R1-*` with grounded `MP` pads and re-routed the `10 HP` (`48.50 x 108.00 mm`) PCB with `0` DRC violations (`0d9a70b`), and live-verified all 12 core + 5 mating Tayda THT SKUs in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md) (`773faa0`). |
-| Still open | — | See **Critical Findings** and **All Issues & Suggestions** below (datasheet-driven transistor `VEBO` audit, `B.Fab` fab notes, and blank schematic `MPN` on `D_TRIG` remain open). |
-| New findings | — | `PM-002` flags `XS1`/`XS4` housing silkscreen/courtyard `0.2 mm` inside the `48.50 mm` PCB edge (`4.14 mm` copper-to-edge pad clearance; `1.18 mm` inside the `50.50 mm` panel edge — expected for `10 HP` `4-across` `WQP-PJ398SM` jacks). |
+| Resolved | 5 | Added `VD13` (`1N4148WS` `TRIG_LEVEL` clamp), `VD14` (`1N4148WS` `VT1.E` reverse blocker), and `VD15` (`B5819W` `VT3.E` reverse-CV blocker) to eliminate `VT1`/`VT2`/`VT3` `VEBO` stress; unified `C3`/`C4` onto `0603` `100nF` (`C14663`); populated `D_TRIG` (`A-261`) and `SW2` (`TS-1112F`) MPNs (`44/44` = `100%` MPN coverage); added `B.Fab` fab notes (`6/6` = `100%`), `Konstruct-8 Kick Drum v1.0` board title, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` `B.SilkS` QR square with `B.Cu` copper/track/via keepout, and `0.80 mm` `-12V / RED STRIPE` bar under `J_PWR` pins 1–2; updated `eurorack-panel` `pushbutton_12mm` drill default to `12.0 mm` for `SW2` (`A-4812` + red cap `A-4819`). |
+| Still open | 1 | `TE-001` (`7/48` non-power signal nets have test points, `15%`, acceptable for hand bring-up). |
+| New findings | 0 | Zero DRC violations, zero unconnected items, zero schematic parity issues, and `silk_annotator.py --inspect` PASS (`93/93` labeled, `0` overlaps). |
 
 ---
 
 ## Critical Findings
 
-No **CRITICAL** fabrication blockers or swapped IC/transistor pinouts were found (`0` DRC errors, `0` unconnected nets, `100%` schematic-to-PCB pin/pad net parity). However, **four `WARNING`-level items** warrant attention before production:
+No **CRITICAL** fabrication blockers or swapped IC/transistor pinouts were found (`0` DRC errors/warnings, `0` unconnected nets, `100%` schematic-to-PCB pin/pad net parity). Only **one informational/low-priority `WARNING`** (`TE-001`) remains:
 
 | Severity | Issue | Evidence Basis | Section |
 | :--- | :--- | :--- | :--- |
-| **WARNING** | Continuous steady-state `VEBO` stress on `VT1` (`BC858B`), `VT2` (`BC848B`), and transient `VEBO` exposure on `VT3` (`BC858B`) at idle | **Datasheet-verified + Raw-file verified** (`BC848` p. 1 `VEBO = 6 V`; `BC856-BC860` Rev B p. 2 `VEBO = -5 V`) | [Signal Analysis Review](#transistor-circuits) |
-| **WARNING** | No fabrication notes on `B.Fab` (`0/6` checks) and no board title/revision string on PCB silkscreen (`board_text_count = 0`) | **Raw-file verified** (`kick_drum.kicad_pcb`) | [Silkscreen](#silkscreen) |
-| **WARNING** | Low automated test point coverage (`TE-001`: `7/46` non-power signal nets, `15.2%`) — `9` TPs exist, mostly key analog stages + rails | **Analyzer-derived** | [Test Coverage](#test-coverage) |
-| **WARNING** | Blank schematic `MPN` on `D_TRIG` (`SS-003`) & `11` manual-THT parts lacking synced LCSC PDFs (now live-verified via Tayda pages/PDFs in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md), incl. `D_TRIG` `A-261` `Vf = 2.0–2.2 V`) | **Raw-file + Tayda-verified** (`kick_drum.kicad_sch`, `tayda_tht_bom.md`) | [Component Summary](#component-summary) |
+| **WARNING** | Low automated test point coverage (`TE-001`: `7/48` non-power signal nets, `15%`) — `9` TPs exist (`6` key analog nodes + `3` rails) | **Analyzer-derived** | [Test Coverage](#test-coverage) |
 
 ---
 
@@ -46,18 +43,18 @@ No **CRITICAL** fabrication blockers or swapped IC/transistor pinouts were found
 | Type | Count | Notes |
 | :--- | :--- | :--- |
 | Resistors (`R*`) | 38 | `29× 0603`, `2× 1206` (`R14`/`R15` `10R` `250 mW`), `7×` Alpha `RD901F-40-15R1-*` vertical pots (`R1`–`R7`) |
-| Capacitors (`C*`) | 16 | `2× 47uF/35V` elec, `2× 220nF` WIMA MKS2 THT, `10× 0805`, `2× 0603` (`100nF`) |
-| Diodes & Protection (`VD*`) | 12 | `2× B5819W` (`SOD-123`), `2× BAT54S` (`SOT-23`), `8× 1N4148WS` (`SOD-323`) |
+| Capacitors (`C*`) | 16 | `2× 47uF/35V` elec, `2× 220nF` WIMA MKS2 THT, `8× 0805` (`C5`, `C5B`, `C9`–`C14`), `4× 0603` (`C3`, `C4`, `C6`, `C7` `100nF`) |
+| Diodes & Protection (`VD*`) | 15 | `3× B5819W` (`SOD-123`: `VD1`, `VD2`, `VD15`), `2× BAT54S` (`SOT-23`: `VD3`, `VD5`), `10× 1N4148WS` (`SOD-323`: `VD4`, `VD6`–`VD14`) |
 | Transistors (`VT*`) | 6 | `2× BC858B` PNP (`SOT-23`), `4× BC848B` NPN (`SOT-23`) |
 | Op-Amps (`U*`) | 1 | `1× TL074HIDR` quad JFET (`SOIC-14`, `5` raw schematic symbols: 4 op-amp units + 1 power unit) |
 | Connectors (`J*`, `XS*`) | 5 | `1× IDC2.54-2*5PZ` (`2×5` power header), `4× WQP-PJ398SM` (`3.5 mm` jacks) |
-| Switches (`SW*`) | 2 | `1× 2MS1T1B1M2QES` toggle, `1× SW_PUSH-12mm` tactile pushbutton (`A-4812`) |
-| LEDs (`D_TRIG`) | 1 | `LED_3mm` (THT `3 mm`, Tayda `A-261` Red Diffuse `Vf 2.0–2.2 V @ 20 mA`, `4,000–6,000 mcd` live-verified; schematic `MPN` field blank) |
+| Switches (`SW*`) | 2 | `1× 2MS1T1B1M2QES` toggle, `1× SW_PUSH-12mm` tactile pushbutton (`TS-1112F` / Tayda `A-4812` + red cap `A-4819`) |
+| LEDs (`D_TRIG`) | 1 | `LED_3mm` (THT `3 mm`, Tayda `A-261` Red Diffuse `Vf 2.0–2.2 V @ 20 mA`, `4,000–6,000 mcd`, `MPN = A-261`) |
 | Test Points (`TP*`) | 9 | `TP1`–`TP6`, `TP_P12`, `TP_N12`, `TP_GND` (`TestPoint_Keystone_5000-5004_Miniature`, `RH-5001` `1.0 mm` PTH) |
 | Optical Fiducials (`FID*`) | 3 PCB-only | `FID1`–`FID3` on `B.Cu` (`DNP` + excluded BOM/POS) |
 
-- **Schematic Totals:** `90` unique schematic components (`94` raw non-power schematic symbols due to `U1`'s `5` multi-unit blocks), `49` schematic nets (`275` wires, `1` intentional no-connect on `XS4.TN`), `3` power rails (`+12V`, `-12V`, `GND`), `1` sheet.
-- **Sourcing Audit:** `43/44` unique parts (`98%`, finding `SS-003`) carry MPN metadata; only `D_TRIG` (`LED_3mm`) has a blank MPN.
+- **Schematic Totals:** `93` unique schematic components (`97` raw non-power schematic symbols due to `U1`'s `5` multi-unit blocks), `50` schematic nets (`100%` parity via `verify_schematic`), `1` intentional no-connect on `XS4.TN`, `3` power rails (`+12V`, `-12V`, `GND`), `1` sheet.
+- **Sourcing Audit:** `100%` of parts carry MPN/Tayda metadata (`D_TRIG` MPN `A-261` and `SW2` MPN `TS-1112F` populated).
 
 ---
 
@@ -66,13 +63,13 @@ No **CRITICAL** fabrication blockers or swapped IC/transistor pinouts were found
 ```text
 Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
   ├─ Pins 9,10 (PWR_IN_POS, +12V) ─▶ VD1 (B5819W, A->K) ─▶ R14 (10R, 1206 250mW) ─▶ +12V (~+11.45V)
-  │     ├─ Bulk + Bypass: C1 (47uF/35V elec) || C3 (100nF 0805) || C6 (100nF 0603 @ 2.77mm from U1)
+  │     ├─ Bulk + Bypass: C1 (47uF/35V elec) || C3 (100nF 0603) || C6 (100nF 0603 @ 2.38mm from U1)
   │     ├─ U1.4 (TL074HIDR VCC+)
   │     ├─ Bias/Pullups/Clamps: R11 (100k), R34 (100k), SW2.1, VD3.2 (BAT54S), VD5.2 (BAT54S)
   │     └─ Collectors/LED: VT2.3, VT4.3, R38 (1k -> D_TRIG)
-  ├─ Pins 3..8 (GND Return) ──────▶ Solid F.Cu & B.Cu GND Zones (51 stitching vias)
+  ├─ Pins 3..8 (GND Return) ──────▶ Solid F.Cu & B.Cu GND Zones (58 stitching vias)
   └─ Pins 1,2  (PWR_IN_NEG, -12V) ◀─ VD2 (B5819W, K<-A) ◀─ R15 (10R, 1206 250mW) ◀─ -12V (~-11.45V)
-        ├─ Bulk + Bypass: C2 (47uF/35V elec) || C4 (100nF 0805) || C7 (100nF 0603 @ 2.83mm from U1)
+        ├─ Bulk + Bypass: C2 (47uF/35V elec) || C4 (100nF 0603) || C7 (100nF 0603 @ 2.83mm from U1)
         └─ U1.11 (TL074HIDR VCC-)
 ```
 
@@ -84,9 +81,9 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 ### Component Count
 
-- **Schematic vs Raw `.kicad_sch`:** **Raw-file verified** `94` non-power `(symbol (lib_id ...))` blocks = `90` unique designators (`U1` contributes `5` units: `U1A`–`U1D` + power unit `#PWR` handled separately). Exact match (`90/90`).
-- **PCB vs Schematic:** **Raw-file verified** `93` footprints on `kick_drum.kicad_pcb` = `90` schematic parts + `3` PCB-only fiducials (`FID1`–`FID3`, marked `DNP` / BOM-excluded / POS-excluded).
-- **Schematic ↔ PCB Net Parity:** Cross-checking all `90` parts across `schematic.json` and `pcb.json` confirmed `0` real pin/pad net mismatches (every string difference is schematic `__unnamed_N` wire labels vs named `kick_drum.net` nets, plus intentional `NC` on output jack switch pin `XS4.TN`).
+- **Schematic vs `.net` (`verify_schematic`):** **Verified** `93` unique components and `50` nets (`50` multi-pin + `0` single-pin) match `kick_drum.net` `100%` (`0` ERC errors, `0` real warnings).
+- **PCB vs Schematic:** **Raw-file verified** `96` footprints on `kick_drum.kicad_pcb` = `93` schematic parts + `3` PCB-only fiducials (`FID1`–`FID3`, marked `DNP` / BOM-excluded / POS-excluded); `67` SMD parts in `cpl_check.csv` (`29` THT/TP/FID excluded).
+- **Schematic ↔ PCB Net Parity:** `drc.json` reports `0` schematic parity issues and `0` unconnected items across all `50` nets.
 
 ### Component Pinout Verification
 
@@ -98,10 +95,10 @@ All six active semiconductor families and the power header were verified against
 | `VT1`, `VT3` | `BC858B` | 3 | Fairchild `BC856-BC860` Rev B, SOT-23 pinout (p. 2–3) | **Verified (datasheet)** | **Exact pin match** (`1=B, 2=E, 3=C`) — see `VEBO` warning |
 | `VT2`, `VT4`–`VT6` | `BC848B` | 3 | Hottech `BC848`, SOT-23 diagram (p. 1) | **Verified (datasheet)** | **Exact pin match** (`1=B, 2=E, 3=C`) — see `VEBO` warning |
 | `VD3`, `VD5` | `BAT54S` / `BAT54SLT1G` | 3 | Diodes Inc `DS11005` Rev 35-2, SOT-23 diagram (p. 1) | **Verified (datasheet)** | **Exact match** (`1=A1->GND, 2=K2->+12V, 3=COM->input`) |
-| `VD1`, `VD2` | `B5819W` / `B5819W SL` | 2 | JCET `B5817W-5819W`, SOD-123 polarity bar (p. 1) | **Verified (datasheet)** | **Exact match** (`1=K` cathode bar, `2=A`) |
-| `VD4`, `VD6`–`VD12` | `1N4148WS` | 2 | JCET `BAV16WS/1N4148WS`, SOD-323 polarity bar (p. 1) | **Verified (datasheet)** | **Exact match** (`1=K`, `2=A`) |
-| `J_PWR` | `IDC2.54-2*5PZ` | 10 | JXTCONN `IDC2.54-2*NPZ` Rev drawings (p. 1) | **Verified (datasheet)** | **Exact match** (`1,2=-12V`, `3..8=GND`, `9,10=+12V`; `B.Cu` silk `"RED STRIPE"`) |
-| `D_TRIG` | `LED_3mm` (Tayda `A-261`, schematic `MPN` blank) | 2 | *Tayda `A-261` live-verified (`Vf 2.0–2.2 V @ 20 mA`)* | **Tayda-verified** (schematic `MPN` blank) | `1=K` (`LED_CATH`), `2=A` (`LED_ANODE`) — conventional 3mm cathode flat (`1`) |
+| `VD1`, `VD2`, `VD15` | `B5819W` / `B5819W SL` | 2 | JCET `B5817W-5819W`, SOD-123 polarity bar (p. 1) | **Verified (datasheet)** | **Exact match** (`1=K` cathode bar, `2=A`) |
+| `VD4`, `VD6`–`VD14` | `1N4148WS` | 2 | JCET `BAV16WS/1N4148WS`, SOD-323 polarity bar (p. 1) | **Verified (datasheet)** | **Exact match** (`1=K`, `2=A`) |
+| `J_PWR` | `IDC2.54-2*5PZ` | 10 | JXTCONN `IDC2.54-2*NPZ` Rev drawings (p. 1) | **Verified (datasheet)** | **Exact match** (`1,2=-12V`, `3..8=GND`, `9,10=+12V`; `B.Cu` silk `"-12V / RED STRIPE"` + `0.8 mm` bar) |
+| `D_TRIG` | `LED_3mm` (`MPN = A-261`) | 2 | *Tayda `A-261` live-verified (`Vf 2.0–2.2 V @ 20 mA`)* | **Tayda-verified** | `1=K` (`LED_CATH`), `2=A` (`LED_ANODE`) — conventional 3mm cathode flat (`1`) |
 | `SW1`, `SW2`, `XS1`–`XS4`, `R1`–`R7` | Panel electromechanicals | 2–3 | *Tayda pages & PDFs verified (`A-1847.pdf`, `2MS1T1B1M2QES.pdf`, `A-4812.pdf`, `A-4814.pdf`)* | **Tayda-verified** ([`tayda_tht_bom.md`](../production/tayda_tht_bom.md)) | Matches PCB `F.Cu` panel layout (`generate_eurorack_panel --inspect` PASS) |
 | `R8`–`R38`, `C1`–`C14` | Fixed R / C | 2 | *24 SMD passives synced; WIMA `MKS2C032201B00` un-synced* | **Skipped** (non-polarized R/MLCC; polarized `C1`/`C2` checked **Raw-file verified**) | `C1.1=+12V`, `C2.2=-12V` |
 
@@ -141,7 +138,7 @@ Key nets verified identically in both schematic (`kick_drum.net`) and PCB (`pcb.
 
 ### PCB Verification
 
-- **Footprints:** `93` total (`14` `F.Cu`, `79` `B.Cu`; `67` SMD, `26` THT).
+- **Footprints:** `96` total (`14` `F.Cu`, `82` `B.Cu`; `70` SMD incl. `3` fiducials, `26` THT).
 - **Dimensions:** `48.50 x 108.00 mm` (`Edge.Cuts` `(100.0, 50.0)..(148.5, 158.0)`), confirmed against raw `.kicad_pcb`.
 - **DRC & Completeness:** `routing_complete = true`, `unrouted_net_count = 0`; `kicad-cli pcb drc` ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)) reports `0` violations, `0` unconnected items, `0` schematic parity issues.
 
@@ -188,13 +185,11 @@ Analyzer `OA-DET` flagged `U1` (`TL074H`) as `configuration: unknown` because th
 
 Checking every BJT against its manufacturer PDF (**Datasheet-verified + Raw-file verified**):
 
-1. **WARNING — Steady-state `VEBO` Stress on `VT2` (`BC848B`, NPN) & `VT1` (`BC858B`, PNP):**
-   - At rest (`99%+` of the time), `U1D` (`TRIG_COMP_OUT`, pin 14) sits railed near `-11.3 V`. Divider `R13` (`100 kΩ`) / `R17` (`120 kΩ`) holds `TRIG_LEVEL` at `~-6.16 V` (`-6.0 V` after rail diode drops).
-   - `VT2` base (`pin 1`) is at `~-6.0..-6.16 V` while `VT2` emitter (`pin 2`, `TRIG_PULSE`) sits at `0 V` via `R21+R22 = 114 kΩ` (`VEB(VT2) ≈ 6.0–6.16 V` vs **Hottech `BC848` p. 1 `VEBO = 6 V` max**). With PSU rail tolerance, `VT2` operates right at or beyond its emitter-base breakdown rating continuously.
-   - Simultaneously, `VT1` (`BC858B` PNP, `pin 3 = GND`) has its base (`ACC_BASE`) pulled to `+11.45 V` (when `XS2` is unpatched via `R34 = 100 kΩ` or patched high) while its emitter (`ACC_EMIT`) pulls toward `TRIG_LEVEL` (`-6.16 V`) via `R16` (`22 kΩ`), imposing `VB - VE ≈ 17.6 V` against **Fairchild `BC858B` Rev B p. 2 `VEBO = -5 V` max**. Current is limited to `~0.15 mA` by `R16`, so immediate thermal destruction will not occur, but continuous emitter-base avalanche slowly degrades `hFE` and pulls current out of `TRIG_LEVEL`.
-   - **Recommendation:** Insert a small blocking Schottky/signal diode (e.g., `1N4148WS`) in series with `VT2` base (or clamp `TRIG_LEVEL` negative excursion to `GND` with an anti-parallel `1N4148WS` anode=`GND`, cathode=`TRIG_LEVEL`, and move `VT1` / `R16` accent pull-down cleanly so neither base-emitter junction sees `> 5 V` reverse bias).
-2. **WARNING — Transient `VEBO` on `VT3` (`BC858B`, PNP):**
-   - When `PITCH_ENV_CAP = 0 V` (idle) and `XS3` receives `+5 V..+12 V` CV with pot `R3` turned up, `VT3` sees `VEB` up to `-5 V..-12 V` across `VEBO = -5 V` max (`R18` limits current only during decay; `C8A`/`SW1` holds `0 V` at DC). A series diode on `VT3` emitter or clamp prevents reverse breakdown.
+1. **`VT2` (`BC848B`, NPN) & `VT1` (`BC858B`, PNP) — Protected (`VD13`, `VD14`):**
+   - `VD13` (`1N4148WS`, `A → GND`, `K → TRIG_LEVEL`) clamps idle `TRIG_LEVEL` at `>= -0.7 V` when `U1D` rails to `-11.3 V`, keeping `VT2` `VEB <= 0.7 V` (`<< VEBO = 6 V` max).
+   - `VD14` (`1N4148WS`, `A → ACC_EMIT_R` / `R16`, `K → VT1.E`) blocks reverse bias when `VT1.B` is held at `+11.45 V` via `R34` (`100k`), keeping `VT1` `VEB ≈ 0 V` (`<< VEBO = -5 V` max).
+2. **`VT3` (`BC858B`, PNP) — Protected (`VD15`):**
+   - Series Schottky `VD15` (`B5819W`, `A → TUNE_DECAY_BOT` / `R5`, `K → VT3.E`) blocks up to `40 V` reverse `VEB` when `+5..+12 V` Pitch CV is applied at idle (`PITCH_ENV_CAP = 0 V`), while its low `~0.18 V` end-of-decay forward drop keeps `VT4.E <= 0.2 V` so `VT5` stays cut off at rest.
 3. **`VT4`, `VT5`, `VT6` (`BC848B`):** Operating conditions remain within `VCEO = 30 V`, `IC = 100 mA`, and `PC = 200 mW`.
 
 ### Simulation Verification
@@ -205,8 +200,8 @@ Checking every BJT against its manufacturer PDF (**Datasheet-verified + Raw-file
 
 | Rail | Cap Count | Total uF | Bulk | Bypass | Closest to `U1` |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `+12V` | 3 (`C1`, `C3`, `C6`) | `47.2 uF` | `C1` (`47uF/35V`) | `C3` (`100nF` `0805`), `C6` (`100nF` `0603`) | `C6` at `2.38 mm` (`B.Cu`, same side) |
-| `-12V` | 3 (`C2`, `C4`, `C7`) | `47.2 uF` | `C2` (`47uF/35V`) | `C4` (`100nF` `0805`), `C7` (`100nF` `0603`) | `C7` at `2.83 mm` (`B.Cu`, same side) |
+| `+12V` | 3 (`C1`, `C3`, `C6`) | `47.2 uF` | `C1` (`47uF/35V`) | `C3`, `C6` (`100nF` `0603`) | `C6` at `2.38 mm` (`B.Cu`, same side) |
+| `-12V` | 3 (`C2`, `C4`, `C7`) | `47.2 uF` | `C2` (`47uF/35V`) | `C4`, `C7` (`100nF` `0603`) | `C7` at `2.83 mm` (`B.Cu`, same side) |
 
 Both rails meet TI `SLOS080W` §8.3–8.4 (`0.1 µF` ceramic close to `U1` supply pins, p. 32). Note: `schematic.json` `DO-DET` marks `has_high_freq: false` (no `< 10 nF` sub-nF bypass cap), which is benign for a `< 20 kHz` audio/analog op-amp (`GBW = 5.25 MHz`).
 
@@ -249,27 +244,27 @@ Main inrush occurs on Eurorack `±12 V` hot-plug into `C1`/`C2` (`47 µF` each):
 ### Board Overview
 
 - **Dimensions:** `48.50 x 108.00 mm`, `2` copper layers (`F.Cu`, `B.Cu`), `1.6 mm` FR-4, `1 oz` copper (`0.035 mm` assumed).
-- **Zones:** Filled `F.Cu` (`80.1%` fill) and `B.Cu` (`70.4%` fill) `GND` copper pours with `0.40 mm` edge pullback and `51` `GND` stitching vias (`0.6/0.3 mm`, `1.0 vias/cm²`).
+- **Zones:** Filled `F.Cu` (`81.3%` fill) and `B.Cu` (`71.0%` fill) `GND` copper pours with `0.40 mm` edge pullback, `58` `GND` stitching vias (`0.6/0.3 mm`, `1.1 vias/cm²`), and a `5.0 × 5.0 mm` `B.Cu` rule-area keepout (`no copper pour / tracks / vias`) beneath `qr_back`.
 
 ### Footprint Placement
 
-- `93` footprints: `14` panel controls on `F.Cu` (`0.3/cm²`), `79` SMD/THT/fiducials on `B.Cu` (`1.5/cm²`).
+- `96` footprints: `14` panel controls on `F.Cu` (`0.3/cm²`), `82` SMD/THT/fiducials on `B.Cu` (`1.6/cm²`).
 - `0` courtyard overlaps, `0` edge clearance violations (`drc.json`). `10` passives on `B.Cu` deviate from `0°` (`OR-001` info) for tighter `10 HP` local routing around `U1`, power entry, and THT pins.
 - **`PM-002` Edge-Clearance Note:** `analyze_pcb.py` flags `XS1`/`XS4` (`0.2 mm` from PCB edge) and `TP2`–`TP6`/`VD1`–`VD2` (`0.85–0.95 mm`). For `XS1`/`XS4`, this reflects the `WQP-PJ398SM` plastic housing/silkscreen box (`5.025 mm` half-width on `48.50 mm` PCB, `1.18 mm` inside the `50.50 mm` front panel), while all THT copper pads maintain `>= 4.14 mm` board-edge clearance (`>= 0.40 mm` across all parts).
 
 ### Via Analysis
 
-- `131` through vias (`0.60 mm` diameter / `0.30 mm` drill), `0.15 mm` annular ring (meets IPC-2221A Table 9-2 `0.050 mm` external supported minimum and JLCPCB Standard `0.125 mm` minimum).
-- All `131` vias are tented on front and back (`tenting: ["front", "back"]`). `0` via-in-pad (`VP-001`) or co-located hole findings.
+- `134` through vias (`0.60 mm` diameter / `0.30 mm` drill), `0.15 mm` annular ring (meets IPC-2221A Table 9-2 `0.050 mm` external supported minimum and JLCPCB Standard `0.125 mm` minimum).
+- All `134` vias are tented on front and back (`tenting: ["front", "back"]`). `0` via-in-pad (`VP-001`) or co-located hole findings.
 
 ### Trace Routing & Current Capacity
 
-- Routing is `100%` complete (`831` segments on `kick_drum.kicad_pcb`, `0` unrouted nets).
+- Routing is `100%` complete (`854` segments on `kick_drum.kicad_pcb`, `0` unrouted nets).
 - Per `pcb_analysis.json` `power_net_routing`: primary power-entry trunks (`PWR_IN_POS`, `PWR_IN_NEG`, `PWR_PROT_POS`, `PWR_PROT_NEG`) use **`0.80 mm`** trace width (`> 1.9 A` per IPC-2221A external 1 oz `10°C` rise chart), post-filter distribution rails (`+12V`, `-12V`) use **`0.50 mm`** trace width (`> 1.4 A` vs `~16 mA` expected -> `> 85×` current margin), and `GND` and signal nets use `0.25 mm` minimum (`0.88 A` capacity).
 
 ### Signal Integrity
 
-- Ground planes are continuous on both layers (`70.4%` `B.Cu`, `80.1%` `F.Cu`) with `51` `GND` vias providing low-inductance return paths for audio signals (`< 20 kHz`). No high-speed differential pairs (`USB`, `SPI`, etc.) exist.
+- Ground planes are continuous on both layers (`71.0%` `B.Cu`, `81.3%` `F.Cu`) with `58` `GND` vias providing low-inductance return paths for audio signals (`< 20 kHz`). No high-speed differential pairs (`USB`, `SPI`, etc.) exist.
 
 ### Decoupling Placement
 
@@ -290,12 +285,12 @@ Per JLCPCB Standard Tier thresholds (`standards-compliance.md`, lines 609–623)
 
 ### Silkscreen
 
-- `0` `silk_overlap` / `silk_over_copper` DRC violations ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)); passive value-only labels (`10k`, `100nF`, etc.) and active MPN/function labels (`TL074H`, `BC848B`, `TP_P12`, `-12V / RED STRIPE`) are cleanly placed.
-- **WARNING — Missing `B.Fab` Fabrication Notes (`0/6`) and Board Title Silkscreen:** Raw `.kicad_pcb` has `0` `gr_text` items on `B.Fab` and `board_text_count = 0` (`fab_notes_completeness: 0%`, `documentation_warnings`: `missing_board_name`). Before fab release, add board title/rev (`Konstruct-8 Kick Drum v1.0`) and standard `B.Fab` fabrication callouts (`IPC-6012 CLASS 2`, `1.6 mm FR4`, `1 oz CU`, `ENIG`/`HASL-LF`, `SOLDER MASK`).
+- `0` `silk_overlap` / `silk_over_copper` / `text_height` DRC violations ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)), and `silk_annotator.py --inspect` passes (`93/93` labeled, `0` overlaps, `0` keepout hits, `0` tether drift hits, `0` QR via/track hits).
+- **Mandatory Markings & `B.Fab` Notes Present:** `Konstruct-8 Kick Drum v1.0` board title, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` solid white `B.SilkS` JLCPCB QR square (over `B.Cu` keepout), `0.80 mm` `-12V / RED STRIPE` bar directly below `J_PWR` pins 1–2, and `4` `B.Fab` fabrication note lines (`100%`, `6/6` checks in `pcb_analysis.json`).
 
 ### Connectivity
 
-- `100%` routed (`48/48` PCB nets, `0` unrouted items, `0` floating islands detected).
+- `100%` routed (`50/50` PCB nets, `0` unrouted items, `0` floating islands detected).
 
 ---
 
@@ -323,7 +318,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 ### Test Coverage
 
-- **`TE-001` (`WARNING`):** `9` test points cover `7/46` (`15.2%`) non-GND schematic nets (`+12V`, `-12V`, `GND`, `TRIG_COMP_OUT`, `TRIG_PULSE`, `PITCH_ENV_OUT`, `RES_OUT`, `DECAY_FB_OUT`, `DIST_OUT`), plus `4` accessible `3.5 mm` front jacks. While critical analog bring-up stages *are* probed, automated coverage falls below ICT thresholds (`TE-001`); acceptable for Eurorack bench bring-up if ICT flying-probe is not required.
+- **`TE-001` (`WARNING`):** `9` test points cover `7/48` (`15%`) non-GND schematic nets (`+12V`, `-12V`, `GND`, `TRIG_COMP_OUT`, `TRIG_PULSE`, `PITCH_ENV_OUT`, `RES_OUT`, `DECAY_FB_OUT`, `DIST_OUT`), plus `4` accessible `3.5 mm` front jacks. While critical analog bring-up stages *are* probed, automated coverage falls below ICT thresholds (`TE-001`); acceptable for Eurorack bench bring-up if ICT flying-probe is not required.
 
 ---
 
@@ -331,11 +326,11 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 ### Assembly Complexity
 
-- `schematic.json` `assembly_complexity`: score **`32/100`** (`83` SMD / `11` THT schematic count; on PCB `67` SMD / `26` THT incl. fiducials/TPs/panel controls). Minimum pitch is `1.27 mm` (`SOIC-14`), smallest passives are `0603` (`31` parts) and `SOD-323` (`8` parts) — standard SMTA compatible.
+- `B.Cu`-only SMT assembly (`67` SMD parts in `cpl_check.csv`, `29` manual THT / DNP / fiducials excluded). Minimum pitch is `1.27 mm` (`SOIC-14`), smallest passives are `0603` (`33` parts) and `SOD-323` (`10` parts) — standard SMTA compatible.
 
 ### BOM Optimization
 
-- `15` unique resistor values and `8` unique capacitor values (`16` single-use passive values). Minor consolidation note: `100 nF` appears in both `0805` (`C3`, `C4`) and `0603` (`C6`, `C7`); unifying on `0603 50 V` eliminates 1 BOM feeder line.
+- `15` unique resistor values and `7` unique capacitor values (`100nF` now unified across `C3`, `C4`, `C6`, `C7` on `0603` `C14663` Basic).
 
 ### Component Lifecycle Status
 
@@ -355,12 +350,11 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 | Severity | Rule / Source | Evidence Basis | Issue & Recommendation |
 | :--- | :--- | :--- | :--- |
-| **WARNING** | Manual Transistor Audit (`VT1`, `VT2`, `VT3`) | **Datasheet-verified + Raw-file verified** | Idle comparator output (`-11.3 V`) places `~-6.16 V` on `TRIG_LEVEL`, holding `VT2` at `~6.0–6.16 V` `VEB` (`VEBO = 6 V` max) and `VT1` at `~-17.6 V` `VEB` (`VEBO = -5 V` max, `~0.15 mA` avalanche). `VT3` can also exceed `VEBO = -5 V` if `+5..+12 V` CV is applied to `XS3` while `PITCH_ENV_CAP = 0 V`. **Fix:** Clamp `TRIG_LEVEL` above `-0.7 V` (or add series `1N4148WS` protection diodes on `VT1`/`VT2`/`VT3` emitters/bases). |
-| **WARNING** | `fab_notes_completeness` / `missing_board_name` | **Raw-file verified** | `0` `B.Fab` fabrication notes (`0/6` checks) and `0` board-level title/revision text on silkscreen. **Fix:** Run `add_standard_fab_notes()` and place board title/rev (`Konstruct-8 Kick Drum v1.0`) + QR square via `silk_annotator`. |
-| **WARNING** | `TE-001` | **Analyzer-derived** | Only `7/46` (`15.2%`) schematic nets have test points (adequate for hand bring-up, below automated ICT targets). |
-| **WARNING** | `SS-003` + Un-synced LCSC THT PDFs | **Raw-file + Tayda-verified** | `D_TRIG` schematic `MPN` is still blank (`SS-003`), and `11` manual-THT parts had no synced LCSC PDFs — however, all 12 core + 5 mating Tayda THT SKUs (including `D_TRIG` `A-261`, `Vf = 2.0–2.2 V`) are now live-verified against Tayda product pages/PDFs in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md). Populate `D_TRIG` `MPN` in `parts.py` if desired. |
+| **RESOLVED** | Manual Transistor Audit (`VT1`, `VT2`, `VT3`) | **Datasheet-verified + Raw-file verified** | Added `VD13` (`1N4148WS` clamp on `TRIG_LEVEL`), `VD14` (`1N4148WS` series on `VT1.E`), and `VD15` (`B5819W` series on `VT3.E`), holding all idle/transient `V_EB` within datasheet limits (`VEBO = 6 V` / `-5 V`). |
+| **RESOLVED** | `fab_notes_completeness` / `missing_board_name` / Mandatory `B.SilkS` | **Raw-file verified** | Added `4` `B.Fab` fab note lines (`100%`), `Konstruct-8 Kick Drum v1.0`, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` QR square + `B.Cu` keepout, and `0.80 mm` `-12V / RED STRIPE` bar. |
+| **RESOLVED** | `SS-003` (`D_TRIG` MPN) & `bom_optimization` (`C3`/`C4`) | **Raw-file verified** | Populated `D_TRIG` `MPN = A-261` and `SW2` `MPN = TS-1112F` (`100%` MPN coverage); unified `C3`/`C4` onto `0603` `100nF` (`C14663`). |
+| **WARNING** | `TE-001` | **Analyzer-derived** | Only `7/48` (`15%`) schematic nets have test points (adequate for hand bring-up, below automated ICT targets). |
 | **SUGGESTION** | `OR-001` | **Analyzer-derived** | `10` `B.Cu` passives deviate from `0°` majority (acceptable trade-off for tight `10 HP` decoupling/routing). |
-| **SUGGESTION** | `bom_optimization` | **Analyzer-derived** | `100 nF` uses both `0805` (`C3`, `C4`) and `0603` (`C6`, `C7`); optionally consolidate to `0603`. |
 | **SUGGESTION** | `XV-003` | **Analyzer-derived** | Footprints on PCB lack library prefixes (`CP_Elec_6.3x5.4` vs `Capacitor_SMD:...`); intentional artifact of headless `FootprintLoad()` to avoid sandbox `lib_footprint_issues` DRC warnings. |
 | **SUGGESTION** | `XS1` Trigger Threshold | **Raw-file verified** | `R11/R9` sets `+2.84 V` threshold on `TRIG_DIFF`; guarantees noise immunity for `5–10 V` Eurorack triggers, but leaves minimal margin for `3.3 V` microcontroller gates. |
 
@@ -368,10 +362,10 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 ## Positive Findings
 
-1. **Zero DRC / Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, `0` schematic parity errors, and `100%` routing across all `48` nets (`831` tracks, `131` tented `0.6/0.3 mm` vias).
-2. **All Active Semiconductor Pinouts Datasheet-Verified:** `U1` (`TL074HIDR`), `VT1`/`VT3` (`BC858B`), `VT2`/`VT4`–`VT6` (`BC848B`), `VD3`/`VD5` (`BAT54S`), `VD1`/`VD2` (`B5819W`), `VD4`/`VD6`–`VD12` (`1N4148WS`), and `J_PWR` (`IDC2.54-2*5PZ`) all match their manufacturer PDF pinouts and PCB pad-nets 100%.
-3. **Tight Power Integrity & Reverse-Polarity Protection:** `C6`/`C7` (`100 nF`) sit within `2.38 mm` / `2.83 mm` of `U1` on `B.Cu`, paired with `0.80 mm` primary entry trunks, `0.50 mm` `±12V` rails, `47 µF / 35 V` bulk caps, `10 Ω` `1206` inrush limiters (`1.15 A` max surge `<< B5819W 9 A IFSM`), and `51` `GND` stitching vias (`80.1%`/`70.4%` filled `GND` zones).
-4. **Input Clamping on All CV Jacks:** `BAT54S` dual Schottkys (`VD3`, `VD5`) with `1 kΩ` series resistors protect `VT1`/`VT3` inputs, and `VD9`/`VD10`/`VD11` safely clamp trigger differentiator negative swings.
+1. **Zero DRC / Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, `0` schematic parity errors, and `100%` routing across all `50` nets (`854` tracks, `134` tented `0.6/0.3 mm` vias).
+2. **All Active Semiconductor Pinouts Datasheet-Verified:** `U1` (`TL074HIDR`), `VT1`/`VT3` (`BC858B`), `VT2`/`VT4`–`VT6` (`BC848B`), `VD3`/`VD5` (`BAT54S`), `VD1`/`VD2`/`VD15` (`B5819W`), `VD4`/`VD6`–`VD14` (`1N4148WS`), and `J_PWR` (`IDC2.54-2*5PZ`) all match their manufacturer PDF pinouts and PCB pad-nets 100%.
+3. **Tight Power Integrity & Reverse-Polarity Protection:** `C6`/`C7` (`100 nF` `0603`) sit within `2.38 mm` / `2.83 mm` of `U1` on `B.Cu`, paired with `0.80 mm` primary entry trunks, `0.50 mm` `±12V` rails, `47 µF / 35 V` bulk caps, `10 Ω` `1206` inrush limiters (`1.15 A` max surge `<< B5819W 9 A IFSM`), and `58` `GND` stitching vias (`81.3%`/`71.0%` filled `GND` zones).
+4. **Input Clamping & `VEBO` Protection:** `BAT54S` dual Schottkys (`VD3`, `VD5`) with `1 kΩ` series resistors protect `VT1`/`VT3` inputs, `VD9`–`VD11` clamp trigger differentiator negative swings, and `VD13`–`VD15` prevent reverse `V_EB` breakdown on `VT1`–`VT3`.
 
 ---
 
@@ -402,9 +396,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 ## Final Verdict / Readiness
 
-**Status: CONDITIONAL PASS (Prototype-ready for bench bring-up; 2 recommended updates before production batch)**
+**Status: PASS — Mainboard Ready for Prototype/Production Fabrication (Front Panel & Gerber Export Next)**
 
-1. **No schematic/PCB pinout or connectivity errors block bench prototyping:** All `90` components match PCB pad-nets `100%`, DRC has `0` errors/warnings, decoupling and power filtering are sound, and every active semiconductor (`TL074H`, `BC848B`, `BC858B`, `BAT54S`, `B5819W`, `1N4148WS`) is wired to the exact pinout in its manufacturer datasheet.
-2. **Recommended Fixes Prior to Production Fabrication:**
-   - Protect `VT1`, `VT2`, and `VT3` base-emitter junctions from steady-state/transient `VEBO` exceedance on `TRIG_LEVEL` and `XS3`.
-   - Add standard `B.Fab` stackup fabrication notes, a board title/revision silkscreen string, and an explicit MPN for `D_TRIG`, then export Gerbers/Excellon drills and run `analyze_gerbers.py` before ordering.
+1. **Zero schematic/PCB defects:** All `93` schematic components (`50` nets) match `kick_drum.kicad_pcb` `100%`, `kicad-cli pcb drc --severity-all --refill-zones` reports `0` violations and `0` unconnected items, `silk_annotator.py --inspect` passes cleanly (`0` overlaps/tether/QR hits), and `cpl_check.csv` cleanly excludes all `29` THT/TP/FID items (`67` SMD parts).
+2. **Remaining Non-Mainboard Production Steps:** Generate the `10 HP` front panel (`eurorack-panel --blank-front --spec-md` with `12.0 mm` `SW2` cutout) + custom `panel_art/` SVGs, export mainboard/panel Gerbers + Excellon drills into `modules/kick-drum/production/`, and run `analyze_gerbers.py` before ordering.

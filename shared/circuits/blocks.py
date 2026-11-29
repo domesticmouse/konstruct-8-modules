@@ -139,6 +139,7 @@ def trigger_accent(
     acc_norm_in: Net | None = None,
     acc_tip_out: Net | None = None,
     include_manual_button: bool = True,
+    protect_bjt_vebo: bool = False,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -226,7 +227,14 @@ def trigger_accent(
     vt1["B"] += acc_base
     vt1["C"] += gnd
     vt1["E"] += acc_emit
-    r16[1, 2] += acc_emit, trig_level
+    if protect_bjt_vebo:
+        acc_emit_r = scoped_net("ACC_EMIT_R", np)
+        vd14 = d_1n4148w(ref=r("vd14", "VD14"))
+        vd14["A"] += acc_emit_r
+        vd14["K"] += acc_emit
+        r16[1, 2] += acc_emit_r, trig_level
+    else:
+        r16[1, 2] += acc_emit, trig_level
 
     r13 = r_0603("100k", ref=r("r13", "R13"))
     r17 = r_0603("120k", ref=r("r17", "R17"))
@@ -234,6 +242,10 @@ def trigger_accent(
 
     r13[1, 2] += trig_comp_out, trig_level
     r17[1, 2] += trig_level, gnd
+    if protect_bjt_vebo:
+        vd13 = d_1n4148w(ref=r("vd13", "VD13"))
+        vd13["A"] += gnd
+        vd13["K"] += trig_level
     vt2["B"] += trig_level
     vt2["C"] += vp
     vt2["E"] += trig_pulse_out

@@ -31,7 +31,7 @@ def main() -> None:
     gnd = Net("GND")
 
     power_input(vp, vm, gnd, tag="power_input")
-    kick_drum_voice(vp, vm, gnd, tag="kick_drum_voice")
+    kick_drum_voice(vp, vm, gnd, protect_bjt_vebo=True, tag="kick_drum_voice")
 
     export_module(
         MODULE_DIR / "kicad",

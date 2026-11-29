@@ -69,8 +69,11 @@ def apply_value_silkscreen(
     keepouts: dict[str, dict] | None = None,
     height: float = 0.80,
     thickness: float = 0.15,
+    board_title: str = "",
+    board_size: tuple[float, float] | None = None,
+    add_fab_notes: bool = False,
 ) -> list[str]:
-    """Place collision-free value/function labels on SilkS, returning any unplaced refs."""
+    """Place collision-free value/function labels, QR/URL/polarity markings, and B.Fab notes."""
     sa = _load_silk_annotator()
 
     for fp in board.GetFootprints():
@@ -90,9 +93,23 @@ def apply_value_silkscreen(
     grid = sa.SilkGrid(board, block_smd_fab=True, block_tht_fab=True)
 
     ko = keepouts or {}
-    for kname in ("qr_back", "github_url_back"):
-        if kname in ko:
-            _reserve_keepout(grid, x0, y0, ko[kname], margin=0.20)
+    if "qr_back" in ko:
+        qr = ko["qr_back"]
+        qx0, qy0 = x0 + float(qr["x0"]), y0 + float(qr["y0"])
+        qx1, qy1 = x0 + float(qr["x1"]), y0 + float(qr["y1"])
+        sa.add_silk_rect(board, pcbnew.B_SilkS, qx0, qy0, qx1, qy1, filled=True, width=0.15)
+        grid.reserve(1, qx0 - 0.20, qy0 - 0.20, qx1 + 0.20, qy1 + 0.20)
+
+    if "github_url_back" in ko:
+        gh = ko["github_url_back"]
+        gx0, gy0 = x0 + float(gh["x0"]), y0 + float(gh["y0"])
+        gx1, gy1 = x0 + float(gh["x1"]), y0 + float(gh["y1"])
+        gh_cx, gh_cy = (gx0 + gx1) * 0.5, (gy0 + gy1) * 0.5
+        url_text = "github.com/domesticmouse/konstruct-8-rebuild"
+        sa.add_silk_text(
+            board, pcbnew.B_SilkS, url_text, gh_cx, gh_cy, 0.0, 0.80, 0.15, mirrored=True
+        )
+        grid.reserve(1, gx0 - 0.15, gy0 - 0.15, gx1 + 0.15, gy1 + 0.15)
 
     def _priority(ref: str) -> tuple[int, float, float, str]:
         fp = footprints[ref]
@@ -130,6 +147,30 @@ def apply_value_silkscreen(
             unplaced.append(ref)
             continue
 
+        if ref == "J_PWR" and "pwr_neg12v_strip" in ko:
+            ps = ko["pwr_neg12v_strip"]
+            px0, py0 = x0 + float(ps["x0"]), y0 + float(ps["y0"])
+            px1 = x0 + float(ps["x1"])
+            bar_x0, bar_x1 = px0 + 0.2, px1 - 0.2
+            bar_y0, bar_y1 = py0 + 0.2, py0 + 1.0
+            sa.add_silk_rect(
+                board, pcbnew.B_SilkS, bar_x0, bar_y0, bar_x1, bar_y1, filled=True, width=0.15
+            )
+            sa.add_silk_text(
+                fp,
+                pcbnew.B_SilkS,
+                label,
+                (px0 + px1) * 0.5,
+                py0 + 2.6,
+                0.0,
+                0.80,
+                0.15,
+                mirrored=True,
+            )
+            _reserve_keepout(grid, x0, y0, ps, margin=0.0)
+            pwr_strip_reserved = True
+            continue
+
         placed = sa.place_val_only(
             grid,
             fp,
@@ -141,6 +182,40 @@ def apply_value_silkscreen(
         )
         if placed is None:
             unplaced.append(ref)
+
+    if board_title:
+        bw_val = board_size[0] if board_size is not None else (grid.board_x1 - grid.board_x0)
+        bh_val = board_size[1] if board_size is not None else (grid.board_y1 - grid.board_y0)
+        placed_title = sa.place_board_label(
+            grid,
+            board,
+            1,
+            board_title,
+            target=(x0 + bw_val * 0.5, y0 + bh_val * 0.70),
+            height=0.80,
+            thickness=0.15,
+            max_distance=14.0,
+            step=0.25,
+            rotations=(0.0, 90.0),
+        )
+        if placed_title is None:
+            placed_title = sa.place_board_label(
+                grid,
+                board,
+                1,
+                board_title,
+                height=0.80,
+                thickness=0.15,
+                step=0.50,
+                rotations=(0.0, 90.0),
+            )
+        if placed_title is None:
+            unplaced.append("BOARD_TITLE")
+
+    if add_fab_notes:
+        bw_val = board_size[0] if board_size is not None else (grid.board_x1 - grid.board_x0)
+        bh_val = board_size[1] if board_size is not None else (grid.board_y1 - grid.board_y0)
+        sa.add_standard_fab_notes(board, x0 + bw_val * 0.5, y0 + bh_val * 0.50)
 
     return unplaced
 

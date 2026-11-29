@@ -77,7 +77,8 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
     net_items, _ = assign_nets(board, footprints, nets)
 
     keepouts = placement_data.get("keepouts", {})
-    add_keepout_guides(board, x0, y0, keepouts)
+    if place_only:
+        add_keepout_guides(board, x0, y0, keepouts)
 
     errors = validate_placement(board, components, placement_data)
     if errors:
@@ -87,7 +88,16 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
         board.Save(str(PCB_PATH))
         return board, placement_data, errors
 
-    unplaced_silk = apply_value_silkscreen(board, footprints, x0, y0, keepouts=keepouts)
+    unplaced_silk = apply_value_silkscreen(
+        board,
+        footprints,
+        x0,
+        y0,
+        keepouts=keepouts,
+        board_title="Konstruct-8 Kick Drum v1.0",
+        board_size=(bw, bh),
+        add_fab_notes=True,
+    )
     if unplaced_silk:
         msg = f"Unplaced value silkscreen labels ({len(unplaced_silk)}): {', '.join(unplaced_silk)}"
         print(f"\n{msg}")
