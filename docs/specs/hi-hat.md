@@ -11,7 +11,7 @@
 The Hi-Hat **Standalone module** is an all-analog 3U Eurorack metallic percussion synthesizer rebuilding Moritz Klein × Erica Synths `EDUHHAT2.sch` (`v2.1`). It preserves the **Reference schematic**'s signature synthesis core—a six-oscillator variable-`VDD` CMOS square-wave cluster (`DD1` TI `CD40106BM` tuned via `U1B` / `VT1`), passive six-channel summing (`R12–R17`, `R20`), multiple-feedback active bandpass filter (`U1A` / `R3` `TONE`), Roland 606/808 swing-type BJT VCA (`VT2` / `VD6` / `R36`), accented decay envelope with `DECAY CV` open-hat/choke clamp (`C22` / `R4` / `VT5` / `VT6`), and resonant 2nd-order Sallen-Key high-pass filter (`U1C`, `f_c ≈ 3.39 kHz`, `Gain = 2×`, `Q = 1.0`)—while permanently resolving the `R2` (`B10k`) erratum, protecting `CD40106BM`'s `>= 3.0V` minimum supply floor, upgrading oscillator/filter capacitors to C0G/film, consolidating op-amps to `1× TL074H`, and modernizing power, CV/accent clamping, manual auditioning, and panel ergonomics.
 
 - **Target Width**: **10 HP (`50.50 mm` × `128.50 mm` 3U panel; centered `~48.5 mm` × `108.0 mm` 2-layer sandwich PCB)**
-- **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`8–10 HP`) and mirrors Snare Drum's `10 HP` panel geometry (`22.0 mm` pot column pitch, `21–22 mm` row pitch, `14.5 mm` bottom `2 + 3` jack bay), giving comfortable `B.Cu` routing room for `94+` parts including `CD40106BM`, `1× TL074H`, `6× 1206` C0G oscillator caps, `C16` WIMA box film, shrouded `J_PWR`, and `10×` `RH-5001` THT test points clear of `F.Cu` panel controls.
+- **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`8–10 HP`) and mirrors Snare Drum's `10 HP` panel geometry (`25.0 × 22.0 mm` pot grid leaving an `11.66 mm` central spine for `J_PWR`, `14.5 mm` bottom `2 + 3` jack bay), giving comfortable `B.Cu` routing room for `94+` parts including `CD40106BM`, `1× TL074H`, `6× 1206` C0G oscillator caps, `C16` WIMA box film, shrouded `J_PWR`, and `10×` `RH-5001` THT test points clear of `F.Cu` panel controls.
 
 ---
 
@@ -122,7 +122,7 @@ All improvements stay strictly within the preservation envelope—the six-oscill
 
 ### 10 HP Panel Layout (`50.50 mm` × `128.50 mm`)
 
-Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) mirroring Snare Drum's 5-row geometry (`22.0 mm` pot column pitch, `21–22 mm` pot row pitch, `14.5 mm` bottom jack pitch):
+Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) mirroring Snare Drum's 5-row geometry (`25.0 × 22.0 mm` pot grid, `14.5 mm` bottom jack pitch):
 
 - **Row 1 (Pitch & Decay)**: `TUNE` (`R1`, left) | `DECAY` (`R4`, right)
 - **Row 2 (Filter & CV Atten)**: `TONE` (`R3`, left) | `TUNE CV` pot (`R2`, right)
