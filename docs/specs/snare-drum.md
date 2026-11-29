@@ -73,7 +73,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
 - **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
   - **Op-Amps (`U1`, `U2`)**: `2× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
   - **NPN Transistors (`VT2`, `VT3`, `VT4`, `VT6`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
-  - **Avalanche Fallback (`VT2_THT`)**: Parallel DNP `TO-92` 3-pin footprint (`C`=`NC`, KEC `BC548B` Tayda `A-141`, datasheet-verified flat-face pinout `1=C [NC], 2=B [GND], 3=E [NOISE_RAW]` matching `TO-92_Inline`) wired in parallel with `VT2` (`E` to `NOISE_RAW`, `B` to `GND`; excluded from SMD CPL).
+  - **Avalanche Fallback (`VT2_THT`)**: Parallel DNP `TO-92` 3-pin footprint (`C`=`NC`, KEC `BC548B` Tayda `A-141`, datasheet-verified flat-face pinout `1=C [NC], 2=B [GND], 3=E [NOISE_RAW]` matching `TO-92_Inline`) wired in parallel with `VT2` (`E` to `NOISE_RAW`, `B` to `GND`; excluded from SMD CPL). **Must be called out in the build notes** (leave unstuffed by default; test SMD `VT2` avalanche noise at `TP4` first, and only remove `VT2` and install `VT2_THT` if the SMD batch fails breakdown) and **included on the THT purchase list** as cheap (`$0.04`) bench-fallback insurance.
   - **PNP Transistors (`VT1`, `VT5`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
   - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD1`, `VD2`; `BAT54S` (`SOT-23`) for `VD4`, `VD6`, `VD_TCV`; `1N4148W` (`SOD-323`) for `VD3`, `VD5`, `VD7`–`VD11`.
 - **Capacitors**:

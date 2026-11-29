@@ -94,7 +94,7 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
   - **Op-Amps (`8×`)**: `8×` TI **`TL074H`** (`SOIC-14`, `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback), isolated strictly per section (`1` Kick, `2` Snare, `1` Hi-Hat, `2` FM Drum, `2` **Mixer**).
   - **Headphone Driver (`1×`)**: `1×` TI **`OPA1688IDR`** (`SOIC-8` JEDEC `3.9 × 4.9 mm`, LCSC `C206212`).
   - **Hex Schmitt Inverter (`1×`)**: `1×` TI **`CD40106BM`** (`SOIC-14`, `74HC14` strictly prohibited).
-  - **Transistors**: Explicit `B`-bin **`BC848B`** (`SOT-23`) for all NPNs (including FM `VT12` and Snare `VT2` + parallel DNP `TO-92` `VT2_THT` fallback, KEC `BC548B` Tayda `A-141`) and explicit `B`-bin **`BC858B`** (`SOT-23`) for all PNPs.
+  - **Transistors**: Explicit `B`-bin **`BC848B`** (`SOT-23`) for all NPNs (including FM `VT12` and Snare `VT2` + parallel DNP `TO-92` `S_VT2_THT` fallback, KEC `BC548B` Tayda `A-141` — **must be called out in the build notes** [leave unstuffed by default; test SMD `S_VT2` at `TP_S_NOISE` first, and only remove `S_VT2` and install `S_VT2_THT` if the SMD batch fails breakdown] and **included on the THT purchase list** as cheap `$0.04` bench-fallback insurance) and explicit `B`-bin **`BC858B`** (`SOT-23`) for all PNPs.
   - **Diodes**: **`SS34` (`3A`, `SMA`)** (`2×` main `J_PWR` reverse-polarity Schottkys), **`BAT54S` (`SOT-23`)** (per-**Voice** `ACC` and CV clamps + **Mixer** `INSERT FX IN` bipolar `±12V_MIX` clamp), **`1N4148W` (`SOD-323`)** (clippers, differentiators, envelope/OR diodes).
 - **Capacitors (`B.Cu` SMD + `6×` `B.Cu` THT WIMA MKS2 `DNP`)**:
   - **Shared Entry Bulk Reservoirs (`2×`)**: **`100µF / 35V`** SMD aluminum electrolytic on `PWR_PROT_POS` / `PWR_PROT_NEG`.
