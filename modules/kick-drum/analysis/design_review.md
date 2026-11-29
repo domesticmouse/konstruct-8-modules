@@ -1,7 +1,7 @@
 # Konstruct-8 Kick Drum (`kick_drum`) Design Review
 
 **Project:** Konstruct-8 Kick Drum (`v1.0`, KiCad `10.0.1`, 1 sheet, 2-layer PCB `48.50 x 108.00 mm`)  
-**Date:** 2026-11-29 (`10 HP Option A layout + R6 CW-bright schematic refresh`)  
+**Date:** 2026-11-29 (`10 HP Option A layout + R6 CW-bright schematic refresh + Tayda THT BOM & RD901F pot refresh, 0d9a70b / 773faa0`)  
 **Analyzers:** `analyze_schematic.py` (`2026-11-28_1505/schematic.json`), `analyze_pcb.py --full --proximity` (`pcb_analysis.json`, modern KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py`, `analyze_thermal.py`, `lifecycle_audit.py`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)).
 
 ---
@@ -16,12 +16,12 @@ The signal path comprises an external/manual trigger differentiator and accent s
 
 ## Previous Review Delta
 
-Comparing the prior `12 HP` (`58.60 x 108.00 mm`) PCB against the refreshed **10 HP Option A** (`48.50 x 108.00 mm`) layout and `R6` CW-bright schematic update (`db157dd`):
+Comparing the prior `12 HP` (`58.60 x 108.00 mm`) PCB against the refreshed **10 HP Option A** (`48.50 x 108.00 mm`) layout, `R6` CW-bright schematic update (`db157dd`), and the subsequent `0d9a70b` / `773faa0` THT hardware refresh:
 
 | Status | Count | Notes |
 | :--- | :--- | :--- |
-| Updated | 2 | Rewired `R6` (`TONE`) to CW-bright (`1+2` → `RES_OUT`, `3` → `TONE_OUT`) and redesigned 2-layer PCB to `10 HP` (`48.50 x 108.00 mm`, `25 × 22 mm` pot grid, `12.70 mm` bottom jack bay) with `0` DRC violations and `0` unconnected items. |
-| Still open | — | See **Critical Findings** and **All Issues & Suggestions** below (datasheet-driven transistor `VEBO` audit, `B.Fab` fab notes, and `D_TRIG` MPN remain open). |
+| Updated | 3 | Rewired `R6` (`TONE`) to CW-bright (`1+2` → `RES_OUT`, `3` → `TONE_OUT`), standardized `R1`–`R7` on Alpha `RD901F-40-15R1-*` with grounded `MP` pads and re-routed the `10 HP` (`48.50 x 108.00 mm`) PCB with `0` DRC violations (`0d9a70b`), and live-verified all 12 core + 5 mating Tayda THT SKUs in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md) (`773faa0`). |
+| Still open | — | See **Critical Findings** and **All Issues & Suggestions** below (datasheet-driven transistor `VEBO` audit, `B.Fab` fab notes, and blank schematic `MPN` on `D_TRIG` remain open). |
 | New findings | — | `PM-002` flags `XS1`/`XS4` housing silkscreen/courtyard `0.2 mm` inside the `48.50 mm` PCB edge (`4.14 mm` copper-to-edge pad clearance; `1.18 mm` inside the `50.50 mm` panel edge — expected for `10 HP` `4-across` `WQP-PJ398SM` jacks). |
 
 ---
@@ -35,7 +35,7 @@ No **CRITICAL** fabrication blockers or swapped IC/transistor pinouts were found
 | **WARNING** | Continuous steady-state `VEBO` stress on `VT1` (`BC858B`), `VT2` (`BC848B`), and transient `VEBO` exposure on `VT3` (`BC858B`) at idle | **Datasheet-verified + Raw-file verified** (`BC848` p. 1 `VEBO = 6 V`; `BC856-BC860` Rev B p. 2 `VEBO = -5 V`) | [Signal Analysis Review](#transistor-circuits) |
 | **WARNING** | No fabrication notes on `B.Fab` (`0/6` checks) and no board title/revision string on PCB silkscreen (`board_text_count = 0`) | **Raw-file verified** (`kick_drum.kicad_pcb`) | [Silkscreen](#silkscreen) |
 | **WARNING** | Low automated test point coverage (`TE-001`: `7/46` non-power signal nets, `15.2%`) — `9` TPs exist, mostly key analog stages + rails | **Analyzer-derived** | [Test Coverage](#test-coverage) |
-| **WARNING** | Unverified MPN / forward voltage & `11` manual-THT components lacking LCSC PDFs (notably `D_TRIG` missing MPN -> `SS-003`) | **Raw-file verified** (`kick_drum.kicad_sch`) | [Component Summary](#component-summary) |
+| **WARNING** | Blank schematic `MPN` on `D_TRIG` (`SS-003`) & `11` manual-THT parts lacking synced LCSC PDFs (now live-verified via Tayda pages/PDFs in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md), incl. `D_TRIG` `A-261` `Vf = 2.0–2.2 V`) | **Raw-file + Tayda-verified** (`kick_drum.kicad_sch`, `tayda_tht_bom.md`) | [Component Summary](#component-summary) |
 
 ---
 
@@ -45,15 +45,15 @@ No **CRITICAL** fabrication blockers or swapped IC/transistor pinouts were found
 
 | Type | Count | Notes |
 | :--- | :--- | :--- |
-| Resistors (`R*`) | 38 | `31× 0603`, `2× 1206` (`R14`/`R15` `10R` `250 mW`), `6×` vertical pots (`R1`–`R7`, excl. `R3` slot — total `6` pots) |
+| Resistors (`R*`) | 38 | `29× 0603`, `2× 1206` (`R14`/`R15` `10R` `250 mW`), `7×` Alpha `RD901F-40-15R1-*` vertical pots (`R1`–`R7`) |
 | Capacitors (`C*`) | 16 | `2× 47uF/35V` elec, `2× 220nF` WIMA MKS2 THT, `10× 0805`, `2× 0603` (`100nF`) |
 | Diodes & Protection (`VD*`) | 12 | `2× B5819W` (`SOD-123`), `2× BAT54S` (`SOT-23`), `8× 1N4148WS` (`SOD-323`) |
 | Transistors (`VT*`) | 6 | `2× BC858B` PNP (`SOT-23`), `4× BC848B` NPN (`SOT-23`) |
 | Op-Amps (`U*`) | 1 | `1× TL074HIDR` quad JFET (`SOIC-14`, `5` raw schematic symbols: 4 op-amp units + 1 power unit) |
 | Connectors (`J*`, `XS*`) | 5 | `1× IDC2.54-2*5PZ` (`2×5` power header), `4× WQP-PJ398SM` (`3.5 mm` jacks) |
 | Switches (`SW*`) | 2 | `1× 2MS1T1B1M2QES` toggle, `1× SW_PUSH-12mm` tactile pushbutton (`A-4812`) |
-| LEDs (`D_TRIG`) | 1 | `LED_3mm` (THT `3 mm`, **no MPN assigned**) |
-| Test Points (`TP*`) | 9 | `TP1`–`TP6`, `TP_P12`, `TP_N12`, `TP_GND` (`TestPoint_Pad_D1.0mm`) |
+| LEDs (`D_TRIG`) | 1 | `LED_3mm` (THT `3 mm`, Tayda `A-261` Red Diffuse `Vf 2.0–2.2 V @ 20 mA`, `4,000–6,000 mcd` live-verified; schematic `MPN` field blank) |
+| Test Points (`TP*`) | 9 | `TP1`–`TP6`, `TP_P12`, `TP_N12`, `TP_GND` (`TestPoint_Keystone_5000-5004_Miniature`, `RH-5001` `1.0 mm` PTH) |
 | Optical Fiducials (`FID*`) | 3 PCB-only | `FID1`–`FID3` on `B.Cu` (`DNP` + excluded BOM/POS) |
 
 - **Schematic Totals:** `90` unique schematic components (`94` raw non-power schematic symbols due to `U1`'s `5` multi-unit blocks), `49` schematic nets (`275` wires, `1` intentional no-connect on `XS4.TN`), `3` power rails (`+12V`, `-12V`, `GND`), `1` sheet.
@@ -101,8 +101,8 @@ All six active semiconductor families and the power header were verified against
 | `VD1`, `VD2` | `B5819W` / `B5819W SL` | 2 | JCET `B5817W-5819W`, SOD-123 polarity bar (p. 1) | **Verified (datasheet)** | **Exact match** (`1=K` cathode bar, `2=A`) |
 | `VD4`, `VD6`–`VD12` | `1N4148WS` | 2 | JCET `BAV16WS/1N4148WS`, SOD-323 polarity bar (p. 1) | **Verified (datasheet)** | **Exact match** (`1=K`, `2=A`) |
 | `J_PWR` | `IDC2.54-2*5PZ` | 10 | JXTCONN `IDC2.54-2*NPZ` Rev drawings (p. 1) | **Verified (datasheet)** | **Exact match** (`1,2=-12V`, `3..8=GND`, `9,10=+12V`; `B.Cu` silk `"RED STRIPE"`) |
-| `D_TRIG` | `LED_3mm` (no MPN) | 2 | *No datasheet synced* | **Unverified** (plausible std LED) | `1=K` (`LED_CATH`), `2=A` (`LED_ANODE`) — conventional 3mm cathode flat (`1`) |
-| `SW1`, `SW2`, `XS1`–`XS4`, `R1`–`R7` | Panel electromechanicals | 2–3 | *No PDFs synced for manual THTs* | **Unverified** (plausible / KiCad footprint verified) | Matches PCB `F.Cu` panel layout (`generate_eurorack_panel --inspect` PASS) |
+| `D_TRIG` | `LED_3mm` (Tayda `A-261`, schematic `MPN` blank) | 2 | *Tayda `A-261` live-verified (`Vf 2.0–2.2 V @ 20 mA`)* | **Tayda-verified** (schematic `MPN` blank) | `1=K` (`LED_CATH`), `2=A` (`LED_ANODE`) — conventional 3mm cathode flat (`1`) |
+| `SW1`, `SW2`, `XS1`–`XS4`, `R1`–`R7` | Panel electromechanicals | 2–3 | *Tayda pages & PDFs verified (`A-1847.pdf`, `2MS1T1B1M2QES.pdf`, `A-4812.pdf`, `A-4814.pdf`)* | **Tayda-verified** ([`tayda_tht_bom.md`](../production/tayda_tht_bom.md)) | Matches PCB `F.Cu` panel layout (`generate_eurorack_panel --inspect` PASS) |
 | `R8`–`R38`, `C1`–`C14` | Fixed R / C | 2 | *24 SMD passives synced; WIMA `MKS2C032201B00` un-synced* | **Skipped** (non-polarized R/MLCC; polarized `C1`/`C2` checked **Raw-file verified**) | `C1.1=+12V`, `C2.2=-12V` |
 
 ### Pinout Ambiguity & Plausibility
@@ -112,7 +112,7 @@ All six active semiconductor families and the power header were verified against
 | `VT1`, `VT3` | `Package_TO_SOT_SMD:SOT-23` | `BC858B` | `1=B, 2=E, 3=C` | `1=B, 2=E, 3=C` | Standard IEC SOT-23 small-signal BJT | **Datasheet-verified** |
 | `VT2`, `VT4`–`VT6` | `Package_TO_SOT_SMD:SOT-23` | `BC848B` | `1=B, 2=E, 3=C` | `1=B, 2=E, 3=C` | Standard IEC SOT-23 small-signal BJT | **Datasheet-verified** |
 | `VD3`, `VD5` | `Package_TO_SOT_SMD:SOT-23` | `BAT54SLT1G` | `1=A1, 2=K2, 3=COM` | `1=A1, 2=K2, 3=COM` | Series dual Schottky (`BAT54S`) | **Datasheet-verified** |
-| `D_TRIG` | `LED_THT:LED_D3.0mm` | *(blank)* | `1=K, 2=A` | *Not available* | Standard KiCad 3mm THT LED (`1=K`) | **Unverified** (specify MPN/Vf) |
+| `D_TRIG` | `LED_THT:LED_D3.0mm` | *(blank; Tayda `A-261`)* | `1=K, 2=A` | *Tayda `A-261` (`Vf 2.0–2.2 V`)* | Standard KiCad 3mm THT LED (`1=K`) | **Tayda-verified** (schematic `MPN` blank) |
 
 ### Connector Pin Tables
 
@@ -182,7 +182,7 @@ Analyzer `OA-DET` flagged `U1` (`TL074H`) as `configuration: unknown` because th
 ### LED Circuits
 
 - `D_TRIG` is sunk by `VT6` (`BC848B`) with collector series resistor `R38` (`1 kΩ`, `0603` `100 mW`) and emitter degeneration `R37` (`470 Ω`, `0603` `100 mW`).
-- Worst-case saturated LED current: $(11.45\,\text{V} - 2.0\,\text{V} - 0.2\,\text{V}) / (1000\,\Omega + 470\,\Omega) \approx 6.3\,\text{mA}$. Resistor power is $< 40\,\text{mW}$ (`< 40%` of `100 mW` `0603` rating). *Gap:* `D_TRIG` lacks an MPN/exact `Vf` datasheet (**Unverified** beyond standard red/green `~1.8–2.2 V` 3mm LED behavior).
+- Worst-case saturated LED current: $(11.45\,\text{V} - 2.0\,\text{V} - 0.2\,\text{V}) / (1000\,\Omega + 470\,\Omega) \approx 6.3\,\text{mA}$. Resistor power is $< 40\,\text{mW}$ (`< 40%` of `100 mW` `0603` rating). Tayda `A-261` live verification confirms Red Diffuse `Vf = 2.0–2.2 V @ 20 mA` (`4,000–6,000 mcd`), matching the `~6.3 mA` calculation; schematic `MPN` field remains blank.
 
 ### Transistor Circuits
 
@@ -259,12 +259,12 @@ Main inrush occurs on Eurorack `±12 V` hot-plug into `C1`/`C2` (`47 µF` each):
 
 ### Via Analysis
 
-- `132` through vias (`0.60 mm` diameter / `0.30 mm` drill), `0.15 mm` annular ring (meets IPC-2221A Table 9-2 `0.050 mm` external supported minimum and JLCPCB Standard `0.125 mm` minimum).
-- All `132` vias are tented on front and back (`tenting: ["front", "back"]`). `0` via-in-pad (`VP-001`) or co-located hole findings.
+- `131` through vias (`0.60 mm` diameter / `0.30 mm` drill), `0.15 mm` annular ring (meets IPC-2221A Table 9-2 `0.050 mm` external supported minimum and JLCPCB Standard `0.125 mm` minimum).
+- All `131` vias are tented on front and back (`tenting: ["front", "back"]`). `0` via-in-pad (`VP-001`) or co-located hole findings.
 
 ### Trace Routing & Current Capacity
 
-- Routing is `100%` complete (`820` segments, `1653.6 mm` total, `0` unrouted nets).
+- Routing is `100%` complete (`831` segments on `kick_drum.kicad_pcb`, `0` unrouted nets).
 - Per `pcb_analysis.json` `power_net_routing`: primary power-entry trunks (`PWR_IN_POS`, `PWR_IN_NEG`, `PWR_PROT_POS`, `PWR_PROT_NEG`) use **`0.80 mm`** trace width (`> 1.9 A` per IPC-2221A external 1 oz `10°C` rise chart), post-filter distribution rails (`+12V`, `-12V`) use **`0.50 mm`** trace width (`> 1.4 A` vs `~16 mA` expected -> `> 85×` current margin), and `GND` and signal nets use `0.25 mm` minimum (`0.88 A` capacity).
 
 ### Signal Integrity
@@ -347,6 +347,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 - **Layers / Material / Thickness:** `2`-layer FR-4, `1.6 mm` standard thickness, `1 oz` copper (`0.035 mm`), **Matte Black** solder mask (or designer choice) + White silkscreen + **ENIG / HASL-LF** finish (`B.Fab` stackup notes must be added prior to release).
 - **DFM Tier:** **Standard Tier** (`0.25 mm` min trace, `0.46 mm` spacing, `0.30 mm` drill, `0.15 mm` annular ring), though `108.0 mm` length exceeds the `100 x 100 mm` base pricing box (`DFM-001`).
 - **Assembly:** `B.Cu`-only SMT assembly (`1` reflow pass; `FID1`–`FID3` present and marked `DNP` / `Exclude from POS/BOM`), followed by hand/wave soldering of the `F.Cu` panel controls (`R1`–`R7`, `SW1`, `SW2`, `D_TRIG`, `XS1`–`XS4`) and `B.Cu` power header (`J_PWR`) + `WIMA` film caps (`C8A`, `C8B`). Ensure `CPL` export uses `--exclude-dnp` (verified `cpl_check.csv` excludes `TP*` and `FID*`, while `Manual THT` parts should also be excluded from SMT CPL).
+- **Tayda THT Sourcing (`2026-11-29`):** Live-verified in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md) (`$12.71`/`$12.73` per board excluding `RH-5001` test points, shipping, and non-BOM items). Note `4×` separate nuts (`A-7899` hex / `A-7900` knurled) required for `A-7896` jacks, `7×` `6.35 mm` round-shaft set-screw knobs for `RD901F` pots, and `SW2` `12.0 mm` NPTH cutout (`Ø11.5 mm` upper / `Ø12.8 mm` flange) + `12.1 mm` stack protrusion check.
 
 ---
 
@@ -357,7 +358,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 | **WARNING** | Manual Transistor Audit (`VT1`, `VT2`, `VT3`) | **Datasheet-verified + Raw-file verified** | Idle comparator output (`-11.3 V`) places `~-6.16 V` on `TRIG_LEVEL`, holding `VT2` at `~6.0–6.16 V` `VEB` (`VEBO = 6 V` max) and `VT1` at `~-17.6 V` `VEB` (`VEBO = -5 V` max, `~0.15 mA` avalanche). `VT3` can also exceed `VEBO = -5 V` if `+5..+12 V` CV is applied to `XS3` while `PITCH_ENV_CAP = 0 V`. **Fix:** Clamp `TRIG_LEVEL` above `-0.7 V` (or add series `1N4148WS` protection diodes on `VT1`/`VT2`/`VT3` emitters/bases). |
 | **WARNING** | `fab_notes_completeness` / `missing_board_name` | **Raw-file verified** | `0` `B.Fab` fabrication notes (`0/6` checks) and `0` board-level title/revision text on silkscreen. **Fix:** Run `add_standard_fab_notes()` and place board title/rev (`Konstruct-8 Kick Drum v1.0`) + QR square via `silk_annotator`. |
 | **WARNING** | `TE-001` | **Analyzer-derived** | Only `7/46` (`15.2%`) schematic nets have test points (adequate for hand bring-up, below automated ICT targets). |
-| **WARNING** | `SS-003` + Un-synced THT PDFs | **Raw-file verified** | `D_TRIG` has no MPN/datasheet (cannot verify `Vf` / exact `I_LED`); `11` manual-THT electromechanical parts had no supplier datasheet PDFs downloaded. Add a `D_TRIG` MPN (`3 mm` LED) to lock specs. |
+| **WARNING** | `SS-003` + Un-synced LCSC THT PDFs | **Raw-file + Tayda-verified** | `D_TRIG` schematic `MPN` is still blank (`SS-003`), and `11` manual-THT parts had no synced LCSC PDFs — however, all 12 core + 5 mating Tayda THT SKUs (including `D_TRIG` `A-261`, `Vf = 2.0–2.2 V`) are now live-verified against Tayda product pages/PDFs in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md). Populate `D_TRIG` `MPN` in `parts.py` if desired. |
 | **SUGGESTION** | `OR-001` | **Analyzer-derived** | `10` `B.Cu` passives deviate from `0°` majority (acceptable trade-off for tight `10 HP` decoupling/routing). |
 | **SUGGESTION** | `bom_optimization` | **Analyzer-derived** | `100 nF` uses both `0805` (`C3`, `C4`) and `0603` (`C6`, `C7`); optionally consolidate to `0603`. |
 | **SUGGESTION** | `XV-003` | **Analyzer-derived** | Footprints on PCB lack library prefixes (`CP_Elec_6.3x5.4` vs `Capacitor_SMD:...`); intentional artifact of headless `FootprintLoad()` to avoid sandbox `lib_footprint_issues` DRC warnings. |
@@ -367,7 +368,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 ## Positive Findings
 
-1. **Zero DRC / Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, `0` schematic parity errors, and `100%` routing across all `48` nets (`820` tracks, `132` tented `0.6/0.3 mm` vias).
+1. **Zero DRC / Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, `0` schematic parity errors, and `100%` routing across all `48` nets (`831` tracks, `131` tented `0.6/0.3 mm` vias).
 2. **All Active Semiconductor Pinouts Datasheet-Verified:** `U1` (`TL074HIDR`), `VT1`/`VT3` (`BC858B`), `VT2`/`VT4`–`VT6` (`BC848B`), `VD3`/`VD5` (`BAT54S`), `VD1`/`VD2` (`B5819W`), `VD4`/`VD6`–`VD12` (`1N4148WS`), and `J_PWR` (`IDC2.54-2*5PZ`) all match their manufacturer PDF pinouts and PCB pad-nets 100%.
 3. **Tight Power Integrity & Reverse-Polarity Protection:** `C6`/`C7` (`100 nF`) sit within `2.38 mm` / `2.83 mm` of `U1` on `B.Cu`, paired with `0.80 mm` primary entry trunks, `0.50 mm` `±12V` rails, `47 µF / 35 V` bulk caps, `10 Ω` `1206` inrush limiters (`1.15 A` max surge `<< B5819W 9 A IFSM`), and `51` `GND` stitching vias (`80.1%`/`70.4%` filled `GND` zones).
 4. **Input Clamping on All CV Jacks:** `BAT54S` dual Schottkys (`VD3`, `VD5`) with `1 kΩ` series resistors protect `VT1`/`VT3` inputs, and `VD9`/`VD10`/`VD11` safely clamp trigger differentiator negative swings.
@@ -395,7 +396,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 - **Gerber / Drill analysis (`analyze_gerbers.py`) not performed:** No Gerber/Excellon fabrication files have been exported in `modules/kick-drum/` yet.
 - **Manufacturer lifecycle coverage limited:** `lifecycle_audit.py` was run with `--only lcsc` (all `40` parts returned `unknown`, as this endpoint does not carry EOL/NRND flags); only `TL074HIDR` was directly confirmed `Active / Production` from TI's Package Addendum (`SLOS080W` p. 40).
 - **Structured v1.4 Datasheet Extraction (`datasheets/extracted/` & `deep_review_gate.py`) not generated:** `pdftotext` and `.venv` `jsonschema` are absent, so all `7` active/connector datasheets were read visually/via OCR directly via PDF inspection; `thermal.json` therefore skipped automated power estimates (`score: null`), and manual RθJA thermal calculations were substituted.
-- **Missing PDFs (`11` manual-THT parts):** `MKS2C032201B00`, `LED_3mm` (`D_TRIG`), `RV09AF-40-20K-*` pots (`6` values), `2MS1T1B1M2QES` (`SW1`), `A-4812` (`SW2`), and `WQP-PJ398SM` (`XS1`–`XS4`) had no LCSC catalog datasheet PDFs.
+- **Missing LCSC PDFs (`11` manual-THT parts):** `MKS2C032201B00`, `LED_3mm` (`D_TRIG`), `RD901F-40-15R1-*` pots (`6` SKUs), `2MS1T1B1M2QES` (`SW1`), `A-4812` (`SW2`), and `WQP-WQP518MA` (`WQP-PJ398SM`, `XS1`–`XS4`) had no LCSC catalog datasheet PDFs; live Tayda product specs and PDFs are now captured in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md).
 
 ---
 
