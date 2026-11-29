@@ -346,7 +346,7 @@ def c_film_wima(
     part.fields["JLCPCB_Class"] = "Manual THT"
     tayda_map = {
         "220nF": ("A-934", ""),
-        "1uF": ("A-933", "Alt: A-3290 (50V 10%)"),
+        "1uF": ("A-933", "Alt: A-8409 (Faratronic), A-4755 (KEMET)"),
     }
     if value in tayda_map:
         sku, note = tayda_map[value]
@@ -570,6 +570,7 @@ def power_header_2x5(*, ref: str = "J_PWR", tag: str = "") -> Part:
     part.fields["MPN"] = "IDC2.54-2*5PZ"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = "-12V / RED STRIPE"
+    part.fields["Notes"] = "Tayda A-2939: ULO Group BHD10PHZT (9.0mm shroud)"
     part.exclude_from_pos_files = True
     return part
 
@@ -680,12 +681,12 @@ def sw_tact_12mm(label: str, *, ref: str, tag: str = "") -> Part:
         footprint="Button_Switch_THT:SW_PUSH-12mm",
         tag=tag or ref,
     )
-    part.fields["MPN"] = "A-4812"
+    part.fields["MPN"] = "TS-1112F"
     part.fields["Tayda"] = "A-4812"
     part.fields["Manufacturer"] = "Tayda"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
-    part.fields["Notes"] = "Pair with snap-on round cap (A-4814/A-4819/A-4817)"
+    part.fields["Notes"] = "Pair with snap-on red round cap (Tayda A-4819)"
     part.exclude_from_pos_files = True
     return part
 
@@ -700,7 +701,9 @@ def led_3mm(label: str, *, ref: str, value: str = "LED_3mm", tag: str = "") -> P
         footprint="LED_THT:LED_D3.0mm",
         tag=tag or ref,
     )
+    part.fields["MPN"] = "A-261"
     part.fields["Tayda"] = "A-261"
+    part.fields["Manufacturer"] = "Tayda"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
     part.fields["Notes"] = (

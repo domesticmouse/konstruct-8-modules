@@ -8,15 +8,15 @@
 
 ## Summary & Verdict
 
-**PASS (Schematic Stage Ready for PCB Layout `#25`)** — `0` errors and `0` warnings across SKiDL `ERC()`, `kicad-cli sch erc --severity-all`, and `analyze_schematic.py` (`59` info findings, `96.6%` provenance coverage). All `111` unique components (`119` raw non-power schematic symbol instances) and `61` netlist pin-groups (`64` schematic nets including power) match `snare_drum.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `.net` / `_bom.xml` / `_jlcpcb_bom.csv`.
+**PASS (Schematic Stage Ready for PCB Layout `#25`)** — `0` errors and `0` warnings across SKiDL `ERC()`, `kicad-cli sch erc --severity-all`, and `analyze_schematic.py` (`57` info findings, `98.2%` provenance coverage, run `2026-11-30_0618`). All `111` unique components (`115` non-power schematic symbol instances) and `61` netlist pin-groups (`64` schematic nets including power, `370` wires) match `snare_drum.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `.net` / `_bom.xml` / `_jlcpcb_bom.csv`.
 
 ---
 
 ## Component & BOM Verification
 
-- **Raw `.kicad_sch` Symbol Count:** `119` non-power `(symbol (lib_id ...))` blocks + `66` power symbols (`#PWR*` / `#FLG*`) = `111` unique components (`U1` and `U2` each expand to `5` units: `4` op-amp units + `1` power unit; `111 + 4 + 4 = 119`).
-- **JLCPCB SMT BOM (`snare_drum_jlcpcb_bom.csv`):** `31` grouped SMD rows (`77` SMD parts). All `34` THT/panel/DNP components (`C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, `D_TRIG`, and `10× TP*` `RH-5001`) are excluded from the SMD CPL (`exclude_from_pos_files = True`); `VT2_THT` and all `10× TP*` carry `dnp = True` and `exclude_from_bom = True`.
-- **MPN & Datasheet Sync:** `45/46` unique parts (`97.8%`, `SS-003` info) carry MPNs; `33` LCSC datasheets synced to `modules/snare-drum/kicad/datasheets/`. The `9` un-synced parts are manual THT panel/film items (`MKS2C041001F00`, `5× Alpha RV09AF-40` pots, `A-4812`, `WQP-PJ398SM`, and `D_TRIG` `LED_3mm` without MPN — same baseline as Kick Drum).
+- **Raw `.kicad_sch` Symbol Count:** `115` non-power `(symbol (lib_id ...))` instances + `75` power/flag symbols (`#PWR*` / `#FLG*`) = `111` unique components (`U1` and `U2` expand across op-amp/power units).
+- **JLCPCB SMT BOM (`snare_drum_jlcpcb_bom.csv`):** `31` grouped SMD rows (`86` SMD parts, with `C2`–`C5`, `C8`, `C9` `100nF 50V X7R` unified on `C_0603_1608Metric` / `C14663`). All `25` THT/panel/DNP components (`C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, `D_TRIG`, and `10× TP*` `RH-5001`) are excluded from the SMD CPL (`exclude_from_pos_files = True`); `VT2_THT` and all `10× TP*` carry `dnp = True` and `exclude_from_bom = True`.
+- **MPN & Datasheet Sync:** `45/45` unique parts (`100.0%` MPN coverage, `100/100` BOM components locked) carry MPNs, including `C10` (`MKS2C041001F00JSSD`, Tayda `A-933`, alts `A-8409`/`A-4755`), `SW1` (`TS-1112F`, Tayda `A-4812` + `A-4819` red cap), `D_TRIG` (`A-261`), `R1–R5` (`Alpha RD901F-40-15R1-*`), and `XS1–XS5` (`WQP-WQP518MA` / `WQP-PJ398SM`, Tayda `A-7896`); `33` LCSC datasheets are synced to `modules/snare-drum/kicad/datasheets/`.
 
 ---
 

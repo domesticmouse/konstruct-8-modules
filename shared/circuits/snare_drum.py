@@ -129,7 +129,7 @@ def avalanche_noise_preamp(
         "1uF",
         ref=r("c10", "C10"),
         footprint="Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
-        mpn="MKS2C041001F00",
+        mpn="MKS2C041001F00JSSD",
     )
     r17 = r_0603("100k", ref=r("r17", "R17"))
     r18a = r_0603("10k", ref=r("r18a", "R18A"))

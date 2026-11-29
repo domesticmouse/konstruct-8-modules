@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "11/29/2026 08:59 PM")
+    (date "11/30/2026 06:20 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -117,43 +117,6 @@
           (value ""))))
     (sheet
       (number 4)
-      (name "/")
-      (tstamps "/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 5)
       (name "/snare_drum_voice/snare_led_driver/")
       (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/0813d19b-e68e-5d11-8524-1e15b0b78796/")
       (title_block
@@ -190,7 +153,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 6)
+      (number 5)
       (name "/power_input/")
       (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
       (title_block
@@ -227,7 +190,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 7)
+      (number 6)
       (name "/snare_drum_voice/avalanche_noise_preamp/")
       (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/791185b2-893f-5fac-8ab9-07c64cb5df16/")
       (title_block
@@ -264,7 +227,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 8)
+      (number 7)
       (name "/snare_drum_voice/output_mixer/")
       (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/1486b312-c67e-5c57-9b48-bb4abc780e2a/")
       (title_block
@@ -301,9 +264,46 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 9)
+      (number 8)
       (name "/snare_drum_voice/")
       (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 9)
+      (name "/")
+      (tstamps "/")
       (title_block
         (title)
         (company)
@@ -377,7 +377,7 @@
       (footprint "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
       (fields
         (field
-          (name "MPN") "MKS2C041001F00")
+          (name "MPN") "MKS2C041001F00JSSD")
         (field
           (name "Manufacturer") "WIMA")
         (field
@@ -385,7 +385,7 @@
         (field
           (name "Tayda") "A-933")
         (field
-          (name "Notes") "Alt: A-3290 (50V 10%)")
+          (name "Notes") "Alt: A-8409 (Faratronic), A-4755 (KEMET)")
         (field
           (name "Description") "Unpolarized capacitor")
         (field
@@ -960,12 +960,12 @@
       (ref "C8")
       (value "100nF")
       (description "Unpolarized capacitor")
-      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
       (fields
         (field
-          (name "LCSC") "C49678")
+          (name "LCSC") "C14663")
         (field
-          (name "MPN") "CC0805KRX7R9BB104")
+          (name "MPN") "CC0603KRX7R9BB104")
         (field
           (name "Manufacturer") "YAGEO")
         (field
@@ -973,13 +973,13 @@
         (field
           (name "Description") "Unpolarized capacitor")
         (field
-          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "C8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:219"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -992,12 +992,12 @@
       (ref "C9")
       (value "100nF")
       (description "Unpolarized capacitor")
-      (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (footprint "Capacitor_SMD:C_0603_1608Metric")
       (fields
         (field
-          (name "LCSC") "C49678")
+          (name "LCSC") "C14663")
         (field
-          (name "MPN") "CC0805KRX7R9BB104")
+          (name "MPN") "CC0603KRX7R9BB104")
         (field
           (name "Manufacturer") "YAGEO")
         (field
@@ -1005,13 +1005,13 @@
         (field
           (name "Description") "Unpolarized capacitor")
         (field
-          (name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+          (name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "C9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:219"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -1059,7 +1059,11 @@
       (footprint "LED_THT:LED_D3.0mm")
       (fields
         (field
+          (name "MPN") "A-261")
+        (field
           (name "Tayda") "A-261")
+        (field
+          (name "Manufacturer") "Tayda")
         (field
           (name "JLCPCB_Class") "Manual THT")
         (field
@@ -1075,7 +1079,7 @@
         (field
           (name "SKiDL Tag") "D_TRIG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:695"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:696"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "LED"))
@@ -1100,6 +1104,8 @@
           (name "JLCPCB_Class") "Manual THT")
         (field
           (name "Silkscreen") "-12V / RED STRIPE")
+        (field
+          (name "Notes") "Tayda A-2939: ULO Group BHD10PHZT (9.0mm shroud)")
         (field
           (name "Description") "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
         (field
@@ -1143,7 +1149,7 @@
         (field
           (name "SKiDL Tag") "R1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:634"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1499,7 +1505,7 @@
         (field
           (name "SKiDL Tag") "R2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:634"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1855,7 +1861,7 @@
         (field
           (name "SKiDL Tag") "R3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:634"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2177,7 +2183,7 @@
         (field
           (name "SKiDL Tag") "R4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:634"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2435,7 +2441,7 @@
         (field
           (name "SKiDL Tag") "R5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:634"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2743,7 +2749,7 @@
       (footprint "Button_Switch_THT:SW_PUSH-12mm")
       (fields
         (field
-          (name "MPN") "A-4812")
+          (name "MPN") "TS-1112F")
         (field
           (name "Tayda") "A-4812")
         (field
@@ -2753,7 +2759,7 @@
         (field
           (name "Silkscreen") "TRIG")
         (field
-          (name "Notes") "Pair with snap-on round cap (A-4814/A-4819/A-4817)")
+          (name "Notes") "Pair with snap-on red round cap (Tayda A-4819)")
         (field
           (name "Description") "Push button switch, generic, two pins")
         (field
@@ -2763,7 +2769,7 @@
         (field
           (name "SKiDL Tag") "SW1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:675"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:676"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym")
         (part "SW_Push"))
@@ -2799,7 +2805,7 @@
         (field
           (name "SKiDL Tag") "TP1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2839,7 +2845,7 @@
         (field
           (name "SKiDL Tag") "TP2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2879,7 +2885,7 @@
         (field
           (name "SKiDL Tag") "TP3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2919,7 +2925,7 @@
         (field
           (name "SKiDL Tag") "TP4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2959,7 +2965,7 @@
         (field
           (name "SKiDL Tag") "TP5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -2999,7 +3005,7 @@
         (field
           (name "SKiDL Tag") "TP6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3039,7 +3045,7 @@
         (field
           (name "SKiDL Tag") "TP7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3079,7 +3085,7 @@
         (field
           (name "SKiDL Tag") "TP_GND")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3119,7 +3125,7 @@
         (field
           (name "SKiDL Tag") "TP_N12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3159,7 +3165,7 @@
         (field
           (name "SKiDL Tag") "TP_P12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:735"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3903,7 +3909,7 @@
         (field
           (name "SKiDL Tag") "XS1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:579"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -3939,7 +3945,7 @@
         (field
           (name "SKiDL Tag") "XS2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:579"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -3975,7 +3981,7 @@
         (field
           (name "SKiDL Tag") "XS3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:579"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -4011,7 +4017,7 @@
         (field
           (name "SKiDL Tag") "XS4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:579"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -4047,7 +4053,7 @@
         (field
           (name "SKiDL Tag") "XS5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:579"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))

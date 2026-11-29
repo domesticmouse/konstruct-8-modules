@@ -3,6 +3,7 @@
 from skidl import POWER, Net, subcircuit
 
 from .parts import (
+    c_0603_x7r,
     c_0805_c0g,
     c_0805_x7r,
     c_elec_47u_35v,
@@ -99,10 +100,10 @@ def power_input(
     c2[1] += gnd
     c2[2] += vm_out
 
-    c3 = c_0805_x7r("100nF", ref=r("c3", "C3"))
+    c3 = c_0603_x7r("100nF", ref=r("c3", "C3"))
     c3[1, 2] += vp_out, gnd
 
-    c4 = c_0805_x7r("100nF", ref=r("c4", "C4"))
+    c4 = c_0603_x7r("100nF", ref=r("c4", "C4"))
     c4[1, 2] += vm_out, gnd
 
     tp_p12_ref = resolve_tp_ref("p12", "TP_P12", ref_prefix=ref_prefix, test_points=test_points)

@@ -4113,7 +4113,7 @@
     (property "Description" "Push button switch, generic, two pins"
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "A-4812"
+    (property "MPN" "TS-1112F"
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Tayda" "A-4812"
@@ -4128,7 +4128,7 @@
     (property "Silkscreen" "TRIG"
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Pair with snap-on round cap (A-4814/A-4819/A-4817)"
+    (property "Notes" "Pair with snap-on red round cap (Tayda A-4819)"
       (at 33.02 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6022,7 +6022,13 @@
     (property "Description" "Light emitting diode"
       (at 125.73 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "A-261"
+      (at 125.73 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Tayda" "A-261"
+      (at 125.73 152.4 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Manufacturer" "Tayda"
       (at 125.73 152.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Manual THT"
@@ -6306,7 +6312,7 @@
     (property "Description" "Unpolarized capacitor"
       (at 212.09 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "MKS2C041001F00"
+    (property "MPN" "MKS2C041001F00JSSD"
       (at 212.09 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "WIMA"
@@ -6318,7 +6324,7 @@
     (property "Tayda" "A-933"
       (at 212.09 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: A-3290 (50V 10%)"
+    (property "Notes" "Alt: A-8409 (Faratronic), A-4755 (KEMET)"
       (at 212.09 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9642,6 +9648,9 @@
     (property "Silkscreen" "-12V / RED STRIPE"
       (at 29.21 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "Tayda A-2939: ULO Group BHD10PHZT (9.0mm shroud)"
+      (at 29.21 220.98 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 9afe83b0-a780-5628-8cee-d9f62311d8f1))
     (pin "2"
@@ -9864,7 +9873,7 @@
     (property "Value" "100nF"
       (at 87.63 213.36 0)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 83.82 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -9873,10 +9882,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 83.82 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 83.82 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 83.82 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"
@@ -10369,7 +10378,7 @@
     (property "Value" "100nF"
       (at 87.63 240.03 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 83.82 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -10378,10 +10387,10 @@
     (property "Description" "Unpolarized capacitor"
       (at 83.82 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C49678"
+    (property "LCSC" "C14663"
       (at 83.82 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "CC0805KRX7R9BB104"
+    (property "MPN" "CC0603KRX7R9BB104"
       (at 83.82 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "YAGEO"

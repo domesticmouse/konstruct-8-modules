@@ -82,7 +82,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
   - **Avalanche Noise Preamp Coupling (`C10`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, `MKS2C041001F00JSSD`, `7.2 × 5.0 × 10.0 mm`, Tayda `A-933`)** mounted on `B.Cu` (fits `7.2 × 5.5 mm` footprint; eliminates microphonics ahead of `U1A`; marked `DNP` in JLCPCB CPL). Legacy alt `A-3290` (`50V 10%`) is OOS on Tayda; verified in-stock `63V 5%` `7.2 × 5.0 × 10.0 mm` Tayda alternates are `A-8409` (Faratronic `C241J105J2SA201`) and `A-4755` (KEMET `R82DC4100DQ60J`).
   - **Envelope Timing (`C14`, `C18`)**: **`1206` `50V` X7R** SMD MLCCs for `C14` (`470nF` Snappy env) and `C18` (`470nF` Attack env) — DC-only paths (`0–5.5V` swing) with negligible bias loss on a `50V` `1206` dielectric.
   - **Power Reservoirs (`C6`, `C7`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
-  - **Decoupling & LED Stretcher**: `0603`/`0805` `100nF 50V X7R` (`C2`–`C5`, `C8`, `C9`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
+  - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C2`–`C5`, `C8`, `C9`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
 - **Resistors & Trimmer**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
   - **Power Series (`R9`, `R10`)**: `1206` `10Ω` `0.25 W` SMD.
@@ -90,7 +90,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL; ordering BOM: [`modules/snare-drum/production/tayda_tht_bom.md`](../../modules/snare-drum/production/tayda_tht_bom.md))**:
   - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896`, **sold without nuts** — pair with `5×` mating Tayda `A-7899` hex or `A-7900` knurled nuts) vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
   - **Potentiometers (`R1`–`R5`)**: `5×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing with nut & washer included, `10.0 mm` body height, `15 mm` total `L = 10 mm shaft + 5 mm bushing`, **`6.35 mm` (`1/4"`) smooth round metal shaft** requiring set-screw knobs with `13–15 mm` skirt OD, non-detent across all 5 SKUs, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 5 original tapers** via Tayda SKUs: `B1k` (`A-1841`), `B5k` (`A-1859`), `B250k` (`A-1843`), `B100k` (`A-1848`), and `A100k` (`A-1855`).
-  - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`TS-1112F`, `12×12×7.3 mm` THT tactile switch, `3.8 × 3.8 mm` square stem, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4814` black / `A-4819` red / `A-4817` white; datasheet `A-4814.pdf`: `Ø11.5 mm` upper button OD, `Ø12.8 mm` bottom retention flange OD, `7.6 mm` cap height). Tighten front-panel cutout to **`12.0 mm` NPTH** for `0.25 mm` radial clearance around the `Ø11.5 mm` button while keeping the `Ø12.8 mm` flange captive behind the panel, and physically test-fit assembled height (`~11.9–12.5 mm`) against the `10.5 mm + 1.6 mm = 12.1 mm` PCB-to-panel stack before freezing panel Gerbers.
+  - **Manual `TRIG` Push-Button (`SW1`)**: `1×` Tayda `A-4812` (`TS-1112F`, `12×12×7.3 mm` THT tactile switch, `3.8 × 3.8 mm` square stem, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4819` red; series datasheet `A-4814.pdf`: `Ø11.5 mm` upper button OD, `Ø12.8 mm` bottom retention flange OD, `7.6 mm` cap height). Tighten front-panel cutout to **`12.0 mm` NPTH** for `0.25 mm` radial clearance around the `Ø11.5 mm` button while keeping the `Ø12.8 mm` flange captive behind the panel, and physically test-fit assembled height (`~11.9–12.5 mm`) against the `10.5 mm + 1.6 mm = 12.1 mm` PCB-to-panel stack before freezing panel Gerbers.
   - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` red diffused THT LED (Tayda `A-261`, `2.0–2.2V` Vf, `4,000–6,000 mcd`, `LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
   - `10×` Ronghe **`RH-5001`** miniature loop test points (`LCSC C5199801` — optional DNP, not stocked at Tayda; unstuffed `1.0 mm` PTH holes or wire loops work as bench alternatives, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls):
@@ -117,7 +117,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
 | `R3` | `DECAY` | 9 mm vertical pot | `B250k` | External body decay feedback (`CW` = longer) |
 | `R2` | `ATTACK` | 9 mm vertical pot | `B5k` | Body pitch-transient charge rate (`CW` = sharper attack) |
 | `R5` | `SNAPPY` | 9 mm vertical pot | `A100k` | Snare wire noise VCA level and decay |
-| `SW1` | `TRIG` | `12×12×7.3 mm` tact + cap (`A-4812`) | Momentary NO | Manual trigger audition button |
+| `SW1` | `TRIG` | `12×12×7.3 mm` tact (`A-4812`, `TS-1112F`) + red cap (`A-4819`) | Momentary NO | Manual trigger audition button |
 | `D_TRIG` | *(LED)* | `3 mm` diffused THT LED | Unipolar | Trigger / Accent visual indicator (`~33 ms` buffered stretch) |
 | `R4` | `TUNE CV` | 9 mm vertical pot | `B100k` | Attenuator for `TUNE CV` input |
 | `XS2` | `TUNE CV` | `WQP-PJ398SM` jack | Input | Body pitch CV input; `TN` normalled to `GND` |
@@ -164,7 +164,7 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `25.0 mm` po
 1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
 2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
 3. **BOM / CPL & Gerbers**: `C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, `D_TRIG`, and `TP1–TP7`, `TP_P12`, `TP_N12`, `TP_GND` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
-4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + round cap (`A-4814`/`A-4817`/`A-4819`) checked against the locked `12.0 mm` NPTH cutout (`Ø11.5 mm` upper OD / `Ø12.8 mm` captive retention flange) and `12.1 mm` PCB-to-panel stack height.
+4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + red round cap (`A-4819`) checked against the locked `12.0 mm` NPTH cutout (`Ø11.5 mm` upper OD / `Ø12.8 mm` captive retention flange) and `12.1 mm` PCB-to-panel stack height.
 5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
 
 ### Bench Bring-Up Checks

@@ -107,8 +107,8 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 - **Rail Filtering & Overcurrent**: Series `10Ω` (`1206`, `0.25 W`, JLCPCB Basic) resistors on both rails, preserving the **Reference schematic** RC low-pass filter and sacrificial-fuse behavior.
 - **Bulk & Local Decoupling**:
   - Bulk reservoirs: **`47µF / 35V`** SMD aluminum electrolytic capacitors (upgraded from `16V` for `~3×` voltage derating) on `+12V` and `-12V`.
-  - Entry ceramics: `100nF` (`0805`, `50V`, X7R) at power entry on both rails.
-  - Per-IC decoupling: `100nF` (`0805`/`0603`, `50V`, X7R) adjacent to every IC `+12V` / `-12V` / `VDD` supply pin.
+  - Entry ceramics: `100nF` (`0603`, `50V`, X7R) at power entry on both rails.
+  - Per-IC decoupling: `100nF` (`0603`, `50V`, X7R) adjacent to every IC `+12V` / `-12V` / `VDD` supply pin.
 
 ---
 
@@ -160,8 +160,8 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 - **Verified Tayda Electronics THT Sourcing Table** (all manual THT parts except `RH-5001` test points):
   - **9 mm Pots (`pot_9mm`, `RD901F-40-15R1-*`)**: `B1k` (`A-1841`, `RD901F-40-15R1-B1K`), `B5k` (`A-1859`, `RD901F-40-15R1-B5K`), `B10k` (`A-1847`, `RD901F-40-15R1-B10K` — non-detented; `A-8401` is the `-0CD` center-detent sibling), `B50k` (`A-1858`, `RD901F-40-15R1-B50K`), `B100k` (`A-1848`, `RD901F-40-15R1-B100K-00D`), `A100k` (`A-1855`, `RD901F-40-15R1-A100K`), `B250k` (`A-1843`, `RD901F-40-15R1-B250K`), `A500k` (`A-1661`, `RD901F-40-15R1-A500K`), `B1M` (`A-1882`, `RD901F-40-15R1-B1M`).
   - **Jacks & Hardware**: Mono switched `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896`), Stereo TRS `WQP-WQP419GR` (`WQP-PJ366ST`, Tayda `A-7897`) — both sold without nuts, pair with Tayda `A-7899` (hex) or `A-7900` (knurled).
-  - **Switches & LEDs**: SPDT `10-48` toggle (`A-6087`), `12×12×7.3 mm` tact (`A-4812`) + round caps (`A-4814` black / `A-4819` red / `A-4817` white), `3 mm` unipolar diffused LED (`A-261`), `3 mm` bipolar R/G LED (`A-1076`).
-  - **B.Cu THT Film Caps, Power Header & Fallback**: `WIMA MKS2` `1µF` (`A-933` `63V 5%` / alt `A-3290` `50V 10%`), `WIMA MKS2` `220nF` (`A-934` `63V 5%`), `2×5` `2.54 mm` shrouded IDC box header (`A-2939`, LCSC alt `C53207560`), KEC `BC548B` TO-92 (`A-141`, DNP Snare avalanche fallback).
+  - **Switches & LEDs**: SPDT `10-48` toggle (`A-6087`), `12×12×7.3 mm` tact (`A-4812`, `TS-1112F`) + red round cap (`A-4819`), `3 mm` unipolar diffused LED (`A-261`), `3 mm` bipolar R/G LED (`A-1076`).
+  - **B.Cu THT Film Caps, Power Header & Fallback**: `WIMA MKS2` `1µF` (`A-933` `63V 5%` / alts `A-8409`, `A-4755` `63V 5%`), `WIMA MKS2` `220nF` (`A-934` `63V 5%`), `2×5` `2.54 mm` shrouded IDC box header (`A-2939`, LCSC alt `C53207560`), KEC `BC548B` TO-92 (`A-141`, DNP Snare avalanche fallback).
   - **Test Points (`RH-5001`)**: Ronghe `RH-5001` (`LCSC C5199801`) / Keystone `5001` are **not stocked at Tayda** (optional DNP; unstuffed `1.0 mm` PTH holes or Tayda wire/pin loops work as bench alternatives).
 - **Potentiometer Taper Substitution Rule**: If a scarce 9 mm vertical taper (`B1M`, `A500k`, `B250k`) lacks reliable stock, the **Voice**'s **Design spec** may authorize equivalent RC rescaling (e.g., scaling pot resistance down while scaling the paired timing capacitor up) to preserve the original time constants.
 
