@@ -609,8 +609,8 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
     b.wire(b.pin("R23", "2"), b.pin("R1", "3"))
     b.wire(b.pin("VT5", "2"), (223.52, 69.85), (232.41, 69.85), (232.41, 78.74), b.pin("R1", "1"))
     r1_mp = b.pin("R1", "MP")
-    b.power("GND", r1_mp[0], round(r1_mp[1] + 8.89, 4), angle=0)
-    b.wire(r1_mp, (r1_mp[0], round(r1_mp[1] + 8.89, 4)))
+    b.power("GND", r1_mp[0], round(r1_mp[1] + 3.81, 4), angle=0)
+    b.wire(r1_mp, (r1_mp[0], round(r1_mp[1] + 3.81, 4)))
 
     b.place(
         "R28",
@@ -707,14 +707,13 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
         228.60,
         111.76,
         angle=0,
-        ref_offset=(5.08, -5.08),
-        val_offset=(5.08, -2.54),
+        ref_offset=(6.35, -5.08),
+        val_offset=(6.35, -2.54),
         ref_justify="left",
         val_justify="left",
     )
-    b.text("TUNE DEPTH", 233.68, 104.14, size=1.27, bold=True, justify="left")
-    b.wire(b.pin("VD5", "1"), (224.79, 107.95), (224.79, 111.76), b.pin("R3", "2"))
-    b.wire((224.79, 107.95), (228.60, 107.95), b.pin("R3", "1"))
+    b.text("TUNE DEPTH", 234.95, 104.14, size=1.27, bold=True, justify="left")
+    b.wire(b.pin("VD5", "1"), b.pin("R3", "1"), (232.41, 107.95), b.pin("R3", "2"))
     r3_mp = b.pin("R3", "MP")
     b.power("GND", r3_mp[0], round(r3_mp[1] + 7.62, 4), angle=0)
     b.wire(r3_mp, (r3_mp[0], round(r3_mp[1] + 7.62, 4)))
@@ -742,8 +741,8 @@ def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:
         ref_justify="center",
         val_justify="center",
     )
-    b.power("GND", 229.87, 87.63, angle=180)
-    b.wire(b.pin("SW1", "3"), (229.87, 91.44), (229.87, 87.63))
+    b.power("GND", 228.60, 88.90, angle=180)
+    b.wire(b.pin("SW1", "3"), (228.60, 88.90))
     b.wire(b.pin("SW1", "1"), (218.44, 96.52))
     b.label("VCO2_TRI", 218.44, 96.52, justify="left bottom")
 
@@ -1572,8 +1571,8 @@ def _place_zone_4_decay_vca_output(
     b.wire((185.42, 165.10), (196.85, 165.10), b.pin("R6", "1"))
     b.wire(b.pin("R6", "2"), (200.66, 182.88), b.pin("R6", "3"))
     r6_mp = b.pin("R6", "MP")
-    b.power("GND", r6_mp[0], round(r6_mp[1] + 7.62, 4), angle=0)
-    b.wire(r6_mp, (r6_mp[0], round(r6_mp[1] + 7.62, 4)))
+    b.power("GND", r6_mp[0], round(r6_mp[1] + 3.81, 4), angle=0)
+    b.wire(r6_mp, (r6_mp[0], round(r6_mp[1] + 3.81, 4)))
 
     b.place(
         "R55",

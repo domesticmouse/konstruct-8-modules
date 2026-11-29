@@ -97,7 +97,7 @@ All improvements remain strictly within the preservation envelope—both hard-sy
   - **`15×` Ronghe `RH-5001` miniature loop test points** (`LCSC C5199801` — optional DNP, not stocked at Tayda; unstuffed `1.0 mm` PTH holes or wire loops work as bench alternatives, `TestPoint:TestPoint_Keystone_5000-5004_Miniature`, `1.0 mm` PTH drill, `2.0 mm` pad, placed clear of `F.Cu` panel controls). *(Note: `TP3`, `TP8`, and `TP9` are designated as first optional cuts only if Stage 1 placement proves tight.)*
     - **Power & Trigger (`5×`)**: `TP_P12` (`+12V` post-filter), `TP_N12` (`-12V` post-filter), `TP_GND` (`GND` scope clip), `TP_TRIG` (`TRIG_RAW`, `U2A.1`), `TP_ACC` (`TRIG_ACC_PULSE`, `VT6.E`).
     - **Stock `TP1–TP9` (`9×`, preserving manual numbering)**: `TP1` (`PENV_CAP` `C3.1`), `TP2` (`VCO2_TRI` `U1C.8`), `TP3` (`VCO2_SQR` `U1B.7`), `TP4` (`VCO1_TRI` `U1D.14`), `TP5` (`SINE_OUT`), `TP6` (`HP_OUT` `C18.2`), `TP7` (`DECAY_ENV_BUF` — moved to **`U2B.7` buffered output** with zero loading on `C19`), `TP8` (`VCO1_SQR` `U1A.1`), `TP9` (`RM_OUT`).
-    - **VCA Calibration (`1×`)**: `TP_VCA` (`VCA_OUT`, `U2D.7` pre-`R60`, for `R61` `0V` DC-offset nulling).
+    - **VCA Calibration (`1×`)**: `TP_VCA` (`VCA_OUT`, `U2D.14` pre-`R60`, for `R61` `0V` DC-offset nulling).
 
 ---
 
@@ -172,4 +172,4 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `30.6 mm` po
 4. Probe `TP1` (`PENV_CAP`) while sweeping `TUNE DEPTH` (`R3`), `TUNE DECAY` (`R4`), and `0..+10V` `TUNE CV` (`XS3` / `R5`): confirm smooth pitch-sweep decay and protected unipolar CV floor.
 5. Probe `TP5` (`SINE_OUT`), `TP9` (`RM_OUT`), and `TP6` (`HP_OUT`) while toggling `SW2` (`SHAPE`): confirm dynamic harmonic saturation + click in `SINE` mode and `~7.57 kHz` high-passed metallic clang in `PULSE` mode.
 6. Probe `TP7` (`DECAY_ENV_BUF`, `+DECAY_ENV_BUF` at `U2B.7`) and verify `DECAY` (`R6`) / `DECAY CV` (`XS4`): confirm `0V` resting baseline and smooth `DECAY_ENV` elongation under positive `DECAY CV`.
-7. DC-couple an oscilloscope to `TP_VCA` (and `OUT` `XS5`), trigger repeatedly across both `SINE` and `PULSE` modes, and adjust `R61` (`100k` SMD trimmer) until the decaying envelope baseline sits cleanly centered at `0V` DC with zero positive or negative envelope thump.
+7. DC-couple an oscilloscope to `TP_VCA` (and `OUT` `XS5`), trigger repeatedly across both `SINE` and `PULSE` modes, and adjust `R61` (`100k` SMD trimmer) (CW shifts the envelope baseline positive; CCW shifts it negative) until the decaying envelope baseline sits cleanly centered at `0V` DC with zero positive or negative envelope thump.
