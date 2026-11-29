@@ -131,6 +131,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 
 - **Trigger / Accent Indicator**: Every **Standalone module** includes **one buffered `3 mm` THT diffused LED** (`LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill) tapped off `TRIG_PULSE` through a dedicated BJT buffer and `~30 ms` RC pulse stretcher so **zero load hits any timing/envelope capacitor**. The buffered pulse flashes visibly on every trigger and noticeably brighter on accented hits.
 - **Bipolar Red/Green Option (`Tayda A-1076`)**: Where negative-voltage or bipolar polarity indication is useful, use **Tayda `A-1076`** (Kento `3ARG4HWC` 2-pin anti-parallel bipolar Red/Green `3 mm` diffused LED, matching the `LED_THT:LED_D3.0mm` footprint and `3.2 mm` NPTH drill).
+- **Bezel-Free Direct PCB Mounting**: Do **not** use panel LED bezels or holders. Mount every `3 mm` THT LED directly on the main PCB (`F.Cu`) with leads left long during assembly so the `Ø3.0 mm` dome sits **proud through the faceplate**. Keep the **`3.2 mm` NPTH** panel hole sized closely for the `Ø3.0 mm` LED body (`0.10 mm` radial clearance); the LED's integral rear body flange (`~Ø3.8–4.0 mm`, inside the `4.0 mm` panel keepout) seats against the back of the faceplate to restrain protrusion depth. Dry-fit the faceplate across the `10.5 mm` standoff before soldering the LED leads.
 
 ---
 
@@ -155,7 +156,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 | **3.5mm Mono Jack** | QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) | `Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles` | `(0.00, +6.48 mm)` from Pad `S` | `6.2 mm` (PTH GND) | `9.5 mm` |
 | **9mm Vertical Pot (`pot_9mm`)** | Alpha `RD901F-40-15R1-*` *(M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, Tayda `A-1841`..`A-1882`)* | `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` *(`9.6 mm` c-to-c `1.8 mm` `MP` drills grounded to `GND` via `Device:R_Potentiometer_MountingPin`)* | `(+7.50, +2.50 mm)` (`(+2.50, -7.50 mm)` at `rot=90°`, per `fp_circle`) | `7.2 mm` (PTH GND) | `11.0 mm` |
 | **Sub-Mini Toggle (`10-48`)** | Dailywell `2MS1T1B1M2QES` / Tayda `A-6087` | `Eurorack_Custom:SW_Toggle_SPDT_Dailywell_2MS1` | `(0.00, 0.00 mm)` | `5.2 mm` (PTH GND) | `8.2 mm` |
-| **3mm THT LED** | Tayda `A-261` (`3 mm` diffused) or Tayda `A-1076` (2-pin R/G) | `LED_THT:LED_D3.0mm` | `(+1.27, 0.00 mm)` | `3.2 mm` (NPTH) | `4.0 mm` |
+| **3mm THT LED** | Tayda `A-261` (`3 mm` diffused) or Tayda `A-1076` (2-pin R/G) | `LED_THT:LED_D3.0mm` | `(+1.27, 0.00 mm)` | `3.2 mm` (NPTH, body clearance; no bezel, restrained by rear LED flange) | `4.0 mm` |
 
 - **Verified Tayda Electronics THT Sourcing Table** (all manual THT parts except `RH-5001` test points):
   - **9 mm Pots (`pot_9mm`, `RD901F-40-15R1-*`)**: `B1k` (`A-1841`, `RD901F-40-15R1-B1K`), `B5k` (`A-1859`, `RD901F-40-15R1-B5K`), `B10k` (`A-1847`, `RD901F-40-15R1-B10K` — non-detented; `A-8401` is the `-0CD` center-detent sibling), `B50k` (`A-1858`, `RD901F-40-15R1-B50K`), `B100k` (`A-1848`, `RD901F-40-15R1-B100K-00D`), `A100k` (`A-1855`, `RD901F-40-15R1-A100K`), `B250k` (`A-1843`, `RD901F-40-15R1-B250K`), `A500k` (`A-1661`, `RD901F-40-15R1-A500K`), `B1M` (`A-1882`, `RD901F-40-15R1-B1M`).
