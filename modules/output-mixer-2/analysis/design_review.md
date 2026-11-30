@@ -1,60 +1,61 @@
 # Konstruct-8 Output Mixer 2 (`output_mixer_2`) Design Review
 
 **Project:** Konstruct-8 Output Mixer 2 (`v1.0`, KiCad `10.0.1`, 1 A3 sheet, 2-layer PCB `58.60 × 108.00 mm`)  
-**Date:** 2026-11-30 (`12 HP 2-layer staged PCB layout + RV9012NO-PA25B7.0 tall trimmers + /kicad review`)  
-**Analyzers:** `analyze_schematic.py` (`/tmp/mixer_sch.json`), `analyze_pcb.py --full --proximity --schematic` ([pcb_analysis.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/analysis/pcb_analysis.json), KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py` (`/tmp/mixer_cross.json`), `analyze_thermal.py` (`/tmp/mixer_thermal.json`), `silk_annotator.py --inspect`, pad-by-pad netlist parity check, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/analysis/drc.json)).
+**Date:** 2026-11-30 (`12 HP 2-layer Stage 3 interactive silkscreen markup + JLCPCB production export + /kicad pre-fab review`)  
+**Analyzers:** `analyze_schematic.py` (`2026-11-30_1212/schematic.json`), `analyze_pcb.py --full --proximity --schematic` (`2026-11-30_1212/pcb.json`, KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py` (`2026-11-30_1212/cross_analysis.json`), `analyze_gerbers.py --full` (`2026-11-30_1212/gerber.json`), `analyze_thermal.py` (`2026-11-30_1212/thermal.json`), `diff_analysis.py` (`2026-11-30_1212/diff_pcb.json` vs. `pcb_analysis.json`), `silk_annotator.py --inspect`, pad-by-pad netlist parity check, `kicad-cli sch erc`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/analysis/drc.json)).
 
 ---
 
 ## Overview
 
-The **Konstruct-8 Output Mixer 2** is a 2-layer (`F.Cu` / `B.Cu`, `1.6 mm` FR-4) analog Eurorack 4-channel summing mixer (`58.60 × 108.00 mm` rear PCB behind a `12 HP` / `60.60 × 128.50 mm` 3U front panel). Twenty-one panel-mounted controls (`XS1`–`XS4` `IN 1–4`, `R1`–`R4` `IN 1–4 LVL`, `R5`–`R8` `FX 1–4 SEND`, `R9` `FX RETURN`, `D_SIG` `3 mm` bipolar R/G `SIG` LED centered directly above `XS5` `PHONES OUT` TRS, `R10` `DRIVE`, and `XS6`–`XS10` `FX SEND` / `FX RETURN` / `INS FX OUT` / `INS FX IN` / `LINE OUT` TRS) mount on `F.Cu` using bushingless `25 mm` Tayda `RV9012NO-PA25B7.0` tall-trimmer potentiometers on `14.50 mm` pot pitch and `11.50 mm` Row 5 jack pitch.
+The **Konstruct-8 Output Mixer 2** is a 2-layer (`F.Cu` / `B.Cu`, `1.6 mm` FR-4, `1 oz` copper) analog Eurorack 4-channel summing mixer (`58.60 × 108.00 mm` rear PCB behind a `12 HP` / `60.60 × 128.50 mm` 3U front panel). Twenty-one panel-mounted controls (`XS1`–`XS4` `IN 1–4`, `R1`–`R4` `LVL 1–4 A100k`, `R5`–`R8` `SEND 1–4 A100k`, `R9` `RETURN A100k`, `D_SIG` `SIG` `3 mm` bipolar R/G LED centered directly above `XS5` `PHONES TRS` `WQP-PJ366ST`, `R10` `DRIVE B100k`, and `XS6`–`XS10` `SEND` / `RETURN` / `INS OUT` / `INS IN` / `LINE TRS` `WQP-PJ366ST`) mount on `F.Cu` using bushingless `25 mm` Tayda `RV9012NO-PA25B7.0` tall-trimmer potentiometers on `14.50 mm` pot pitch and `11.50 mm` Row 5 jack pitch.
 
-On `B.Cu`, the horizontal `2×5` Eurorack power header `J_PWR` (with vertical `-12V / RED STRIPE` silkscreen bar), split post-Schottky `±12V_MIX` and `±12V_HP` power branches (`B5819W` + `4× 10Ω` `1206` `0.5 W` + `4× 47µF/35V` bulk electrolytics), `2× TL074H` (`U1`, `U2`), TI `OPA1688IDR` (`U3`) headphone driver (`R38`, `R39` `10Ω` `1206`), `1µF` WIMA MKS2 THT film capacitor (`C11`), `BAT54S` bipolar insert clamp (`VD_INS`), `1N4148WS` soft-clippers (`VD3`, `VD4`), `8× RH-5001` test points (`TP_P12`, `TP_N12`, `TP_GND`, `TP1`, `TP2`, `TP_SEND`, `TP_INS`, `TP_POST`), `5.0 × 5.0 mm` JLCPCB QR keepout, GitHub URL, `3` optical fiducials, and `0603`/`0805` passives sit cleanly clear of all `F.Cu` controls.
+On `B.Cu`, the horizontal `2×5` Eurorack power header `J_PWR` (with vertical `0.80 mm` `-12V / RED STRIPE` silkscreen bar), split post-Schottky `±12V_MIX` and `±12V_HP` power branches (`B5819W` + `4× 10Ω` `1206` `0.5 W` + `4× 47µF/35V` bulk electrolytics), `2× TL074H` (`U1`, `U2`), TI `OPA1688IDR` (`U3`, LCSC `C206212`) headphone driver (`R38`, `R39` `10Ω` `1206`), `1µF` WIMA MKS2 THT film capacitor (`C11`), `BAT54S` bipolar insert clamp (`VD_INS`), `1N4148WS` soft-clippers (`VD3`, `VD4`), `8× RH-5001` test points (`TP_P12`, `TP_N12`, `TP_GND`, `TP1`, `TP2`, `TP_SEND`, `TP_INS`, `TP_POST`), `5.0 × 5.0 mm` solid white JLCPCB QR square (over a `25.0 mm²` `B.Cu` track/via/pad/pour keepout rule area), `Konstruct-8 Output Mixer 2 v1.0` title, `github.com/domesticmouse/konstruct-8-rebuild`, `3` optical fiducials, and `0603`/`0805` passives sit cleanly clear of all `F.Cu` controls.
 
 ---
 
 ## Previous Review Delta
 
-Comparing the schematic-stage review ([schematic_review.md](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/analysis/schematic_review.md), `2026-11-30_0635`) against this completed `12 HP` 2-layer PCB build:
+Comparing the Stage 2 PCB review ([pcb_analysis.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/analysis/pcb_analysis.json), `2026-11-30 10:38`) against this Stage 3 interactive silkscreen & JLCPCB production export build (`2026-11-30_1212/pcb.json` + `gerber.json`):
 
 | Status | Count | Notes |
 | --- | --- | --- |
-| Completed | 2 | Transitioned `R1`–`R10` (`9× A100k`, `1× B100k`) from metal-bushing `RD901F` to Tayda `RV9012NO-PA25B7.0` bushingless tall trimmers (`A-7784` / `A-7791`, `Eurorack_Custom:Potentiometer_RV09AF_40_Single_Vertical_CircularHoles_MP`); laid out, routed, and copper-poured `output_mixer_2.kicad_pcb` (`58.60 × 108.00 mm`, `52/52` nets routed, `0` DRC violations, `0` unconnected items, `0` parity issues, `58/58` SMD CPL parity). |
-| Still open | 3 | `B.Fab` fab notes & board title deferred to silkscreen/fab ticket `#36`; `TE-001` automated ICT test-point coverage warning (`6/49` non-power nets = `12%`, intentional probe-free high-Z design); analog bench bring-up checks. |
-| New findings | 1 | `PM-002` edge-proximity analyzer notes (`C2` `0.65 mm`, `C2B` `0.70 mm`, `FID1`/`FID2` `0.55 mm`, `FID3` `0.95 mm`, `R41` `0.62 mm`, `TP2` `0.95 mm`, `XS10` `0.80 mm`) — all clear the `0.40 mm` KiCad DRC copper-edge rule cleanly. |
+| Fixed | 2 | Resolved both deferred Stage 3 documentation items (`fab_notes_completeness` `0/6 -> 6/6` / `100% pass` with `4` `B.Fab` notes below `Edge.Cuts`; `board_text_count` `1 -> 2` adding `Konstruct-8 Output Mixer 2 v1.0` above `J_PWR` alongside `github.com/domesticmouse/konstruct-8-rebuild`); upgraded `XS5`/`XS10` `F.SilkS` labels to `PHONES TRS` / `LINE TRS` (`WQP-PJ366ST`), separated `C3` `100nF` cleanly above `TP_SEND` `SEND_INV2_OUT`, added declarative `silk_layout.json` and Stage 3 CLI hooks (`--silk-only`, `--restamp-fab-notes`, `--sync-silk`, `--show-silk`, `--check-silk`, `--export-production`), and exported `production/` Gerbers, Excellon drills, zip, JLCPCB BOM, and DNP-filtered CPL (`14` files, `58/58` SMD parity). |
+| Still open | 2 | `TE-001` automated ICT test-point coverage warning (`6/49` non-power nets = `12%`, intentional probe-free high-Z design); analog bench bring-up checks (`OPA1688IDR` headphone drive / `WQP-PJ366ST` fit / `VD_INS` bipolar clamp). |
+| New findings | 1 | `GR-004` (`warning`, heuristic): `B.Paste` has `147` flashes vs. `442` `B.Cu` copper flashes (`33%`) — **dismissed as expected** (`147/147` populated `B.Cu` SMD pads have paste; remaining `295` copper features are `102` THT pads, `190` vias, and `3` optical fiducials). |
+
+`diff_pcb.json` confirms `0` copper, track, via, zone, or connectivity changes relative to the Stage 2 routed baseline (`total_changes: 0`, `severity: none`).
 
 ---
 
 ## Critical Findings
 
-Zero **CRITICAL** fabrication blockers, swapped IC/diode pinouts, DRC errors, unconnected items, missing MPNs (`100%` MPN lock), or schematic-to-PCB net mismatches exist (`0` DRC violations, `0` unconnected items, `0` parity errors). **Three `WARNING`-level items** warrant tracking prior to production fabrication:
+Zero **CRITICAL** fabrication blockers, swapped IC/diode pinouts, DRC errors, unconnected items, missing MPNs (`100%` MPN lock), or schematic-to-PCB/Gerber mismatches exist (`0` DRC violations, `0` unconnected items, `0` netlist parity mismatches). **Two `WARNING`-level items** remain (both intentional/bench-stage; `GR-004` and `PM-002` triaged below):
 
 | Severity | Issue | Evidence Basis | Section |
 | --- | --- | --- | --- |
-| **WARNING** | `0` `B.Fab` fabrication notes (`0/6` checks) and `0` board-level title/revision text on silkscreen (`board_text_count = 1`, GitHub URL only) | **Raw-file verified** (`output_mixer_2.kicad_pcb`) | [Silkscreen](#silkscreen) |
-| **WARNING** | `PM-002` edge-proximity warnings (`0.55–0.95 mm` on `C2`, `C2B`, `FID1–3`, `R41`, `TP2`, `XS10`) | **Analyzer-derived** (`pcb_analysis.json`) — all `> 0.40 mm` DRC rule | [PCB Layout Analysis](#pcb-layout-analysis) |
-| **WARNING** | Low automated ICT test-point coverage (`TE-001`: `6/49` non-power nets, `12%`) — `8× RH-5001` loops deliberately skip high-Z summing/clipping nodes | **Analyzer-derived** (`pcb_analysis.json`) | [Test Coverage](#test-coverage) |
+| **WARNING** | `PM-002` edge-proximity notes (`0.55–0.95 mm` on `C2`, `C2B`, `FID1–3`, `R41`, `TP2`, `XS10`) | **Analyzer-derived** (`pcb.json`) — all clear the `0.40 mm` KiCad DRC copper-edge rule | [PCB Layout Analysis](#pcb-layout-analysis) |
+| **WARNING** | Low automated ICT test-point coverage (`TE-001`: `6/49` non-power nets, `12%`) — `8× RH-5001` loops deliberately skip high-Z summing/clipping nodes | **Analyzer-derived** (`pcb.json`) | [Test Coverage](#test-coverage) |
 
 ---
 
 ## Component Summary
 
-**Counts (`mixer_sch.json` + `pcb_analysis.json` + `cpl_check.csv` cross-check):**
+**Counts (`schematic.json` + `pcb.json` + `output_mixer_2_jlcpcb_bom.csv` / `output_mixer_2_jlcpcb_cpl.csv` cross-check):**
 
 | Type | Count | Notes |
 | --- | --- | --- |
 | Resistors (`R*`) | 45 | `29× 0603`, `4× 1206` `0.5 W` (`R11`, `R11B`, `R12`, `R12B` `10Ω`), `2× 1206` `0.25 W` (`R38`, `R39` `10Ω`), `10×` `RV9012NO-PA25B7.0` tall trimmers (`R1`–`R10`, `Manual THT`) |
 | Capacitors (`C*`) | 16 | `4× 47µF/35V` elec, `1× 1µF` WIMA MKS2 THT (`C11`), `3× 0805` C0G (`C12`, `C13` `220pF`, `C14` `22pF`), `8× 0603` `100nF` X7R (`C3`–`C10`) |
 | Diodes & Protection (`VD*`) | 5 | `2× B5819W` (`SOD-123`), `2× 1N4148WS` (`SOD-323`), `1× BAT54S` (`SOT-23`) |
-| Op-Amps (`U1`, `U2`, `U3`) | 3 | `2× TL074H` quad JFET (`SOIC-14`), `1× OPA1688IDR` dual high-current audio driver (`SOIC-8`, `C206212`) |
+| Op-Amps (`U1`, `U2`, `U3`) | 3 | `2× TL074H` quad JFET (`SOIC-14`), `1× OPA1688IDR` dual high-current audio driver (`SOIC-8`, LCSC `C206212`) |
 | Connectors (`J_PWR`, `XS1`–`XS10`) | 11 | `1× IDC2.54-2*5PZ` (`2×5` power header), `8× WQP-PJ398SM` (`3.5 mm` mono switched), `2× WQP-PJ366ST` (`3.5 mm` TRS non-switching) |
 | LED (`D_SIG`) | 1 | `Tayda_A-1076` (`LED_D3.0mm`, 2-pin anti-parallel Red/Green diffused) |
 | Test Points (`TP*`) | 8 | `TP_P12`, `TP_N12`, `TP_GND`, `TP1`, `TP2`, `TP_SEND`, `TP_INS`, `TP_POST` (`TestPoint_Keystone_5000-5004_Miniature`, `DNP`) |
 | Optical Fiducials (`FID*`) | 3 PCB-only | `FID1`–`FID3` on `B.Cu` (`DNP` + excluded BOM/POS) |
 
-- **Schematic Totals:** `89` unique schematic components (`33` unique parts, `0` schematic `dnp_parts` tags / `8` `TP*` marked `DNP` in netlist parser), `54` schematic nets (`329` wires, `2` intentional no-connects on `XS6.TN` and `XS8.TN`), `5` named power/supply nets (`+12V_MIX`, `-12V_MIX`, `+12V_HP`, `-12V_HP`, `GND`), `1` A3 sheet, `100%` MPN coverage (`33/33` unique parts, `81/81` BOM components).
-- **PCB & CPL Totals:** `92` PCB footprints (`89` schematic + `3` fiducials; `21` on `F.Cu`, `71` on `B.Cu`; `61` SMD, `31` THT). `kicad-cli pcb export pos --side back --smd-only --exclude-dnp` yields **`58` SMD rows**, matching **`58/58`** populated SMD parts in `output_mixer_2_jlcpcb_bom.csv` (`18` grouped rows; `0` missing, `0` extra, `0` `C11`/`J_PWR`/`R1–R10`/`XS1–XS10`/`D_SIG`/`TP*`/`FID*` rows).
+- **Schematic Totals:** `89` unique schematic components (`33` unique parts, `0` schematic `dnp_parts` tags / `8` `TP*` marked `DNP` in netlist parser), `54` schematic nets (`329` wires, `2` intentional no-connects on `XS6.TN` and `XS8.TN`), `5` named power/supply nets (`+12V_MIX`, `-12V_MIX`, `+12V_HP`, `-12V_HP`, `GND`), `1` A3 sheet, `100%` MPN coverage (`33/33` unique parts, `81/81` BOM components), `0` `kicad-cli sch erc` violations.
+- **PCB & CPL Totals:** `92` PCB footprints (`89` schematic + `3` fiducials; `21` on `F.Cu`, `71` on `B.Cu`; `61` SMD, `31` THT). `kicad-cli pcb export pos --side back --smd-only --exclude-dnp` + `translate_bom_pnp.py` yields **`58` SMD rows**, matching **`58/58`** populated SMD parts in `production/output_mixer_2_jlcpcb_bom.csv` (`18` grouped rows; `0` missing, `0` extra, `0` `C11`/`J_PWR`/`R1–R10`/`XS1–XS10`/`D_SIG`/`TP*`/`FID*` rows).
 
 ---
 
@@ -86,7 +87,7 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu horizontal, -12V pins 1-2 left)
 ### Component Count & Parity
 
 - **Schematic vs. Netlist:** **Raw-file verified** (`89` unique components, `52` PCB nets, `0` SKiDL ERC violations, `0` KiCad `kicad-cli sch erc` violations).
-- **PCB vs. Netlist:** **Raw-file verified** (`92` PCB footprints = `89` netlist components + `3` PCB-only fiducials `FID1`–`FID3`). Direct pad-by-pad comparison against `output_mixer_2.net` confirmed **`89/89` parts, `0` pad mismatches**.
+- **PCB vs. Netlist:** **Raw-file verified** (`92` PCB footprints = `89` netlist parts + `3` PCB-only fiducials `FID1`–`FID3`). Direct pad-by-pad comparison against `output_mixer_2.net` confirmed **`89/89` parts, `0` pad mismatches**.
 
 ### Component Pinout & Datasheet Verification
 
@@ -109,7 +110,7 @@ Twenty synced LCSC PDFs exist in [datasheets/](file:///Users/brett/Documents/Git
 ## Signal Analysis Review
 
 - **Power & Protection:** Dual-branch post-Schottky architecture (`R11`/`R12` + `R11B`/`R12B`, `0.5 W` `1206` `10Ω`) isolates `U3` headphone current peaks from `U1`/`U2` `LINE OUT` and `SEND FX`.
-- **RC Compensation & Coupling (`analyze_schematic.py`):**
+- **RC Compensation & Coupling (`schematic.json`):**
   - `R32`/`C12` (`10k` || `220pF`) & `R33`/`C13` (`10k` || `220pF`): `f_c = 72.34 kHz` feedback HF compensation (verified `-0.33×` inverting gain `3.3k/10k` on `U3A`/`U3B`).
   - `R34`/`C14` (`100k` / `22pF` across `R37 = 33k`): `f_c = 219.2 kHz` across `33k` feedback (`-0.33×` on `U2C` `LINE OUT`).
   - `C11`/`R30` (`1µF` THT WIMA MKS2 + `100k` to `GND`): `f_c ≈ 1.59 Hz` DC-blocking post-insert input into `R_INS_PROT` (`1k`) + `VD_INS` (`BAT54S` to `±12V_MIX`).
@@ -119,48 +120,80 @@ Twenty synced LCSC PDFs exist in [datasheets/](file:///Users/brett/Documents/Git
 
 ## PCB Layout Analysis
 
-- **Board Overview:** `58.60 × 108.00 mm` (`63.29 cm²`), `2` copper layers (`F.Cu` `77.0%` `GND` fill, `B.Cu` `72.8%` `GND` fill), `949` track segments (`2,124.84 mm` total length: `29` × `0.80 mm` entry power, `159` × `0.50 mm` split rails, `761` × `0.25 mm` signal/GND stubs), `190` tented `0.60/0.30 mm` through vias (`71` `GND` stitching vias), `0` unrouted nets (`52/52` complete), `0` `VP-001` via-in-pad warnings.
+- **Board Overview:** `58.60 × 108.00 mm` (`63.29 cm²`), `2` copper layers (`F.Cu` `77.0%` / `4,769.36 mm²` `GND` fill, `B.Cu` `72.8%` / `4,510.34 mm²` `GND` fill, plus `25.0 mm²` `B.Cu` QR keepout zone `[121.2, 114.8]..[126.2, 119.8]`), `949` track segments (`2,124.84 mm` total length: `29` × `0.80 mm` entry power, `159` × `0.50 mm` split rails, `761` × `0.25 mm` signal/GND stubs), `190` tented `0.60/0.30 mm` through vias (`71` `GND` stitching vias), `0` unrouted nets (`52/52` complete), `0` `VP-001` via-in-pad warnings, `0` `KO-001` keepout violations.
 - **Mechanical Pitch & Clearances:**
-  - Rows 1–3 (`IN 1–4`, `IN 1–4 LVL`, `FX 1–4 SEND`): `14.50 mm` horizontal pitch (`1.80 mm` courtyard clearance between adjacent `RV09AF` tall trimmers).
-  - Row 4: `FX RETURN` (`8.55, 89.50`), `D_SIG` (`30.30, 77.50`), `PHONES OUT` (`30.30, 89.50`), `DRIVE` (`52.05, 89.50`).
-  - Row 5 (`FX SEND`..`LINE OUT`): `11.50 mm` horizontal pitch (`1.0 mm` courtyard / `2.0 mm` body gap between `XS9` mono and `10.0 mm`-wide `XS10` `WQP-PJ366ST` TRS).
+  - Rows 1–3 (`IN 1–4`, `LVL 1–4`, `SEND 1–4`): `14.50 mm` horizontal pitch (`1.80 mm` courtyard clearance between adjacent `RV09AF` tall trimmers).
+  - Row 4: `FX RETURN` (`8.55, 89.50`), `D_SIG` (`30.30, 77.50`), `PHONES TRS` (`30.30, 89.50`), `DRIVE` (`52.05, 89.50`).
+  - Row 5 (`SEND`..`LINE TRS`): `11.50 mm` horizontal pitch (`1.0 mm` courtyard / `2.0 mm` body gap between `XS9` mono and `10.0 mm`-wide `XS10` `WQP-PJ366ST` TRS).
 - **Decoupling Proximity:**
   - `U3` (`OPA1688IDR`): `C10 = 2.74 mm`, `C9 = 2.75 mm`, `C1B = 7.72 mm`.
   - `U1` (`TL074H`): `C6 = 4.06 mm`, `C5 = 4.85 mm`.
   - `U2` (`TL074H`): `C8 = 5.08 mm`, `C7 = 6.33 mm`.
-- **DFM & DRC:** `kicad-cli pcb drc --severity-all --refill-zones` reports **`0` violations**, **`0` unconnected items**, and **`0` schematic parity issues**. `dfm_summary` classifies the board as **JLCPCB Standard** tier (`0.25 mm` min track/space, `0.30 mm` min drill, `0.15 mm` min annular ring), with `1` informational pricing note (`58.6 × 108.0 mm` exceeds `100 × 100 mm` promo bracket because Eurorack standard PCB height is `108.0 mm`). `PM-002` edge-proximity notes (`0.55–0.95 mm`) all pass the `0.40 mm` DRC copper-edge rule.
+- **DFM & DRC:** `kicad-cli pcb drc --severity-all --refill-zones` reports **`0` violations** and **`0` unconnected items**. Minimum track `0.25 mm`, minimum clearance `0.20 mm`, minimum via `0.60 / 0.30 mm` (`0.15 mm` annular ring), `0.40 mm` copper-to-edge pullback — JLCPCB Standard Tier compliant. `PM-002` edge-proximity notes (`0.55–0.95 mm`) all pass the `0.40 mm` DRC copper-edge rule.
 
-### Silkscreen
+### Silkscreen & Fabrication Notes
 
-- `silk_annotator.py --inspect`: **`RESULT: PASS`** (`89/89` value-labeled on `SilkS`, `0` raw REF clutter, `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift).
-- Verified visually on [routed_top.png](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/analysis/routed_top.png) and [routed_bottom.png](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/analysis/routed_bottom.png): vertical `-12V / RED STRIPE` callout + `0.8 mm` bar adjacent to `J_PWR` pins 1–2, `5.0 × 5.0 mm` white JLCPCB QR square with `B.Cu` copper/track/via keepout, and `github.com/domesticmouse/konstruct-8-rebuild` centered along the bottom edge.
-- `B.Fab` fab notes & board title (`0/6` checks) are intentionally deferred to the post-layout silkscreen/fabrication ticket (`#36`).
+- `silk_annotator.py --inspect`: **`RESULT: PASS`** (`89/89` value/function-labeled on `SilkS`, `0` raw REF clutter, `21` `F.SilkS` texts, `70` `B.SilkS` texts, `2` `B.SilkS` filled shapes, `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift, `0` split pairs).
+- `fab_notes_completeness`: **`6/6` (`100% pass`)** on `B.Fab` below `Edge.Cuts` (`IPC-6012 CLASS 2`, `THICKNESS: 1.6mm`, `1oz CU`, `2L FR4`, `FINISH: ENIG / HASL-LF`, `SOLDER MASK: BLACK`).
+- Visually verified on full-side (`silk_top.png`, `silk_bottom.png`) and zoomed mm-ruler 3D renders (`silk_zoom_J_PWR.png`, `silk_zoom_U3.png`, `silk_zoom_XS5.png`, `silk_zoom_XS10.png`, `silk_zoom_TP_SEND.png`, `silk_zoom_TP_POST.png`):
+  - `B.SilkS`: `Konstruct-8 Output Mixer 2 v1.0` centered above `J_PWR`, `github.com/domesticmouse/konstruct-8-rebuild` centered along the bottom edge, `5.0 × 5.0 mm` solid white JLCPCB QR square over its `25.0 mm²` `B.Cu` keepout, vertical `0.80 mm` `-12V / RED STRIPE` bar + callout beside `J_PWR` pins 1–2, `OPA1688IDR` beside `U3`, `C3` `100nF` separated cleanly above `TP_SEND`, and all `8×` `RH-5001` test points (`+12V_MIX`, `-12V_MIX`, `GND`, `DRIVE_CCW`, `DRIVE_CW`, `SEND_INV2_OUT`, `INSERT_FX_IN_NORM`, `POST_INS_BUF`).
+  - `F.SilkS`: `PHONES TRS` vertically beside `XS5` and `LINE TRS` horizontally above `XS10` (`WQP-PJ366ST` stereo TRS jacks), `SIG` at `D_SIG`, and clear function/value labels on all `10` tall trimmers and `10` jacks.
 
-### Test Coverage
+---
 
-- `8×` `B.Cu` `RH-5001` loop test points (`TP_P12`, `TP_N12`, `TP_GND`, `TP1`, `TP2`, `TP_SEND`, `TP_INS`, `TP_POST`) cover all mixed/entry rails and key low-Z op-amp/buffer nodes (`12%` automated ICT metric `TE-001` because high-Z summing/clipping nodes `MAIN_SUM`, `SEND_SUM`, `CLIP_NODE`, and `POST_INS_AC` are deliberately kept probe-free).
+## Gerber Analysis
+
+**Analyzer (`2026-11-30_1212/gerber.json`, `analyze_gerbers.py --full`):**
+
+- **Layer Completeness (`100%` complete):** All `9/9` required Gerber layers (`F.Cu`, `B.Cu`, `F.Paste`, `B.Paste`, `F.SilkS`, `B.SilkS`, `F.Mask`, `B.Mask`, `Edge.Cuts`) plus `PTH` and `NPTH` Excellon drill files, `gerberx2` drill maps, and `output_mixer_2-job.gbrjob` (`14` total files packaged in `production/output_mixer_2_gerbers.zip`; `0` missing, `0` extra, `0` `GR-001`/`GR-002`/`GR-003`/`GR-005` errors).
+- **Board Dimensions & Alignment:** `Edge.Cuts` extent `58.60 × 108.00 mm` (`gbrjob` `58.70 × 108.10 mm` including `0.10 mm` stroke width); `aligned: true`, `issues: []`; `F.Cu`/`B.Cu` copper extents `57.799 × 107.199 mm` (`0.40 mm` edge pullback).
+- **Drill Classification (`292` total holes):** `190` vias (`0.30 mm` drill) and `102` component PTH holes (`0.80–2.10 mm` across `7` tools), `0` mounting holes (`X2` attribute classified).
+- **Pad Summary:** `150` X2 SMD apertures (`147` populated `B.Cu` SMD pads + `3` fiducials), `380` via apertures (`190 × 2` sides), `102` THT holes, and `147` `B.Paste` flashes (`147/147 = 100%` populated `B.Cu` SMD pad coverage).
+
+---
+
+## Thermal & EMC / Cross-Domain Analysis
+
+- **Thermal (`2026-11-30_1212/thermal.json`):** `analyze_thermal.py` returned `0` findings (`score SKIPPED` — no high-dissipation power regulators or thermal-pad QFNs; `OPA1688IDR` idle dissipation is `~74 mW` vs. `1.08 W` max, `< 3 °C` rise over `25 °C` ambient inference-only).
+- **Cross-Domain (`2026-11-30_1212/cross_analysis.json`):** `0` errors and `0` warnings; `1` informational finding (`XV-003` library prefix omission, triaged below). `XV-004` confirms `0` MPN mismatches across all `81/81` BOM parts.
+
+---
+
+## Test Coverage
+
+- **`TE-001` (`WARNING`):** `8×` `B.Cu` `RH-5001` loop test points (`TP_P12`, `TP_N12`, `TP_GND`, `TP1`, `TP2`, `TP_SEND`, `TP_INS`, `TP_POST`) cover all mixed/entry rails and key low-Z op-amp/buffer nodes (`6/49 = 12%` automated ICT metric because high-Z summing/clipping nodes `MAIN_SUM`, `SEND_SUM`, `CLIP_NODE`, and `POST_INS_AC` are deliberately kept probe-free).
+
+---
+
+## Ordering Notes
+
+- **`production/` Mainboard Fabrication Package:** `2`-layer `1.6 mm` FR-4, `1 oz` copper, `B.Cu`-only JLCPCB SMT assembly:
+  - **Gerbers & Drills:** `modules/output-mixer-2/production/output_mixer_2_gerbers.zip` (`14` files from `production/gerbers/`).
+  - **JLCPCB BOM:** `modules/output-mixer-2/production/output_mixer_2_jlcpcb_bom.csv` (`18` grouped rows, `58` SMD parts, `100%` LCSC coverage, confirming `OPA1688IDR,U3,SOIC-8_3.9x4.9mm_P1.27mm,C206212`).
+  - **JLCPCB CPL:** `modules/output-mixer-2/production/output_mixer_2_jlcpcb_cpl.csv` (`58` rows, `B`-side only, `0` orphans, all THT/`C11`/`J_PWR`/`R1–R10`/`XS1–XS10`/`D_SIG`/`TP*`/`FID*` excluded). Verify `SOIC-14` (`U1`/`U2`), `SOIC-8` (`U3`), `SOT-23` (`VD_INS`), `SOD-123`/`SOD-323` (`VD1`–`VD4`), and electrolytic (`C1`/`C1B`/`C2`/`C2B`) orientations in JLCPCB's interactive placement preview prior to PCBA checkout.
+- **Manual THT & Panel Hardware:** Verified Tayda sourcing (`RV9012NO-PA25B7.0` `A-7784`/`A-7791`, `WQP-PJ398SM` `A-7896`, `WQP-PJ366ST` `A-7897`, `A-7899`/`A-7900` nuts, `A-1076` bipolar R/G LED, `WIMA MKS2 1µF` `A-933`, `A-2939` IDC header) is documented in [tayda_tht_bom.md](../production/tayda_tht_bom.md).
 
 ---
 
 ## False Positives / Reviewer Overrides
 
-1. **`XV-003` (`cross_analysis.py`):** Flags `89` footprints as differing in library prefix (`lib:fp` vs `fp`) — benign KiCad schematic/PCB comparison artifact; pad-by-pad parity verified `89/89` (`0` mismatches).
-2. **`detect_protection_devices` (`VD1–VD4` varistor / `VD_INS` reverse_polarity):** Heuristic classification artifact on discrete Schottky/signal diode symbols; actual roles are verified from datasheets (`B5819W` reverse-polarity, `1N4148WS` soft clippers, `BAT54S` bipolar rail clamp).
-3. **`detect_opamp_circuits` (`U1–U3` unknown):** Heuristic analyzer did not classify multi-section inverting summing / makeup topologies automatically; verified manually against `EMIXDR1.sch` and `docs/specs/output-mixer-2.md`.
-4. **`analyze_copper_presence` (`CP-002`):** Notes no opposite-layer copper under THT parts (`J_PWR`, `XS1–XS10`, `D_SIG`, `TP*`) — expected THT anti-pad clearance behavior.
+1. **`GR-004` (`B.Paste`: `147` flashes vs. `442` copper pads, `33%`):** **Dismissed (False Positive)** — Raw-file verified: `147/147` (`100%`) populated `B.Cu` SMD pads receive `B.Paste` apertures; the remaining `295` `B.Cu` copper flashes are non-paste features (`102` THT pads + `190` vias + `3` fiducials `FID1`–`FID3`, `147 + 102 + 190 + 3 = 442`).
+2. **`PM-002` (`C2` `0.65 mm`, `C2B` `0.70 mm`, `FID1/2` `0.55 mm`, `FID3` `0.95 mm`, `R41` `0.62 mm`, `TP2` `0.95 mm`, `XS10` `0.80 mm`):** **Overridden (Intentional Layout)** — All clear the `0.40 mm` DRC copper-to-edge rule (`0` DRC violations).
+3. **`XV-003` (`cross_analysis.json`):** Flags `89` footprints as differing in library prefix (`lib:fp` vs `fp`) — benign headless `FootprintLoad()` artifact; pad-by-pad netlist parity verified `89/89` (`0` mismatches).
+4. **`silkscreen_completeness` `ref_designators_visible` (`60%`) & `polarity_markers`:** **Overridden (Intentional Standard)** — Passive `R*`/`C*` parts use collision-free value-only labels (`silk_annotator.py --inspect` `PASS` `89/89`); polarity dots, cathode bars, electrolytic `+` markers, and `-12V / RED STRIPE` callouts are verified on silkscreen previews.
+5. **`CP-002` (`analyze_copper_presence`):** Notes no opposite-layer copper under THT parts (`J_PWR`, `XS1–XS10`, `D_SIG`, `TP*`) — expected THT anti-pad clearance behavior.
 
 ---
 
 ## Not Performed / Review Limits
 
-- **SPICE Simulation:** Skipped — `ngspice` is not installed in this environment.
+- **SPICE Simulation:** Skipped — `ngspice`/`ltspice`/`xyce` is not installed in this environment.
 - **EMC Analysis:** Skipped — standalone `emc` skill / `analyze_emc.py` is not installed in `.agents/skills/`.
-- **Thermal Analysis:** `analyze_thermal.py` ran and returned `0` findings (`score SKIPPED` — no high-dissipation power regulators or thermal-pad QFNs; `OPA1688IDR` idle dissipation is `~74 mW` vs `1.08 W` max).
-- **Gerber Analysis:** Deferred to `#36` (post-layout silkscreen & fabrication export).
 - **Component Lifecycle Audit:** Skipped (`--lifecycle` network query not run; stock/MPNs were verified in `output_mixer_2_jlcpcb_bom.csv` and `tayda_tht_bom.md`).
+- **Thermal Score:** `analyze_thermal.py` returned `0` findings (`score SKIPPED` — no structured `datasheets/extracted/` cache or high-power devices).
 
 ---
 
 ## Final Verdict
 
-**PASS — READY FOR SILKSCREEN/FAB & 12 HP PANEL (`#36`, `#37`).** All `52/52` nets route cleanly on the `12 HP` `58.60 × 108.00 mm` 2-layer board with `0` KiCad DRC errors/warnings, `0` unconnected items, `0` parity mismatches, `89/89` collision-free silkscreen labels, and `58/58` SMD CPL parity.
+**PASS — Fabrication-Ready Mainboard Package Exported (`#36`); Ready for 12 HP Front Panel (`#37`).** All `52/52` nets route cleanly on the `12 HP` `58.60 × 108.00 mm` 2-layer board with `0` KiCad DRC errors/warnings, `0` unconnected items, `0` netlist parity mismatches (`89/89`), `89/89` collision-free silkscreen labels (`6/6` `B.Fab` fab notes, `5.0 × 5.0 mm` QR keepout, `PHONES TRS` / `LINE TRS`, `OPA1688IDR`, `-12V / RED STRIPE`, `8×` TP labels), `9/9` Gerber layers + PTH/NPTH drills cleanly aligned in `production/output_mixer_2_gerbers.zip`, and `58/58` BOM/CPL SMD parity (`OPA1688IDR` `C206212`).
