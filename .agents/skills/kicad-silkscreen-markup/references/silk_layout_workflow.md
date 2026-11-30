@@ -47,6 +47,8 @@ Use [silk_layout.py](../scripts/silk_layout.py) and [render_silk_preview.py](../
    ```
 3. **Edit only the target entry in `silk_layout.json`**:
    - Keep `deg` at `0.0` or `90.0` (`B.SilkS` mirroring is handled automatically).
+   - Match passive (`R*`/`C*`) and diode (`D*`/`VD*`) label orientation to the component body axis (`0.0` horizontal, `90.0` vertical).
+   - Keep `F.SilkS` panel pot and jack labels at `deg: 0.0`, X-centered on each component's `F.SilkS` outline, and aligned on uniform row Y coordinates (`~1.17 mm` above pot outlines, `~1.34 mm` below jack outlines).
    - Keep `fp.Value()` hidden on `.Fab` (edit `texts` items, never unhide `fp.Value()`).
    - Stay within `3.5 mm` SMD / `6.0 mm` THT tether bounds and `<= 1.2 mm` `<REF>`/`<VAL>` pair split, clear of mask-expanded pads, `.Fab` bodies, silk shapes, and QR copper keepouts.
 4. **Restamp in place (~1 s)** (preserves copper, tracks, vias, zones, and existing `B.Fab` notes unless `--restamp-fab-notes` is passed; exits non-zero if `inspect_board_silk` fails):

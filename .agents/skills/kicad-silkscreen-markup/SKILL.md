@@ -3,15 +3,16 @@ name: kicad-silkscreen-markup
 description: >-
   Apply collision-free Reference and Value/Function silkscreen labels (with
   density-adaptive value-only labeling for passive R*/C* parts on crowded
-  boards), SMD/THT .Fab body keepouts, dual-sided THT/test-point labels,
-  component polarity indicators, 5x5 mm JLCPCB QR code placeholders, complete
-  B.Fab fabrication notes, iterative silk_layout.json round-trip editing and
-  KiCad GUI sync (silk_layout.py), mm-ruler 3D silkscreen previews
-  (render_silk_preview.py), and tether-drift/collision inspection
-  (silk_annotator.py --inspect) on a KiCad 10 .kicad_pcb. Use when annotating
-  a generated or existing KiCad PCB for JLCPCB assembly review, nudging or
-  syncing individual silkscreen labels, or fixing silk_overlap or
-  silk_over_copper DRC violations.
+  boards, body-axis orientation matching for passives and diodes, and
+  regularised uniform front-panel pot/jack labels), SMD/THT .Fab body keepouts,
+  dual-sided THT/test-point labels, component polarity indicators, 5x5 mm JLCPCB
+  QR code placeholders, complete B.Fab fabrication notes, iterative
+  silk_layout.json round-trip editing and KiCad GUI sync (silk_layout.py),
+  mm-ruler 3D silkscreen previews (render_silk_preview.py), and
+  tether-drift/collision/orientation inspection (silk_annotator.py --inspect)
+  on a KiCad 10 .kicad_pcb. Use when annotating a generated or existing KiCad
+  PCB for JLCPCB assembly review, nudging or syncing individual silkscreen
+  labels, or fixing silk_overlap or silk_over_copper DRC violations.
 ---
 
 # KiCad Silkscreen & Fabrication Markup
@@ -45,17 +46,22 @@ Helper module and inspection CLI: [silk_annotator.py](./scripts/silk_annotator.p
    - **Never** write fallback loops that expand `max_radius` across the board (`12–24+ mm`) or scan the entire board to force labels into distant open spaces. A label sitting next to the wrong component is worse than failing early.
    - If `place_ref_val_pair()` / `place_val_only()` returns `None` or `silk_annotator.py --inspect` exits non-zero (`UNLABELED`, `TETHER DRIFT`, or `SPLIT PAIR`), spread out the dense component placement (leave `>= 1.5–2.0 mm` label corridors between passive rows and IC pads) instead of pushing labels across the board.
 
-5. **Account for `B.SilkS` Mirroring**:
+5. **Body-Axis Orientation Matching & Regularised Control Labels (Default)**:
+   Both `place_val_only()` and `place_ref_val_pair()` enable `align_to_body=True` and `regularise_controls=True` by default:
+   - **Body-Axis Orientation Matching (`align_to_body=True`)**: Fixed passives (`R*`/`C*`) and diodes (`D*`/`VD*`, detected from 2-pin pad axis or mounting-side `.Fab` body bbox for SOT-23 dual diodes) orient labels parallel to the component body (`0°` horizontal, `90°` vertical) and centered along its long axis, falling back to a perpendicular rotation only if no aligned slot fits within the local tether limit.
+   - **Regularised Front-Panel Pot & Jack Labels (`regularise_controls=True`)**: On `F.SilkS`, panel potentiometers (`Potentiometer_*`, excluding SMD trimmers like `TC33X`) place centered `0°` labels at a uniform offset above their `F.SilkS` outline top edge, and panel jacks (`Jack_*`, `WQP-PJ398SM`, `WQP-PJ366ST`) place centered `0°` labels at a uniform offset below their `F.SilkS` outline bottom edge, using the `F.SilkS` outline X center rather than raw Pin-1 origin.
+
+6. **Account for `B.SilkS` Mirroring**:
    On `B.SilkS` (`SetMirrored(True)`), `+X` in board coordinates appears to the **visual left** when looking at the back of the board. Place `<REF>` at `-sign * offset` (`sign = -1.0` on `B.SilkS`, `+1.0` on `F.SilkS`) and `<VAL>` at `+sign * offset` so `<REF> <VAL>` always reads left-to-right on both sides (handled automatically by `place_ref_val_pair()`).
 
-6. **Dual-Sided THTs, Polarity Markers, Board Title/Rev & QR Placeholders**:
+7. **Dual-Sided THTs, Polarity Markers, Board Title/Rev & QR Placeholders**:
    Use grid-checked helpers `get_fp_silkscreen_field()`, `place_board_label()`, `place_silk_rect()`, `place_silk_dot()`, and `place_silk_seg()` (or raw `add_silk_*` primitives when coordinates are already validated) from [silk_annotator.py](./scripts/silk_annotator.py):
    - **THT & Test Points**: Place secondary-side `PCB_TEXT(fp)` / `PCB_TEXT(board)` labels so panel controls, power headers (e.g., `J_PWR`), and test points (e.g., `TP1`–`TP8`) can be probed and debugged from either side.
    - **Polarity**: Add IC Pin-1 solid dots (e.g., `U1`/`U2`), bold `0.25 mm` external cathode bars outside `D_SOD-123` Pad 1 (`K`), LED `+`/`-` markers (e.g., `D4`), pot Pin-1 `"1"` markers, and power header polarity callouts (e.g., `J_PWR` `-12V RED` stripe bar + `-12V` / `GND` / `+12V` rail labels).
    - **Board Name & Revision**: Place board title and revision strings from `board.GetTitleBlock()` (`board_name` / `revision_marking`) on `F.SilkS`/`B.SilkS` via `place_board_label(grid, board, side, f"{tb.GetTitle()} {tb.GetRevision()}".strip())`.
    - **JLCPCB QR Placeholders**: Reserve and draw a filled `5.0 x 5.0 mm` solid silkscreen square (one side such as `F.SilkS` is sufficient on dense 2-sided boards, or both sides when space permits), clearing all vias and same-side copper tracks. `silk_annotator.py --inspect` validates `PCB_SHAPE` silk graphics against pads/masks/`.Fab`/edges/texts and checks `5 × 5 mm` QR squares for zero vias or copper tracks.
 
-7. **`100%` Complete `B.Fab` Fabrication Notes**:
+8. **`100%` Complete `B.Fab` Fabrication Notes**:
    `analyze_pcb.py` (`fab_notes_completeness`) checks 6 fabrication metadata items (`ipc_class`, `surface_finish`, `board_thickness`, `copper_weight`, `solder_mask`, `material`). Call `add_standard_fab_notes(board, cx, y_below_board)` (placing notes outside `Edge.Cuts`, e.g., `board_y1 + 5.0 mm` centered in X, so long lines never cross footprint `.Fab` bodies on compact boards) to emit compliant `B.Fab` lines containing `IPC-6012 CLASS 2`, `THICKNESS: 1.6mm`, `1oz CU`, `FR4`, `ENIG / HASL-LF`, and `SOLDER MASK: BLACK`.
 
 ## Iterative `silk_layout.json` Tuning & Visual Previews
@@ -79,6 +85,9 @@ python3 .agents/skills/kicad-silkscreen-markup/scripts/silk_layout.py --pcb Boar
 ```bash
 # Inspect silkscreen labeling, PCB_SHAPE graphics, QR copper/via keepouts, collisions, tether drift, and split pairs
 python3 .agents/skills/kicad-silkscreen-markup/scripts/silk_annotator.py --inspect Board.kicad_pcb
+
+# Also fail if any passive (R*/C*) or diode (D*/VD*) label does not match its body orientation
+python3 .agents/skills/kicad-silkscreen-markup/scripts/silk_annotator.py --inspect --check-orientation Board.kicad_pcb
 
 # Confirm zero silk_overlap / silk_over_copper warnings and errors in KiCad DRC
 kicad-cli pcb drc --severity-all --format json --output /tmp/drc.json Board.kicad_pcb

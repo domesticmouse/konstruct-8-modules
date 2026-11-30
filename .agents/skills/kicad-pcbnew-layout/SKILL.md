@@ -41,7 +41,7 @@ Use this workflow when turning a KiCad `.net` netlist into a fully placed, route
    - Call `board.BuildConnectivity()` **both before and after** `pcbnew.ZONE_FILLER(board).Fill(board.Zones())` with `ISLAND_REMOVAL_MODE_ALWAYS`.
 
 6. **Apply silkscreen & fab notes**:
-   Pair layout generation with the [`kicad-silkscreen-markup`](../kicad-silkscreen-markup/SKILL.md) workflow using density-adaptive labeling (concise value-only tokens for `R*`/`C*` passives on dense sides, `<REF> + <VAL>` for active, polarized, and interface parts), polarity markings, QR placeholders, and `B.Fab` notes with strict local tethering (never use board-wide fallback scans). For fine-tuning individual labels without regenerating copper, use `silk_layout.py` and `render_silk_preview.py`.
+   Pair layout generation with the [`kicad-silkscreen-markup`](../kicad-silkscreen-markup/SKILL.md) workflow using density-adaptive labeling (concise value-only tokens for `R*`/`C*` passives on dense sides, `<REF> + <VAL>` for active, polarized, and interface parts), body-axis label orientation matching for passives and diodes, regularised uniform silk-centered rows for front-panel pots and jacks, polarity markings, QR placeholders, and `B.Fab` notes with strict local tethering (never use board-wide fallback scans). For fine-tuning individual labels without regenerating copper, use `silk_layout.py` and `render_silk_preview.py`.
 
 ## Mandatory Verification Sequence
 

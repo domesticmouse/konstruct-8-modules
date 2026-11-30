@@ -44,6 +44,16 @@ def is_mounting_hole(fp: pcbnew.FOOTPRINT) -> bool:
     return all(pad.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH for pad in fp.Pads())
 
 
+def _strip_module_prefix(ref: str) -> str:
+    """Strip an optional single-letter module prefix (e.g. 'S_R1' -> 'R1', 'H_VD8' -> 'VD8')."""
+    clean = ref.strip().upper()
+    m = re.match(
+        r"^[A-Z]_((?:VD|VT|RV|TP|XS|SW|U|R|C|D|J|Q|L)(?:\d+[A-Z0-9_]*|_[A-Z0-9_]+))$",
+        clean,
+    )
+    return m.group(1) if m else clean
+
+
 def is_passive_ref(ref: str) -> bool:
     """Return True for fixed resistors/capacitors (R*/C*), excluding potentiometers (RV*)."""
     clean = ref.strip().upper()
@@ -58,6 +68,105 @@ def is_passive_footprint(fp: pcbnew.FOOTPRINT) -> bool:
         return False
     fpid = fp.GetFPIDAsString().lower()
     return "potentiometer" not in fpid and "trimmer" not in fpid
+
+
+def is_diode_footprint(fp: pcbnew.FOOTPRINT) -> bool:
+    """Return True for diode footprints (2-pin D*/VD* and SOT-23 dual diodes), excluding LEDs."""
+    fpid = fp.GetFPIDAsString().lower()
+    if "led" in fpid:
+        return False
+    if any(
+        tok in fpid
+        for tok in (
+            "diode",
+            "d_sod",
+            "d_sma",
+            "d_smb",
+            "d_smc",
+            "d_do-",
+            "d_mini",
+            "d_melf",
+        )
+    ):
+        return True
+    base = _strip_module_prefix(fp.GetReference())
+    return bool(re.match(r"^(?:VD|D)(?:\d+[A-Z0-9_]*|_[A-Z0-9_]+)$", base))
+
+
+def is_panel_pot_footprint(fp: pcbnew.FOOTPRINT) -> bool:
+    """Return True for front-mounted panel potentiometer footprints (excluding SMD trimmers)."""
+    if fp.IsFlipped():
+        return False
+    fpid = fp.GetFPIDAsString().lower()
+    return "potentiometer" in fpid and "trimmer" not in fpid and "tc33" not in fpid
+
+
+def is_panel_jack_footprint(fp: pcbnew.FOOTPRINT) -> bool:
+    """Return True for front-mounted panel jack footprints."""
+    if fp.IsFlipped():
+        return False
+    fpid = fp.GetFPIDAsString().lower()
+    return any(tok in fpid for tok in ("jack", "pj398", "pj366", "thonkiconn"))
+
+
+def is_body_aligned_footprint(fp: pcbnew.FOOTPRINT) -> bool:
+    """Return True for fixed passives (R*/C*) and diodes (D*/VD*) to align labels with body."""
+    if is_diode_footprint(fp):
+        return True
+    if is_passive_footprint(fp):
+        return True
+    fpid = fp.GetFPIDAsString().lower()
+    if "potentiometer" in fpid or "trimmer" in fpid:
+        return False
+    return is_passive_ref(_strip_module_prefix(fp.GetReference()))
+
+
+def footprint_body_axis_deg(fp: pcbnew.FOOTPRINT) -> float | None:
+    """Return 0.0 (horizontal) or 90.0 (vertical) matching footprint pad/body axis, or None."""
+    pads = list(fp.Pads())
+    if len(pads) == 2:
+        p0, p1 = pads[0].GetPosition(), pads[1].GetPosition()
+        dx = abs(pcbnew.ToMM(p1.x - p0.x))
+        dy = abs(pcbnew.ToMM(p1.y - p0.y))
+        if dx > dy + 0.05:
+            return 0.0
+        if dy > dx + 0.05:
+            return 90.0
+
+    fab_layer = pcbnew.B_Fab if fp.IsFlipped() else pcbnew.F_Fab
+    xs: list[float] = []
+    ys: list[float] = []
+    for gi in fp.GraphicalItems():
+        if hasattr(gi, "GetText") or gi.GetLayer() != fab_layer:
+            continue
+        bb = gi.GetBoundingBox()
+        xs.extend((pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetRight())))
+        ys.extend((pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetBottom())))
+    if xs and ys:
+        fw, fh = max(xs) - min(xs), max(ys) - min(ys)
+        if fw > fh + 0.05:
+            return 0.0
+        if fh > fw + 0.05:
+            return 90.0
+    return None
+
+
+def footprint_silk_bbox(
+    fp: pcbnew.FOOTPRINT, side: int
+) -> tuple[float, float, float, float] | None:
+    """Return tight (x0, y0, x1, y1) mm bbox of non-text SilkS graphics on `side`, or None."""
+    silk_layer = pcbnew.B_SilkS if side == 1 else pcbnew.F_SilkS
+    xs: list[float] = []
+    ys: list[float] = []
+    for gi in fp.GraphicalItems():
+        if hasattr(gi, "GetText") or gi.GetLayer() != silk_layer:
+            continue
+        bb = gi.GetBoundingBox()
+        xs.extend((pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetRight())))
+        ys.extend((pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetBottom())))
+    if xs and ys:
+        return (min(xs), min(ys), max(xs), max(ys))
+    return None
 
 
 def compact_passive_value(val_text: str) -> str:
@@ -161,9 +270,7 @@ def board_edge_bounds(board: pcbnew.BOARD) -> tuple[float, float, float, float]:
     )
 
 
-def _pad_mask_margin_mm(
-    pad: pcbnew.PAD, mask_layer: int, default_margin: float = 0.05
-) -> float:
+def _pad_mask_margin_mm(pad: pcbnew.PAD, mask_layer: int, default_margin: float = 0.05) -> float:
     """Return effective solder-mask expansion in mm for `pad` on `mask_layer`."""
     if hasattr(pad, "GetSolderMaskExpansion"):
         try:
@@ -223,16 +330,12 @@ class SilkGrid:
         self.keepout: list[list[tuple[float, float, float, float]]] = [[], []]
 
         if board_bounds is None:
-            self.board_x0, self.board_y0, self.board_x1, self.board_y1 = (
-                board_edge_bounds(board)
-            )
+            self.board_x0, self.board_y0, self.board_x1, self.board_y1 = board_edge_bounds(board)
         else:
             self.board_x0, self.board_y0, self.board_x1, self.board_y1 = board_bounds
 
         fp_list = (
-            list(footprints.values())
-            if footprints is not None
-            else list(board.GetFootprints())
+            list(footprints.values()) if footprints is not None else list(board.GetFootprints())
         )
         self.footprints = fp_list
         keepout_fps = list(fp_list)
@@ -296,9 +399,7 @@ class SilkGrid:
                 if is_fiducial_ref(fp.GetReference()):
                     pos = fp.GetPosition()
                     fx, fy = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
-                    self.keepout[fp_side].append(
-                        (fx - 1.25, fy - 1.25, fx + 1.25, fy + 1.25)
-                    )
+                    self.keepout[fp_side].append((fx - 1.25, fy - 1.25, fx + 1.25, fy + 1.25))
                 elif not is_mounting_hole(fp) and (
                     (block_smd_fab and is_smd_footprint(fp))
                     or (block_tht_fab and not is_smd_footprint(fp))
@@ -311,12 +412,8 @@ class SilkGrid:
                             continue
                         if gi.GetLayer() == fp_fab_layer:
                             bb = gi.GetBoundingBox()
-                            fab_xs.extend(
-                                (pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetRight()))
-                            )
-                            fab_ys.extend(
-                                (pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetBottom()))
-                            )
+                            fab_xs.extend((pcbnew.ToMM(bb.GetLeft()), pcbnew.ToMM(bb.GetRight())))
+                            fab_ys.extend((pcbnew.ToMM(bb.GetTop()), pcbnew.ToMM(bb.GetBottom())))
                     if fab_xs and fab_ys:
                         self.keepout[fp_side].append(
                             (
@@ -327,9 +424,7 @@ class SilkGrid:
                             )
                         )
 
-    def is_dense(
-        self, side: int, threshold_per_cm2: float = DENSE_THRESHOLD_PER_CM2
-    ) -> bool:
+    def is_dense(self, side: int, threshold_per_cm2: float = DENSE_THRESHOLD_PER_CM2) -> bool:
         """Return True when footprint density on `side` warrants value-only passive labels."""
         width = max(0.0, self.board_x1 - self.board_x0)
         height = max(0.0, self.board_y1 - self.board_y0)
@@ -397,9 +492,7 @@ class SilkGrid:
     def reserve(self, side: int, x0: float, y0: float, x1: float, y1: float) -> None:
         self.placed[side].append((x0, y0, x1, y1))
 
-    def reserve_keepout(
-        self, side: int, x0: float, y0: float, x1: float, y1: float
-    ) -> None:
+    def reserve_keepout(self, side: int, x0: float, y0: float, x1: float, y1: float) -> None:
         """Register an additional keepout rectangle on `side` (0=F.SilkS, 1=B.SilkS)."""
         self.keepout[side].append((min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)))
 
@@ -503,14 +596,8 @@ def place_silk_dot(
 ) -> tuple[float, float] | None:
     """Place a filled Pin-1 silkscreen dot verified clear in `grid` and reserve its bbox."""
     silk_layer = pcbnew.B_SilkS if side == 1 else pcbnew.F_SilkS
-    if (
-        isinstance(targets, tuple)
-        and len(targets) == 2
-        and isinstance(targets[0], (int, float))
-    ):
-        target_list: list[tuple[float, float]] = [
-            (float(targets[0]), float(targets[1]))
-        ]
+    if isinstance(targets, tuple) and len(targets) == 2 and isinstance(targets[0], (int, float)):
+        target_list: list[tuple[float, float]] = [(float(targets[0]), float(targets[1]))]
     else:
         target_list = [(float(tx), float(ty)) for tx, ty in targets]
 
@@ -643,28 +730,20 @@ def place_board_label(
                 if d2 <= max_distance * max_distance + 1e-9:
                     for deg_idx, deg in enumerate(rotations):
                         if deg not in (0.0, 90.0):
-                            raise ValueError(
-                                f"Unsupported rotation {deg}; expected 0.0 or 90.0"
-                            )
+                            raise ValueError(f"Unsupported rotation {deg}; expected 0.0 or 90.0")
                         box = _make_box(tx, ty, tw, th, deg)
-                        candidates.append(
-                            (d2, abs(ty - ty0), deg_idx, tx, ty, deg, box)
-                        )
+                        candidates.append((d2, abs(ty - ty0), deg_idx, tx, ty, deg, box))
     elif fp is not None:
         fp_box = footprint_bbox(fp)
         pos = fp.GetPosition()
         cx, cy = pcbnew.ToMM(pos.x), pcbnew.ToMM(pos.y)
         pad_margin = max(tw, th) * 0.5 + 0.25
-        for dx, dy in _candidate_grid_points(
-            cx, cy, fp_box, max_distance, step, pad_margin
-        ):
+        for dx, dy in _candidate_grid_points(cx, cy, fp_box, max_distance, step, pad_margin):
             tx, ty = cx + dx, cy + dy
             d2 = dx * dx + dy * dy
             for deg_idx, deg in enumerate(rotations):
                 if deg not in (0.0, 90.0):
-                    raise ValueError(
-                        f"Unsupported rotation {deg}; expected 0.0 or 90.0"
-                    )
+                    raise ValueError(f"Unsupported rotation {deg}; expected 0.0 or 90.0")
                 box = _make_box(tx, ty, tw, th, deg)
                 ed = box_edge_distance(fp_box, box)
                 if ed <= max_distance:
@@ -696,17 +775,13 @@ def place_board_label(
                 for x_off in x_offsets:
                     tx = cx_mid + x_off
                     box = _make_box(tx, ty, tw, th, deg)
-                    candidates.append(
-                        (round(ty, 4), abs(x_off), deg_idx, tx, ty, deg, box)
-                    )
+                    candidates.append((round(ty, 4), abs(x_off), deg_idx, tx, ty, deg, box))
                 iy += 1
 
     candidates.sort()
     for _, _, _, tx, ty, deg, box in candidates:
         if grid.box_ok(side, *box):
-            add_silk_text(
-                parent, silk_layer, clean, tx, ty, deg, height, thickness, mirrored
-            )
+            add_silk_text(parent, silk_layer, clean, tx, ty, deg, height, thickness, mirrored)
             grid.reserve(side, *box)
             return (tx, ty, deg)
     return None
@@ -781,11 +856,132 @@ def _candidate_grid_points(
     ix1 = math.ceil((x_max - cx) / step)
     iy0 = math.floor((y_min - cy) / step)
     iy1 = math.ceil((y_max - cy) / step)
-    return [
-        (ix * step, iy * step)
-        for iy in range(iy0, iy1 + 1)
-        for ix in range(ix0, ix1 + 1)
-    ]
+    return [(ix * step, iy * step) for iy in range(iy0, iy1 + 1) for ix in range(ix0, ix1 + 1)]
+
+
+def _control_y_candidates(
+    fp: pcbnew.FOOTPRINT,
+    text_height_mm: float,
+) -> tuple[float, list[float]] | None:
+    """Return (silk_center_x, ordered_y_candidates) for front panel pots/jacks, or None."""
+    is_pot = is_panel_pot_footprint(fp)
+    is_jack = is_panel_jack_footprint(fp)
+    if not (is_pot or is_jack):
+        return None
+    sbox = footprint_silk_bbox(fp, 0) or footprint_bbox(fp)
+    scx = round((sbox[0] + sbox[2]) * 0.5, 2)
+    above_y = round(sbox[1] - (text_height_mm * 0.5 + 0.41), 2)
+    below_y = round(sbox[3] + (text_height_mm * 0.5 + 0.58), 2)
+    if is_pot:
+        ys = [round(above_y + off, 2) for off in (0.0, -0.10, 0.10, -0.20, -0.30, -0.50, -0.80)] + [
+            round(below_y + off, 2) for off in (0.0, 0.10, -0.10, 0.20, 0.40)
+        ]
+    else:
+        ys = [round(below_y + off, 2) for off in (0.0, -0.10, 0.10, -0.20, 0.20, -0.30)] + [
+            round(above_y + off, 2) for off in (0.0, -0.10, 0.10, -0.20)
+        ]
+    return scx, ys
+
+
+def _try_place_regularised_control(
+    grid: SilkGrid,
+    fp: pcbnew.FOOTPRINT,
+    label: str,
+    fp_box: tuple[float, float, float, float],
+    vw: float,
+    vh: float,
+    side: int,
+    silk_layer: int,
+    height: float,
+    thickness: float,
+    mirrored: bool,
+    limit: float,
+    rotations: tuple[float, ...],
+) -> tuple[float, float, float] | None:
+    """Place centered horizontal label above front panel pots or below front panel jacks."""
+    if side != 0 or 0.0 not in rotations:
+        return None
+    ctrl = _control_y_candidates(fp, vh)
+    if ctrl is None:
+        return None
+    scx, y_cands = ctrl
+    for ty in y_cands:
+        vbox = _make_box(scx, ty, vw, vh, 0.0)
+        if box_edge_distance(fp_box, vbox) <= limit and grid.box_ok(side, *vbox):
+            add_silk_text(
+                fp,
+                silk_layer,
+                label,
+                scx,
+                ty,
+                0.0,
+                height,
+                thickness,
+                mirrored,
+            )
+            grid.reserve(side, *vbox)
+            return (scx, ty, 0.0)
+    return None
+
+
+def _try_place_regularised_control_pair(
+    grid: SilkGrid,
+    fp: pcbnew.FOOTPRINT,
+    val_clean: str,
+    fp_box: tuple[float, float, float, float],
+    rw: float,
+    rh: float,
+    vw: float,
+    vh: float,
+    gap: float,
+    sign: float,
+    side: int,
+    silk_layer: int,
+    height: float,
+    thickness: float,
+    mirrored: bool,
+    limit: float,
+    rotations: tuple[float, ...],
+) -> tuple[float, float, float] | None:
+    """Place centered horizontal <REF> <VAL> pair above front panel pots or below front jacks."""
+    if side != 0 or 0.0 not in rotations:
+        return None
+    ctrl = _control_y_candidates(fp, max(rh, vh))
+    if ctrl is None:
+        return None
+    scx, y_cands = ctrl
+    for ty in y_cands:
+        ref_cx = round(scx - sign * (vw + gap) * 0.5, 2)
+        val_cx = round(scx + sign * (rw + gap) * 0.5, 2)
+        rbox = _make_box(ref_cx, ty, rw, rh, 0.0)
+        vbox = _make_box(val_cx, ty, vw, vh, 0.0)
+        ed = max(box_edge_distance(fp_box, rbox), box_edge_distance(fp_box, vbox))
+        if ed <= limit and grid.box_ok(side, *rbox) and grid.box_ok(side, *vbox):
+            _configure_ref_field(
+                fp.Reference(),
+                silk_layer,
+                ref_cx,
+                ty,
+                0.0,
+                height,
+                thickness,
+                mirrored,
+            )
+            add_silk_text(
+                fp,
+                silk_layer,
+                val_clean,
+                val_cx,
+                ty,
+                0.0,
+                height,
+                thickness,
+                mirrored,
+            )
+            grid.reserve(side, *rbox)
+            grid.reserve(side, *vbox)
+            return (scx, ty, 0.0)
+    return None
 
 
 def place_val_only(
@@ -801,11 +997,11 @@ def place_val_only(
     max_edge_distance: float | None = None,
     compact: bool = True,
     rotations: tuple[float, ...] = (0.0, 90.0),
+    align_to_body: bool = True,
+    regularise_controls: bool = True,
 ) -> tuple[float, float, float] | None:
     """Place a single concise value token on SilkS within local tether distance, hiding Ref & Value on .Fab."""
-    side, silk_layer, fab_layer, mirrored, _, cx, cy = _resolve_fp_side_and_center(
-        fp, side, center
-    )
+    side, silk_layer, fab_layer, mirrored, _, cx, cy = _resolve_fp_side_and_center(fp, side, center)
     fp.Reference().SetLayer(fab_layer)
     fp.Reference().SetVisible(False)
     fp.Value().SetLayer(fab_layer)
@@ -815,11 +1011,7 @@ def place_val_only(
     if is_fiducial_ref(fp.GetReference()) or not val_clean:
         return None
 
-    label = (
-        compact_passive_value(val_clean)
-        if compact and is_passive_footprint(fp)
-        else val_clean
-    )
+    label = compact_passive_value(val_clean) if compact and is_passive_footprint(fp) else val_clean
     if not label:
         return None
 
@@ -830,10 +1022,36 @@ def place_val_only(
         else (MAX_SMD_TETHER_MM if is_smd_footprint(fp) else MAX_THT_TETHER_MM)
     )
     vw, vh = grid.measure_text(label, height, thickness)
+
+    if regularise_controls:
+        ctrl_placed = _try_place_regularised_control(
+            grid,
+            fp,
+            label,
+            fp_box,
+            vw,
+            vh,
+            side,
+            silk_layer,
+            height,
+            thickness,
+            mirrored,
+            limit,
+            rotations,
+        )
+        if ctrl_placed is not None:
+            return ctrl_placed
+
+    preferred_deg = (
+        footprint_body_axis_deg(fp) if (align_to_body and is_body_aligned_footprint(fp)) else None
+    )
+    fcx = (fp_box[0] + fp_box[2]) * 0.5
+    fcy = (fp_box[1] + fp_box[3]) * 0.5
     pad_margin = max(vw, vh) * 0.5 + 0.2
 
     candidates: list[
         tuple[
+            int,
             float,
             float,
             float,
@@ -854,12 +1072,41 @@ def place_val_only(
             vbox = _make_box(tx, ty, vw, vh, deg)
             ed = box_edge_distance(fp_box, vbox)
             if ed <= limit:
-                candidates.append(
-                    (round(ed, 4), dist2, abs(dy), abs(dx), deg_idx, tx, ty, deg, vbox)
-                )
+                rot_mismatch = 0 if (preferred_deg is None or deg == preferred_deg) else 1
+                if preferred_deg is not None:
+                    axis_off = abs(ty - fcy) if deg == 90.0 else abs(tx - fcx)
+                    candidates.append(
+                        (
+                            rot_mismatch,
+                            round(ed, 4),
+                            round(axis_off, 4),
+                            dist2,
+                            abs(dy) if deg == 0.0 else abs(dx),
+                            deg_idx,
+                            tx,
+                            ty,
+                            deg,
+                            vbox,
+                        )
+                    )
+                else:
+                    candidates.append(
+                        (
+                            0,
+                            round(ed, 4),
+                            dist2,
+                            abs(dy),
+                            abs(dx),
+                            deg_idx,
+                            tx,
+                            ty,
+                            deg,
+                            vbox,
+                        )
+                    )
 
     candidates.sort()
-    for _, _, _, _, _, tx, ty, deg, vbox in candidates:
+    for _, _, _, _, _, _, tx, ty, deg, vbox in candidates:
         if grid.box_ok(side, *vbox):
             add_silk_text(
                 fp,
@@ -896,6 +1143,8 @@ def place_ref_val_pair(
     compact_passives: bool = True,
     allow_stacked: bool = True,
     rotations: tuple[float, ...] = (0.0, 90.0),
+    align_to_body: bool = True,
+    regularise_controls: bool = True,
 ) -> tuple[float, float, float] | None:
     """Place local Reference + Value (or value-only for passives on dense boards) on SilkS.
 
@@ -930,12 +1179,7 @@ def place_ref_val_pair(
     if (
         val_only is True
         or (val_only == "all" and bool(val_clean))
-        or (
-            val_only == "auto"
-            and is_passive
-            and bool(val_clean)
-            and grid.is_dense(side)
-        )
+        or (val_only == "auto" and is_passive and bool(val_clean) and grid.is_dense(side))
     ):
         return place_val_only(
             grid,
@@ -949,21 +1193,66 @@ def place_ref_val_pair(
             max_edge_distance=limit,
             compact=compact_passives,
             rotations=rotations,
+            align_to_body=align_to_body,
+            regularise_controls=regularise_controls,
         )
 
     fp_box = footprint_bbox(fp)
+    preferred_deg = (
+        footprint_body_axis_deg(fp) if (align_to_body and is_body_aligned_footprint(fp)) else None
+    )
+    fcx = (fp_box[0] + fp_box[2]) * 0.5
+    fcy = (fp_box[1] + fp_box[3]) * 0.5
 
     rw, rh = grid.measure_text(ref_str, height, thickness)
-    vw, vh = (
-        grid.measure_text(val_clean, height, thickness) if val_clean else (0.0, 0.0)
-    )
+    vw, vh = grid.measure_text(val_clean, height, thickness) if val_clean else (0.0, 0.0)
     pad_margin = max(rw + vw + gap, rh + vh + gap) * 0.5 + 0.2
 
     grid_pts = _candidate_grid_points(cx, cy, fp_box, limit, step, pad_margin)
 
     if not val_clean:
+        if regularise_controls:
+            ctrl_ref = _try_place_regularised_control(
+                grid,
+                fp,
+                ref_str,
+                fp_box,
+                rw,
+                rh,
+                side,
+                silk_layer,
+                height,
+                thickness,
+                mirrored,
+                limit,
+                rotations,
+            )
+            if ctrl_ref is not None:
+                # Replace the PCB_TEXT created above with fp.Reference() at the exact same slot.
+                to_del = [
+                    gi
+                    for gi in fp.GraphicalItems()
+                    if hasattr(gi, "GetText")
+                    and gi.GetLayer() == silk_layer
+                    and gi.GetText() == ref_str
+                ]
+                for item in to_del[-1:]:
+                    fp.Delete(item)
+                _configure_ref_field(
+                    fp.Reference(),
+                    silk_layer,
+                    ctrl_ref[0],
+                    ctrl_ref[1],
+                    ctrl_ref[2],
+                    height,
+                    thickness,
+                    mirrored,
+                )
+                return ctrl_ref
+
         ref_candidates: list[
             tuple[
+                int,
                 float,
                 float,
                 float,
@@ -980,18 +1269,23 @@ def place_ref_val_pair(
             dist2 = dx * dx + dy * dy
             for deg_idx, deg in enumerate(rotations):
                 if deg not in (0.0, 90.0):
-                    raise ValueError(
-                        f"Unsupported rotation {deg}; expected 0.0 or 90.0"
-                    )
+                    raise ValueError(f"Unsupported rotation {deg}; expected 0.0 or 90.0")
                 rbox = _make_box(tx, ty, rw, rh, deg)
                 ed = box_edge_distance(fp_box, rbox)
                 if ed <= limit:
+                    rot_mismatch = 0 if (preferred_deg is None or deg == preferred_deg) else 1
+                    axis_off = (
+                        (abs(ty - fcy) if deg == 90.0 else abs(tx - fcx))
+                        if preferred_deg is not None
+                        else abs(dy)
+                    )
                     ref_candidates.append(
                         (
+                            rot_mismatch,
                             round(ed, 4),
+                            round(axis_off, 4),
                             dist2,
-                            abs(dy),
-                            abs(dx),
+                            abs(dx) if preferred_deg is None else abs(dy),
                             deg_idx,
                             tx,
                             ty,
@@ -1000,7 +1294,7 @@ def place_ref_val_pair(
                         )
                     )
         ref_candidates.sort()
-        for _, _, _, _, _, tx, ty, deg, rbox in ref_candidates:
+        for _, _, _, _, _, _, tx, ty, deg, rbox in ref_candidates:
             if grid.box_ok(side, *rbox):
                 _configure_ref_field(
                     fp.Reference(),
@@ -1016,8 +1310,32 @@ def place_ref_val_pair(
                 return (tx, ty, deg)
         return None
 
+    if regularise_controls:
+        ctrl_pair = _try_place_regularised_control_pair(
+            grid,
+            fp,
+            val_clean,
+            fp_box,
+            rw,
+            rh,
+            vw,
+            vh,
+            gap,
+            sign,
+            side,
+            silk_layer,
+            height,
+            thickness,
+            mirrored,
+            limit,
+            rotations,
+        )
+        if ctrl_pair is not None:
+            return ctrl_pair
+
     pair_candidates: list[
         tuple[
+            int,
             float,
             float,
             int,
@@ -1065,8 +1383,10 @@ def place_ref_val_pair(
                     box_edge_distance(fp_box, vbox),
                 )
                 if ed <= limit:
+                    rot_mismatch = 0 if (preferred_deg is None or deg == preferred_deg) else 1
                     pair_candidates.append(
                         (
+                            rot_mismatch,
                             round(ed, 4),
                             dist2,
                             style_idx,
@@ -1087,6 +1407,7 @@ def place_ref_val_pair(
 
     pair_candidates.sort()
     for (
+        _,
         _,
         _,
         _,
@@ -1132,6 +1453,7 @@ def place_ref_val_pair(
     if allow_stacked:
         val_slots: list[
             tuple[
+                int,
                 float,
                 float,
                 int,
@@ -1148,13 +1470,17 @@ def place_ref_val_pair(
                 vbox = _make_box(vx, vy, vw, vh, deg)
                 ved = box_edge_distance(fp_box, vbox)
                 if ved <= limit and grid.box_ok(side, *vbox):
-                    val_slots.append((round(ved, 4), dist2, deg_idx, vx, vy, deg, vbox))
+                    rot_mismatch = 0 if (preferred_deg is None or deg == preferred_deg) else 1
+                    val_slots.append(
+                        (rot_mismatch, round(ved, 4), dist2, deg_idx, vx, vy, deg, vbox)
+                    )
         val_slots.sort()
 
         rstep = min(step, 0.25)
         min_clear = min(0.20, gap)
         shifted_candidates: list[
             tuple[
+                int,
                 float,
                 int,
                 float,
@@ -1169,9 +1495,9 @@ def place_ref_val_pair(
                 tuple[float, float, float, float],
             ]
         ] = []
-        best_ed: float | None = None
-        for ved, _, deg_idx, vx, vy, deg, vbox in val_slots[:200]:
-            if best_ed is not None and ved > best_ed:
+        best_tier: tuple[int, float] | None = None
+        for rot_mismatch, ved, _, deg_idx, vx, vy, deg, vbox in val_slots[:200]:
+            if best_tier is not None and (rot_mismatch, ved) > best_tier:
                 break
             rw_rot, rh_rot = (rh, rw) if deg == 90.0 else (rw, rh)
             rx_min = vbox[0] - max_pair_split - rw_rot * 0.5
@@ -1186,9 +1512,7 @@ def place_ref_val_pair(
             iy1 = math.ceil((ry_max - vy) / rstep)
             for iy in range(iy0, iy1 + 1):
                 for ix in range(ix0, ix1 + 1):
-                    probe_pts.add(
-                        (round(vx + ix * rstep, 4), round(vy + iy * rstep, 4))
-                    )
+                    probe_pts.add((round(vx + ix * rstep, 4), round(vy + iy * rstep, 4)))
             if deg == 0.0:
                 stack_dy = (rh + vh) * 0.5 + gap
                 for ix in range(ix0, ix1 + 1):
@@ -1224,9 +1548,11 @@ def place_ref_val_pair(
                             abs(rx - vx) <= (rh + vh) * 0.5 and (ry - vy) * sign > 1e-4
                         )
                     order_pen = 0 if natural else 1
-                    best_ed = cand_ed if best_ed is None else min(best_ed, cand_ed)
+                    tier = (rot_mismatch, cand_ed)
+                    best_tier = tier if best_tier is None else min(best_tier, tier)
                     shifted_candidates.append(
                         (
+                            rot_mismatch,
                             cand_ed,
                             order_pen,
                             round(pair_gap, 4),
@@ -1244,6 +1570,7 @@ def place_ref_val_pair(
 
         shifted_candidates.sort()
         for (
+            _,
             _,
             _,
             _,
@@ -1295,6 +1622,8 @@ def place_ref_val_pair(
             max_edge_distance=limit,
             compact=compact_passives,
             rotations=rotations,
+            align_to_body=align_to_body,
+            regularise_controls=regularise_controls,
         )
 
     return None
@@ -1309,9 +1638,7 @@ def add_standard_fab_notes(board: pcbnew.BOARD, cx: float, y_start: float) -> No
         "DRILL TOL: +/-0.08mm | NO EDGE CUT",
     ]
     for idx, line in enumerate(lines):
-        add_silk_text(
-            board, pcbnew.B_Fab, line, cx, y_start + idx * 2.2, 0.0, 0.80, 0.15, True
-        )
+        add_silk_text(board, pcbnew.B_Fab, line, cx, y_start + idx * 2.2, 0.0, 0.80, 0.15, True)
 
 
 def _bbox_tuple(item: pcbnew.BOARD_ITEM) -> tuple[float, float, float, float]:
@@ -1330,10 +1657,7 @@ def _boxes_overlap(
     eps: float = 1e-4,
 ) -> bool:
     return not (
-        a[2] <= b[0] + eps
-        or b[2] <= a[0] + eps
-        or a[3] <= b[1] + eps
-        or b[3] <= a[1] + eps
+        a[2] <= b[0] + eps or b[2] <= a[0] + eps or a[3] <= b[1] + eps or b[3] <= a[1] + eps
     )
 
 
@@ -1382,15 +1706,11 @@ def _shape_check_boxes(
     return (sbox,)
 
 
-def _is_qr_placeholder(
-    dr: pcbnew.BOARD_ITEM, sbox: tuple[float, float, float, float]
-) -> bool:
+def _is_qr_placeholder(dr: pcbnew.BOARD_ITEM, sbox: tuple[float, float, float, float]) -> bool:
     """Return True if `dr` is a filled ~5x5 mm silkscreen square QR placeholder."""
     if not hasattr(dr, "GetShape") or dr.GetShape() != pcbnew.SHAPE_T_RECT:
         return False
-    if not (
-        hasattr(dr, "GetFillMode") and dr.GetFillMode() == pcbnew.FILL_T_FILLED_SHAPE
-    ):
+    if not (hasattr(dr, "GetFillMode") and dr.GetFillMode() == pcbnew.FILL_T_FILLED_SHAPE):
         return False
     w = sbox[2] - sbox[0]
     h = sbox[3] - sbox[1]
@@ -1403,8 +1723,9 @@ def inspect_board_silk(
     max_smd_tether: float = MAX_SMD_TETHER_MM,
     max_tht_tether: float = MAX_THT_TETHER_MM,
     max_pair_split: float = MAX_PAIR_SPLIT_MM,
+    check_orientation: bool = False,
 ) -> bool:
-    """Inspect silkscreen labels, graphics, collisions, keepouts, QR zones, tether drift, and split pairs."""
+    """Inspect silkscreen labels, graphics, keepouts, QR zones, tethers, pairs, and orientations."""
     board = pcbnew.LoadBoard(str(pcb_path))
     grid = SilkGrid(board)
     footprints = list(board.GetFootprints())
@@ -1422,6 +1743,7 @@ def inspect_board_silk(
     val_only_other = 0
     tether_violations = 0
     split_pair_violations = 0
+    orientation_mismatches = 0
 
     silk_items: dict[int, list[tuple[str, tuple[float, float, float, float]]]] = {
         0: [],
@@ -1446,6 +1768,7 @@ def inspect_board_silk(
         ref_box: tuple[float, float, float, float] | None = None
         fp_texts: list[tuple[str, int, tuple[float, float, float, float]]] = []
         user_texts: list[tuple[str, int, tuple[float, float, float, float]]] = []
+        fp_text_items: list[tuple[str, int, pcbnew.BOARD_ITEM]] = []
 
         ref_field = fp.Reference()
         if ref_field.IsVisible() and ref_field.GetLayer() in silk_layers:
@@ -1454,6 +1777,7 @@ def inspect_board_silk(
             ref_box = _bbox_tuple(ref_field)
             silk_items[ref_side].append((f"{ref}:REF", ref_box))
             fp_texts.append(("REF", ref_side, ref_box))
+            fp_text_items.append(("REF", ref_side, ref_field))
 
         val_field = fp.Value()
         if val_field.IsVisible() and val_field.GetLayer() in silk_layers:
@@ -1462,6 +1786,7 @@ def inspect_board_silk(
             vbox = _bbox_tuple(val_field)
             silk_items[vside].append((f"{ref}:VAL", vbox))
             fp_texts.append(("VAL", vside, vbox))
+            fp_text_items.append(("VAL", vside, val_field))
 
         for gi in fp.GraphicalItems():
             if (
@@ -1475,6 +1800,7 @@ def inspect_board_silk(
                 silk_items[gside].append((f"{ref}:{gtext}", gbox))
                 fp_texts.append((gtext, gside, gbox))
                 user_texts.append((gtext, gside, gbox))
+                fp_text_items.append((gtext, gside, gi))
 
         if is_fid:
             if fp_texts:
@@ -1495,9 +1821,7 @@ def inspect_board_silk(
         else:
             unlabeled += 1
             pos = fp.GetPosition()
-            print(
-                f"  UNLABELED: {ref} at ({pcbnew.ToMM(pos.x):.2f}, {pcbnew.ToMM(pos.y):.2f})"
-            )
+            print(f"  UNLABELED: {ref} at ({pcbnew.ToMM(pos.x):.2f}, {pcbnew.ToMM(pos.y):.2f})")
 
         for lbl, tside, tbox in fp_texts:
             ed = box_edge_distance(fp_box, tbox)
@@ -1508,18 +1832,32 @@ def inspect_board_silk(
                     f"from {ref} (max {limit:.1f} mm)"
                 )
 
+        if is_body_aligned_footprint(fp):
+            expected_deg = footprint_body_axis_deg(fp)
+            if expected_deg is not None:
+                polarity_tokens = {"+", "-", "1", "K", "A"}
+                for lbl, tside, titem in fp_text_items:
+                    if lbl.strip().upper() in polarity_tokens:
+                        continue
+                    t_deg = float(titem.GetTextAngleDegrees()) % 180.0
+                    t_axis = 0.0 if (t_deg < 45.0 or t_deg > 135.0) else 90.0
+                    if t_axis != expected_deg:
+                        orientation_mismatches += 1
+                        if check_orientation:
+                            print(
+                                f"  ORIENTATION MISMATCH side={tside}: {ref}:{lbl} "
+                                f"is {t_axis:.0f}° (body is {expected_deg:.0f}°)"
+                            )
+
         if has_ref and ref_box is not None and user_texts:
             polarity_tokens = {"+", "-", "1", "K", "A"}
             same_side_uts = [
                 ut_box
                 for ut_text, ut_side, ut_box in user_texts
-                if ut_side == ref_side
-                and ut_text.strip().upper() not in polarity_tokens
+                if ut_side == ref_side and ut_text.strip().upper() not in polarity_tokens
             ]
             if same_side_uts:
-                pair_gap = min(
-                    box_edge_distance(ref_box, ut_box) for ut_box in same_side_uts
-                )
+                pair_gap = min(box_edge_distance(ref_box, ut_box) for ut_box in same_side_uts)
                 if pair_gap > max_pair_split:
                     split_pair_violations += 1
                     print(
@@ -1535,9 +1873,7 @@ def inspect_board_silk(
             if not hasattr(dr, "IsVisible") or dr.IsVisible():
                 silk_items[side].append((f"BOARD:{dr.GetText()}", _bbox_tuple(dr)))
         else:
-            shape_lbl = (
-                dr.GetShapeStr() if hasattr(dr, "GetShapeStr") else type(dr).__name__
-            )
+            shape_lbl = dr.GetShapeStr() if hasattr(dr, "GetShapeStr") else type(dr).__name__
             silk_shapes[side].append((f"BOARD_SHAPE:{shape_lbl}", _bbox_tuple(dr), dr))
 
     overlaps = 0
@@ -1564,9 +1900,7 @@ def inspect_board_silk(
             for tname, tbox in items:
                 if any(_boxes_overlap(cb, tbox, eps) for cb in cboxes):
                     overlaps += 1
-                    print(
-                        f"  SHAPE/TEXT OVERLAP side={side}: {sname} {sbox} vs {tname} {tbox}"
-                    )
+                    print(f"  SHAPE/TEXT OVERLAP side={side}: {sname} {sbox} vs {tname} {tbox}")
 
         check_entries: list[
             tuple[
@@ -1644,27 +1978,22 @@ def inspect_board_silk(
 
     print(f"Silkscreen Inspection: {pcb_path.name}")
     print(f"  Footprints:         {len(footprints)} ({len(non_fid)} non-fiducial)")
-    val_only_other_suffix = (
-        f", {val_only_other} value-only other" if val_only_other else ""
-    )
+    val_only_other_suffix = f", {val_only_other} value-only other" if val_only_other else ""
     print(
         f"  Labeled on SilkS:   {labeled}/{len(non_fid)} "
         f"({refs_visible} with REF, {val_only_passives} value-only passives{val_only_other_suffix})"
     )
     print(f"  Unlabeled parts:    {unlabeled}")
     print(f"  Raw Values on Silk: {vals_on_silk}")
-    print(
-        f"  F.SilkS texts:      {len(silk_items[0])} | B.SilkS texts: {len(silk_items[1])}"
-    )
-    print(
-        f"  F.SilkS shapes:     {len(silk_shapes[0])} | B.SilkS shapes: {len(silk_shapes[1])}"
-    )
+    print(f"  F.SilkS texts:      {len(silk_items[0])} | B.SilkS texts: {len(silk_items[1])}")
+    print(f"  F.SilkS shapes:     {len(silk_shapes[0])} | B.SilkS shapes: {len(silk_shapes[1])}")
     print(f"  Text/shape overlaps: {overlaps}")
     print(f"  Keepout/pad hits:   {keepout_hits}")
     print(f"  Out-of-bounds:      {oob_hits}")
     print(f"  QR via/track hits:  {qr_copper_hits}")
     print(f"  Tether drift hits:  {tether_violations}")
     print(f"  Split pair hits:    {split_pair_violations}")
+    print(f"  Orientation mismatches: {orientation_mismatches} (passives & diodes)")
 
     failures: list[str] = []
     if unlabeled:
@@ -1683,6 +2012,8 @@ def inspect_board_silk(
         failures.append(f"{tether_violations} tether drift")
     if split_pair_violations:
         failures.append(f"{split_pair_violations} split pairs")
+    if check_orientation and orientation_mismatches:
+        failures.append(f"{orientation_mismatches} orientation mismatches")
 
     if failures:
         print(f"  RESULT: FAIL ({', '.join(failures)})")
@@ -1692,9 +2023,7 @@ def inspect_board_silk(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        description="Inspect silkscreen markup on a KiCad .kicad_pcb."
-    )
+    parser = argparse.ArgumentParser(description="Inspect silkscreen markup on a KiCad .kicad_pcb.")
     parser.add_argument(
         "--inspect", type=pathlib.Path, required=True, help="Path to .kicad_pcb file"
     )
@@ -1717,6 +2046,11 @@ def main() -> None:
         help=f"Max mm between REF and VAL texts in a pair (default: {MAX_PAIR_SPLIT_MM})",
     )
     parser.add_argument(
+        "--check-orientation",
+        action="store_true",
+        help="Fail inspection if passive (R*/C*) or diode (D*/VD*) labels do not match body axis.",
+    )
+    parser.add_argument(
         "--no-fail",
         action="store_true",
         help="Always exit 0 even when silkscreen inspection finds violations.",
@@ -1727,6 +2061,7 @@ def main() -> None:
         max_smd_tether=args.max_smd_tether,
         max_tht_tether=args.max_tht_tether,
         max_pair_split=args.max_pair_split,
+        check_orientation=args.check_orientation,
     )
     if not ok and not args.no_fail:
         raise SystemExit(1)

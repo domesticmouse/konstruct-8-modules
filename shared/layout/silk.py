@@ -64,6 +64,12 @@ def _load_silk_layout() -> Any:
     return mod
 
 
+_SHORT_SILK_VALUES: dict[str, str] = {
+    "1N4148WS": "4148",
+    "B5819W": "5819",
+}
+
+
 def _value_label_for_footprint(fp: pcbnew.FOOTPRINT) -> str:
     """Return the user-facing value or functional label for a footprint (never bare refdes)."""
     fp_id = fp.GetFPIDAsString()
@@ -72,8 +78,8 @@ def _value_label_for_footprint(fp: pcbnew.FOOTPRINT) -> str:
     if "Potentiometer" in fp_id:
         return f"{silk} {val}".strip() if silk else val
     if silk:
-        return silk
-    return val
+        return _SHORT_SILK_VALUES.get(silk, silk)
+    return _SHORT_SILK_VALUES.get(val, val)
 
 
 def _add_stackup_fab_notes(board: pcbnew.BOARD, sa: Any, cx: float, y_start: float) -> None:
