@@ -1,7 +1,7 @@
 {
   "version": 1,
   "project": "kick_drum.kicad_pro",
-  "current": "2026-11-28_1505",
+  "current": "2026-11-30_1127-2",
   "runs": {
     "2026-11-28_1505": {
       "source_hashes": {
@@ -18,6 +18,39 @@
         "schematic": "analyze_schematic.py kick_drum.kicad_sch"
       },
       "generated": "2026-11-28T15:06:56+11:00",
+      "pinned": false
+    },
+    "2026-11-30_1127": {
+      "source_hashes": {
+        "kick_drum.kicad_sch": "sha256:f4ad1f02e8a419ca4236fbcc434ec223eb1b98c96c463dc12054d1ac8a6667a2",
+        "kick_drum.kicad_pcb": "sha256:e3d9bf6971778530326efae06d3872111ff948e109bfe3bfb68bcb211a053dfa"
+      },
+      "outputs": {
+        "schematic": "schematic.json",
+        "pcb": "pcb.json"
+      },
+      "scripts": {
+        "schematic": "analyze_schematic.py kick_drum.kicad_sch"
+      },
+      "generated": "2026-11-30T11:27:10+11:00",
+      "pinned": false
+    },
+    "2026-11-30_1127-2": {
+      "source_hashes": {
+        "kick_drum.kicad_sch": "sha256:f4ad1f02e8a419ca4236fbcc434ec223eb1b98c96c463dc12054d1ac8a6667a2",
+        "kick_drum.kicad_pcb": "sha256:15b8c04bcba6b7d649b38ab39fde485d46fdd42ed96eeb8d28ec736875fc041c"
+      },
+      "outputs": {
+        "schematic": "schematic.json",
+        "pcb": "pcb.json",
+        "gerber": "gerber.json",
+        "cross_analysis": "cross_analysis.json",
+        "thermal": "thermal.json"
+      },
+      "scripts": {
+        "pcb": "analyze_pcb.py kick_drum.kicad_pcb"
+      },
+      "generated": "2026-11-30T11:27:55+11:00",
       "pinned": false
     }
   }

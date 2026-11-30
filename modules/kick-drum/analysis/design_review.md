@@ -1,8 +1,8 @@
 # Konstruct-8 Kick Drum (`kick_drum`) Design Review
 
 **Project:** Konstruct-8 Kick Drum (`v1.0`, KiCad `10.0.1`, 1 sheet, 2-layer PCB `48.50 x 108.00 mm`)  
-**Date:** 2026-11-30 (`10 HP Option A layout + VT1/VT2/VT3 VEBO diodes VD13-VD15 + 0603 C3/C4 + QR/URL/title/B.Fab silkscreen refresh`)  
-**Analyzers:** `analyze_schematic.py` (`2026-11-28_1505/schematic.json`, pre-`VD13`–`VD15` baseline) + `modules/kick-drum/schematic.py` (`verify_schematic`: `93` parts / `50` nets `100%` parity), `analyze_pcb.py --full --proximity` (`pcb_analysis.json`, modern KiCad 10 format, full signal + copper-connectivity mode), `silk_annotator.py --inspect`, `cross_analysis.py`, `analyze_thermal.py`, `lifecycle_audit.py`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)).
+**Date:** 2026-11-30 (`Stage 3 interactive silkscreen markup via silk_layout.json + JLCPCB Gerber/Excellon/BOM/CPL export + unified /kicad pre-fab review`)  
+**Analyzers:** `analyze_schematic.py` (`2026-11-30_1127-2/schematic.json`, post-`VD13`–`VD15`, `0` errors / `0` warnings) + `kicad-cli sch erc` ([erc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/erc.json): `0` real issues) + `modules/kick-drum/schematic.py` (`verify_schematic`: `93` parts / `50` nets `100%` parity), `analyze_pcb.py --full --proximity` (`2026-11-30_1127-2/pcb.json`, modern KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py` (`2026-11-30_1127-2/cross_analysis.json`), `analyze_thermal.py` (`2026-11-30_1127-2/thermal.json`), `analyze_gerbers.py --full` (`2026-11-30_1127-2/gerber.json`), `silk_annotator.py --inspect`, `lifecycle_audit.py` (prior baseline), plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)).
 
 ---
 
@@ -16,13 +16,13 @@ The signal path comprises an external/manual trigger differentiator and accent s
 
 ## Previous Review Delta
 
-Comparing the prior `10 HP` layout (`0d9a70b` / `773faa0`) against the current pre-production update:
+Comparing the prior `2026-11-28_1505` baseline (`diff_analysis.py`) against the unified Stage 3 pre-fab run (`2026-11-30_1127-2`):
 
 | Status | Count | Notes |
 | :--- | :--- | :--- |
-| Resolved | 5 | Added `VD13` (`1N4148WS` `TRIG_LEVEL` clamp), `VD14` (`1N4148WS` `VT1.E` reverse blocker), and `VD15` (`B5819W` `VT3.E` reverse-CV blocker) to eliminate `VT1`/`VT2`/`VT3` `VEBO` stress; unified `C3`/`C4` onto `0603` `100nF` (`C14663`); populated `D_TRIG` (`A-261`) and `SW2` (`TS-1112F`) MPNs (`44/44` = `100%` MPN coverage); added `B.Fab` fab notes (`6/6` = `100%`), `Konstruct-8 Kick Drum v1.0` board title, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` `B.SilkS` QR square with `B.Cu` copper/track/via keepout, and `0.80 mm` `-12V / RED STRIPE` bar under `J_PWR` pins 1–2; updated `eurorack-panel` `pushbutton_12mm` drill default to `12.0 mm` for `SW2` (`A-4812` + red cap `A-4819`). |
+| Resolved | 6 | Added `VD13` (`1N4148WS` `TRIG_LEVEL` clamp), `VD14` (`1N4148WS` `VT1.E` reverse blocker), and `VD15` (`B5819W` `VT3.E` reverse-CV blocker) reflected directly in `2026-11-30_1127-2/schematic.json` (`93` parts, `51` schematic nets, `43` unique parts, `missing_mpn = []`); unified `C3`/`C4` onto `0603` `100nF` (`C14663`); pinned Stage 3 silkscreen in `modules/kick-drum/silk_layout.json` (`--silk-only`, `--sync-silk`, `--show-silk`, `--check-silk`) and moved `B.Fab` notes cleanly below `Edge.Cuts` (`y0 + bh + 5.0`); exported mainboard `modules/kick-drum/production/` Gerbers (`14` files + `kick_drum_gerbers.zip`), `kick_drum_jlcpcb_bom.csv` (`28` rows / `67` SMDs), and `kick_drum_jlcpcb_cpl.csv` (`67/67` parity, `0` orphans) with `analyze_gerbers.py` `complete: true`. |
 | Still open | 1 | `TE-001` (`7/48` non-power signal nets have test points, `15%`, acceptable for hand bring-up). |
-| New findings | 0 | Zero DRC violations, zero unconnected items, zero schematic parity issues, and `silk_annotator.py --inspect` PASS (`93/93` labeled, `0` overlaps). |
+| New findings | 0 | Zero real ERC/DRC violations, zero unconnected items, zero schematic parity issues, `silk_annotator.py --inspect` PASS (`93/93` labeled, `0` overlaps/drift/QR hits), and `GR-004` (`154` `B.Paste` flashes vs `370` `B.Cu` copper flashes) triaged as expected 2-layer THT+via artifact (`154/154` SMD pads covered). |
 
 ---
 
@@ -81,8 +81,8 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 ### Component Count
 
-- **Schematic vs `.net` (`verify_schematic`):** **Verified** `93` unique components and `50` nets (`50` multi-pin + `0` single-pin) match `kick_drum.net` `100%` (`0` ERC errors, `0` real warnings).
-- **PCB vs Schematic:** **Raw-file verified** `96` footprints on `kick_drum.kicad_pcb` = `93` schematic parts + `3` PCB-only fiducials (`FID1`–`FID3`, marked `DNP` / BOM-excluded / POS-excluded); `67` SMD parts in `cpl_check.csv` (`29` THT/TP/FID excluded).
+- **Schematic vs `.net` (`verify_schematic` & `2026-11-30_1127-2/schematic.json`):** **Verified** `93` unique components (`missing_mpn = []`), `50` active nets (`51` total schematic nets incl. `1` NC pin on `XS4.TN`, `286` wires) match `kick_drum.net` `100%` (`0` ERC errors, `0` real ERC warnings in `erc.json`).
+- **PCB vs Schematic:** **Raw-file verified** `96` footprints on `kick_drum.kicad_pcb` = `93` schematic parts + `3` PCB-only fiducials (`FID1`–`FID3`, marked `DNP` / BOM-excluded / POS-excluded); `67` SMD rows in `production/kick_drum_jlcpcb_cpl.csv` matching **`67/67`** populated SMD parts in `production/kick_drum_jlcpcb_bom.csv` (`28` grouped rows, `0` missing, `0` extra, `0` orphans; `29` THT/TP/FID excluded).
 - **Schematic ↔ PCB Net Parity:** `drc.json` reports `0` schematic parity issues and `0` unconnected items across all `50` nets.
 
 ### Component Pinout Verification
@@ -285,8 +285,13 @@ Per JLCPCB Standard Tier thresholds (`standards-compliance.md`, lines 609–623)
 
 ### Silkscreen
 
-- `0` `silk_overlap` / `silk_over_copper` / `text_height` DRC violations ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)), and `silk_annotator.py --inspect` passes (`93/93` labeled, `0` overlaps, `0` keepout hits, `0` tether drift hits, `0` QR via/track hits).
-- **Mandatory Markings & `B.Fab` Notes Present:** `Konstruct-8 Kick Drum v1.0` board title, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` solid white `B.SilkS` JLCPCB QR square (over `B.Cu` keepout), `0.80 mm` `-12V / RED STRIPE` bar directly below `J_PWR` pins 1–2, and `4` `B.Fab` fabrication note lines (`100%`, `6/6` checks in `pcb_analysis.json`).
+- `0` `silk_overlap` / `silk_over_copper` / `text_height` DRC violations ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)), and `silk_annotator.py --inspect` passes (`93/93` labeled, `0` overlaps, `0` keepout hits, `0` out-of-bounds, `0` tether drift hits, `0` split-pair hits, `0` QR via/track hits).
+- **Stage 3 `silk_layout.json` & 3D Previews:** `modules/kick-drum/silk_layout.json` (`93` pinned footprints, `2` board texts, `2` `B.SilkS` shapes) restamps deterministically via `--silk-only` without touching copper or zones. Full-board (`silk_top.png`, `silk_bottom.png`) and zoomed `9.0 mm`-padded (`silk_zoom_J_PWR.png`, `silk_zoom_U1.png`, `silk_zoom_VD1.png`, `silk_zoom_SW2.png`, `silk_zoom_VT1.png`) mm-ruler 3D renders visually confirm zero silkscreen collisions or clipped text.
+- **Mandatory Markings & `B.Fab` Notes Present:** `Konstruct-8 Kick Drum v1.0` board title, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` solid white `B.SilkS` JLCPCB QR square (over `B.Cu` keepout), `0.80 mm` `-12V / RED STRIPE` bar directly below `J_PWR` pins 1–2, and `4` `B.Fab` fabrication note lines placed cleanly below `Edge.Cuts` (`y0 + bh + 5.0`, `100%` `6/6` checks in `2026-11-30_1127-2/pcb.json`).
+
+### Gerber & Drill Analysis
+
+- **`analyze_gerbers.py --full` (`2026-11-30_1127-2/gerber.json`):** `completeness.complete = true` (`9/9` expected Gerber layers: `F.Cu`, `B.Cu`, `F.Paste`, `B.Paste`, `F.SilkS`, `B.SilkS`, `F.Mask`, `B.Mask`, `Edge.Cuts`, plus `has_pth_drill = true` (`79` component holes + `134` `0.30 mm` vias) and `has_npth_drill = true`), `alignment.aligned = true`, `board_dimensions = 48.6 × 108.1 mm` (including `0.10 mm` `Edge.Cuts` stroke width), `0` errors, and `1` warning (`GR-004` — triaged in False Positives below: `154/154` SMD pads have `B.Paste` apertures).
 
 ### Connectivity
 
@@ -305,8 +310,8 @@ Per JLCPCB Standard Tier thresholds (`standards-compliance.md`, lines 609–623)
 
 ## EMC / Cross-Domain Analysis
 
-- **`cross_analysis.py` (`1` finding):** `XV-003` (info) — `90` PCB footprints omit the library prefix (`CP_Elec_6.3x5.4` vs `Capacitor_SMD:CP_Elec_6.3x5.4`), an expected artifact of `FootprintLoad()` headless loading (`0` real footprint/net/MPN mismatches; `1` part `D_TRIG` has blank MPN so `XV-004` skipped MPN compare).
-- **Automated `analyze_emc.py`:** **Not run** (`emc` skill is not installed in `.agents/skills/`). Manual assessment: continuous `F.Cu`+`B.Cu` `GND` pours with `51` stitching vias provide solid shielding; all external jacks (`XS1`–`XS4`) use `>= 1 kΩ` series input/output resistors (`R8`, `R12`, `R20`, `R26`) plus `BAT54S`/`1N4148WS` clamps on CV/trigger inputs, limiting ESD/EMI injection.
+- **`cross_analysis.py` (`1` finding):** `XV-003` (info) — `93` PCB footprints omit the library prefix (`CP_Elec_6.3x5.4` vs `Capacitor_SMD:CP_Elec_6.3x5.4`), an expected artifact of `FootprintLoad()` headless loading (`0` real footprint/net/MPN mismatches).
+- **Automated `analyze_emc.py`:** **Not run** (`emc` skill is not installed in `.agents/skills/`). Manual assessment: continuous `F.Cu`+`B.Cu` `GND` pours with `58` stitching vias provide solid shielding; all external jacks (`XS1`–`XS4`) use `>= 1 kΩ` series input/output resistors (`R8`, `R12`, `R20`, `R26`) plus `BAT54S`/`1N4148WS` clamps on CV/trigger inputs, limiting ESD/EMI injection.
 
 ---
 
@@ -341,7 +346,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 - **Layers / Material / Thickness:** `2`-layer FR-4, `1.6 mm` standard thickness, `1 oz` copper (`0.035 mm`), **Matte Black** solder mask (or designer choice) + White silkscreen + **ENIG / HASL-LF** finish (`B.Fab` stackup notes must be added prior to release).
 - **DFM Tier:** **Standard Tier** (`0.25 mm` min trace, `0.46 mm` spacing, `0.30 mm` drill, `0.15 mm` annular ring), though `108.0 mm` length exceeds the `100 x 100 mm` base pricing box (`DFM-001`).
-- **Assembly:** `B.Cu`-only SMT assembly (`1` reflow pass; `FID1`–`FID3` present and marked `DNP` / `Exclude from POS/BOM`), followed by hand/wave soldering of the `F.Cu` panel controls (`R1`–`R7`, `SW1`, `SW2`, `D_TRIG`, `XS1`–`XS4`) and `B.Cu` power header (`J_PWR`) + `WIMA` film caps (`C8A`, `C8B`). Ensure `CPL` export uses `--exclude-dnp` (verified `cpl_check.csv` excludes `TP*` and `FID*`, while `Manual THT` parts should also be excluded from SMT CPL).
+- **Assembly & Production Package (`modules/kick-drum/production/`):** `B.Cu`-only SMT assembly (`1` reflow pass; `FID1`–`FID3` present and marked `DNP` / `Exclude from POS/BOM`), followed by hand/wave soldering of the `F.Cu` panel controls (`R1`–`R7`, `SW1`, `SW2`, `D_TRIG`, `XS1`–`XS4`) and `B.Cu` power header (`J_PWR`) + `WIMA` film caps (`C8A`, `C8B`). Exported `production/gerbers/` (`14` files), `production/kick_drum_gerbers.zip`, `production/kick_drum_jlcpcb_bom.csv` (`28` grouped rows = `67` SMD parts), and BOM-filtered `production/kick_drum_jlcpcb_cpl.csv` (`67` rows, all `B`, `mm`, `AuxOrigin`-aligned, `0` orphans). **Pre-order operator step:** verify polarized/active SMD orientations (`U1`, `VT1`–`VT6`, `VD1`–`VD15`, `C1`–`C2`) in JLCPCB's 3D PCBA placement preview during upload and apply any JLCPCB-specific rotation correction if needed.
 - **Tayda THT Sourcing (`2026-11-29`):** Live-verified in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md) (`$12.71`/`$12.73` per board excluding `RH-5001` test points, shipping, and non-BOM items). Note `4×` separate nuts (`A-7899` hex / `A-7900` knurled) required for `A-7896` jacks, `7×` `6.35 mm` round-shaft set-screw knobs for `RD901F` pots, and `SW2` `12.0 mm` NPTH cutout (`Ø11.5 mm` upper / `Ø12.8 mm` flange) + `12.1 mm` stack protrusion check.
 
 ---
@@ -373,6 +378,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 | Analyzer Finding | Reviewer Assessment | Reasoning |
 | :--- | :--- | :--- |
+| **`GR-004` (`B.Paste`: `154` flashes vs `370` `B.Cu` copper flashes)** | **Dismissed (False Positive)** | `B.Cu` carries `154` SMD pads (`1×14 + 8×3 + 58×2`) + `3` fiducial pads + `79` THT component pads + `134` vias = `370` copper flashes; `154/154` (`100%`) of populated SMD pads have `B.Paste` apertures (`0` missing paste openings). |
 | **`PM-002` (`XS1`, `XS4` `0.2 mm` from PCB edge)** | **Overridden (Expected 10 HP Geometry)** | Only the `WQP-PJ398SM` plastic housing / silkscreen outline (`5.025 mm` half-width) sits `0.18 mm` inside the `48.50 mm` PCB edge (`1.18 mm` inside the `50.50 mm` front panel); all THT copper pads maintain `>= 4.14 mm` board-edge clearance. |
 | **`CP-002` (21 findings: no opposite-layer copper)** | **Dismissed (False Positive)** | Every THT/dense-keepout part (`C5B, C8A, C8B, D_TRIG, J_PWR, SW1, SW2, TP*, VD8, XS1..XS4`) pierces or sits opposite local clearances/anti-pads in the 2-layer `10 HP` layout; `F.Cu`/`B.Cu` `GND` pours stitch cleanly with `51` vias. |
 | **`PD-DET` (`VD1, VD2, VD4, VD6..VD12` as "varistor"; `VD3, VD5` as "reverse_polarity")** | **Overridden (Classification Artifact)** | Analyzer keyword heuristic misclassifies `B5819W`/`1N4148WS` diodes as `"varistor"` and `BAT54S` dual Schottky clamps as `"reverse_polarity"`. Actual roles verified above. |
@@ -387,8 +393,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 - **Automated EMC analysis (`analyze_emc.py`) not performed:** `emc` skill is not installed in `.agents/skills/`.
 - **SPICE simulation not performed:** Neither `spice` skill nor `ngspice`/`ltspice`/`xyce` simulators are installed (`no simulator on PATH`). Filter cutoffs and gain stages are analytically verified only.
-- **Gerber / Drill analysis (`analyze_gerbers.py`) not performed:** No Gerber/Excellon fabrication files have been exported in `modules/kick-drum/` yet.
-- **Manufacturer lifecycle coverage limited:** `lifecycle_audit.py` was run with `--only lcsc` (all `40` parts returned `unknown`, as this endpoint does not carry EOL/NRND flags); only `TL074HIDR` was directly confirmed `Active / Production` from TI's Package Addendum (`SLOS080W` p. 40).
+- **Manufacturer lifecycle coverage limited:** `lifecycle_audit.py` was run on the prior baseline with `--only lcsc` (all `40` parts returned `unknown`, as this endpoint does not carry EOL/NRND flags); only `TL074HIDR` was directly confirmed `Active / Production` from TI's Package Addendum (`SLOS080W` p. 40). Not re-run offline.
 - **Structured v1.4 Datasheet Extraction (`datasheets/extracted/` & `deep_review_gate.py`) not generated:** `pdftotext` and `.venv` `jsonschema` are absent, so all `7` active/connector datasheets were read visually/via OCR directly via PDF inspection; `thermal.json` therefore skipped automated power estimates (`score: null`), and manual RθJA thermal calculations were substituted.
 - **Missing LCSC PDFs (`11` manual-THT parts):** `MKS2C032201B00`, `LED_3mm` (`D_TRIG`), `RD901F-40-15R1-*` pots (`6` SKUs), `2MS1T1B1M2QES` (`SW1`), `A-4812` (`SW2`), and `WQP-WQP518MA` (`WQP-PJ398SM`, `XS1`–`XS4`) had no LCSC catalog datasheet PDFs; live Tayda product specs and PDFs are now captured in [`tayda_tht_bom.md`](../production/tayda_tht_bom.md).
 
@@ -396,7 +401,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 
 ## Final Verdict / Readiness
 
-**Status: PASS — Mainboard Ready for Prototype/Production Fabrication (Front Panel & Gerber Export Next)**
+**Status: PASS — Mainboard Fabrication Deliverables Ready for JLCPCB Upload (Front Panel Ticket Next)**
 
-1. **Zero schematic/PCB defects:** All `93` schematic components (`50` nets) match `kick_drum.kicad_pcb` `100%`, `kicad-cli pcb drc --severity-all --refill-zones` reports `0` violations and `0` unconnected items, `silk_annotator.py --inspect` passes cleanly (`0` overlaps/tether/QR hits), and `cpl_check.csv` cleanly excludes all `29` THT/TP/FID items (`67` SMD parts).
-2. **Remaining Non-Mainboard Production Steps:** Generate the `10 HP` front panel (`eurorack-panel --blank-front --spec-md` with `12.0 mm` `SW2` cutout) + custom `panel_art/` SVGs, export mainboard/panel Gerbers + Excellon drills into `modules/kick-drum/production/`, and run `analyze_gerbers.py` before ordering.
+1. **Zero schematic/PCB/Gerber defects:** All `93` schematic components (`50` active nets) match `kick_drum.kicad_pcb` `100%`, `kicad-cli sch erc` and `kicad-cli pcb drc --severity-all --refill-zones` report `0` real errors/warnings and `0` unconnected items, `silk_annotator.py --inspect` passes cleanly (`93/93` labeled, `0` overlaps/tether/QR hits), `modules/kick-drum/production/` contains `kick_drum_gerbers.zip` (`14` Gerber/drill files, `analyze_gerbers.py` `complete: true`), `kick_drum_jlcpcb_bom.csv`, and `kick_drum_jlcpcb_cpl.csv` (`67/67` SMD parity, `0` orphans).
+2. **Remaining Non-Mainboard Production Step:** Generate the `10 HP` front panel (`eurorack-panel --blank-front --spec-md` with `12.0 mm` `SW2` cutout) + custom `panel_art/` SVGs and panel Gerbers/drills in the front-panel ticket (verify JLCPCB 3D PCBA part rotations during order upload).
