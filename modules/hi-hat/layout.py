@@ -21,27 +21,36 @@ import pcbnew  # noqa: E402
 from shared.layout import (  # noqa: E402
     add_fiducials,
     add_keepout_guides,
+    apply_silk_layout_file,
     apply_value_silkscreen,
     assign_nets,
     create_base_board,
     custom_fp_dirs,
+    export_mainboard_production,
+    inspect_pcb_silkscreen,
     load_placement,
     parse_netlist,
     parse_schematic_unit1_uuids,
     placement_to_board_coords,
     populate_footprints,
     render_board_previews,
+    restamp_silk_only,
     route_and_pour_board,
+    show_silk_layout,
     sync_placement_from_pcb,
+    sync_silk_layout_from_pcb,
     validate_placement,
 )
 
 KICAD_DIR = MODULE_DIR / "kicad"
 ANALYSIS_DIR = MODULE_DIR / "analysis"
+PRODUCTION_DIR = MODULE_DIR / "production"
 NET_PATH = KICAD_DIR / "hi_hat.net"
 SCH_PATH = KICAD_DIR / "hi_hat.kicad_sch"
 PCB_PATH = KICAD_DIR / "hi_hat.kicad_pcb"
+BOM_SRC_PATH = KICAD_DIR / "hi_hat_jlcpcb_bom.csv"
 PLACEMENT_PATH = MODULE_DIR / "placement.json"
+SILK_LAYOUT_PATH = MODULE_DIR / "silk_layout.json"
 
 
 def _relieve_xs3_sleeve_thermal(board: pcbnew.BOARD, x0: float, y0: float) -> bool:
@@ -104,7 +113,8 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
     net_items, _ = assign_nets(board, footprints, nets)
 
     keepouts = placement_data.get("keepouts", {})
-    add_keepout_guides(board, x0, y0, keepouts)
+    if place_only:
+        add_keepout_guides(board, x0, y0, keepouts)
 
     errors = validate_placement(board, components, placement_data)
     if errors:
@@ -114,12 +124,28 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
         board.Save(str(PCB_PATH))
         return board, placement_data, errors
 
-    unplaced_silk = apply_value_silkscreen(board, footprints, x0, y0, keepouts=keepouts)
-    if unplaced_silk:
-        msg = f"Unplaced value silkscreen labels ({len(unplaced_silk)}): {', '.join(unplaced_silk)}"
-        print(f"\n{msg}")
-        board.Save(str(PCB_PATH))
-        return board, placement_data, [msg]
+    if not place_only and SILK_LAYOUT_PATH.exists():
+        pinned, auto = apply_silk_layout_file(board, SILK_LAYOUT_PATH, restamp_fab_notes=True)
+        print(f"Applied {SILK_LAYOUT_PATH.name}: {pinned} pinned, {auto} auto-placed.")
+    else:
+        unplaced_silk = apply_value_silkscreen(
+            board,
+            footprints,
+            x0,
+            y0,
+            keepouts=keepouts,
+            board_title="Konstruct-8 Hi-Hat v1.0",
+            board_size=(bw, bh),
+            add_fab_notes=True,
+        )
+        if unplaced_silk:
+            msg = (
+                f"Unplaced value silkscreen labels ({len(unplaced_silk)}): "
+                f"{', '.join(unplaced_silk)}"
+            )
+            print(f"\n{msg}")
+            board.Save(str(PCB_PATH))
+            return board, placement_data, [msg]
 
     if not place_only:
         qr_rects: list[tuple[int, float, float, float, float]] = []
@@ -152,7 +178,7 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI entrypoint supporting --place-only, --sync-placement, and Stage 2 routing."""
+    """CLI entrypoint for Stage 1/2 build, Stage 3 silkscreen hooks, and production export."""
     parser = argparse.ArgumentParser(description="Konstruct-8 Hi-Hat staged 2-layer PCB builder.")
     parser.add_argument(
         "--place-only",
@@ -162,12 +188,46 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--no-preview",
         action="store_true",
-        help="Skip rendering mm-ruler PNG previews after --place-only.",
+        help="Skip rendering mm-ruler PNG previews.",
     )
     parser.add_argument(
         "--sync-placement",
         action="store_true",
         help="Pull manual footprint moves from hi_hat.kicad_pcb back into placement.json.",
+    )
+    parser.add_argument(
+        "--silk-only",
+        action="store_true",
+        help="Stage 3: restamp silk_layout.json in place without changing copper, vias, or zones.",
+    )
+    parser.add_argument(
+        "--restamp-fab-notes",
+        action="store_true",
+        help="With --silk-only, strip and restamp B.Fab fabrication notes cleanly below Edge.Cuts.",
+    )
+    parser.add_argument(
+        "--sync-silk",
+        action="store_true",
+        help="Stage 3: extract current PCB silkscreen moves back into silk_layout.json.",
+    )
+    parser.add_argument(
+        "--show-silk",
+        nargs="*",
+        metavar="REF",
+        default=None,
+        help="Stage 3: print all silkscreen items or <= 5 mm neighborhood details for REF...",
+    )
+    parser.add_argument(
+        "--check-silk",
+        action="store_true",
+        help="Stage 3: run silk_annotator.py --inspect on hi_hat.kicad_pcb.",
+    )
+    parser.add_argument(
+        "--export-production",
+        action="store_true",
+        help=(
+            "Export JLCPCB Gerbers, Excellon drills, zip, BOM, and BOM-filtered CPL to production/."
+        ),
     )
     args = parser.parse_args(argv)
 
@@ -178,6 +238,51 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0
 
+    if args.sync_silk:
+        _, ok = sync_silk_layout_from_pcb(PCB_PATH, SILK_LAYOUT_PATH)
+        return 0 if ok else 1
+
+    if args.show_silk is not None:
+        return show_silk_layout(PCB_PATH, args.show_silk)
+
+    if args.check_silk:
+        return 0 if inspect_pcb_silkscreen(PCB_PATH) else 1
+
+    if args.silk_only:
+        if not SILK_LAYOUT_PATH.exists():
+            print(f"ERROR: Missing silk layout file: {SILK_LAYOUT_PATH}")
+            return 1
+        _, _, ok = restamp_silk_only(
+            PCB_PATH, SILK_LAYOUT_PATH, restamp_fab_notes=args.restamp_fab_notes
+        )
+        if not ok:
+            return 1
+        if not args.no_preview:
+            placement_data = load_placement(PLACEMENT_PATH)
+            bw, bh = (float(v) for v in placement_data["board_size_mm"])
+            render_board_previews(
+                PCB_PATH,
+                ANALYSIS_DIR,
+                prefix="silk",
+                board_size=(bw, bh),
+                silk_layout_path=SILK_LAYOUT_PATH,
+            )
+        return 0
+
+    if args.export_production:
+        summary = export_mainboard_production(
+            PCB_PATH, BOM_SRC_PATH, PRODUCTION_DIR, "hi_hat", smd_side="back"
+        )
+        print(
+            f"Exported production package to {PRODUCTION_DIR}:\n"
+            f"  Gerbers/drills: {len(summary['gerber_files'])} files "
+            f"-> {summary['zip_path'].name}\n"
+            f"  JLCPCB BOM:     {summary['bom_path'].name} "
+            f"({summary['bom_rows']} grouped rows, {summary['smd_parts']} SMDs)\n"
+            f"  JLCPCB CPL:     {summary['cpl_path'].name} ({summary['cpl_rows']} rows, 0 orphans)"
+        )
+        return 0
+
     _, placement_data, errors = build_board(place_only=args.place_only)
     if errors:
         return 1
@@ -185,7 +290,13 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_preview:
         bw, bh = (float(v) for v in placement_data["board_size_mm"])
         prefix = "placement" if args.place_only else "routed"
-        render_board_previews(PCB_PATH, ANALYSIS_DIR, prefix=prefix, board_size=(bw, bh))
+        render_board_previews(
+            PCB_PATH,
+            ANALYSIS_DIR,
+            prefix=prefix,
+            board_size=(bw, bh),
+            silk_layout_path=SILK_LAYOUT_PATH if SILK_LAYOUT_PATH.exists() else None,
+        )
 
     return 0
 

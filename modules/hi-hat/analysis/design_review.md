@@ -1,8 +1,8 @@
 # Konstruct-8 Hi-Hat (`hi_hat`) Design Review
 
 **Project:** Konstruct-8 Hi-Hat (`v1.0`, KiCad `10.0.1`, 1 A3 sheet, 2-layer PCB `38.30 × 108.00 mm`)  
-**Date:** 2026-11-30 (`8 HP 2-layer staged PCB layout + /kicad review`)  
-**Analyzers:** `analyze_schematic.py` (`2026-11-30_0634/schematic.json`), `analyze_pcb.py --full --proximity --schematic` (`pcb_analysis.json`, KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py` (`/tmp/hi_hat_cross.json`), `analyze_thermal.py` (`/tmp/hi_hat_thermal.json`), `silk_annotator.py --inspect`, `generate_eurorack_panel.py --inspect`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/analysis/drc.json)).
+**Date:** 2026-11-30 (`8 HP 2-layer Stage 3 interactive silkscreen markup + JLCPCB production export + /kicad pre-fab review`)  
+**Analyzers:** `kicad-cli sch erc` ([erc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/analysis/erc.json)), `analyze_schematic.py` (`2026-11-30_0634/schematic.json`), `analyze_pcb.py --full --proximity --schematic` (`2026-11-30_0634/pcb.json`, KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py` (`2026-11-30_0634/cross_analysis.json`), `analyze_gerbers.py --full` (`2026-11-30_0634/gerber.json`), `analyze_thermal.py` (`2026-11-30_0634/thermal.json`), `diff_analysis.py` (vs. `pcb_analysis.json`), `silk_annotator.py --inspect`, `generate_eurorack_panel.py --inspect`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/analysis/drc.json)).
 
 ---
 
@@ -16,24 +16,23 @@ The signal path comprises an external (`XS4`) + dedicated-OR manual (`SW1`) trig
 
 ## Previous Review Delta
 
-Comparing the schematic-stage review ([schematic_review.md](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/analysis/schematic_review.md), run `2026-11-30_0634`) and prior `10 HP` PCB against this shrunk `8 HP` 2-layer PCB build:
+Comparing the Stage 2 PCB review ([pcb_analysis.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/analysis/pcb_analysis.json), `diff_analysis.py` `has_changes: false` on copper/routing) against this Stage 3 interactive silkscreen & JLCPCB production export build (`2026-11-30_0634/pcb.json` + `2026-11-30_0634/gerber.json`):
 
 | Status | Count | Notes |
 | --- | --- | --- |
-| Completed | 2 | Shrunk `hi_hat.kicad_pcb` to **`8 HP`** (`38.30 × 108.00 mm` PCB behind `40.30 × 128.50 mm` panel, Option A `20.0 × 22.0 mm` pot grid with zero BOM change, center-aligned `D_TRIG` at `panel_x = 20.15 mm`, `12.7 mm` Row 5 jack pitch, `J_PWR` Row 3 Right, `TP5` clear of `J_PWR` Pin 1, `_relieve_xs3_sleeve_thermal()` delaying `DECAY_POT_BOT` bend so `XS3.S` meets DRC min thermal spokes); `66/66` nets routed, `0` DRC violations, `0` unconnected items, `0` netlist parity mismatches (`278/278` pins), `94/94` SMD CPL parity (`39` grouped rows), and `117/117` silkscreen PASS. |
-| Still open | 2 | `B.Fab` fab notes, board title/rev, and Gerber/BOM/CPL export deferred to silkscreen/fab ticket `#32`; bench bring-up validation for `DD1_VDD >= 3.0 V` floor (`R11 = 51 kΩ`) and `SW1` `A-4812`/`A-4819` stack fit (`12.0 mm` cutout) deferred to hardware build. |
-| New findings | 4 | `PM-002` flags `TP1`–`TP4`/`TP6`–`TP7` (`0.55 mm`), `SW1` (`0.70 mm`), `FID1`–`FID3` (`0.75 mm`), and `TP_GND`/`TP_N12`/`TP_P12` (`0.85 mm` from edge — all clear `0.40 mm` DRC rule); `TE-001` automated test-point coverage warning (`8/64` nets, `12%`); `NR-001` flags `OSC3_OUT` (`1.2 mm` from board edge); `RP-002` heuristic return-path warnings on 6 `OSC*` nets (`77%–90%` opposite-layer pour). |
+| Fixed | 2 | Resolved both deferred Stage 3 documentation items (`B.Fab` stackup fabrication notes `0/6 -> 6/6` / `100%` pass, `board_text_count` `1 -> 2` adding `Konstruct-8 Hi-Hat v1.0` on `F.SilkS` alongside `github.com/domesticmouse/konstruct-8-rebuild` on `B.SilkS`); polished `SW1` (`TRIG` moved cleanly above `SW1` outline) and `D_TRIG` (`TRIG LED` above `D_TRIG`) in `modules/hi-hat/silk_layout.json` with Stage 3 CLI hooks (`--silk-only`, `--sync-silk`, `--show-silk`, `--check-silk`, `--export-production`); exported `modules/hi-hat/production/` Gerbers, Excellon drills, zip, JLCPCB BOM, and BOM-filtered CPL (`14` files, `94/94` SMD parity). |
+| Still open | 2 | `TE-001` automated ICT test-point coverage warning (`8/64` non-GND nets, `12%`, intentional); bench bring-up validation for `DD1_VDD >= 3.0 V` floor (`R11 = 51 kΩ`) and `SW1` `A-4812`/`A-4819` stack fit (`12.0 mm` cutout) deferred to hardware build. |
+| New findings | 1 | `GR-004` (`warning`, heuristic): `B.Paste` has `222` flashes vs. `482` `B.Cu` copper flashes (`46%`) — **dismissed as expected** (`222/222` populated `B.Cu` SMD pads have paste; remaining `260` `B.Cu` copper features are `63` THT pads, `194` vias, and `3` optical fiducials `FID1`–`FID3`). |
 
 ---
 
 ## Critical Findings
 
-Zero **CRITICAL** fabrication blockers, swapped IC/transistor pinouts, DRC errors, unconnected items, missing MPNs (`100%` MPN lock), or netlist-to-PCB pin mismatches exist (`0` DRC violations, `0` unconnected items, `0` net mismatches across `278` checked pins / `117` parts). **Two active `WARNING`-level items** warrant tracking before fabrication release (while `PM-002`, `NR-001`, and `RP-002` are triaged in [False Positives / Reviewer Overrides](#false-positives--reviewer-overrides)):
+Zero **CRITICAL** fabrication blockers, swapped IC/transistor pinouts, DRC errors, unconnected items, missing MPNs (`100%` MPN lock), or schematic-to-PCB/Gerber mismatches exist (`0` ERC violations, `0` DRC violations, `0` unconnected items, `0` net mismatches across `278` checked pins / `117` parts). **One intentional `WARNING`-level item** remains active (while `PM-002`, `NR-001`, `RP-002`, `GR-004`, and `documentation_warnings` `SW1` are triaged in [False Positives / Reviewer Overrides](#false-positives--reviewer-overrides)):
 
 | Severity | Issue | Evidence Basis | Section |
 | --- | --- | --- | --- |
-| **WARNING** | `0` `B.Fab` fabrication notes (`0/6`) and `0` board-level title/revision text on silkscreen (`board_text_count = 1`, URL only) | **Raw-file verified** (`hi_hat.kicad_pcb`) | [Silkscreen](#dfm-assessment--silkscreen) |
-| **WARNING** | Low automated ICT test-point coverage (`TE-001`: `8/64` non-GND nets, `12%`) — `10` `RH-5001` TPs cover rails + key analog nodes | **Analyzer-derived** (`pcb_analysis.json`) | [Test Coverage](#test-coverage) |
+| **WARNING** | Low automated ICT test-point coverage (`TE-001`: `8/64` non-GND nets, `12%`) — `10` `RH-5001` TPs cover rails + key analog nodes | **Analyzer-derived** (`pcb.json`) | [Test Coverage](#test-coverage) |
 
 ---
 
@@ -153,8 +152,17 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 ### DFM Assessment & Silkscreen
 
 - **DFM:** Minimum track `0.25 mm` (`>= 0.127 mm`), minimum clearance `0.20 mm` (`approx_min_spacing_mm: 0.25`), minimum via `0.60 / 0.30 mm` (`0.15 mm` annular ring), `0.40 mm` copper-to-edge pullback — JLCPCB Standard Tier compliant (`DFM-001` notes `108.0 mm > 100 mm` base pricing box, standard for 3U Eurorack).
-- **Silkscreen (`silk_annotator.py --inspect`):** **`RESULT: PASS`** (`117/117` value/function labeled on `SilkS`: `11` `F.SilkS` panel legends + `107` `B.SilkS` texts covering value/TP/`-12V / RED STRIPE` labels plus `github.com/domesticmouse/konstruct-8-rebuild` board text, `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift, `0` split pairs).
-- **Deferred to `#32`:** `B.Fab` stackup fabrication notes (`0/6`), board-level title/revision text, `silk_layout.json` fine-tuning, and Gerber/BOM/CPL export are intentionally deferred to the interactive silkscreen & fabrication ticket (`#32`).
+- **Silkscreen (`silk_annotator.py --inspect`):** **`RESULT: PASS`** (`117/117` value/function labeled on `SilkS`: `12` `F.SilkS` texts including `Konstruct-8 Hi-Hat v1.0`, `TRIG` above `SW1`, `TRIG LED` above `D_TRIG`, `R2 = TUNE CV B10k`, and all panel controls + `107` `B.SilkS` texts including `CD40106BM`, `TL074H`, all `10` `RH-5001` TPs, `-12V / RED STRIPE` bar + callout, `5.0 × 5.0 mm` QR square over copper/via keepout, and `github.com/domesticmouse/konstruct-8-rebuild`; `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift, `0` split pairs). Visual inspection confirmed on `silk_top.png`, `silk_bottom.png`, and `7` zoomed mm-ruler renders (`silk_zoom_*.png`).
+- **Fabrication Notes (`B.Fab`):** `6/6` (`100%` `fab_notes_completeness` pass — `IPC-6012 CLASS 2`, `THICKNESS: 1.6mm`, `1oz CU`, `FR4`, `ENIG / HASL-LF`, `SOLDER MASK: BLACK`), stamped cleanly below `Edge.Cuts`.
+
+---
+
+## Gerber & Drill Verification
+
+- **Completeness (`analyze_gerbers.py --full`):** `complete: true` (`gbrjob` source) across `14` exported files in [production/gerbers/](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/gerbers) and [hi_hat_gerbers.zip](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/hi_hat_gerbers.zip): all `9` Gerber layers (`F.Cu`, `B.Cu`, `F.Paste`, `B.Paste`, `F.SilkS`, `B.SilkS`, `F.Mask`, `B.Mask`, `Edge.Cuts`) plus `PTH`/`NPTH` Excellon drills and drill maps, `0` missing layers, `0` extra layers, `0` errors (`GR-001`/`GR-002`/`GR-003`/`GR-005` clean).
+- **Alignment & Dimensions:** `aligned: true` (`issues: []`), `Edge.Cuts` `38.30 × 108.00 mm` (`gbrjob` `38.4 × 108.1 mm` incl. stroke).
+- **Drills & Pads:** `194` via drills (`0.30 mm`), `63` PTH component holes (`0.80–1.80 mm`), `0` NPTH holes; `222` `B.Paste` flashes covering `222/222` (`100%`) populated `B.Cu` SMD pads (`F.Paste` empty as expected for single-sided `B.Cu` SMT assembly).
+- **JLCPCB BOM & CPL Parity:** [hi_hat_jlcpcb_bom.csv](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/hi_hat_jlcpcb_bom.csv) (`39` grouped rows, `94` SMDs; `DD1 = CD40106BM` `C38184`) matches [hi_hat_jlcpcb_cpl.csv](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/hi_hat_jlcpcb_cpl.csv) (`94/94` rows, `0` missing, `0` orphans; `C16`, `J_PWR`, `R1–R4`, `XS1–XS5`, `SW1`, `D_TRIG`, `TP*`, and `FID*` excluded).
 
 ---
 
@@ -204,7 +212,7 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 ### Ordering Notes
 
-- `2`-layer `1.6 mm` FR-4, `1 oz` copper, `B.Cu`-only JLCPCB SMT assembly using [hi_hat_jlcpcb_bom.csv](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/kicad/hi_hat_jlcpcb_bom.csv) and [cpl_check.csv](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/analysis/cpl_check.csv) (`94/94` exact parity across `39` grouped BOM rows; all THT, `C16`, `TP*`, and `FID*` excluded).
+- `2`-layer `1.6 mm` FR-4, `1 oz` copper, `B.Cu`-only JLCPCB SMT assembly using [hi_hat_jlcpcb_bom.csv](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/hi_hat_jlcpcb_bom.csv) and [hi_hat_jlcpcb_cpl.csv](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/hi_hat_jlcpcb_cpl.csv) (`94/94` exact parity across `39` grouped BOM rows; all THT, `C16`, `TP*`, and `FID*` excluded), paired with [hi_hat_gerbers.zip](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/hi_hat_gerbers.zip).
 - **Manual THT & Panel Hardware:** Tayda sourcing (`13` active THT components + mating jack nuts and `A-4819` red tact cap) is documented in [tayda_tht_bom.md](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production/tayda_tht_bom.md). For Front Panel (`#33`), `generate_eurorack_panel.py --inspect` confirms the `12.00 mm` `SW1` cutout (`Ø11.5 mm` cap upper OD / `Ø12.8 mm` captive retention flange), center-aligned `3.20 mm` `D_TRIG` NPTH hole at `(20.15, 68.25)`, `7.20 mm` pot holes (`20.0 × 22.0 mm` grid), and `6.20 mm` jack drills (`2 + 3` bay at `12.7 mm` bottom pitch).
 
 ---
@@ -218,6 +226,8 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 | **`RP-002` (`OSC1_OUT`, `OSC3_OUT`, `OSC2_OUT`, `OSC3_IN`, `OSC_MIX`, `OSC6_IN` `77%–90%` ref plane)** | **Downgraded / Overridden (Audio-Rate CMOS)** | Heuristic treats `OSC*` nets as high-speed digital traces; `CD40106BM` runs at audio frequencies above `F.Cu` (`68.4%`) / `B.Cu` (`53.3%`) `GND` pours stitched with `45` `GND` vias and `0` DRC unconnected items. |
 | **`CP-002` (20 info findings: no opposite-layer copper)** | **Dismissed (False Positive)** | THT parts (`D_TRIG`, `J_PWR`, `SW1`, `TP*`, `XS1`–`XS5`) and dense SMD islands sit opposite local THT pad anti-pads/clearances; `45` `GND` vias stitch both pours with `0` DRC unconnected items. |
 | **`silkscreen_completeness` `ref_designators_visible = false` (`100%` hidden refs)** | **Overridden (Intentional Standard)** | All `117` parts carry collision-free value/functional silkscreen labels (`silk_annotator.py --inspect` `PASS`, `117/117`) per `docs/standards/shared-module-standards.md`. |
+| **`GR-004` (`B.Paste: 222 flashes vs 482 B.Cu copper flashes, 46%`)** | **Dismissed (Expected 2-Layer Ratio)** | Raw-PCB verification confirms `222/222` (`100%`) populated `B.Cu` SMD pads receive solder paste; the remaining `260` `B.Cu` copper features are `63` THT pads, `194` vias, and `3` optical fiducials (`FID1`–`FID3`). |
+| **`documentation_warnings` (`SW1` switch label warning)** | **Dismissed (False Positive)** | `SW1` carries a clear `"TRIG"` label centered directly above its outline on `F.SilkS` (verified in `silk_zoom_SW1_top.png`); the heuristic only flags switch text not matching `ON/OFF/RESET/BOOT`. |
 | **`XV-003` (`117` footprints omit library prefix)** | **Overridden (Headless Artifact)** | Expected consequence of headless `pcbnew.FootprintLoad()` to avoid sandbox `lib_footprint_issues` DRC warnings; `278/278` netlist-to-PCB pin parity verified (`0` mismatches). |
 
 ---
@@ -226,15 +236,14 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 - **SPICE simulation not performed:** Neither `ngspice`, `ltspice`, nor `xyce` is installed on `PATH`; analog filter cutoffs and gains are analytically verified only.
 - **Automated EMC script (`analyze_emc.py`) not performed:** `emc` skill is not installed in `.agents/skills/`.
-- **Gerber / Drill analysis (`analyze_gerbers.py`) not performed:** Fabrication Gerbers/Excellon files are generated in the downstream silkscreen/fabrication ticket (`#32`).
-- **Component lifecycle audit (`lifecycle_audit.py`) not performed:** Skipped in this offline PCB-stage review.
+- **Component lifecycle audit (`lifecycle_audit.py`) not performed:** Skipped in this offline pre-fab review.
 - **Thermal model score skipped (`thermal_score: null`):** Structured `datasheets/extracted/` JSON cache was not generated; manual power dissipation assessment (`< 0.5 W`, `< 3 °C` rise) substituted.
 
 ---
 
 ## Final Verdict / Readiness
 
-**Status: PASS — Ready for Silkscreen Markup & Fabrication Export (`#32`) and Front Panel (`#33`, 8 HP)**
+**Status: PASS — Mainboard Fabrication Ready (`#32` Complete; Ready for 8 HP Front Panel `#33`)**
 
-1. **Zero Electrical, DRC, or Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations and `0` unconnected items across `66/66` routed nets (`1,460` segments / `2,511.25 mm`, `194` vias, `0` `VP-001` warnings, `0` proximity pairs), with `278/278` pins matching `hi_hat.net` (`0` mismatches).
-2. **Verified Manufacturing Readiness:** `silk_annotator.py --inspect` passes (`117/117`), `cpl_check.csv` matches `hi_hat_jlcpcb_bom.csv` at `94/94` SMD parity (`39` grouped rows, `100%` MPN coverage), `U1`/`DD1` decoupling caps sit within `2.87–3.35 mm`, and `generate_eurorack_panel.py --inspect` verifies all `11` `8 HP` `F.Cu` panel controls (`12.00 mm` `SW1` cutout, center-aligned `3.20 mm` `D_TRIG` LED). Add `B.Fab` fab notes, board title/revision, and export Gerbers/BOM/CPL during `#32` before fabrication release.
+1. **Zero Electrical, DRC, ERC, or Connectivity Defects:** `kicad-cli sch erc` (`0` violations), `kicad-cli pcb drc --severity-all --refill-zones` (`0` violations, `0` unconnected items), `66/66` routed nets (`1,460` segments / `2,511.25 mm`, `194` vias, `0` `VP-001` warnings, `0` proximity pairs), and `278/278` pins matching `hi_hat.net` (`0` mismatches).
+2. **Verified Silkscreen, Gerbers, BOM & CPL:** `silk_annotator.py --inspect` passes (`117/117`, `0` overlaps/keepout hits/drift/QR hits), `B.Fab` stackup notes pass `6/6` (`100%`), `Konstruct-8 Hi-Hat v1.0` + `github.com/domesticmouse/konstruct-8-rebuild` + `5.0 × 5.0 mm` QR square + `-12V / RED STRIPE` bar + `10×` TPs + `R2 = B10k` + `DD1 = CD40106BM` are verified on mm-ruler 3D renders, and [production/](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/production) contains complete `analyze_gerbers.py`-clean Gerbers/drills (`14` files + `hi_hat_gerbers.zip`) and `94/94` parity JLCPCB BOM/CPL CSVs (`39` grouped rows, `100%` MPN coverage).
