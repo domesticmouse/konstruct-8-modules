@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from .bootstrap import FP_DIR, KICAD_CLI, KICAD_PYTHON, custom_fp_dirs, ensure_kicad_python
 from .netlist import parse_netlist, parse_schematic_unit1_uuids, parse_sexpr
-from .preview import render_board_previews
+from .preview import render_board_previews, render_zoomed_silk_previews
+from .production import export_mainboard_production
 
 try:
     import pcbnew as _pcbnew  # noqa: F401
@@ -15,10 +16,12 @@ except ModuleNotFoundError:
         "KICAD_PYTHON",
         "custom_fp_dirs",
         "ensure_kicad_python",
+        "export_mainboard_production",
         "parse_netlist",
         "parse_schematic_unit1_uuids",
         "parse_sexpr",
         "render_board_previews",
+        "render_zoomed_silk_previews",
     ]
 else:
     from .board import (
@@ -48,7 +51,14 @@ else:
         pour_gnd_zones,
         route_and_pour_board,
     )
-    from .silk import apply_value_silkscreen, inspect_pcb_silkscreen
+    from .silk import (
+        apply_silk_layout_file,
+        apply_value_silkscreen,
+        inspect_pcb_silkscreen,
+        restamp_silk_only,
+        show_silk_layout,
+        sync_silk_layout_from_pcb,
+    )
 
     __all__ = [
         "FP_DIR",
@@ -60,11 +70,13 @@ else:
         "add_mounting_holes",
         "add_track",
         "add_via",
+        "apply_silk_layout_file",
         "apply_value_silkscreen",
         "assign_nets",
         "create_base_board",
         "custom_fp_dirs",
         "ensure_kicad_python",
+        "export_mainboard_production",
         "extract_keepout_circles",
         "extract_pad_geometry",
         "get_footprint_field",
@@ -79,8 +91,12 @@ else:
         "populate_footprints",
         "pour_gnd_zones",
         "render_board_previews",
+        "render_zoomed_silk_previews",
+        "restamp_silk_only",
         "route_and_pour_board",
         "save_placement",
+        "show_silk_layout",
         "sync_placement_from_pcb",
+        "sync_silk_layout_from_pcb",
         "validate_placement",
     ]

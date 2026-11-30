@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib.util
 import pathlib
+import sys
+from collections.abc import Sequence
 from typing import Any
 
 import pcbnew
@@ -12,6 +14,7 @@ from .board import get_footprint_field
 from .bootstrap import repo_root
 
 _SILK_ANNOTATOR_CACHE: Any = None
+_SILK_LAYOUT_CACHE: Any = None
 
 
 def _load_silk_annotator() -> Any:
@@ -33,6 +36,31 @@ def _load_silk_annotator() -> Any:
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     _SILK_ANNOTATOR_CACHE = mod
+    return mod
+
+
+def _load_silk_layout() -> Any:
+    """Dynamically load the repo's kicad-silkscreen-markup silk_layout module."""
+    global _SILK_LAYOUT_CACHE
+    if _SILK_LAYOUT_CACHE is not None:
+        return _SILK_LAYOUT_CACHE
+    script_path = (
+        repo_root()
+        / ".agents"
+        / "skills"
+        / "kicad-silkscreen-markup"
+        / "scripts"
+        / "silk_layout.py"
+    )
+    script_dir = str(script_path.parent)
+    if script_dir not in sys.path:
+        sys.path.insert(0, script_dir)
+    spec = importlib.util.spec_from_file_location("k8_silk_layout", script_path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Failed to load silk_layout from {script_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _SILK_LAYOUT_CACHE = mod
     return mod
 
 
@@ -229,7 +257,7 @@ def apply_value_silkscreen(
     if add_fab_notes:
         bw_val = board_size[0] if board_size is not None else (grid.board_x1 - grid.board_x0)
         bh_val = board_size[1] if board_size is not None else (grid.board_y1 - grid.board_y0)
-        sa.add_standard_fab_notes(board, x0 + bw_val * 0.5, y0 + bh_val * 0.50)
+        sa.add_standard_fab_notes(board, x0 + bw_val * 0.5, y0 + bh_val + 5.0)
 
     return unplaced
 
@@ -238,3 +266,58 @@ def inspect_pcb_silkscreen(pcb_path: pathlib.Path) -> bool:
     """Run silk_annotator.inspect_board_silk on `pcb_path` and return True if clean."""
     sa = _load_silk_annotator()
     return bool(sa.inspect_board_silk(pcb_path))
+
+
+def sync_silk_layout_from_pcb(
+    pcb_path: pathlib.Path,
+    layout_path: pathlib.Path,
+) -> tuple[list[str], bool]:
+    """Extract current PCB silkscreen into `layout_path`, print diff, and inspect."""
+    sl = _load_silk_layout()
+    board = pcbnew.LoadBoard(str(pcb_path))
+    new_layout = sl.extract_silk_layout(board)
+    old_layout = sl.load_silk_layout(layout_path) if layout_path.exists() else None
+    changes = sl.summarize_silk_diff(old_layout, new_layout)
+    layout_path.parent.mkdir(parents=True, exist_ok=True)
+    layout_path.write_text(sl.format_silk_layout_json(new_layout), encoding="utf-8")
+    print(f"Synced silkscreen from {pcb_path.name} -> {layout_path.name}")
+    if changes:
+        for line in changes:
+            print(f"  - {line}")
+    else:
+        print("  - No changes.")
+    ok = inspect_pcb_silkscreen(pcb_path)
+    return changes, ok
+
+
+def apply_silk_layout_file(
+    board: pcbnew.BOARD,
+    layout_path: pathlib.Path,
+    *,
+    restamp_fab_notes: bool = False,
+) -> tuple[int, int]:
+    """Strip managed silkscreen on `board` and stamp entries from `layout_path`."""
+    sl = _load_silk_layout()
+    layout = sl.load_silk_layout(layout_path)
+    return sl.apply_silk_layout(board, layout, add_fab_notes=restamp_fab_notes)
+
+
+def restamp_silk_only(
+    pcb_path: pathlib.Path,
+    layout_path: pathlib.Path,
+    *,
+    restamp_fab_notes: bool = False,
+) -> tuple[int, int, bool]:
+    """Restamp silkscreen from `layout_path` in place on `pcb_path` without touching copper."""
+    board = pcbnew.LoadBoard(str(pcb_path))
+    pinned, auto = apply_silk_layout_file(board, layout_path, restamp_fab_notes=restamp_fab_notes)
+    board.Save(str(pcb_path))
+    print(f"Updated silkscreen in {pcb_path.name}: {pinned} pinned, {auto} auto-placed.")
+    ok = inspect_pcb_silkscreen(pcb_path)
+    return pinned, auto, ok
+
+
+def show_silk_layout(pcb_path: pathlib.Path, refs: Sequence[str] = ()) -> int:
+    """Print full silkscreen overview or <= 5 mm neighborhood details for `refs`."""
+    sl = _load_silk_layout()
+    return int(sl.main(["--pcb", str(pcb_path), "--show", *refs]))

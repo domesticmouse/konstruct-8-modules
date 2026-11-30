@@ -1,0 +1,199 @@
+"""JLCPCB mainboard Gerber, Excellon drill, BOM, and DNP-filtered CPL exporter."""
+
+from __future__ import annotations
+
+import csv
+import pathlib
+import shutil
+import subprocess
+import tempfile
+import zipfile
+from typing import Any
+
+from .bootstrap import KICAD_CLI, repo_root
+
+_EXPECTED_BOM_HEADER = ["Comment", "Designator", "Footprint", "LCSC Part #"]
+
+
+def _run_checked(cmd: list[str], label: str) -> str:
+    res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        raise RuntimeError(f"{label} failed (exit {res.returncode}):\n{res.stdout}\n{res.stderr}")
+    return res.stdout
+
+
+def _read_bom_designators(bom_path: pathlib.Path) -> tuple[int, set[str]]:
+    with bom_path.open("r", newline="", encoding="utf-8") as fh:
+        rows = list(csv.reader(fh))
+    if not rows:
+        raise RuntimeError(f"BOM CSV is empty: {bom_path}")
+    header = rows[0]
+    if header != _EXPECTED_BOM_HEADER:
+        raise RuntimeError(
+            f"Unexpected BOM header in {bom_path}: {header!r} != {_EXPECTED_BOM_HEADER!r}"
+        )
+    refs: set[str] = set()
+    for row in rows[1:]:
+        if not row or len(row) < 2:
+            continue
+        for tok in row[1].split(","):
+            ref = tok.strip()
+            if ref:
+                refs.add(ref)
+    return len(rows) - 1, refs
+
+
+def _read_cpl_designators(cpl_path: pathlib.Path) -> tuple[int, set[str]]:
+    with cpl_path.open("r", newline="", encoding="utf-8") as fh:
+        rows = list(csv.reader(fh))
+    if not rows:
+        raise RuntimeError(f"CPL CSV is empty: {cpl_path}")
+    refs: set[str] = set()
+    for row in rows[1:]:
+        if not row or not row[0].strip():
+            continue
+        refs.add(row[0].strip())
+    return len(rows) - 1, refs
+
+
+def export_mainboard_production(
+    pcb_path: pathlib.Path,
+    bom_src_path: pathlib.Path,
+    production_dir: pathlib.Path,
+    base_name: str,
+    *,
+    smd_side: str = "back",
+) -> dict[str, Any]:
+    """Export Gerbers, Excellon drills, zip archive, JLCPCB BOM, and BOM-filtered CPL."""
+    if not pcb_path.exists():
+        raise FileNotFoundError(f"Missing PCB file: {pcb_path}")
+    if not bom_src_path.exists():
+        raise FileNotFoundError(f"Missing source JLCPCB BOM: {bom_src_path}")
+
+    root = repo_root()
+    venv_py = root / ".venv" / "bin" / "python"
+    translator = root / ".agents" / "skills" / "bom" / "scripts" / "translate_bom_pnp.py"
+    if not venv_py.exists():
+        raise FileNotFoundError(f"Missing virtualenv python: {venv_py}")
+    if not translator.exists():
+        raise FileNotFoundError(f"Missing translate_bom_pnp.py: {translator}")
+
+    production_dir.mkdir(parents=True, exist_ok=True)
+    gerber_dir = production_dir / "gerbers"
+    zip_path = production_dir / f"{base_name}_gerbers.zip"
+    if gerber_dir.exists():
+        shutil.rmtree(gerber_dir)
+    if zip_path.exists():
+        zip_path.unlink()
+    gerber_dir.mkdir(parents=True, exist_ok=True)
+
+    _run_checked(
+        [
+            str(KICAD_CLI),
+            "pcb",
+            "export",
+            "gerbers",
+            "--layers",
+            "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
+            "--subtract-soldermask",
+            "--use-drill-file-origin",
+            "--check-zones",
+            "--output",
+            f"{gerber_dir}/",
+            str(pcb_path),
+        ],
+        "kicad-cli pcb export gerbers",
+    )
+
+    _run_checked(
+        [
+            str(KICAD_CLI),
+            "pcb",
+            "export",
+            "drill",
+            "--format",
+            "excellon",
+            "--drill-origin",
+            "plot",
+            "--excellon-units",
+            "mm",
+            "--excellon-separate-th",
+            "--excellon-oval-format",
+            "route",
+            "--generate-map",
+            "--map-format",
+            "gerberx2",
+            "--output",
+            f"{gerber_dir}/",
+            str(pcb_path),
+        ],
+        "kicad-cli pcb export drill",
+    )
+
+    gerber_files = sorted(item.name for item in gerber_dir.iterdir() if item.is_file())
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for fname in gerber_files:
+            zf.write(gerber_dir / fname, arcname=fname)
+
+    bom_dst = production_dir / f"{base_name}_jlcpcb_bom.csv"
+    shutil.copy2(bom_src_path, bom_dst)
+    bom_rows, bom_refs = _read_bom_designators(bom_dst)
+
+    cpl_dst = production_dir / f"{base_name}_jlcpcb_cpl.csv"
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", prefix="kicad_pos_", delete=False) as tf:
+        tmp_pos_path = pathlib.Path(tf.name)
+    try:
+        _run_checked(
+            [
+                str(KICAD_CLI),
+                "pcb",
+                "export",
+                "pos",
+                "--format",
+                "csv",
+                "--units",
+                "mm",
+                "--side",
+                smd_side,
+                "--smd-only",
+                "--exclude-dnp",
+                "--use-drill-file-origin",
+                "--output",
+                str(tmp_pos_path),
+                str(pcb_path),
+            ],
+            "kicad-cli pcb export pos",
+        )
+        _run_checked(
+            [
+                str(venv_py),
+                str(translator),
+                "pnp",
+                str(tmp_pos_path),
+                "-o",
+                str(cpl_dst),
+                "--units",
+                "mm",
+                "--bom",
+                str(bom_dst),
+            ],
+            "translate_bom_pnp.py pnp",
+        )
+    finally:
+        tmp_pos_path.unlink(missing_ok=True)
+
+    cpl_rows, cpl_refs = _read_cpl_designators(cpl_dst)
+    missing = sorted(bom_refs - cpl_refs)
+    extra = sorted(cpl_refs - bom_refs)
+    if missing or extra:
+        raise RuntimeError(f"BOM/CPL designator mismatch: missing={missing}, extra={extra}")
+
+    return {
+        "gerber_files": gerber_files,
+        "zip_path": zip_path,
+        "bom_path": bom_dst,
+        "cpl_path": cpl_dst,
+        "bom_rows": bom_rows,
+        "smd_parts": len(bom_refs),
+        "cpl_rows": cpl_rows,
+    }
