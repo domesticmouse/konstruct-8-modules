@@ -18,15 +18,20 @@
     },
     "2026-11-30_0643": {
       "source_hashes": {
-        "combined_unit.kicad_sch": "sha256:e5022841093270cd48e40aad87b71287c022359869780a50909c7e073cfc07b3"
+        "combined_unit.kicad_sch": "sha256:bb078d9da676497966ace266b243e4f443584aa8596a1fc66a4e8b230845328a",
+        "combined_unit.kicad_pcb": "sha256:66c040b593bbdd470c140a2c3ad9bc2f0e9510e35f54f674debf7752b42684d7"
       },
       "outputs": {
-        "schematic": "schematic.json"
+        "schematic": "schematic.json",
+        "pcb": "pcb.json",
+        "cross_analysis": "cross_analysis.json",
+        "gerber": "gerber.json",
+        "thermal": "thermal.json"
       },
       "scripts": {
         "schematic": "analyze_schematic.py combined_unit.kicad_sch"
       },
-      "generated": "2026-11-30T06:43:42+11:00",
+      "generated": "2026-11-30T12:19:17+11:00",
       "pinned": false
     }
   }

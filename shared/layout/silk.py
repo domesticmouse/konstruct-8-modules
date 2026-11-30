@@ -76,6 +76,19 @@ def _value_label_for_footprint(fp: pcbnew.FOOTPRINT) -> str:
     return val
 
 
+def _add_stackup_fab_notes(board: pcbnew.BOARD, sa: Any, cx: float, y_start: float) -> None:
+    """Stamp B.Fab stackup & fabrication notes reflecting the board's copper layer count."""
+    copper_layers = board.GetCopperLayerCount()
+    lines = [
+        f"FAB NOTES: {copper_layers}L FR4 | THICKNESS: 1.6mm | 1oz CU",
+        "FINISH: ENIG / HASL-LF | IPC-6012 CLASS 2",
+        "SOLDER MASK: BLACK | SILK: WHITE | MIN TR/SP: 0.127mm",
+        "DRILL TOL: +/-0.08mm | NO EDGE CUT",
+    ]
+    for idx, line in enumerate(lines):
+        sa.add_silk_text(board, pcbnew.B_Fab, line, cx, y_start + idx * 2.2, 0.0, 0.80, 0.15, True)
+
+
 def _reserve_keepout(grid: Any, x0: float, y0: float, rect: dict, *, margin: float = 0.0) -> None:
     side = 1 if str(rect.get("side", "B.Cu")).upper().startswith("B") else 0
     grid.keepout[side].append(
@@ -257,7 +270,7 @@ def apply_value_silkscreen(
     if add_fab_notes:
         bw_val = board_size[0] if board_size is not None else (grid.board_x1 - grid.board_x0)
         bh_val = board_size[1] if board_size is not None else (grid.board_y1 - grid.board_y0)
-        sa.add_standard_fab_notes(board, x0 + bw_val * 0.5, y0 + bh_val + 5.0)
+        _add_stackup_fab_notes(board, sa, x0 + bw_val * 0.5, y0 + bh_val + 5.0)
 
     return unplaced
 
@@ -299,7 +312,13 @@ def apply_silk_layout_file(
     """Strip managed silkscreen on `board` and stamp entries from `layout_path`."""
     sl = _load_silk_layout()
     layout = sl.load_silk_layout(layout_path)
-    return sl.apply_silk_layout(board, layout, add_fab_notes=restamp_fab_notes)
+    pinned, auto = sl.apply_silk_layout(board, layout, add_fab_notes=False)
+    if restamp_fab_notes:
+        sa = _load_silk_annotator()
+        sl.strip_board_fab_notes(board)
+        bx0, _, bx1, by1 = sa.board_edge_bounds(board)
+        _add_stackup_fab_notes(board, sa, (bx0 + bx1) * 0.5, by1 + 5.0)
+    return pinned, auto
 
 
 def restamp_silk_only(

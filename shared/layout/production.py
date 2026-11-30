@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import pathlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -13,6 +14,31 @@ from typing import Any
 from .bootstrap import KICAD_CLI, repo_root
 
 _EXPECTED_BOM_HEADER = ["Comment", "Designator", "Footprint", "LCSC Part #"]
+
+
+def _detect_gerber_layers(pcb_path: pathlib.Path) -> str:
+    """Return comma-separated Gerber layers including any inner copper layers (In1.Cu, In2.Cu)."""
+    text = pcb_path.read_text(encoding="utf-8")
+    layers_block = re.search(r"\(layers\b(.*?)\n\t\)", text, re.S)
+    inner: list[str] = []
+    if layers_block:
+        for name in re.findall(r'"(In\d+\.Cu)"', layers_block.group(1)):
+            if name not in inner:
+                inner.append(name)
+    return ",".join(
+        [
+            "F.Cu",
+            *inner,
+            "B.Cu",
+            "F.Paste",
+            "B.Paste",
+            "F.SilkS",
+            "B.SilkS",
+            "F.Mask",
+            "B.Mask",
+            "Edge.Cuts",
+        ]
+    )
 
 
 def _run_checked(cmd: list[str], label: str) -> str:
@@ -87,6 +113,7 @@ def export_mainboard_production(
         zip_path.unlink()
     gerber_dir.mkdir(parents=True, exist_ok=True)
 
+    gerber_layers = _detect_gerber_layers(pcb_path)
     _run_checked(
         [
             str(KICAD_CLI),
@@ -94,7 +121,7 @@ def export_mainboard_production(
             "export",
             "gerbers",
             "--layers",
-            "F.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts",
+            gerber_layers,
             "--subtract-soldermask",
             "--use-drill-file-origin",
             "--check-zones",
