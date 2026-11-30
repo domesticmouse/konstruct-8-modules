@@ -1,8 +1,8 @@
 # Konstruct-8 Snare Drum (`snare_drum`) Design Review
 
 **Project:** Konstruct-8 Snare Drum (`v1.0`, KiCad `10.0.1`, 1 A3 sheet, 2-layer PCB `48.50 × 108.00 mm`)  
-**Date:** 2026-11-30 (`10 HP 2-layer staged PCB layout + 0603 100nF & Tayda THT sync + /kicad review`)  
-**Analyzers:** `analyze_schematic.py` (`2026-11-30_0618/schematic.json`), `analyze_pcb.py --full --proximity --schematic` (`pcb_analysis.json`, KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py` (`/tmp/snare_cross.json`), `analyze_thermal.py` (`/tmp/snare_thermal.json`), `silk_annotator.py --inspect`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/snare-drum/analysis/drc.json)).
+**Date:** 2026-11-30 (`10 HP 2-layer Stage 3 interactive silkscreen markup + JLCPCB production export + /kicad pre-fab review`)  
+**Analyzers:** `analyze_schematic.py` (`2026-11-30_0618/schematic.json`), `analyze_pcb.py --full --proximity --schematic` (`2026-11-30_0618/pcb.json`, KiCad 10 format, full signal + copper-connectivity mode), `cross_analysis.py` (`2026-11-30_0618/cross_analysis.json`), `analyze_gerbers.py --full` (`2026-11-30_0618/gerber.json`), `analyze_thermal.py` (`2026-11-30_0618/thermal.json`), `diff_analysis.py` (vs. `pcb_analysis.json`), `silk_annotator.py --inspect`, plus `kicad-cli` DRC ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/snare-drum/analysis/drc.json)).
 
 ---
 
@@ -16,25 +16,23 @@ The signal path comprises an external (`XS4`) + dedicated-OR manual (`SW1`) trig
 
 ## Previous Review Delta
 
-Comparing the schematic-stage review ([schematic_review.md](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/snare-drum/analysis/schematic_review.md)) against this refreshed 10 HP 2-layer PCB build (`2026-11-30`, run `2026-11-30_0618`):
+Comparing the Stage 2 PCB review (`pcb_analysis.json`, `2026-11-30 06:21`) against this Stage 3 interactive silkscreen & JLCPCB production export build (`2026-11-30_0618/pcb.json` + `gerber.json`):
 
 | Status | Count | Notes |
 | --- | --- | --- |
-| Completed | 2 | Laid out, routed, and copper-poured `snare_drum.kicad_pcb` (`48.50 × 108.00 mm`, `25.0 × 22.0 mm` pot grid, `14.5 mm` bottom jack pitch, `61/61` nets routed, `0` DRC violations, `0` unconnected items, `0` parity issues); unified entry decoupling `C8`/`C9` (`100 nF`) from `0805` to `0603` (`C14663`) and synced THT metadata (`D_TRIG` MPN `A-261`, `SW1` `TS-1112F` + `A-4819` red cap, `C10` `MKS2C041001F00JSSD` + `A-8409`/`A-4755`, `J_PWR` `BHD10PHZT`, `RD901F` grounded `MP` pads). |
-| Corrected count | 1 | `snare_drum_jlcpcb_bom.csv` and `cpl_check.csv` confirm **`86` populated SMD parts** (`31` grouped CSV rows after unifying `C8`/`C9` to `0603`) + `3` PCB-only `FID*` = `89` total SMD footprints on `B.Cu`. |
-| Still open | 3 | `B.Fab` fab notes & board title/QR graphics deferred to silkscreen/fab ticket `#30`, `TE-001` automated test-point coverage warning (`8/59` nets), and analog `VT2` avalanche / `VT1`/`VT3`/`VT5` `VEBO` validation on bench bring-up. |
-| New findings | 1 | `PM-002` flags `TP1`–`TP7` (`0.95 mm` from board edge) and `VD1`/`VD2` (`0.85 mm` from board edge); all clear `0.40 mm` DRC copper-edge rule cleanly. |
+| Fixed | 2 | Resolved both deferred Stage 3 documentation items (`B.Fab` stackup fabrication notes `0/6 -> 6/6` / `100% pass`, `board_text_count` `0 -> 2` with `Konstruct-8 Snare Drum v1.0` and `github.com/domesticmouse/konstruct-8-rebuild`); added explicit `25.0 mm²` (`5.0 × 5.0 mm`) `B.Cu` copper/track/via keepout rule area under `qr_back` (`zone_count` `2 -> 3`, `B.Cu` pour `70.7% -> 70.2%`, `3,589.42 mm²`), `0.80 mm` `-12V / RED STRIPE` bar alongside `J_PWR`, `RV_NOISE` `"NOISE 50k"` + `"CW+"` calibration callout, `VT2_THT` `"VT2_THT"` + `"DNP BC548B"` fallback markings, `D_TRIG` `"TRIG LED"` on `F.SilkS`, declarative `silk_layout.json` round-trip hooks (`--silk-only`, `--sync-silk`, `--show-silk`, `--check-silk`), and exported `production/` Gerbers, Excellon drills, zip, BOM, and BOM-filtered CPL (`14` files, `86/86` SMD parity). |
+| Still open | 2 | `VT2` intentional reverse-breakdown avalanche noise / `VT1`/`VT3`/`VT5` `VEBO` bench bring-up validation, and `TE-001` automated ICT test-point coverage (`8/59` non-power nets, `14%`, intentional). |
+| New findings | 1 | `GR-004` (`warning`, heuristic): `B.Paste` has `206` flashes vs. `449` `B.Cu` copper flashes (`46%`) — **dismissed as expected** (`206/206` populated SMD pads have paste; remaining `243` copper features are `71` THT pads, `169` vias, and `3` fiducials). |
 
 ---
 
 ## Critical Findings
 
-Zero **CRITICAL** fabrication blockers, swapped IC/transistor pinouts, DRC errors, unconnected items, missing MPNs (`100%` MPN lock), or schematic-to-PCB net mismatches exist (`0` DRC violations, `0` unconnected items, `0` parity errors). **Three `WARNING`-level items** warrant tracking prior to production fabrication:
+Zero **CRITICAL** fabrication blockers, swapped IC/transistor pinouts, DRC errors, unconnected items, missing MPNs (`100%` MPN lock), or schematic-to-PCB/Gerber mismatches exist (`0` DRC violations, `0` unconnected items, `0` parity errors). **Two `WARNING`-level items** remain (both intentional/bench-stage):
 
 | Severity | Issue | Evidence Basis | Section |
 | --- | --- | --- | --- |
 | **WARNING** | `VT2` (`BC848B`) intentional reverse-breakdown avalanche noise (`VEBO = 6 V`) and `VT1`/`VT5`/`VT3` idle/transient `VEBO` exposure | **Datasheet-verified + Raw-file verified** (`BC848` p. 1 `VEBO = 6 V`; `BC856-BC860` Rev B p. 2 `VEBO = -5 V`) | [Signal Analysis Review](#transistor-circuits) |
-| **WARNING** | `0` `B.Fab` fabrication notes (`0/6` checks) and `0` board-level title/revision text on silkscreen (`board_text_count = 0`) | **Raw-file verified** (`snare_drum.kicad_pcb`) | [Silkscreen](#silkscreen) |
 | **WARNING** | Low automated ICT test-point coverage (`TE-001`: `8/59` non-power nets, `14%`) — `10` `RH-5001` TPs cover rails + key analog nodes | **Analyzer-derived** | [Test Coverage](#test-coverage) |
 
 ---
@@ -154,13 +152,23 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 - **Decoupling Proximity (`pcb_analysis.json` + raw PCB):**
   - `U1` (`TL074H`): `C2` (`100 nF` `+12V`) at **`2.93 mm`**, `C3` (`100 nF` `-12V`) at **`3.07 mm`**.
   - `U2` (`TL074H`): `C5` (`100 nF` `-12V`) at **`3.07 mm`**, `C4` (`100 nF` `+12V`) at **`3.12 mm`**.
-- **`GND` Copper Zones:** `F.Cu` **`74.9%`** (`3,831.97 mm²` / `5,113.44 mm²`) and `B.Cu` **`70.7%`** (`3,614.42 mm²` / `5,113.44 mm²`), connected across `57` `GND` vias with `0` isolated islands (`0` DRC unconnected items).
+- **`GND` Copper Zones & QR Keepout:** `F.Cu` **`74.9%`** (`3,831.97 mm²` / `5,113.44 mm²`) and `B.Cu` **`70.2%`** (`3,589.42 mm²` / `5,113.44 mm²`), connected across `57` `GND` vias with `0` isolated islands (`0` DRC unconnected items). A `25.0 mm²` `B.Cu` rule area (`[121.75, 85.0, 126.75, 90.0]`, `tracks`/`vias`/`pads`/`copperpour: not_allowed`) enforces zero copper underneath the `5.0 × 5.0 mm` `qr_back` square (`0` `KO-001` violations).
 
 ### DFM Assessment & Silkscreen
 
 - **DFM:** Minimum track `0.25 mm` (`>= 0.127 mm`), minimum clearance `0.20 mm`, minimum via `0.60 / 0.30 mm` (`0.15 mm` annular ring), `0.40 mm` copper-to-edge pullback — JLCPCB Standard Tier compliant (`DFM-001` notes `108.0 mm > 100 mm` base pricing box, standard for 3U Eurorack).
-- **Silkscreen (`silk_annotator.py --inspect`):** **`RESULT: PASS`** (`111/111` value/function labeled on `SilkS`: `12` `F.SilkS` panel legends + `99` `B.SilkS` value/TP/`-12V / RED STRIPE` labels, `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift).
-- **Deferred to `#30`:** `B.Fab` stackup fabrication notes (`0/6`), board-level title/revision text (`board_text_count = 0`), filled `5.0 × 5.0 mm` QR polygon, and `github.com/domesticmouse/konstruct-8-rebuild` silkscreen text are intentionally deferred to the interactive silkscreen & fabrication ticket (`#30`).
+- **Silkscreen (`silk_annotator.py --inspect` & `pcb.json`):** **`RESULT: PASS`** (`111/111` labeled on `SilkS`: `12` `F.SilkS` texts including `SW1` `"TRIG"` and `D_TRIG` `"TRIG LED"` + `103` `B.SilkS` texts including `board_text_count = 2` for `Konstruct-8 Snare Drum v1.0` and `github.com/domesticmouse/konstruct-8-rebuild`, `0.80 mm` `-12V / RED STRIPE` bar + text below `J_PWR`, `RV_NOISE` `"NOISE 50k"` + `"CW+"`, `VT2_THT` `"VT2_THT"` + `"DNP BC548B"`, `10×` functional `TP*` labels, and `2` `B.SilkS` filled shapes; `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift, `0` split pairs). `B.Fab` fabrication notes pass **`6/6` (`100% pass`)**; 3D full-side and zoomed mm-ruler previews visually verified in `analysis/silk_*.png`.
+
+---
+
+## Gerber Analysis
+
+**Analyzer (`2026-11-30_0618/gerber.json`, `analyze_gerbers.py --full`):**
+
+- **Layer Completeness (`100%` complete):** All `9/9` required Gerber layers (`F.Cu`, `B.Cu`, `F.Paste`, `B.Paste`, `F.SilkS`, `B.SilkS`, `F.Mask`, `B.Mask`, `Edge.Cuts`) plus `PTH` and `NPTH` Excellon drill files, `gerberx2` drill maps, and `snare_drum-job.gbrjob` (`14` total files packaged in `production/snare_drum_gerbers.zip`; `0` missing, `0` extra, `0` `GR-001`/`GR-002`/`GR-003`/`GR-005` errors).
+- **Board Dimensions & Alignment:** `Edge.Cuts` extent `48.50 × 108.00 mm` (`gbrjob` `48.6 × 108.1 mm` including `0.10 mm` stroke width); `aligned: true`, `issues: []`; `F.Cu`/`B.Cu` copper extents `47.699 × 107.199 mm` (`0.40 mm` edge pullback).
+- **Drill Classification (`240` total holes):** `169` vias (`0.30 mm` drill) and `71` component PTH holes (`0.75–1.80 mm` across `9` tools), `0` mounting holes (`X2` attribute classified).
+- **Pad Summary:** `209` X2 SMD apertures (`206` populated `B.Cu` SMD pads + `3` fiducials), `338` via apertures (`169 × 2` sides), `71` THT holes, and `206` `B.Paste` flashes (`206/206 = 100%` populated `B.Cu` SMD pad coverage).
 
 ---
 
@@ -206,7 +214,10 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 ### Ordering Notes
 
-- `2`-layer `1.6 mm` FR-4, `1 oz` copper, `B.Cu`-only JLCPCB SMT assembly using `snare_drum_jlcpcb_bom.csv` and `cpl_check.csv` (`86/86` exact parity across `31` grouped BOM rows; all THT, `VT2_THT`, `TP*`, and `FID*` excluded).
+- **`production/` Fabrication Package:** `2`-layer `1.6 mm` FR-4, `1 oz` copper, `B.Cu`-only JLCPCB SMT assembly:
+  - **Gerbers & Drills:** `modules/snare-drum/production/snare_drum_gerbers.zip` (`14` files from `production/gerbers/`).
+  - **JLCPCB BOM:** `modules/snare-drum/production/snare_drum_jlcpcb_bom.csv` (`31` grouped rows, `86` SMD parts, `100%` MPN/LCSC coverage).
+  - **JLCPCB CPL:** `modules/snare-drum/production/snare_drum_jlcpcb_cpl.csv` (`86` rows, `0` orphans, `Designator,Mid X,Mid Y,Layer,Rotation`, all THT/`TP*`/`VT2_THT`/`FID*` excluded). Verify SOIC-14 (`U1`/`U2`), SOT-23 (`VT1`–`VT6`, `VD4`/`VD6`/`VD_TCV`), SOD-123/SOD-323 (`VD*`), electrolytic (`C6`/`C7`), and `RV_NOISE` orientations in JLCPCB's interactive placement preview prior to PCBA checkout.
 - **Manual THT & Panel Hardware:** Live-verified Tayda sourcing (`14` active THT components + mating `A-7899`/`A-7900` jack nuts and locked `A-4819` red tact cap + optional DNP `VT2_THT` `A-141` fallback) is documented in [tayda_tht_bom.md](../production/tayda_tht_bom.md). For Front Panel (`#31`), use the tightened `12.0 mm` `SW1` cutout (`Ø11.5 mm` cap upper OD / `Ø12.8 mm` captive retention flange).
 
 ---
@@ -215,10 +226,11 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 | Analyzer Finding | Reviewer Assessment | Reasoning |
 | --- | --- | --- |
+| **`GR-004` (`B.Paste`: `206` flashes vs `449` copper pads, `46%`)** | **Dismissed (False Positive)** | Raw-file verified: `206/206` (`100%`) populated `B.Cu` SMD pads (`205` netted pads + `1` NC pad `VT2.C`) receive `B.Paste` apertures; the remaining `243` `B.Cu` copper flashes are non-paste features (`71` THT pads + `169` vias + `3` fiducials `FID1`–`FID3`, `206 + 71 + 169 + 3 = 449`). |
 | **`PM-002` (`TP1`–`TP7` `0.95 mm`, `VD1`/`VD2` `0.85 mm` from edge)** | **Overridden (Intentional Layout)** | `TP1`–`TP7` (`RH-5001` probe loops) are intentionally aligned along the outer perimeter (`2.6 mm` / `45.9 mm`, `1.60 mm` hole-edge margin) clear of `F.Cu` panel controls; `VD1`/`VD2` maintain `0.85 mm` copper-to-edge clearance (`> 0.40 mm` DRC minimum). |
 | **`CP-002` (26 info findings: no opposite-layer copper)** | **Dismissed (False Positive)** | THT parts (`D_TRIG`, `J_PWR`, `SW1`, `TP*`, `VT2_THT`, `XS1`–`XS5`) and `B.Cu` SMDs (`R_LED_F`, `VD2`, `VD10`, etc.) sit opposite local THT pad anti-pads/clearances; `57` `GND` vias stitch both pours with `0` DRC unconnected items. |
 | **`missing_switch_labels` (`SW1`)** | **Dismissed (False Positive)** | Raw `snare_drum.kicad_pcb` confirms `SW1` carries `"TRIG"` on `F.SilkS`; rule checks only for `ON/OFF`/`RESET`/`BOOT` strings. |
-| **`silkscreen_completeness` `ref_designators_visible = false` (`60%`)** | **Overridden (Intentional Standard)** | Passive `R*`/`C*` parts use collision-free value-only silkscreen labels (`silk_annotator.py --inspect` `PASS`, `111/111`) per `docs/standards/shared-module-standards.md`. |
+| **`silkscreen_completeness` `ref_designators_visible = false` (`80%`)** | **Overridden (Intentional Standard)** | Passive `R*`/`C*` parts use collision-free value-only silkscreen labels (`silk_annotator.py --inspect` `PASS`, `111/111`) per `docs/standards/shared-module-standards.md`. |
 | **`XV-003` (`111` footprints omit library prefix)** | **Overridden (Headless Artifact)** | Expected consequence of headless `pcbnew.FootprintLoad()` to avoid sandbox `lib_footprint_issues` DRC warnings; `111/111` netlist-to-PCB pad parity verified. |
 
 ---
@@ -227,15 +239,14 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 - **SPICE simulation not performed:** Neither `ngspice`, `ltspice`, nor `xyce` is installed on `PATH`; analog filter cutoffs and gains are analytically verified only.
 - **Automated EMC script (`analyze_emc.py`) not performed:** `emc` skill is not installed in `.agents/skills/`.
-- **Gerber / Drill analysis (`analyze_gerbers.py`) not performed:** Fabrication Gerbers/Excellon files are generated in the downstream silkscreen/fabrication ticket (`#30`).
-- **Component lifecycle audit (`lifecycle_audit.py`) not performed:** Skipped in this offline PCB-stage review; only `TL074HIDR` was verified `Active / Production` via TI `SLOS080W` p. 40.
+- **Component lifecycle audit (`lifecycle_audit.py`) not performed:** Skipped in this offline review; only `TL074HIDR` was verified `Active / Production` via TI `SLOS080W` p. 40.
 - **Thermal model score skipped (`thermal_score: null`):** Structured `datasheets/extracted/` JSON cache was not generated; manual power dissipation assessment (`< 0.5 W`, `< 3 °C` rise) substituted.
 
 ---
 
 ## Final Verdict / Readiness
 
-**Status: PASS — Ready for Silkscreen Markup & Fabrication Export (`#30`) and Front Panel (`#31`)**
+**Status: PASS — Fabrication-Ready Mainboard Package Exported (`#30`); Ready for Front Panel (`#31`)**
 
-1. **Zero Electrical, DRC, or Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, and `0` schematic parity issues across `61/61` routed nets (`1,118` segments / `2,101.89 mm`, `169` vias, `0` `VP-001` warnings).
-2. **Verified Manufacturing Readiness:** `silk_annotator.py --inspect` passes (`111/111`), `cpl_check.csv` matches `snare_drum_jlcpcb_bom.csv` at `86/86` SMD parity (`31` grouped rows, `100%` MPN coverage), and `U1`/`U2` decoupling caps sit within `2.93–3.12 mm`. Add `B.Fab` fab notes, board title/revision, QR square, and GitHub URL during `#30` before fabrication release.
+1. **Zero Electrical, DRC, or Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, and `0` schematic parity issues across `61/61` routed nets (`1,118` segments / `2,101.89 mm`, `169` vias, `0` `VP-001` warnings, `0` `KO-001` keepout violations).
+2. **Verified Silkscreen & Fabrication Deliverables:** `silk_annotator.py --inspect` passes (`111/111`, `0` overlaps/keepout hits/tether drift/QR hits), `fab_notes_completeness` is `6/6` (`100%`), `analyze_gerbers.py` confirms `9/9` Gerber layers + PTH/NPTH drills cleanly aligned in `production/snare_drum_gerbers.zip`, and `production/snare_drum_jlcpcb_cpl.csv` matches `production/snare_drum_jlcpcb_bom.csv` at `86/86` SMD parity (`31` grouped rows, `0` orphans, `100%` MPN coverage).
