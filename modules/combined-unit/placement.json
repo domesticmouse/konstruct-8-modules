@@ -22,20 +22,20 @@
       "side": "B.Cu",
       "note": "-12V / RED STRIPE B.SilkS clearance below J_PWR pins 1-2"
     },
-    "qr_back": {
-      "x0": 141.0,
-      "y0": 56.5,
-      "x1": 146.0,
-      "y1": 61.5,
-      "side": "B.Cu",
+    "qr_front": {
+      "x0": 126.0,
+      "y0": 36.0,
+      "x1": 131.0,
+      "y1": 41.0,
+      "side": "F.Cu",
       "note": "5.0 x 5.0 mm solid white JLCPCB QR placeholder"
     },
-    "github_url_back": {
-      "x0": 60.0,
-      "y0": 105.6,
-      "x1": 120.0,
-      "y1": 107.6,
-      "side": "B.Cu",
+    "github_url_front": {
+      "x0": 59.5,
+      "y0": 104.5,
+      "x1": 90.5,
+      "y1": 106.5,
+      "side": "F.Cu",
       "note": "github.com/domesticmouse/konstruct-8-rebuild"
     }
   },
