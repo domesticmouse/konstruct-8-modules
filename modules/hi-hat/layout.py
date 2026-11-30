@@ -134,7 +134,7 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
             x0,
             y0,
             keepouts=keepouts,
-            board_title="Konstruct-8 Hi-Hat v1.0",
+            board_title="Hi-Hat v1.0",
             board_size=(bw, bh),
             add_fab_notes=True,
         )

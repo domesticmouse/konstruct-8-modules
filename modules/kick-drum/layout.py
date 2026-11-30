@@ -122,17 +122,18 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
 
     if not place_only:
         qr_rects: list[tuple[int, float, float, float, float]] = []
-        qr = keepouts.get("qr_back")
-        if qr is not None:
-            qr_rects.append(
-                (
-                    1,
-                    x0 + float(qr["x0"]),
-                    y0 + float(qr["y0"]),
-                    x0 + float(qr["x1"]),
-                    y0 + float(qr["y1"]),
+        for key, side in (("qr_front", 0), ("qr_back", 1)):
+            qr = keepouts.get(key)
+            if qr is not None:
+                qr_rects.append(
+                    (
+                        side,
+                        x0 + float(qr["x0"]),
+                        y0 + float(qr["y0"]),
+                        x0 + float(qr["x1"]),
+                        y0 + float(qr["y1"]),
+                    )
                 )
-            )
         route_and_pour_board(
             board,
             footprints,
