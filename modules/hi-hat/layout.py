@@ -44,6 +44,33 @@ PCB_PATH = KICAD_DIR / "hi_hat.kicad_pcb"
 PLACEMENT_PATH = MODULE_DIR / "placement.json"
 
 
+def _relieve_xs3_sleeve_thermal(board: pcbnew.BOARD, x0: float, y0: float) -> bool:
+    """Delay DECAY_POT_BOT's 45 deg bend past XS3.S so B.Cu pour forms >= 2 thermal spokes."""
+    moved = False
+    for trk in board.GetTracks():
+        if isinstance(trk, pcbnew.PCB_VIA) or not isinstance(trk, pcbnew.PCB_TRACK):
+            continue
+        if trk.GetLayer() != pcbnew.B_Cu or trk.GetNetname() != "DECAY_POT_BOT":
+            continue
+        for setter, getter in (
+            (trk.SetStart, trk.GetStart),
+            (trk.SetEnd, trk.GetEnd),
+        ):
+            pt = getter()
+            lx, ly = pt.x / 1e6 - x0, pt.y / 1e6 - y0
+            if abs(lx - 32.50) < 0.02 and abs(ly - 73.50) < 0.02:
+                setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 32.50), pcbnew.FromMM(y0 + 75.50)))
+                moved = True
+            elif abs(lx - 30.75) < 0.02 and abs(ly - 75.25) < 0.02:
+                setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 30.75), pcbnew.FromMM(y0 + 77.25)))
+                moved = True
+    if moved:
+        board.BuildConnectivity()
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        board.BuildConnectivity()
+    return moved
+
+
 def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]]:
     """Build Hi-Hat PCB from hi_hat.net + placement.json, optionally routing & pouring."""
     placement_data = load_placement(PLACEMENT_PATH)
@@ -117,6 +144,7 @@ def build_board(place_only: bool = False) -> tuple[pcbnew.BOARD, dict, list[str]
             y1,
             qr_rects=qr_rects,
         )
+        _relieve_xs3_sleeve_thermal(board, x0, y0)
 
     board.Save(str(PCB_PATH))
     print(f"\nSaved PCB: {PCB_PATH} ({'Stage 1 place-only' if place_only else 'Stage 2 routed'})")
