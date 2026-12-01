@@ -15,3 +15,6 @@ __pycache__/
 *.erc
 *-erc.rpt
 *.bak
+
+# Ignore root-level analyzer scratch output
+/analysis/
