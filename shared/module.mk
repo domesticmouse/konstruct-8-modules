@@ -153,7 +153,7 @@ check:
 # --- Clean targets (preserve curated sources, placement/silk JSONs, reviews, manifests, Tayda BOMs, datasheets) ---
 
 clean-analysis:
-	rm -f $(ANALYSIS_FILES) analysis/silk_top.png analysis/silk_bottom.png analysis/placement_top.png analysis/placement_bottom.png
+	rm -f $(ANALYSIS_FILES) analysis/silk_top.png analysis/silk_bottom.png analysis/silk_zoom_*.png analysis/placement_top.png analysis/placement_bottom.png
 
 clean-production:
 	rm -rf production/gerbers
