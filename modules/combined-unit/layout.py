@@ -327,8 +327,8 @@ def generate_initial_placement() -> dict:
         # Star RC branch K (±12V_KICK)
         "R_PWR_K_P": {"x": 115.0, "y": 3.0, "rot": 0.0, "side": "B.Cu"},
         "R_PWR_K_N": {"x": 123.0, "y": 3.0, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_K_P": {"x": 103.5, "y": 3.8, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_K_N": {"x": 134.5, "y": 3.8, "rot": 180.0, "side": "B.Cu"},
+        "C_PWR_K_P": {"x": 102.5, "y": 3.8, "rot": 0.0, "side": "B.Cu"},
+        "C_PWR_K_N": {"x": 135.5, "y": 3.8, "rot": 180.0, "side": "B.Cu"},
         "C_DEC_K_P": {"x": 103.5, "y": 24.5, "rot": 0.0, "side": "B.Cu"},
         "C_DEC_K_N": {"x": 110.0, "y": 24.5, "rot": 0.0, "side": "B.Cu"},
         "TP_P12_KICK": {"x": 92.0, "y": 3.0, "rot": 0.0, "side": "B.Cu", "note": "+12V_KICK"},
@@ -336,8 +336,8 @@ def generate_initial_placement() -> dict:
         # Star RC branch S (±12V_SNARE)
         "R_PWR_S_P": {"x": 114.0, "y": 24.5, "rot": 0.0, "side": "B.Cu"},
         "R_PWR_S_N": {"x": 114.0, "y": 28.5, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_S_P": {"x": 102.0, "y": 30.0, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_S_N": {"x": 102.0, "y": 38.5, "rot": 180.0, "side": "B.Cu"},
+        "C_PWR_S_P": {"x": 101.0, "y": 29.0, "rot": 0.0, "side": "B.Cu"},
+        "C_PWR_S_N": {"x": 123.0, "y": 44.0, "rot": 0.0, "side": "B.Cu"},
         "C_DEC_S_P": {"x": 109.5, "y": 27.5, "rot": 0.0, "side": "B.Cu"},
         "C_DEC_S_N": {"x": 109.5, "y": 33.8, "rot": 0.0, "side": "B.Cu"},
         "TP_P12_SNARE": {"x": 92.0, "y": 25.5, "rot": 0.0, "side": "B.Cu", "note": "+12V_SNARE"},
@@ -345,8 +345,8 @@ def generate_initial_placement() -> dict:
         # Star RC branch H (±12V_HHAT)
         "R_PWR_H_P": {"x": 123.5, "y": 54.0, "rot": 0.0, "side": "B.Cu"},
         "R_PWR_H_N": {"x": 123.5, "y": 58.0, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_H_P": {"x": 125.0, "y": 64.5, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_H_N": {"x": 125.0, "y": 73.0, "rot": 180.0, "side": "B.Cu"},
+        "C_PWR_H_P": {"x": 124.0, "y": 64.5, "rot": 0.0, "side": "B.Cu"},
+        "C_PWR_H_N": {"x": 126.0, "y": 73.0, "rot": 180.0, "side": "B.Cu"},
         "C_DEC_H_P": {"x": 133.0, "y": 64.5, "rot": 0.0, "side": "B.Cu"},
         "C_DEC_H_N": {"x": 133.0, "y": 73.0, "rot": 0.0, "side": "B.Cu"},
         "TP_P12_HHAT": {"x": 122.0, "y": 49.5, "rot": 0.0, "side": "B.Cu", "note": "+12V_HHAT"},
@@ -354,8 +354,8 @@ def generate_initial_placement() -> dict:
         # Star RC branch F (±12V_FM)
         "R_PWR_F_P": {"x": 133.0, "y": 79.0, "rot": 0.0, "side": "B.Cu"},
         "R_PWR_F_N": {"x": 133.0, "y": 83.0, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_F_P": {"x": 122.0, "y": 81.5, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_F_N": {"x": 122.0, "y": 90.0, "rot": 180.0, "side": "B.Cu"},
+        "C_PWR_F_P": {"x": 121.0, "y": 79.3, "rot": 0.0, "side": "B.Cu"},
+        "C_PWR_F_N": {"x": 119.75, "y": 86.5, "rot": 180.0, "side": "B.Cu"},
         "C_DEC_F_P": {"x": 133.0, "y": 87.5, "rot": 0.0, "side": "B.Cu"},
         "C_DEC_F_N": {"x": 133.0, "y": 91.0, "rot": 0.0, "side": "B.Cu"},
         "TP_P12_FM": {"x": 133.5, "y": 75.5, "rot": 0.0, "side": "B.Cu", "note": "+12V_FM"},
@@ -363,8 +363,8 @@ def generate_initial_placement() -> dict:
         # Star RC branch M (±12V_MIX)
         "R_PWR_M_P": {"x": 176.0, "y": 3.0, "rot": 0.0, "side": "B.Cu"},
         "R_PWR_M_N": {"x": 184.0, "y": 3.0, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_M_P": {"x": 164.0, "y": 3.8, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_M_N": {"x": 212.0, "y": 3.8, "rot": 180.0, "side": "B.Cu"},
+        "C_PWR_M_P": {"x": 163.0, "y": 3.8, "rot": 0.0, "side": "B.Cu"},
+        "C_PWR_M_N": {"x": 213.0, "y": 3.8, "rot": 180.0, "side": "B.Cu"},
         "C_DEC_M_P": {"x": 176.0, "y": 7.0, "rot": 0.0, "side": "B.Cu"},
         "C_DEC_M_N": {"x": 184.0, "y": 7.0, "rot": 0.0, "side": "B.Cu"},
         "TP_P12_MIX": {"x": 170.5, "y": 3.0, "rot": 0.0, "side": "B.Cu", "note": "+12V_MIX"},
@@ -372,8 +372,8 @@ def generate_initial_placement() -> dict:
         # Star RC branch HP (±12V_HP) & OPA1688IDR (right Mixer open bay)
         "R_PWR_HP_P": {"x": 258.0, "y": 46.5, "rot": 0.0, "side": "B.Cu"},
         "R_PWR_HP_N": {"x": 258.0, "y": 50.0, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_HP_P": {"x": 261.0, "y": 56.0, "rot": 0.0, "side": "B.Cu"},
-        "C_PWR_HP_N": {"x": 261.0, "y": 64.5, "rot": 180.0, "side": "B.Cu"},
+        "C_PWR_HP_P": {"x": 260.0, "y": 56.0, "rot": 0.0, "side": "B.Cu"},
+        "C_PWR_HP_N": {"x": 262.0, "y": 64.5, "rot": 180.0, "side": "B.Cu"},
         "C_DEC_HP_P": {"x": 253.5, "y": 53.5, "rot": 90.0, "side": "B.Cu"},
         "C_DEC_HP_N": {"x": 253.5, "y": 60.5, "rot": 90.0, "side": "B.Cu"},
         "TP_P12_HP": {"x": 256.0, "y": 43.5, "rot": 0.0, "side": "B.Cu", "note": "+12V_HP"},
@@ -682,7 +682,7 @@ def generate_initial_placement() -> dict:
     # Larger / power / transistor parts first, passives sorted by anchor degree
     def _pack_priority(ref: str) -> tuple[int, int, str]:
         fp_str = components[ref]["footprint"]
-        if "D_SMA" in fp_str or "CP_Elec" in fp_str or "1206" in fp_str:
+        if "D_SMA" in fp_str or "CP_Elec" in fp_str or "CP_Radial" in fp_str or "1206" in fp_str:
             sz = 0
         elif "SOT-23" in fp_str:
             sz = 1

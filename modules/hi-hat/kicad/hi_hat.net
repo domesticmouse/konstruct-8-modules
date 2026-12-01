@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "11/30/2026 06:31 AM")
+    (date "12/01/2026 01:12 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -43,43 +43,6 @@
           (value ""))))
     (sheet
       (number 2)
-      (name "/hi_hat_voice/bandpass_filter/")
-      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a8193243-2fe0-5b1f-b4c8-e824281d2ab3/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 3)
       (name "/hi_hat_voice/tune_oscillator_bank/")
       (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/54876160-dbab-569c-a8ce-4a979d40417c/")
       (title_block
@@ -116,7 +79,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 4)
+      (number 3)
       (name "/hi_hat_voice/trigger_accent/")
       (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/77e54d86-0283-5818-8eeb-ac17a6949220/")
       (title_block
@@ -153,7 +116,81 @@
           (number "9")
           (value ""))))
     (sheet
+      (number 4)
+      (name "/hi_hat_voice/vca_output_hpf/")
+      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a71308ac-7469-5210-a155-18f731948b0c/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
       (number 5)
+      (name "/hi_hat_voice/bandpass_filter/")
+      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a8193243-2fe0-5b1f-b4c8-e824281d2ab3/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 6)
       (name "/hi_hat_voice/decay_envelope/")
       (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/ced433c1-4684-5333-a0c9-bcc84635989d/")
       (title_block
@@ -190,7 +227,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 6)
+      (number 7)
       (name "/hi_hat_voice/led_indicator/")
       (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/")
       (title_block
@@ -227,46 +264,9 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 7)
+      (number 8)
       (name "/power_input/")
       (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 8)
-      (name "/hi_hat_voice/vca_output_hpf/")
-      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a71308ac-7469-5210-a155-18f731948b0c/")
       (title_block
         (title)
         (company)
@@ -363,7 +363,7 @@
         (field
           (name "SKiDL Tag") "C1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:249"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -395,7 +395,7 @@
         (field
           (name "SKiDL Tag") "C10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -427,7 +427,7 @@
         (field
           (name "SKiDL Tag") "C10B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -459,7 +459,7 @@
         (field
           (name "SKiDL Tag") "C11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -472,28 +472,28 @@
       (ref "C12")
       (value "47uF/35V")
       (description "Polarized capacitor")
-      (footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
+      (footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm")
       (fields
         (field
-          (name "LCSC") "C2836440")
+          (name "MPN") "EWH1VM470D11OT")
         (field
-          (name "MPN") "RVT47UF35V67RV0039")
+          (name "Manufacturer") "AISHI")
         (field
-          (name "Manufacturer") "KNSCHA")
+          (name "Tayda") "A-6764")
         (field
-          (name "JLCPCB_Class") "Extended")
+          (name "JLCPCB_Class") "Manual THT")
         (field
-          (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+          (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
         (field
           (name "Description") "Polarized capacitor")
         (field
-          (name "Footprint") "Capacitor_SMD:CP_Elec_6.3x5.4")
+          (name "Footprint") "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "C12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:292"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C_Polarized"))
@@ -506,28 +506,28 @@
       (ref "C13")
       (value "47uF/35V")
       (description "Polarized capacitor")
-      (footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
+      (footprint "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm")
       (fields
         (field
-          (name "LCSC") "C2836440")
+          (name "MPN") "EWH1VM470D11OT")
         (field
-          (name "MPN") "RVT47UF35V67RV0039")
+          (name "Manufacturer") "AISHI")
         (field
-          (name "Manufacturer") "KNSCHA")
+          (name "Tayda") "A-6764")
         (field
-          (name "JLCPCB_Class") "Extended")
+          (name "JLCPCB_Class") "Manual THT")
         (field
-          (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+          (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
         (field
           (name "Description") "Polarized capacitor")
         (field
-          (name "Footprint") "Capacitor_SMD:CP_Elec_6.3x5.4")
+          (name "Footprint") "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm")
         (field
           (name "Datasheet"))
         (field
           (name "SKiDL Tag") "C13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:292"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C_Polarized"))
@@ -559,7 +559,7 @@
         (field
           (name "SKiDL Tag") "C14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -591,7 +591,7 @@
         (field
           (name "SKiDL Tag") "C15")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -625,7 +625,7 @@
         (field
           (name "SKiDL Tag") "C16")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:343"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:347"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -657,7 +657,7 @@
         (field
           (name "SKiDL Tag") "C17")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -689,7 +689,7 @@
         (field
           (name "SKiDL Tag") "C18")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -723,7 +723,7 @@
         (field
           (name "SKiDL Tag") "C2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:249"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -755,7 +755,7 @@
         (field
           (name "SKiDL Tag") "C21")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -789,7 +789,7 @@
         (field
           (name "SKiDL Tag") "C22")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:264"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:269"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -821,7 +821,7 @@
         (field
           (name "SKiDL Tag") "C23")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -853,7 +853,7 @@
         (field
           (name "SKiDL Tag") "C24")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -887,7 +887,7 @@
         (field
           (name "SKiDL Tag") "C3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:249"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -921,7 +921,7 @@
         (field
           (name "SKiDL Tag") "C4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:249"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -955,7 +955,7 @@
         (field
           (name "SKiDL Tag") "C5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:249"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -989,7 +989,7 @@
         (field
           (name "SKiDL Tag") "C6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:249"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -1021,7 +1021,7 @@
         (field
           (name "SKiDL Tag") "C7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -1053,7 +1053,7 @@
         (field
           (name "SKiDL Tag") "C8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:204"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -1085,7 +1085,7 @@
         (field
           (name "SKiDL Tag") "C9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:234"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -1117,7 +1117,7 @@
         (field
           (name "SKiDL Tag") "C_LED")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:219"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:224"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "C"))
@@ -1151,7 +1151,7 @@
         (field
           (name "SKiDL Tag") "DD1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:516"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:520"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/4xxx.kicad_sym")
         (part "40106"))
@@ -1187,7 +1187,7 @@
         (field
           (name "SKiDL Tag") "D_TRIG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:696"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:748"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "LED"))
@@ -1223,7 +1223,7 @@
         (field
           (name "SKiDL Tag") "J_PWR")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:560"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:564"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym")
         (part "Conn_02x05_Odd_Even"))
@@ -1257,7 +1257,7 @@
         (field
           (name "SKiDL Tag") "R1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1289,7 +1289,7 @@
         (field
           (name "SKiDL Tag") "R10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1321,7 +1321,7 @@
         (field
           (name "SKiDL Tag") "R11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1353,7 +1353,7 @@
         (field
           (name "SKiDL Tag") "R12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1385,7 +1385,7 @@
         (field
           (name "SKiDL Tag") "R13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1417,7 +1417,7 @@
         (field
           (name "SKiDL Tag") "R14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1449,7 +1449,7 @@
         (field
           (name "SKiDL Tag") "R15")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1481,7 +1481,7 @@
         (field
           (name "SKiDL Tag") "R16")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1513,7 +1513,7 @@
         (field
           (name "SKiDL Tag") "R17")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1545,7 +1545,7 @@
         (field
           (name "SKiDL Tag") "R18")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1577,7 +1577,7 @@
         (field
           (name "SKiDL Tag") "R19")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1611,7 +1611,7 @@
         (field
           (name "SKiDL Tag") "R2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -1643,7 +1643,7 @@
         (field
           (name "SKiDL Tag") "R20")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1675,7 +1675,7 @@
         (field
           (name "SKiDL Tag") "R21")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1707,7 +1707,7 @@
         (field
           (name "SKiDL Tag") "R22")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1739,7 +1739,7 @@
         (field
           (name "SKiDL Tag") "R23")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1771,7 +1771,7 @@
         (field
           (name "SKiDL Tag") "R24")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1803,7 +1803,7 @@
         (field
           (name "SKiDL Tag") "R25")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1837,7 +1837,7 @@
         (field
           (name "SKiDL Tag") "R26")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1871,7 +1871,7 @@
         (field
           (name "SKiDL Tag") "R27")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1905,7 +1905,7 @@
         (field
           (name "SKiDL Tag") "R28")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1937,7 +1937,7 @@
         (field
           (name "SKiDL Tag") "R29")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -1971,7 +1971,7 @@
         (field
           (name "SKiDL Tag") "R3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2003,7 +2003,7 @@
         (field
           (name "SKiDL Tag") "R30")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2035,7 +2035,7 @@
         (field
           (name "SKiDL Tag") "R31")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2067,7 +2067,7 @@
         (field
           (name "SKiDL Tag") "R32")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2099,7 +2099,7 @@
         (field
           (name "SKiDL Tag") "R33")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2131,7 +2131,7 @@
         (field
           (name "SKiDL Tag") "R34")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2163,7 +2163,7 @@
         (field
           (name "SKiDL Tag") "R35")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2195,7 +2195,7 @@
         (field
           (name "SKiDL Tag") "R36")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2227,7 +2227,7 @@
         (field
           (name "SKiDL Tag") "R37")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2259,7 +2259,7 @@
         (field
           (name "SKiDL Tag") "R38")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2291,7 +2291,7 @@
         (field
           (name "SKiDL Tag") "R39")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2325,7 +2325,7 @@
         (field
           (name "SKiDL Tag") "R4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:635"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R_Potentiometer_MountingPin"))
@@ -2357,7 +2357,7 @@
         (field
           (name "SKiDL Tag") "R40")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2389,7 +2389,7 @@
         (field
           (name "SKiDL Tag") "R41")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2421,7 +2421,7 @@
         (field
           (name "SKiDL Tag") "R42")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2453,7 +2453,7 @@
         (field
           (name "SKiDL Tag") "R43")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2485,7 +2485,7 @@
         (field
           (name "SKiDL Tag") "R44")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2517,7 +2517,7 @@
         (field
           (name "SKiDL Tag") "R45")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2549,7 +2549,7 @@
         (field
           (name "SKiDL Tag") "R46")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2581,7 +2581,7 @@
         (field
           (name "SKiDL Tag") "R47")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2613,7 +2613,7 @@
         (field
           (name "SKiDL Tag") "R48")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2645,7 +2645,7 @@
         (field
           (name "SKiDL Tag") "R49")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2677,7 +2677,7 @@
         (field
           (name "SKiDL Tag") "R5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2709,7 +2709,7 @@
         (field
           (name "SKiDL Tag") "R50")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2741,7 +2741,7 @@
         (field
           (name "SKiDL Tag") "R6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2773,7 +2773,7 @@
         (field
           (name "SKiDL Tag") "R7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2805,7 +2805,7 @@
         (field
           (name "SKiDL Tag") "R8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2837,7 +2837,7 @@
         (field
           (name "SKiDL Tag") "R9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2871,7 +2871,7 @@
         (field
           (name "SKiDL Tag") "R_LED_C")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2903,7 +2903,7 @@
         (field
           (name "SKiDL Tag") "R_LED_CHG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2935,7 +2935,7 @@
         (field
           (name "SKiDL Tag") "R_LED_DIS")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -2967,7 +2967,7 @@
         (field
           (name "SKiDL Tag") "R_LED_E")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:179"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "R"))
@@ -3003,7 +3003,7 @@
         (field
           (name "SKiDL Tag") "SW1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:676"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:728"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym")
         (part "SW_Push"))
@@ -3039,7 +3039,7 @@
         (field
           (name "SKiDL Tag") "TP1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3079,7 +3079,7 @@
         (field
           (name "SKiDL Tag") "TP2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3119,7 +3119,7 @@
         (field
           (name "SKiDL Tag") "TP3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3159,7 +3159,7 @@
         (field
           (name "SKiDL Tag") "TP4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3199,7 +3199,7 @@
         (field
           (name "SKiDL Tag") "TP5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3239,7 +3239,7 @@
         (field
           (name "SKiDL Tag") "TP6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3279,7 +3279,7 @@
         (field
           (name "SKiDL Tag") "TP7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3319,7 +3319,7 @@
         (field
           (name "SKiDL Tag") "TP_GND")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3359,7 +3359,7 @@
         (field
           (name "SKiDL Tag") "TP_N12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3399,7 +3399,7 @@
         (field
           (name "SKiDL Tag") "TP_P12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:738"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
         (part "TestPoint"))
@@ -3437,7 +3437,7 @@
         (field
           (name "SKiDL Tag") "U1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:494"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
         (part "TL074"))
@@ -3469,7 +3469,7 @@
         (field
           (name "SKiDL Tag") "VD1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -3501,7 +3501,7 @@
         (field
           (name "SKiDL Tag") "VD10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -3533,7 +3533,7 @@
         (field
           (name "SKiDL Tag") "VD11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -3567,7 +3567,7 @@
         (field
           (name "SKiDL Tag") "VD2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:362"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D_Schottky"))
@@ -3601,7 +3601,7 @@
         (field
           (name "SKiDL Tag") "VD3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:362"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D_Schottky"))
@@ -3633,7 +3633,7 @@
         (field
           (name "SKiDL Tag") "VD4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -3667,7 +3667,7 @@
         (field
           (name "SKiDL Tag") "VD5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:419"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
         (part "BAT54S"))
@@ -3699,7 +3699,7 @@
         (field
           (name "SKiDL Tag") "VD6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -3733,7 +3733,7 @@
         (field
           (name "SKiDL Tag") "VD7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:419"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
         (part "BAT54S"))
@@ -3765,7 +3765,7 @@
         (field
           (name "SKiDL Tag") "VD8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -3797,7 +3797,7 @@
         (field
           (name "SKiDL Tag") "VD9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:406"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
         (part "D"))
@@ -3831,7 +3831,7 @@
         (field
           (name "SKiDL Tag") "VD_TCV")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:419"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
         (part "BAT54S"))
@@ -3865,7 +3865,7 @@
         (field
           (name "SKiDL Tag") "VT1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:441"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
         (part "BC848"))
@@ -3899,7 +3899,7 @@
         (field
           (name "SKiDL Tag") "VT2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:441"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
         (part "BC848"))
@@ -3933,7 +3933,7 @@
         (field
           (name "SKiDL Tag") "VT3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:478"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
         (part "BC858"))
@@ -3967,7 +3967,7 @@
         (field
           (name "SKiDL Tag") "VT4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:441"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
         (part "BC848"))
@@ -4001,7 +4001,7 @@
         (field
           (name "SKiDL Tag") "VT5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:478"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
         (part "BC858"))
@@ -4035,7 +4035,7 @@
         (field
           (name "SKiDL Tag") "VT6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:441"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
         (part "BC848"))
@@ -4069,7 +4069,7 @@
         (field
           (name "SKiDL Tag") "VT7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:441"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
         (part "BC848"))
@@ -4105,7 +4105,7 @@
         (field
           (name "SKiDL Tag") "XS1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -4141,7 +4141,7 @@
         (field
           (name "SKiDL Tag") "XS2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -4177,7 +4177,7 @@
         (field
           (name "SKiDL Tag") "XS3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -4213,7 +4213,7 @@
         (field
           (name "SKiDL Tag") "XS4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))
@@ -4249,7 +4249,7 @@
         (field
           (name "SKiDL Tag") "XS5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:580"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
         (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
         (part "AudioJack2_SwitchT"))

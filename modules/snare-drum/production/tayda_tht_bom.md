@@ -1,13 +1,14 @@
 # Snare Drum — Tayda THT Hardware BOM
 
 - **Sources**: [`modules/snare-drum/kicad/snare_drum.net`](../kicad/snare_drum.net), [`docs/specs/snare-drum.md`](../../../docs/specs/snare-drum.md), [`shared/circuits/parts.py`](../../../shared/circuits/parts.py)
-- **Live Verification Date**: `2026-11-29` (`taydaelectronics.com`, MOQ = 1 on all in-stock SKUs; re-check live stock and pricing before placing an order)
-- **Scope**: 14 active manual THT components per board (10 core SKUs + 2 required mating hardware items: 5× jack nuts + 1× `A-4819` red tact cap), plus 1 optional DNP avalanche fallback (`VT2_THT`, `A-141`), excluding the 10× DNP `RH-5001` test points (`TP1`–`TP7`, `TP_P12`, `TP_N12`, `TP_GND`).
+- **Live Verification Date**: `2026-12-01` (`A-6764`; prior panel hardware `2026-11-29`, `taydaelectronics.com`, MOQ = 1 on all in-stock SKUs; re-check live stock and pricing before placing an order)
+- **Scope**: 16 active manual THT components per board (11 core SKUs + 2 required mating hardware items: 5× jack nuts + 1× `A-4819` red tact cap), plus 1 optional DNP avalanche fallback (`VT2_THT`, `A-141`), excluding the 10× DNP `RH-5001` test points (`TP1`–`TP7`, `TP_P12`, `TP_N12`, `TP_GND`).
 
 ## Core THT Hardware (Per Board)
 
-| Refs | Qty/Board | Part / Function | MPN | Tayda SKU | Stock (2026-11-29) | Unit (USD) | Ext. (USD) | Notes |
+| Refs | Qty/Board | Part / Function | MPN | Tayda SKU | Stock | Unit (USD) | Ext. (USD) | Notes |
 | --- | :---: | --- | --- | --- | --- | ---: | ---: | --- |
+| `C6`, `C7` | 2 | `47µF` 35V 105°C radial electrolytic cap (`5 × 11 mm`, `2.0 mm` pitch) | `EWH1VM470D11OT` | [A-6764](https://www.taydaelectronics.com/47uf-35v-105c-aluminum-radial-electrolytic-capacitor-aishi.html) | In Stock (398,878; `2026-12-01`) | $0.06 | $0.12 | AISHI `WH Series`; `0.5 mm` leads fit `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills) on `B.Cu` |
 | `C10` | 1 | `1µF` 63V 5% WIMA MKS2 film cap (`5.0 mm` pitch) | `MKS2C041001F00JSSD` | [A-933](https://www.taydaelectronics.com/wima-mks2-1uf-63v-5-polyester-film-box-type-capacitor.html) | In Stock (2,727) | $0.69 | $0.69 | `7.2 × 5.0 × 10.0 mm`; fits `7.2 × 5.5 mm` footprint on `B.Cu` (netlist alt `A-3290` is **Out of Stock**; in-stock 63V 5% `7.2 × 5.0 × 10.0 mm` alts: `A-8409` $0.25, `A-4755` $0.30) |
 | `D_TRIG` | 1 | `3 mm` Red Diffused LED (`TRIG`) | — | [A-261](https://www.taydaelectronics.com/led-3mm-red.html) | In Stock (3,988,415) | $0.02 | $0.02 | Confirmed Red Diffuse (`2.0–2.2V` Vf, `4,000–6,000 mcd`) |
 | `J_PWR` | 1 | `2×5` (`10-pin`) `2.54 mm` shrouded IDC box header | `BHD10PHZT` | [A-2939](https://www.taydaelectronics.com/10-pin-box-header-connector-2-54mm.html) | In Stock (97,664) | $0.14 | $0.14 | ULO Group; keyed/shrouded (`9.0 mm` height), `B.Cu` Eurorack power entry |
@@ -37,9 +38,9 @@
 
 | Configuration | Core THT | Mating Hardware | 1-Board Total | 5-Board Batch (No Spares) |
 | --- | ---: | ---: | ---: | ---: |
-| **Standard (`A-4819` Red Cap + 5× Jack Nuts)** | $9.34 | $0.28 | **$9.62** | **$48.10** |
+| **Standard (`A-4819` Red Cap + 5× Jack Nuts)** | $9.46 | $0.28 | **$9.74** | **$48.70** |
 
-*All SKUs have MOQ = 1. Adding optional DNP fallback `VT2_THT` (`A-141`) adds `$0.04`/board (`$0.20` for 5 boards: `$9.66`/`$48.30`). Totals exclude shipping and non-BOM items below.*
+*All SKUs have MOQ = 1. Adding optional DNP fallback `VT2_THT` (`A-141`) adds `$0.04`/board (`$0.20` for 5 boards: `$9.78`/`$48.90`). Totals exclude shipping and non-BOM items below.*
 
 ## Excluded & Non-BOM Items
 
@@ -59,3 +60,4 @@
 - **Indicator LED (`D_TRIG`, `A-261`) Mounting — No Bezel**: Mount directly on the main PCB (`F.Cu`) without a panel bezel so the `Ø3.0 mm` dome protrudes proud through the faceplate. Keep the **`3.2 mm` NPTH** faceplate hole sized closely for the `Ø3.0 mm` LED body; the LED's integral rear body flange (`~Ø3.8–4.0 mm`, within the `4.0 mm` keepout) restrains it behind the panel. Dry-fit the panel across the `10.5 mm` standoff before soldering leads.
 - **Avalanche Fallback (`VT2_THT`, `A-141`) Pinout — Build Notes & THT Purchase List**: KEC `BC548B` (`A-141.pdf`) flat-face pinout `1=C, 2=B, 3=E` matches `snare_drum.net` (`1=NC, 2=GND, 3=NOISE_RAW` on `TO-92_Inline`). **Include `A-141` on the THT purchase list** as `$0.04` bench-fallback insurance and **call it out in the build notes** (leave unstuffed by default; test SMD `VT2` avalanche noise at `TP4` first, and only remove `VT2` and populate `VT2_THT` if the SMD batch fails breakdown).
 - **Hardware Inclusion Summary**: Potentiometers (`A-1841`–`A-1855`) include nuts/washers; mono jacks (`A-7896`) **exclude nuts** and must be paired with `A-7899` or `A-7900`.
+- **Bulk Electrolytics (`C6`, `C7`, `A-6764`)**: AISHI `EWH1VM470D11OT` (`47µF / 35V`, `105°C`, `5 × 11 mm`, `2.0 mm` pitch, `0.5 mm` leads) mounts on `B.Cu` using `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills); `11.0 mm` body height extends `2.0 mm` taller than `J_PWR`'s `9.0 mm` shroud.

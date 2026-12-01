@@ -48,7 +48,7 @@ All architectural integration choices preserve 100% of each **Voice**'s and the 
 1. **Shared `±12V` Power Entry & 6-Branch Star Rail Isolation**:
    - **Entry (`J_PWR`)**: Single shrouded, keyed `2×5` (`2.54 mm`) `B.Cu` IDC header placed **right-of-center near the FM Drum / Mixer boundary**, with mandatory `B.SilkS` **`-12V / RED STRIPE`** keepout strip (`0.8 mm` bar).
    - **Main Reverse-Polarity Protection & Bulk Entry**: Upgrade series Schottkys to **`SS34` (`3A`, `40V`, `SMA`)** (`VD_PWR_POS`, `VD_PWR_NEG`) feeding shared `PWR_PROT_POS` / `PWR_PROT_NEG` rails bypassed by **`100µF / 35V`** SMD aluminum electrolytic bulk caps + `100nF` (`0603` X7R) ceramics (`V_F ≈ 0.28–0.35 V` across normal load).
-   - **6 Star-Branched Local RC Filters**: Branch directly from `PWR_PROT_POS` / `PWR_PROT_NEG` to six isolated rail domains, each with local `10Ω` (`1206`) series resistors + `47µF / 35V` SMD aluminum electrolytics + `100nF` entry ceramics:
+   - **6 Star-Branched Local RC Filters**: Branch directly from `PWR_PROT_POS` / `PWR_PROT_NEG` to six isolated rail domains, each with local `10Ω` (`1206`) series resistors + `47µF / 35V` THT radial aluminum electrolytics (`Tayda A-6764`, `5 × 11 mm`, `2.0 mm` pitch) + `100nF` entry ceramics:
      1. **`±12V_KICK`** (`10Ω` `1206` `0.25W`) — Kick Drum (`U_K1`)
      2. **`±12V_SNARE`** (`10Ω` `1206` `0.25W`) — Snare Drum (`U_S1`, `U_S2`, `VT2` avalanche)
      3. **`±12V_HHAT`** (`10Ω` `1206` `0.25W`) — Hi-Hat (`U_H1`, `DD1` `CD40106BM`)
@@ -98,7 +98,7 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
   - **Diodes**: **`SS34` (`3A`, `SMA`)** (`2×` main `J_PWR` reverse-polarity Schottkys), **`BAT54S` (`SOT-23`)** (per-**Voice** `ACC` and CV clamps + **Mixer** `INSERT FX IN` bipolar `±12V_MIX` clamp), **`1N4148W` (`SOD-323`)** (clippers, differentiators, envelope/OR diodes).
 - **Capacitors (`B.Cu` SMD + `6×` `B.Cu` THT WIMA MKS2 `DNP`)**:
   - **Shared Entry Bulk Reservoirs (`2×`)**: **`100µF / 35V`** SMD aluminum electrolytic on `PWR_PROT_POS` / `PWR_PROT_NEG`.
-  - **Per-Branch Rail Reservoirs (`12×`)**: **`47µF / 35V`** SMD aluminum electrolytic across all `6` star rail domains (`KICK`, `SNARE`, `HHAT`, `FM`, `MIX`, `HP`).
+  - **Per-Branch Rail Reservoirs (`12×`)**: **`47µF / 35V`** THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch) across all `6` star rail domains (`KICK`, `SNARE`, `HHAT`, `FM`, `MIX`, `HP`).
   - **Audio / Resonator / Filter / Differentiator (`<= 33 nF`)**: `0805` (`<= 15 nF`) and `1206` (`33 nF`, Snare tank/VCA) **`50V` `5%` C0G/NP0** SMD MLCCs, plus **`1206` `50V` `5%` C0G/NP0** for Hi-Hat `C1–C6` (`0.1µF`).
   - **DC-Only `470nF` Envelopes (`4×`)**: `1206` `50V` X7R (Snare `C14`/`C18`, Hi-Hat `C22`, FM `C3`).
   - **THT `5.0 mm` Box Film (`6×`, `B.Cu`, `DNP`)**: **`WIMA MKS2`** `2× 220nF` (`63V 5%`, Tayda `A-934`, Kick `C8A`/`C8B`) and `4× 1µF` (`63V 5%`, Tayda `A-933` / alt `A-3290`, Snare `C10`, Hi-Hat `C16`, FM `C19`, **Mixer** `C11`).

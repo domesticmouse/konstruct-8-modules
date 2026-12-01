@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/circuit.py</source>
-    <date>11/30/2026 06:31 AM</date>
+    <date>12/01/2026 01:12 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -69,25 +69,25 @@
     </comp>
     <comp ref="C12">
       <value>"47uF/35V"</value>
-      <footprint>Capacitor_SMD:CP_Elec_6.3x5.4</footprint>
+      <footprint>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</footprint>
       <fields>
-        (field (name "LCSC") "C2836440")
-        (field (name "MPN") "RVT47UF35V67RV0039")
-        (field (name "Manufacturer") "KNSCHA")
-        (field (name "JLCPCB_Class") "Extended")
-        (field (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+        (field (name "MPN") "EWH1VM470D11OT")
+        (field (name "Manufacturer") "AISHI")
+        (field (name "Tayda") "A-6764")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
     </comp>
     <comp ref="C13">
       <value>"47uF/35V"</value>
-      <footprint>Capacitor_SMD:CP_Elec_6.3x5.4</footprint>
+      <footprint>Capacitor_THT:CP_Radial_D5.0mm_P2.00mm</footprint>
       <fields>
-        (field (name "LCSC") "C2836440")
-        (field (name "MPN") "RVT47UF35V67RV0039")
-        (field (name "Manufacturer") "KNSCHA")
-        (field (name "JLCPCB_Class") "Extended")
-        (field (name "Notes") "Alt: RVT1V470M0605 (C970678)")
+        (field (name "MPN") "EWH1VM470D11OT")
+        (field (name "Manufacturer") "AISHI")
+        (field (name "Tayda") "A-6764")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
       <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
     </comp>
@@ -1409,6 +1409,7 @@
       <node ref="J_PWR" pin="7"/>
       <node ref="R2" pin="1"/>
       <node ref="XS4" pin="TN"/>
+      <node ref="XS4" pin="S"/>
       <node ref="C15" pin="2"/>
       <node ref="R29" pin="2"/>
       <node ref="XS1" pin="S"/>
@@ -1440,7 +1441,6 @@
       <node ref="C8" pin="2"/>
       <node ref="R38" pin="2"/>
       <node ref="R44" pin="2"/>
-      <node ref="J_PWR" pin="5"/>
       <node ref="J_PWR" pin="3"/>
       <node ref="R40" pin="2"/>
       <node ref="VD5" pin="1"/>
@@ -1452,7 +1452,7 @@
       <node ref="R1" pin="3"/>
       <node ref="R43" pin="2"/>
       <node ref="XS3" pin="S"/>
-      <node ref="XS4" pin="S"/>
+      <node ref="J_PWR" pin="5"/>
       <node ref="R_LED_E" pin="2"/>
     </net>
     <net code="3" name="PWR_IN_POS">

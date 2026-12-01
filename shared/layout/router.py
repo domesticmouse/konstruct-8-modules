@@ -2125,6 +2125,8 @@ def _attempt_route(
         net_item = net_items[net_name]
         for idx_a in used_anchors:
             cx, cy, layers, (gx, gy) = anchors[idx_a]
+            for ly in layers:
+                junctions.add((ly, gx, gy))
             sx, sy = router.to_mm(gx, gy)
             if math.hypot(cx - sx, cy - sy) > 0.01:
                 ly_id = pcbnew.B_Cu if 1 in layers else pcbnew.F_Cu

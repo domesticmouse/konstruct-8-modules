@@ -111,7 +111,7 @@ circuit = SchLib(tool=SKIDL).add_parts(*[
             Pin(num='6',name='-',func=pin_types.INPUT,unit=2),
             Pin(num='7',func=pin_types.OUTPUT,unit=2),
             Pin(num='4',name='V-',func=pin_types.PWRIN,unit=3),
-            Pin(num='8',name='V+',func=pin_types.PWRIN,unit=3)], 'unit_defs':[{'label': 'uA', 'num': 1, 'pin_nums': ['3', '2', '1']},{'label': 'uB', 'num': 2, 'pin_nums': ['5', '7', '6']},{'label': 'uC', 'num': 3, 'pin_nums': ['8', '4']}] }),
+            Pin(num='8',name='V+',func=pin_types.PWRIN,unit=3)], 'unit_defs':[{'label': 'uA', 'num': 1, 'pin_nums': ['3', '2', '1']},{'label': 'uB', 'num': 2, 'pin_nums': ['7', '6', '5']},{'label': 'uC', 'num': 3, 'pin_nums': ['8', '4']}] }),
         Part(**{ 'name':'AudioJack3', 'dest':TEMPLATE, 'tool':SKIDL, 'aliases':Alias({'AudioJack3'}), 'ref_prefix':'J', 'fplist':[''], 'footprint':'Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical', 'keywords':'audio jack receptacle stereo headphones phones TRS connector', 'description':'Audio Jack, 3 Poles (Stereo / TRS)', 'datasheet':'', 'pins':[
             Pin(num='R',func=pin_types.PASSIVE,unit=1),
             Pin(num='S',func=pin_types.PASSIVE,unit=1),

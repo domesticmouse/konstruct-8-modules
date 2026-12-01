@@ -36,7 +36,7 @@ All improvements stay strictly within the preservation envelope—the six-oscill
 
 1. **Standardized `±12V` Power Entry (`J_PWR` / `XP1`)**:
    - Shrouded, keyed `2×5` (`2.54 mm`) `B.Cu` IDC header with mandatory `B.SilkS` **`-12V` / `RED STRIPE`** keepout strip (`0.8 mm` bar).
-   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD2`, `VD3`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R27`, `R28`), upgraded **`47µF / 35V`** SMD aluminum electrolytic bulk caps (`C12`, `C13`), `100nF` entry decoupling (`C14`, `C15`), local `100nF` decoupling at `U1` pins 4 and 11 (`C17`, `C18`; stock `C19`/`C20` retired with `DA2`), and `C8` (`100nF`) decoupling on variable `DD1_VDD` (`DD1.14`).
+   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD2`, `VD3`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R27`, `R28`), upgraded **`47µF / 35V`** THT radial aluminum electrolytic bulk caps (`C12`, `C13`, Tayda `A-6764`), `100nF` entry decoupling (`C14`, `C15`), local `100nF` decoupling at `U1` pins 4 and 11 (`C17`, `C18`; stock `C19`/`C20` retired with `DA2`), and `C8` (`100nF`) decoupling on variable `DD1_VDD` (`DD1.14`).
 2. **Trigger Input (`XS4`) & Manual `TRIG` Push-Button (`SW1`)**:
    - External `TRIG` jack (`XS4`, normalled `GND`) retains the stock `100k` pull-down (`R25`), `10nF` (`C10`) / `39k` (`R30`) differentiator (`τ = 0.39 ms`), `1N4148W` negative clamp (`VD4`), and `~2.98V` comparator threshold (`R31 = 33k`, `R32 = 100k` into `U1D`).
    - Manual `TRIG` momentary button (`SW1`, Tayda `A-4812`) drives a **dedicated parallel differentiator and diode-OR** directly into `TRIG_DIFF` (`U1D.12`): `+12V` → `SW1` (NO) → `1k` current-limit (`R48`) → `100k` discharge pull-down (`R49` to `GND`) + `10nF` differentiator (`C10B`) → `1N4148W` negative recovery clamp (`VD9` to `GND`) → `1N4148W` OR diode (`VD10`, anode at `C10B`/`VD9`, cathode to `TRIG_DIFF`).
@@ -77,7 +77,7 @@ All improvements stay strictly within the preservation envelope—the six-oscill
   - **Filter / VCA HF / Differentiator (`<= 10 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C7` (`100pF`), `C9` (`330pF`), `C11` (`330pF`), `C23` (`1nF`), `C24` (`1nF`), `C21` (`2.2nF`), `C10` (`10nF`), and `C10B` (`10nF`).
   - **VCA Audio Coupling (`C16`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (matches the manual's sole foil capacitor; marked `DNP` in JLCPCB CPL).
   - **Decay Envelope Timing (`C22`)**: **`1206` `50V` X7R** `470nF` SMD MLCC (DC-only `0–5.2V` envelope path with negligible bias loss on `50V` `1206` dielectric).
-  - **Power Reservoirs (`C12`, `C13`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
+  - **Power Reservoirs (`C12`, `C13`)**: `47µF / 35V` THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch).
   - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C8`, `C14`, `C15`, `C17`, `C18`) and `0805` `330nF 25V/50V X7R` (`C_LED`).
 - **Resistors**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred; includes `R11 = 51k`, `R5–R10`, `R12–R26`, `R29–R50`, `R_LED_*`).

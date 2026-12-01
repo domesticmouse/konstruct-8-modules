@@ -1,13 +1,14 @@
 # Output Mixer 2 — Tayda THT Hardware BOM
 
 - **Sources**: [`modules/output-mixer-2/kicad/output_mixer_2.net`](../kicad/output_mixer_2.net), [`docs/specs/output-mixer-2.md`](../../../docs/specs/output-mixer-2.md), [`shared/circuits/parts.py`](../../../shared/circuits/parts.py)
-- **Live Verification Date**: `2026-11-30` (`taydaelectronics.com`, MOQ = 1 on all SKUs; re-check live stock and pricing before placing an order)
-- **Scope**: 23 active manual THT components per board (7 core SKUs + 2 mating hardware options: 10× jack nuts — hex primary or knurled alt), excluding the 8× DNP `RH-5001` test points (`TP1`, `TP2`, `TP_GND`, `TP_INS`, `TP_N12`, `TP_P12`, `TP_POST`, `TP_SEND`).
+- **Live Verification Date**: `2026-12-01` (`A-6764`; prior panel hardware `2026-11-30`, `taydaelectronics.com`, MOQ = 1 on all SKUs; re-check live stock and pricing before placing an order)
+- **Scope**: 27 active manual THT components per board (8 core SKUs + 2 mating hardware options: 10× jack nuts — hex primary or knurled alt), excluding the 8× DNP `RH-5001` test points (`TP1`, `TP2`, `TP_GND`, `TP_INS`, `TP_N12`, `TP_P12`, `TP_POST`, `TP_SEND`).
 
 ## Core THT Hardware (Per Board)
 
-| Refs | Qty/Board | Part / Function | MPN | Tayda SKU | Stock (2026-11-30) | Unit (USD) | Ext. (USD) | Notes |
+| Refs | Qty/Board | Part / Function | MPN | Tayda SKU | Stock | Unit (USD) | Ext. (USD) | Notes |
 | --- | :---: | --- | --- | --- | --- | ---: | ---: | --- |
+| `C1`, `C1B`, `C2`, `C2B` | 4 | `47µF` 35V 105°C radial electrolytic cap (`5 × 11 mm`, `2.0 mm` pitch) | `EWH1VM470D11OT` | [A-6764](https://www.taydaelectronics.com/47uf-35v-105c-aluminum-radial-electrolytic-capacitor-aishi.html) | In Stock (398,878; `2026-12-01`) | $0.06 | $0.24 | AISHI `WH Series`; `0.5 mm` leads fit `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills) on `B.Cu` |
 | `C11` | 1 | `1µF` 63V 5% WIMA MKS2 film cap (`5.0 mm` pitch) | `MKS2C041001F00JSSD` | [A-933](https://www.taydaelectronics.com/wima-mks2-1uf-63v-5-polyester-film-box-type-capacitor.html) | In Stock (2,707) | $0.69 | $0.69 | `7.2 × 5.0 × 10.0 mm`; fits `7.2 × 5.5 mm` footprint on `B.Cu` (netlist MPN prefix `MKS2C041001F00`; in-stock 63V 5% `7.2 × 5.0 × 10.0 mm` alts: [A-8409](https://www.taydaelectronics.com/1uf-63v-5-kemet-polyester-film-box-type-capacitor-faratonic.html) $0.25, [A-4755](https://www.taydaelectronics.com/1uf-63v-5-kemet-polyester-film-box-type-capacitor.html) $0.30) |
 | `D_SIG` | 1 | `SIG` — `3 mm` Bi-color Red/Green diffused LED | `3ARG4HWC` | [A-1076](https://www.taydaelectronics.com/bi-color-led-3mm-red-green.html) | In Stock (398,864) | $0.04 | $0.04 | Kento; 2-pin anti-parallel Red/Green (`640/570 nm`), white diffused lens, `2.0–2.2V` Vf @ `20 mA`, `50/30 mcd`, `50°` angle; **no bezel** (`3.2 mm` NPTH) |
 | `J_PWR` | 1 | `2×5` (`10-pin`) `2.54 mm` shrouded IDC box header | `BHD10PHZT` | [A-2939](https://www.taydaelectronics.com/10-pin-box-header-connector-2-54mm.html) | In Stock (97,639) | $0.14 | $0.14 | ULO Group; keyed/shrouded (`20.30 × 9.1 × 9.0 mm`), `B.Cu` Eurorack power entry (netlist MPN `IDC2.54-2*5PZ`) |
@@ -27,9 +28,9 @@
 
 | Configuration | Core THT | Mating Hardware | 1-Board Total | 5-Board Batch (No Spares) |
 | --- | ---: | ---: | ---: | ---: |
-| **Standard (WIMA `A-933` + 10× Jack Nuts)** | $10.73 | $0.40 | **$11.13** | **$55.65** |
+| **Standard (WIMA `A-933` + 10× Jack Nuts)** | $10.97 | $0.40 | **$11.37** | **$56.85** |
 
-*All SKUs have MOQ = 1. Using alternate `1µF` film cap `A-8409` (`$0.25`) reduces totals by `$0.44`/board (`$10.69` / `$53.45`), or `A-4755` (`$0.30`) reduces totals by `$0.39`/board (`$10.74` / `$53.70`). Totals exclude shipping and non-BOM items below.*
+*All SKUs have MOQ = 1. Using alternate `1µF` film cap `A-8409` (`$0.25`) reduces totals by `$0.44`/board (`$10.93` / `$54.65`), or `A-4755` (`$0.30`) reduces totals by `$0.39`/board (`$10.98` / `$54.90`). Totals exclude shipping and non-BOM items below.*
 
 ## Excluded & Non-BOM Items
 
@@ -45,3 +46,4 @@
 - **Jack Nut Exclusion (`A-7896` & `A-7897`)**: Both `A-7896` (`8×` mono) and `A-7897` (`2×` TRS) are explicitly **sold without mounting nuts** and must be paired with **10×** `A-7899` (`W-QP-NUT-H` hex, primary) or `A-7900` (`W-QP-NUT-K` knurled, alt).
 - **`C11` (`A-933`) Box Film Capacitor Clearance & In-Stock Alternates**: Primary WIMA `A-933` (`1µF 63V 5%`, `MKS2C041001F00JSSD`, `7.2 × 5.0 × 10.0 mm`, `5.0 mm` pitch) is **In Stock (2,707)** and fits the `7.2 × 5.5 mm` KiCad footprint on `B.Cu` (`10.0 mm` height sits only `1.0 mm` taller than `J_PWR`'s `20.30 × 9.1 × 9.0 mm` shroud). In-stock drop-in `5.0 mm`-pitch `1µF 63V ±5%` `7.2 × 5.0 × 10.0 mm` substitutes are [A-8409](https://www.taydaelectronics.com/1uf-63v-5-kemet-polyester-film-box-type-capacitor-faratonic.html) (Faratronic `C241J105J2SA201`, In Stock 398,848, `$0.25`) and [A-4755](https://www.taydaelectronics.com/1uf-63v-5-kemet-polyester-film-box-type-capacitor.html) (KEMET `R82DC4100DQ60J`, In Stock 1,217, `$0.30`).
 - **Indicator LED (`D_SIG`, `A-1076`) Bezel-Free Proud Mounting**: `A-1076` (Kento `3ARG4HWC` 2-pin anti-parallel Red/Green `3 mm` white-diffused LED) is mounted **without a bezel** directly on the main PCB (`F.Cu`) with its `Ø3.0 mm` dome protruding proud through the `3.2 mm` NPTH faceplate hole centered above `PHONES OUT` (`Y = 77.5 mm`), restrained from behind by the LED's integral rear body flange (`~Ø3.8–4.0 mm`, within the `4.0 mm` keepout); dry-fit the panel across the `10.5 mm` standoff before soldering leads.
+- **Bulk Electrolytics (`C1`, `C1B`, `C2`, `C2B`, `A-6764`)**: AISHI `EWH1VM470D11OT` (`47µF / 35V`, `105°C`, `5 × 11 mm`, `2.0 mm` pitch, `0.5 mm` leads) mounts on `B.Cu` using `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills); `11.0 mm` body height extends `2.0 mm` taller than `J_PWR`'s `9.0 mm` shroud.

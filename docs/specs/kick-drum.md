@@ -36,7 +36,7 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
 
 1. **Standardized `±12V` Power Entry (`J_PWR` / `XP1`)**:
    - Shrouded, keyed `2×5` (`2.54 mm`) `B.Cu` IDC header with mandatory `B.SilkS` **`-12V` / `RED STRIPE`** keepout strip (`0.8 mm` bar).
-   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD1`, `VD2`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R14`, `R15`), upgraded **`47µF / 35V`** SMD aluminum electrolytic bulk caps (`C1`, `C2`), `100nF` entry decoupling (`C3`, `C4`), and `100nF` local decoupling at `U1` pins 4 and 11 (`C6`, `C7`).
+   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD1`, `VD2`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R14`, `R15`), upgraded **`47µF / 35V`** THT radial aluminum electrolytic bulk caps (`C1`, `C2`, Tayda `A-6764`), `100nF` entry decoupling (`C3`, `C4`), and `100nF` local decoupling at `U1` pins 4 and 11 (`C6`, `C7`).
 2. **Trigger Input (`XS1`) & Manual `TRIG` Push-Button (`SW2`)**:
    - External `TRIG` jack (`XS1`, normalled `GND`) retains the stock `100k` pull-down (`R8`), `10nF` (`C5`) / `39k` (`R10`) differentiator (`τ = 0.39 ms`), `1N4148W` negative clamp (`VD9`), and `~2.98V` comparator threshold (`R9 = 33k`, `R11 = 100k`).
    - Manual `TRIG` momentary button (`SW2`, Tayda `A-4812`) drives a **dedicated parallel differentiator and diode-OR** directly into `TRIG_DIFF` (`U1D.12`): `+12V` → `SW2` (NO) → `1k` current-limit (`R32`) → `100k` discharge pull-down (`R33` to `GND`) + `10nF` differentiator (`C5B`) → `1N4148W` negative recovery clamp (`VD10` to `GND`) → `1N4148W` OR diode (`VD11`, anode at `C5B`/`VD10`, cathode to `TRIG_DIFF`).
@@ -71,7 +71,7 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
 - **Capacitors**:
   - **Audio / Tank / Filter / Differentiator (`<= 15 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C5` (`10nF`), `C5B` (`10nF`), `C9` (`5.6nF`), `C10` (`15nF`), `C11` (`15nF`), `C12` (`15nF`), and `C13` (`3.3nF`) — eliminates DC-bias collapse and piezoelectric microphonics.
   - **Pitch-Envelope Timing (`C8A`, `C8B`)**: **`2× 220nF` THT `5.0 mm` box film (`WIMA MKS2 220nF 63V 5%`, MPN `MKS2-.22/63/5T` / `MKS2C032201B00`, Tayda `A-934`, `7.2 × 3.0 × 7.5 mm`)** mounted on `B.Cu` (fits `7.2 × 4.5 mm` footprint and clears `~9 mm` shrouded `J_PWR` Tayda `A-2939` / ULO `BHD10PHZT` / LCSC `C53207560`; prevents X7R DC-bias drift on the pitch-sweep curve; marked `DNP` in JLCPCB CPL).
-  - **Power Reservoirs (`C1`, `C2`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
+  - **Power Reservoirs (`C1`, `C2`)**: `47µF / 35V` THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch).
   - **Decoupling & Pulse Stretch**: Unified **`0603` `100nF 50V X7R`** (`C3`, `C4`, `C6`, `C7`, LCSC `C14663` Basic) and `0805` `1µF` X7R (`C14`) for the non-critical LED pulse stretcher.
 - **Resistors**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).

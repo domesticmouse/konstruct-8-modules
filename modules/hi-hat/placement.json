@@ -18,13 +18,13 @@
       "side": "B.Cu",
       "note": "-12V / RED STRIPE B.SilkS clearance below J_PWR pins 1-2"
     },
-    "qr_back": {
+    "qr_front": {
       "x0": 16.65,
       "y0": 14.0,
       "x1": 21.65,
       "y1": 19.0,
-      "side": "B.Cu",
-      "note": "5.0 x 5.0 mm solid white JLCPCB QR placeholder"
+      "side": "F.Cu",
+      "note": "5.0 x 5.0 mm solid white JLCPCB QR placeholder on F.SilkS"
     },
     "github_url_back": {
       "x0": 3.5,
@@ -220,15 +220,15 @@
       "side": "B.Cu"
     },
     "C12": {
-      "x": 9.0,
-      "y": 9.0,
+      "x": 8.8,
+      "y": 5.8,
       "rot": 0.0,
       "side": "B.Cu"
     },
     "C14": {
-      "x": 2.0,
-      "y": 17.5,
-      "rot": 90.0,
+      "x": 5.4,
+      "y": 7.2,
+      "rot": 270.0,
       "side": "B.Cu"
     },
     "VD3": {
@@ -244,15 +244,15 @@
       "side": "B.Cu"
     },
     "C13": {
-      "x": 29.3,
-      "y": 9.0,
+      "x": 29.5,
+      "y": 5.8,
       "rot": 180.0,
       "side": "B.Cu"
     },
     "C15": {
-      "x": 36.3,
-      "y": 17.5,
-      "rot": 90.0,
+      "x": 32.9,
+      "y": 7.2,
+      "rot": 270.0,
       "side": "B.Cu"
     },
     "R20": {

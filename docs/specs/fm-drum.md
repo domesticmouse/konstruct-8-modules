@@ -37,7 +37,7 @@ All improvements remain strictly within the preservation envelope—both hard-sy
 
 1. **Standardized `±12V` Power Entry (`J_PWR` / `XP1`)**:
    - Shrouded, keyed `2×5` (`2.54 mm`) `B.Cu` IDC header with mandatory `B.SilkS` **`-12V` / `RED STRIPE`** keepout strip (`0.8 mm` bar).
-   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD7`, `VD9`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R34`, `R35`), upgraded **`47µF / 35V`** SMD aluminum electrolytic bulk caps (`C4`, `C5`), `100nF` entry decoupling (`C6`, `C7`), and local `100nF` decoupling at `U1` (`C9`, `C10`) and `U2` (`C12`, `C13`) pins 4 and 11.
+   - Series `SS14` / `B5819W` (`SOD-123`) Schottky reverse-polarity diodes (`VD7`, `VD9`), `10Ω` `1206` (`0.25 W`) series filter/sacrificial resistors (`R34`, `R35`), upgraded **`47µF / 35V`** THT radial aluminum electrolytic bulk caps (`C4`, `C5`, Tayda `A-6764`), `100nF` entry decoupling (`C6`, `C7`), and local `100nF` decoupling at `U1` (`C9`, `C10`) and `U2` (`C12`, `C13`) pins 4 and 11.
 2. **Trigger Input (`XS1`) & Manual `TRIG` Push-Button (`SW3`)**:
    - External `TRIG` jack (`XS1`, normalled `GND`) retains the stock `100k` pull-down (`R7`), `10nF` (`C1`) / `39k` (`R10`) differentiator (`τ = 0.39 ms`), `1N4148W` negative clamp (`VD1`), and `~2.98V` comparator threshold (`R8 = 100k`, `R9 = 33k` into `U2A`).
    - Manual `TRIG` momentary button (`SW3`, Tayda `A-4812`) drives a **dedicated parallel differentiator and diode-OR** directly into `TRIG_DIFF` (`U2A.3`): `+12V` → `SW3` (NO) → `1k` current-limit (`R62`) → `100k` discharge pull-down (`R63` to `GND`) + `10nF` differentiator (`C1B`) → `1N4148W` negative recovery clamp (`VD21` to `GND`) → `1N4148W` OR diode (`VD22`, anode at `C1B`/`VD21`, cathode to `TRIG_DIFF`).
@@ -81,7 +81,7 @@ All improvements remain strictly within the preservation envelope—both hard-sy
   - **VCO Cores / HPF / Sine Shaper / Differentiators (`<= 15 nF`)**: **`0805` `50V` `5%` C0G/NP0** SMD MLCCs for `C8` (`330pF`), `C11` (`470pF`), `C16` (`470pF`), `C2` (`2.2nF`), `C17` (`5.6nF`), `C1` (`10nF`), `C1B` (`10nF`), and `C18` (`15nF`) — eliminates DC-bias collapse, drift, and piezoelectric microphonics.
   - **Pitch-Sweep Envelope Timing (`C3`)**: **`1206` `50V` X7R** `470nF` SMD MLCC (DC-only path with negligible bias loss on `50V` `1206` dielectric).
   - **Main VCA Decay Envelope (`C19`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (marked `DNP` in JLCPCB CPL).
-  - **Power Reservoirs (`C4`, `C5`)**: `47µF / 35V` SMD aluminum electrolytic (`B.Cu`).
+  - **Power Reservoirs (`C4`, `C5`)**: `47µF / 35V` THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch).
   - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C6`, `C7`, `C9`, `C10`, `C12`, `C13`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
 - **Resistors & Trimmer**:
   - **General & `1%` VCO Cores**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred, including VCO core `100k`/`51k`, `R22 = 3.3k`, and `U2C` `100k`/`100k`).

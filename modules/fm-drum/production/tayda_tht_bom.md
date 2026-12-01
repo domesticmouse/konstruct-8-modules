@@ -1,13 +1,14 @@
 # FM Drum — Tayda THT Hardware BOM
 
 - **Sources**: [`modules/fm-drum/kicad/fm_drum.net`](../kicad/fm_drum.net), [`docs/specs/fm-drum.md`](../../../docs/specs/fm-drum.md), [`shared/circuits/parts.py`](../../../shared/circuits/parts.py)
-- **Live Verification Date**: `2026-11-30` (`taydaelectronics.com`, MOQ = 1 on all SKUs; re-check live stock and pricing before placing an order)
-- **Scope**: 17 active manual THT components per board (11 core SKUs + 2 required mating hardware items: 5× jack nuts + 1× `A-4819` red tact cap), excluding the 15× DNP `RH-5001` test points (`TP1`–`TP9`, `TP_ACC`, `TP_GND`, `TP_N12`, `TP_P12`, `TP_TRIG`, `TP_VCA`).
+- **Live Verification Date**: `2026-12-01` (`A-6764`; prior panel hardware `2026-11-30`, `taydaelectronics.com`, MOQ = 1 on all SKUs; re-check live stock and pricing before placing an order)
+- **Scope**: 19 active manual THT components per board (12 core SKUs + 2 required mating hardware items: 5× jack nuts + 1× `A-4819` red tact cap), excluding the 15× DNP `RH-5001` test points (`TP1`–`TP9`, `TP_ACC`, `TP_GND`, `TP_N12`, `TP_P12`, `TP_TRIG`, `TP_VCA`).
 
 ## Core THT Hardware (Per Board)
 
-| Refs | Qty/Board | Part / Function | MPN | Tayda SKU | Stock (2026-11-30) | Unit (USD) | Ext. (USD) | Notes |
+| Refs | Qty/Board | Part / Function | MPN | Tayda SKU | Stock | Unit (USD) | Ext. (USD) | Notes |
 | --- | :---: | --- | --- | --- | --- | ---: | ---: | --- |
+| `C4`, `C5` | 2 | `47µF` 35V 105°C radial electrolytic cap (`5 × 11 mm`, `2.0 mm` pitch) | `EWH1VM470D11OT` | [A-6764](https://www.taydaelectronics.com/47uf-35v-105c-aluminum-radial-electrolytic-capacitor-aishi.html) | In Stock (398,878; `2026-12-01`) | $0.06 | $0.12 | AISHI `WH Series`; `0.5 mm` leads fit `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills) on `B.Cu` |
 | `C19` | 1 | `1µF` 63V 5% WIMA MKS2 film cap (`5.0 mm` pitch) | `MKS2C041001F00JSSD` | [A-933](https://www.taydaelectronics.com/wima-mks2-1uf-63v-5-polyester-film-box-type-capacitor.html) | In Stock (2,707) | $0.69 | $0.69 | `7.2 × 5.0 × 10.0 mm`; fits `7.2 × 5.5 mm` footprint on `B.Cu` (netlist MPN `MKS2C041001F00`; in-stock 63V 5% `7.2 × 5.0 × 10.0 mm` alts: `A-8409` $0.25, `A-4755` $0.30) |
 | `D_TRIG` | 1 | `3 mm` Red Diffused LED (`TRIG`) | — | [A-261](https://www.taydaelectronics.com/led-3mm-red.html) | In Stock (3,988,415) | $0.02 | $0.02 | Red Diffuse `3 mm` (`2.0–2.2V` Vf @ `20 mA`, `4,000–6,000 mcd`); bezel-free PCB mount |
 | `J_PWR` | 1 | `2×5` (`10-pin`) `2.54 mm` shrouded IDC box header | `BHD10PHZT` | [A-2939](https://www.taydaelectronics.com/10-pin-box-header-connector-2-54mm.html) | In Stock (97,639) | $0.14 | $0.14 | ULO Group; keyed/shrouded (`20.30 × 9.1 × 9.0 mm` shroud), `B.Cu` Eurorack power entry |
@@ -32,7 +33,7 @@
 
 | Configuration | Core THT | Mating Hardware | 1-Board Total | 5-Board Batch (No Spares) |
 | --- | ---: | ---: | ---: | ---: |
-| **Standard (`A-4819` Red Cap + 5× Jack Nuts)** | $12.37 | $0.28 | **$12.65** | **$63.25** |
+| **Standard (`A-4819` Red Cap + 5× Jack Nuts)** | $12.49 | $0.28 | **$12.77** | **$63.85** |
 
 *All SKUs have MOQ = 1. Totals exclude shipping and non-BOM items below.*
 
@@ -54,3 +55,4 @@
 - **Potentiometer Shafts & Toggle Hardware**: All 6 Alpha `RD901F-40-15R1-*` SKUs (`A-1855`, `A-1882`, `A-1843`, `A-1848`, `A-1661`) use **`6.35 mm` (`1/4"`) smooth round metal shafts** (`15 mm` total length), non-detent rotation, and `M7×0.75` bushings (`7.2 mm` PTH GND drill, `11.0 mm` keepout) with nut and washer included. Both Dailywell `2MS1T1B1M2QES` toggles (`SW1`, `SW2`, `A-6087`) use **`10/48 UNS-2A`** bushings (`4.95 mm` mounting hole → `5.2 mm` PTH GND drill, `8.2 mm` keepout) and include nuts and washers.
 - **Indicator LED (`D_TRIG`, `A-261`) Mounting — No Bezel**: **No LED bezel** is used — `D_TRIG` is mounted directly on the main PCB (`F.Cu`) with its `Ø3.0 mm` dome protruding proud through the **`3.2 mm` NPTH** faceplate hole sized for the LED body, restrained from behind by the LED's integral rear body flange (`~Ø3.8–4.0 mm`, within the `4.0 mm` keepout); dry-fit the panel across the `10.5 mm` standoff before soldering leads.
 - **Hardware Inclusion Summary**: Potentiometers (`A-1855`, `A-1882`, `A-1843`, `A-1848`, `A-1661`) and toggles (`A-6087`) include nuts and washers; mono jacks (`A-7896`) **exclude nuts** and must be paired with `A-7899` (hex) or `A-7900` (knurled).
+- **Bulk Electrolytics (`C4`, `C5`, `A-6764`)**: AISHI `EWH1VM470D11OT` (`47µF / 35V`, `105°C`, `5 × 11 mm`, `2.0 mm` pitch, `0.5 mm` leads) mounts on `B.Cu` using `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills); `11.0 mm` body height extends `2.0 mm` taller than `J_PWR`'s `9.0 mm` shroud.

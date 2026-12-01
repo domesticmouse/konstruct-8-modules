@@ -1962,12 +1962,6 @@
     (property "Notes" "Tayda A-2939: ULO Group BHD10PHZT (9.0mm shroud)"
       (at 33.02 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "J_PWR"
-      (at 33.02 76.2 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:560"
-      (at 33.02 76.2 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 9afe83b0-a780-5628-8cee-d9f62311d8f1))
     (pin "2"
@@ -2055,12 +2049,6 @@
     (property "Notes" "3A 40V SMA reverse-polarity Schottky"
       (at 58.42 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "VD_PWR_POS"
-      (at 58.42 55.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:384"
-      (at 58.42 55.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 19a62adb-21be-5029-8f01-dae8e7919831))
     (pin "2"
@@ -2103,12 +2091,6 @@
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "D6.3xL7.7mm 230mA ripple; Alt: RVT100UF35V67RV0034 (C2836442)"
-      (at 74.93 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_BULK_P"
-      (at 74.93 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:314"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2177,12 +2159,6 @@
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 88.9 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_ENT_P"
-      (at 88.9 66.04 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2283,12 +2259,6 @@
     (property "Notes" "3A 40V SMA reverse-polarity Schottky"
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "VD_PWR_NEG"
-      (at 58.42 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:384"
-      (at 58.42 114.3 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d7c4a319-e564-5cdb-8308-7b03f254fc5b))
     (pin "2"
@@ -2331,12 +2301,6 @@
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "D6.3xL7.7mm 230mA ripple; Alt: RVT100UF35V67RV0034 (C2836442)"
-      (at 74.93 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_BULK_N"
-      (at 74.93 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:314"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2405,12 +2369,6 @@
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 88.9 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_ENT_N"
-      (at 88.9 104.14 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2514,12 +2472,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 33.02 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_P12_RAW"
-      (at 33.02 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 33.02 154.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid f964b65e-dedf-54c1-b64c-efe3a7e87f5a))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_P12_RAW") (unit 1)))))
@@ -2565,12 +2517,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 33.02 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_N12_RAW"
-      (at 33.02 187.96 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 33.02 187.96 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 96280f88-b40b-5f1d-867e-711633849526))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_N12_RAW") (unit 1)))))
@@ -2614,12 +2560,6 @@
       (at 33.02 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
-      (at 33.02 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_GND_L"
-      (at 33.02 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
       (at 33.02 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2721,12 +2661,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 76.2 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_GND_R"
-      (at 76.2 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 76.2 223.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 50148a99-2aa6-53f7-a763-1bdd7cdd979c))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_GND_R") (unit 1)))))
@@ -2796,12 +2730,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 165.1 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_K_P"
-      (at 165.1 31.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 165.1 31.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2676f568-9887-5220-b92d-91ab72066e3e))
     (pin "2"
@@ -2822,7 +2750,7 @@
     (property "Value" "47uF/35V"
       (at 180.34 41.91 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -2831,25 +2759,19 @@
     (property "Description" "Polarized capacitor"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 182.88 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_K_P"
-      (at 182.88 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2918,12 +2840,6 @@
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 199.39 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_K_P"
-      (at 199.39 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3000,12 +2916,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 217.17 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_P12_KICK"
-      (at 217.17 25.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 217.17 25.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 5b08f593-188b-5af2-8cd7-45ec9c24c900))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_P12_KICK") (unit 1)))))
@@ -3075,12 +2985,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 165.1 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_K_N"
-      (at 165.1 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 165.1 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 44300f49-d036-596e-acb5-1d1945ce22d7))
     (pin "2"
@@ -3101,7 +3005,7 @@
     (property "Value" "47uF/35V"
       (at 180.34 64.77 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3110,25 +3014,19 @@
     (property "Description" "Polarized capacitor"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 182.88 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_K_N"
-      (at 182.88 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3197,12 +3095,6 @@
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 199.39 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_K_N"
-      (at 199.39 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3279,12 +3171,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 217.17 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_N12_KICK"
-      (at 217.17 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 217.17 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a9579eb2-4695-539a-870d-eac0f9300f42))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_N12_KICK") (unit 1)))))
@@ -3354,12 +3240,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 165.1 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_S_P"
-      (at 165.1 102.87 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 165.1 102.87 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 057d97ed-c0ec-5df5-a50c-d2983663b0e1))
     (pin "2"
@@ -3380,7 +3260,7 @@
     (property "Value" "47uF/35V"
       (at 180.34 113.03 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3389,25 +3269,19 @@
     (property "Description" "Polarized capacitor"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 182.88 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_S_P"
-      (at 182.88 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3476,12 +3350,6 @@
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 199.39 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_S_P"
-      (at 199.39 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3558,12 +3426,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 217.17 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_P12_SNARE"
-      (at 217.17 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 217.17 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 9ef797ef-29b1-579d-a9d1-437522e6e01e))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_P12_SNARE") (unit 1)))))
@@ -3633,12 +3495,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 165.1 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_S_N"
-      (at 165.1 143.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 165.1 143.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2a82c61d-ba0a-53a7-80e2-11a9b6e27fb0))
     (pin "2"
@@ -3659,7 +3515,7 @@
     (property "Value" "47uF/35V"
       (at 180.34 135.89 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3668,25 +3524,19 @@
     (property "Description" "Polarized capacitor"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 182.88 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_S_N"
-      (at 182.88 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3755,12 +3605,6 @@
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 199.39 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_S_N"
-      (at 199.39 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3837,12 +3681,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 217.17 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_N12_SNARE"
-      (at 217.17 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 217.17 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 91f4d322-b457-5f96-b46e-5d20d25f74ad))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_N12_SNARE") (unit 1)))))
@@ -3912,12 +3750,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 165.1 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_H_P"
-      (at 165.1 173.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 165.1 173.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 112e5be8-b04e-538d-83c3-b4655f157727))
     (pin "2"
@@ -3938,7 +3770,7 @@
     (property "Value" "47uF/35V"
       (at 180.34 184.15 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -3947,25 +3779,19 @@
     (property "Description" "Polarized capacitor"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 182.88 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_H_P"
-      (at 182.88 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4034,12 +3860,6 @@
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 199.39 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_H_P"
-      (at 199.39 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4116,12 +3936,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 217.17 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_P12_HHAT"
-      (at 217.17 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 217.17 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid fc79c9f6-3a12-5c63-9127-fdf60bbe3a83))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_P12_HHAT") (unit 1)))))
@@ -4191,12 +4005,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 165.1 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_H_N"
-      (at 165.1 214.63 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 165.1 214.63 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e69fe793-e932-593e-88fe-d22927f12ada))
     (pin "2"
@@ -4217,7 +4025,7 @@
     (property "Value" "47uF/35V"
       (at 180.34 207.01 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -4226,25 +4034,19 @@
     (property "Description" "Polarized capacitor"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 182.88 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_H_N"
-      (at 182.88 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4313,12 +4115,6 @@
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 199.39 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_H_N"
-      (at 199.39 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4395,12 +4191,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 217.17 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_N12_HHAT"
-      (at 217.17 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 217.17 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a1b13c55-11a9-520d-9a76-fa56cfb626ca))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_N12_HHAT") (unit 1)))))
@@ -4470,12 +4260,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 294.64 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_F_P"
-      (at 294.64 31.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 294.64 31.75 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a2e08ea1-8038-5474-9873-dfcec965df0e))
     (pin "2"
@@ -4496,7 +4280,7 @@
     (property "Value" "47uF/35V"
       (at 309.88 41.91 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -4505,25 +4289,19 @@
     (property "Description" "Polarized capacitor"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 312.42 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_F_P"
-      (at 312.42 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4592,12 +4370,6 @@
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 328.93 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_F_P"
-      (at 328.93 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4674,12 +4446,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 346.71 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_P12_FM"
-      (at 346.71 25.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 346.71 25.4 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 03f13158-5cb3-54eb-b77d-ad5cee974dac))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_P12_FM") (unit 1)))))
@@ -4749,12 +4515,6 @@
     (property "Notes" "0.25W sacrificial fuse"
       (at 294.64 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_F_N"
-      (at 294.64 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 294.64 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 75c0b108-134f-5bd1-98f0-a2fc2618c65d))
     (pin "2"
@@ -4775,7 +4535,7 @@
     (property "Value" "47uF/35V"
       (at 309.88 64.77 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -4784,25 +4544,19 @@
     (property "Description" "Polarized capacitor"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 312.42 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_F_N"
-      (at 312.42 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4871,12 +4625,6 @@
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 328.93 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_F_N"
-      (at 328.93 63.5 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4953,12 +4701,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 346.71 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_N12_FM"
-      (at 346.71 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 346.71 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 6b96b1e9-cc5e-506c-9515-80f8715c039d))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_N12_FM") (unit 1)))))
@@ -5028,12 +4770,6 @@
     (property "Notes" "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)"
       (at 294.64 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_M_P"
-      (at 294.64 102.87 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 294.64 102.87 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 289729bc-2d48-5f3f-b610-22614cfb7fff))
     (pin "2"
@@ -5054,7 +4790,7 @@
     (property "Value" "47uF/35V"
       (at 309.88 113.03 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -5063,25 +4799,19 @@
     (property "Description" "Polarized capacitor"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 312.42 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_M_P"
-      (at 312.42 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5150,12 +4880,6 @@
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 328.93 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_M_P"
-      (at 328.93 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5232,12 +4956,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 346.71 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_P12_MIX"
-      (at 346.71 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 346.71 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 308fcb5c-e75c-51e9-a98b-a20fb4dda986))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_P12_MIX") (unit 1)))))
@@ -5307,12 +5025,6 @@
     (property "Notes" "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)"
       (at 294.64 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_M_N"
-      (at 294.64 143.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 294.64 143.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid ea8d922b-b1f2-524c-ae40-1f4f5bfed204))
     (pin "2"
@@ -5333,7 +5045,7 @@
     (property "Value" "47uF/35V"
       (at 309.88 135.89 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -5342,25 +5054,19 @@
     (property "Description" "Polarized capacitor"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 312.42 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_M_N"
-      (at 312.42 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5429,12 +5135,6 @@
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 328.93 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_M_N"
-      (at 328.93 134.62 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5511,12 +5211,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 346.71 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_N12_MIX"
-      (at 346.71 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 346.71 149.86 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e9e1187f-8aa3-5f4d-aecc-10c8f92f1d10))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_N12_MIX") (unit 1)))))
@@ -5586,12 +5280,6 @@
     (property "Notes" "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)"
       (at 294.64 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_HP_P"
-      (at 294.64 173.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 294.64 173.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid ae1da883-f6f8-5dba-81fa-d62b27e2bd69))
     (pin "2"
@@ -5612,7 +5300,7 @@
     (property "Value" "47uF/35V"
       (at 309.88 184.15 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -5621,25 +5309,19 @@
     (property "Description" "Polarized capacitor"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 312.42 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_HP_P"
-      (at 312.42 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5708,12 +5390,6 @@
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 328.93 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_HP_P"
-      (at 328.93 182.88 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5790,12 +5466,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 346.71 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_P12_HP"
-      (at 346.71 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 346.71 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid f22ced36-01fd-5b0c-bff6-ea55009beb62))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/a28bf7f5-4d22-5013-af12-2d901df57335" (reference "TP_P12_HP") (unit 1)))))
@@ -5865,12 +5535,6 @@
     (property "Notes" "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)"
       (at 294.64 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "R_PWR_HP_N"
-      (at 294.64 214.63 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 294.64 214.63 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 9b6b319e-826c-58ca-8149-29ab17110c8f))
     (pin "2"
@@ -5891,7 +5555,7 @@
     (property "Value" "47uF/35V"
       (at 309.88 207.01 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.4"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -5900,25 +5564,19 @@
     (property "Description" "Polarized capacitor"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836440"
+    (property "MPN" "EWH1VM470D11OT"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVT47UF35V67RV0039"
+    (property "Manufacturer" "AISHI"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-6764"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: RVT1V470M0605 (C970678)"
-      (at 312.42 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_PWR_HP_N"
-      (at 312.42 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:292"
+    (property "Notes" "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5987,12 +5645,6 @@
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 328.93 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "C_DEC_HP_N"
-      (at 328.93 205.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6067,12 +5719,6 @@
       (at 346.71 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
-      (at 346.71 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_N12_HP"
-      (at 346.71 220.98 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
       (at 346.71 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"

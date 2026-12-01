@@ -3442,12 +3442,6 @@
     (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
       (at 27.94 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_XS2"
-      (at 27.94 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:580"
-      (at 27.94 40.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
       (uuid d9f1a818-5c59-5b1e-b656-c30b84673e8e))
     (pin "T"
@@ -3549,12 +3543,6 @@
     (property "Silkscreen" "TUNE CV"
       (at 46.99 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R2"
-      (at 46.99 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:635"
-      (at 46.99 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid cdf0e565-6b0c-54a2-9400-c55678e66823))
     (pin "2"
@@ -3654,12 +3642,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 59.69 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R18"
-      (at 59.69 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 59.69 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 81c08181-c6c9-5054-b338-8562e296323d))
     (pin "2"
@@ -3702,12 +3684,6 @@
       (at 72.39 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Alt: BAT54S,215 (C47546)"
-      (at 72.39 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD_TCV"
-      (at 72.39 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:419"
       (at 72.39 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3781,12 +3757,6 @@
       (at 46.99 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TUNE"
-      (at 46.99 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R1"
-      (at 46.99 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:635"
       (at 46.99 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3888,12 +3858,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 59.69 80.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R19"
-      (at 59.69 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 59.69 80.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid dcbb5b6d-ecbd-5125-99b5-5456defe0622))
     (pin "2"
@@ -3933,12 +3897,6 @@
       (at 72.39 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 72.39 90.17 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R21"
-      (at 72.39 90.17 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 72.39 90.17 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4013,12 +3971,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 93.98 46.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_U1"
-      (at 93.98 46.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:494"
-      (at 93.98 46.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "5"
       (uuid e4de7f34-9d79-554d-b3d8-26bedd98646c))
     (pin "6"
@@ -4062,12 +4014,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 93.98 30.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R22"
-      (at 93.98 30.48 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 93.98 30.48 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d4161a35-8ede-5b88-bef6-f84d3588ce24))
     (pin "2"
@@ -4107,12 +4053,6 @@
       (at 113.03 46.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 113.03 46.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD1"
-      (at 113.03 46.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:406"
       (at 113.03 46.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4156,12 +4096,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 121.92 35.56 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R23"
-      (at 121.92 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 121.92 35.56 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid f1a8d6ce-5d9b-5451-b324-ed1b4bd40f64))
     (pin "2"
@@ -4201,12 +4135,6 @@
       (at 121.92 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 121.92 58.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R11"
-      (at 121.92 58.42 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 121.92 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4280,12 +4208,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 134.62 46.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VT1"
-      (at 134.62 46.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:441"
-      (at 134.62 46.99 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid fc62a370-d9bb-5808-b4eb-ff2874ec5c7c))
     (pin "2"
@@ -4327,12 +4249,6 @@
       (at 137.16 74.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 137.16 74.93 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C8"
-      (at 137.16 74.93 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 137.16 74.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4409,12 +4325,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 137.16 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_H_VDD"
-      (at 137.16 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 137.16 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 109ad415-08a7-5cdd-98de-49021ffc446d))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/03a85db1-d70b-5b74-af87-9bf01bd51121" (reference "TP_H_VDD") (unit 1)))))
@@ -4455,12 +4365,6 @@
       (at 154.94 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "50V 5% C0G/NP0; Alt: CC1206JKNPO9BN104 (C577121)"
-      (at 154.94 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C1"
-      (at 154.94 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:249"
       (at 154.94 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4534,12 +4438,6 @@
     (property "Notes" "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited"
       (at 166.37 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_DD1"
-      (at 166.37 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:516"
-      (at 166.37 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a0db4969-4ac5-595b-8713-e75793157a86))
     (pin "2"
@@ -4581,12 +4479,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 166.37 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R5"
-      (at 166.37 27.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 166.37 27.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e9bd90e9-74d6-5963-8820-b1b95e76642e))
     (pin "2"
@@ -4626,12 +4518,6 @@
       (at 182.88 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 182.88 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R12"
-      (at 182.88 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 182.88 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4676,12 +4562,6 @@
       (at 154.94 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "50V 5% C0G/NP0; Alt: CC1206JKNPO9BN104 (C577121)"
-      (at 154.94 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C2"
-      (at 154.94 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:249"
       (at 154.94 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4755,12 +4635,6 @@
     (property "Notes" "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited"
       (at 166.37 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_DD1"
-      (at 166.37 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:516"
-      (at 166.37 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "3"
       (uuid f361bd10-115c-5175-b68b-462be46bc77b))
     (pin "4"
@@ -4802,12 +4676,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 166.37 62.23 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R6"
-      (at 166.37 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 166.37 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 52eee26a-4103-5372-aa7b-69d6c077e585))
     (pin "2"
@@ -4847,12 +4715,6 @@
       (at 182.88 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 182.88 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R13"
-      (at 182.88 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 182.88 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4897,12 +4759,6 @@
       (at 154.94 113.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "50V 5% C0G/NP0; Alt: CC1206JKNPO9BN104 (C577121)"
-      (at 154.94 113.03 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C3"
-      (at 154.94 113.03 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:249"
       (at 154.94 113.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4976,12 +4832,6 @@
     (property "Notes" "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited"
       (at 166.37 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_DD1"
-      (at 166.37 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:516"
-      (at 166.37 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "5"
       (uuid 53e96ed9-d838-5462-a1c6-a46ef5716f71))
     (pin "6"
@@ -5023,12 +4873,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 166.37 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R7"
-      (at 166.37 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 166.37 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 940dd5fa-cc80-5cc2-86ad-cc740156b875))
     (pin "2"
@@ -5068,12 +4912,6 @@
       (at 182.88 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 182.88 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R14"
-      (at 182.88 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 182.88 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5118,12 +4956,6 @@
       (at 201.93 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "50V 5% C0G/NP0; Alt: CC1206JKNPO9BN104 (C577121)"
-      (at 201.93 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C4"
-      (at 201.93 44.45 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:249"
       (at 201.93 44.45 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5197,12 +5029,6 @@
     (property "Notes" "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited"
       (at 213.36 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_DD1"
-      (at 213.36 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:516"
-      (at 213.36 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "8"
       (uuid 7f9bb6c4-cadd-5009-a666-3dd510c1c162))
     (pin "9"
@@ -5244,12 +5070,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 213.36 27.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R8"
-      (at 213.36 27.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 213.36 27.94 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 71f9e506-c2cb-5e60-81c7-7e26ffad7dcd))
     (pin "2"
@@ -5289,12 +5109,6 @@
       (at 229.87 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 229.87 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R15"
-      (at 229.87 38.1 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 229.87 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5339,12 +5153,6 @@
       (at 201.93 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "50V 5% C0G/NP0; Alt: CC1206JKNPO9BN104 (C577121)"
-      (at 201.93 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C5"
-      (at 201.93 78.74 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:249"
       (at 201.93 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5418,12 +5226,6 @@
     (property "Notes" "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited"
       (at 213.36 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_DD1"
-      (at 213.36 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:516"
-      (at 213.36 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "10"
       (uuid 1277c1d6-9d21-5899-9588-06ddafb4e5d9))
     (pin "11"
@@ -5465,12 +5267,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 213.36 62.23 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R9"
-      (at 213.36 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 213.36 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 447b78b0-006a-5cc5-88ea-c816156a4b8a))
     (pin "2"
@@ -5510,12 +5306,6 @@
       (at 229.87 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 229.87 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R16"
-      (at 229.87 72.39 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 229.87 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5560,12 +5350,6 @@
       (at 201.93 113.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "50V 5% C0G/NP0; Alt: CC1206JKNPO9BN104 (C577121)"
-      (at 201.93 113.03 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C6"
-      (at 201.93 113.03 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:249"
       (at 201.93 113.03 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5639,12 +5423,6 @@
     (property "Notes" "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited"
       (at 213.36 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_DD1"
-      (at 213.36 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:516"
-      (at 213.36 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "12"
       (uuid 169ec39f-744d-5f7c-9fa8-6fff5e4f81b0))
     (pin "13"
@@ -5684,12 +5462,6 @@
       (at 213.36 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 213.36 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R10"
-      (at 213.36 96.52 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 213.36 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5733,12 +5505,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 229.87 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R17"
-      (at 229.87 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 229.87 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid ae8946a1-775a-5729-9274-424c0ecd0515))
     (pin "2"
@@ -5778,12 +5544,6 @@
       (at 213.36 133.35 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 213.36 133.35 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R20"
-      (at 213.36 133.35 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 213.36 133.35 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5854,12 +5614,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 261.62 62.23 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C7"
-      (at 261.62 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
-      (at 261.62 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid f84633d1-1b58-5720-9119-c21ef6219fc2))
     (pin "2"
@@ -5899,12 +5653,6 @@
       (at 274.32 62.23 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 274.32 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R24"
-      (at 274.32 62.23 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 274.32 62.23 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5950,12 +5698,6 @@
       (at 304.8 64.77 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
-      (at 304.8 64.77 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_U1"
-      (at 304.8 64.77 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:494"
       (at 304.8 64.77 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6028,12 +5770,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 295.91 49.53 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C9"
-      (at 295.91 49.53 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
-      (at 295.91 49.53 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 1c3b4f19-6b34-5e13-8f15-dd3403585b6d))
     (pin "2"
@@ -6073,12 +5809,6 @@
       (at 313.69 49.53 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Extended"
-      (at 313.69 49.53 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C11"
-      (at 313.69 49.53 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
       (at 313.69 49.53 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6125,12 +5855,6 @@
     (property "Notes" "Alt: 0603WAF8203T5E (C23252)"
       (at 304.8 30.48 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R26"
-      (at 304.8 30.48 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 304.8 30.48 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 73cf51e6-ca5d-56a9-b6d5-36b02aaf6fa0))
     (pin "2"
@@ -6173,12 +5897,6 @@
       (at 336.55 39.37 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "TONE"
-      (at 336.55 39.37 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R3"
-      (at 336.55 39.37 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:635"
       (at 336.55 39.37 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6253,12 +5971,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 349.25 48.26 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R29"
-      (at 349.25 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 349.25 48.26 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid f1288b9f-d291-5293-8fc4-1f70f0382233))
     (pin "2"
@@ -6330,12 +6042,6 @@
     (property "Notes" "Alt: A-8409 (Faratronic), A-4755 (KEMET)"
       (at 261.62 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C16"
-      (at 261.62 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:343"
-      (at 261.62 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 16fd3f1f-4f7a-5005-9bf8-8c28a599ca66))
     (pin "2"
@@ -6375,12 +6081,6 @@
       (at 267.97 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 267.97 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R33"
-      (at 267.97 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 267.97 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6427,12 +6127,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 278.13 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VT2"
-      (at 278.13 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:441"
-      (at 278.13 111.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid b0f814dc-77f8-52a4-91f9-89846ebb8e41))
     (pin "2"
@@ -6474,12 +6168,6 @@
       (at 280.67 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 280.67 124.46 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R36"
-      (at 280.67 124.46 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 280.67 124.46 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6550,12 +6238,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 289.56 116.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C21"
-      (at 289.56 116.84 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
-      (at 289.56 116.84 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a86b93ca-b054-5321-a365-5e8a33bf8352))
     (pin "2"
@@ -6624,12 +6306,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 299.72 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD6"
-      (at 299.72 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:406"
-      (at 299.72 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid dfd93406-fe5d-5d82-bca8-7fb68210267e))
     (pin "2"
@@ -6669,12 +6345,6 @@
       (at 316.23 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Extended"
-      (at 316.23 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C23"
-      (at 316.23 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
       (at 316.23 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6718,12 +6388,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 331.47 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C24"
-      (at 331.47 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
-      (at 331.47 106.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 91d2ccfb-de82-5df6-b85e-789ecac951ac))
     (pin "2"
@@ -6763,12 +6427,6 @@
       (at 339.09 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 339.09 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R44"
-      (at 339.09 118.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 339.09 118.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6842,12 +6500,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 353.06 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_U1"
-      (at 353.06 109.22 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:494"
-      (at 353.06 109.22 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "8"
       (uuid 8254750b-0f6b-505b-8054-a3976cba339a))
     (pin "9"
@@ -6891,12 +6543,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 345.44 88.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R46"
-      (at 345.44 88.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 345.44 88.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d30213f4-a45d-583e-987c-eb180a0883f4))
     (pin "2"
@@ -6936,12 +6582,6 @@
       (at 345.44 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 345.44 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R43"
-      (at 345.44 129.54 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 345.44 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7012,12 +6652,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 355.6 121.92 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R45"
-      (at 355.6 121.92 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 355.6 121.92 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a0d42d1e-a506-53f0-a081-05e339f269b9))
     (pin "2"
@@ -7065,12 +6699,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 367.03 99.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_H_OUT"
-      (at 367.03 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 367.03 99.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 7f7d41dc-3e48-5e7b-a599-cb05a0c4aaf5))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/03a85db1-d70b-5b74-af87-9bf01bd51121" (reference "TP_H_OUT") (unit 1)))))
@@ -7108,12 +6736,6 @@
       (at 375.92 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 375.92 109.22 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R47"
-      (at 375.92 109.22 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 375.92 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7161,12 +6783,6 @@
       (at 393.7 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
-      (at 393.7 109.22 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_XS5"
-      (at 393.7 109.22 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:580"
       (at 393.7 109.22 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -7245,12 +6861,6 @@
     (property "Notes" "Pair with snap-on red round cap (Tayda A-4819)"
       (at 33.02 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_SW1"
-      (at 33.02 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:676"
-      (at 33.02 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 413403fc-0af2-52f5-ac21-14db83674850))
     (pin "2"
@@ -7292,12 +6902,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 46.99 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R48"
-      (at 46.99 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 46.99 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 108daea2-e5c0-56bb-89fd-0e8245464732))
     (pin "2"
@@ -7337,12 +6941,6 @@
       (at 55.88 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 55.88 177.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R49"
-      (at 55.88 177.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 55.88 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7413,12 +7011,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 64.77 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C10B"
-      (at 64.77 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
-      (at 64.77 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e123fe62-02a3-5811-873d-b8981cb19bb6))
     (pin "2"
@@ -7458,12 +7050,6 @@
       (at 73.66 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 73.66 177.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD9"
-      (at 73.66 177.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:406"
       (at 73.66 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7534,12 +7120,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 82.55 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD10"
-      (at 82.55 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:406"
-      (at 82.55 167.64 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid ef3a59c6-092c-5bd5-95fc-0d385ac45787))
     (pin "2"
@@ -7585,12 +7165,6 @@
       (at 27.94 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
-      (at 27.94 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_XS4"
-      (at 27.94 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:580"
       (at 27.94 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -7690,12 +7264,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 44.45 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R25"
-      (at 44.45 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 44.45 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 60730005-34fd-5f7c-a235-b889d95623b5))
     (pin "2"
@@ -7764,12 +7332,6 @@
     (property "JLCPCB_Class" "Extended"
       (at 53.34 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C10"
-      (at 53.34 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:234"
-      (at 53.34 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid dd489b17-11f9-5003-9e75-2f85cad32518))
     (pin "2"
@@ -7809,12 +7371,6 @@
       (at 63.5 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 63.5 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R30"
-      (at 63.5 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 63.5 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7883,12 +7439,6 @@
       (at 73.66 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 73.66 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD4"
-      (at 73.66 208.28 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:406"
       (at 73.66 208.28 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7962,12 +7512,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 99.06 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_U1"
-      (at 99.06 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:494"
-      (at 99.06 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "12"
       (uuid 92baff2f-bcec-5a6d-9cb8-da2ad6ed7f65))
     (pin "13"
@@ -8011,12 +7555,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 107.95 215.9 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R32"
-      (at 107.95 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 107.95 215.9 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 661f8dda-3a99-570f-ba93-a39960218729))
     (pin "2"
@@ -8056,12 +7594,6 @@
       (at 107.95 226.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 107.95 226.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R31"
-      (at 107.95 226.06 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 107.95 226.06 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8132,12 +7664,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 118.11 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R35"
-      (at 118.11 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 118.11 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2e5d843f-69fe-5567-9a9e-6a87f382df63))
     (pin "2"
@@ -8177,12 +7703,6 @@
       (at 124.46 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 124.46 212.09 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R38"
-      (at 124.46 212.09 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 124.46 212.09 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8256,12 +7776,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 132.08 198.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VT4"
-      (at 132.08 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:441"
-      (at 132.08 198.12 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d3ed4307-522b-5b73-aa1f-072b3d2e4eb3))
     (pin "2"
@@ -8311,12 +7825,6 @@
     (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
       (at 139.7 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "TP_H_TRIG"
-      (at 139.7 194.31 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:738"
-      (at 139.7 194.31 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid e2057629-67d7-5a31-9445-e557adc2eddb))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/03a85db1-d70b-5b74-af87-9bf01bd51121" (reference "TP_H_TRIG") (unit 1)))))
@@ -8361,12 +7869,6 @@
       (at 27.94 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
-      (at 27.94 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_XS1"
-      (at 27.94 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:580"
       (at 27.94 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -8439,12 +7941,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 44.45 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R34"
-      (at 44.45 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 44.45 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 691cfcdf-c046-5fd3-bbb3-80b19204f8af))
     (pin "2"
@@ -8487,12 +7983,6 @@
       (at 62.23 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Alt: BAT54S,215 (C47546)"
-      (at 62.23 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD5"
-      (at 62.23 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:419"
       (at 62.23 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8569,12 +8059,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 82.55 238.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VT3"
-      (at 82.55 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:478"
-      (at 82.55 238.76 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 838326e1-a96f-5f9a-95f7-ba70d8808983))
     (pin "2"
@@ -8645,12 +8129,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 96.52 233.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R37"
-      (at 96.52 233.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 96.52 233.68 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 2460c694-bd0d-551d-81d3-b5db1a9ab651))
     (pin "2"
@@ -8690,12 +8168,6 @@
       (at 33.02 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 33.02 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R_LED_CHG"
-      (at 33.02 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 33.02 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8739,12 +8211,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 45.72 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD11"
-      (at 45.72 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:406"
-      (at 45.72 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 522db851-a746-55ff-8e6d-e17a685b9ee7))
     (pin "2"
@@ -8784,12 +8250,6 @@
       (at 55.88 270.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Extended"
-      (at 55.88 270.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C_LED"
-      (at 55.88 270.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:219"
       (at 55.88 270.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8858,12 +8318,6 @@
       (at 72.39 270.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 72.39 270.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R_LED_DIS"
-      (at 72.39 270.51 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 72.39 270.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8937,12 +8391,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 91.44 264.16 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VT7"
-      (at 91.44 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:441"
-      (at 91.44 264.16 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid d3f3a5b1-161e-5652-bba0-dd1e54f3912a))
     (pin "2"
@@ -8984,12 +8432,6 @@
       (at 93.98 271.78 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 93.98 271.78 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R_LED_E"
-      (at 93.98 271.78 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 93.98 271.78 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9066,12 +8508,6 @@
     (property "Notes" "Tayda A-261 3mm red diffused LED (or color-matched 3mm diffused equivalent)"
       (at 119.38 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_D_TRIG"
-      (at 119.38 259.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:696"
-      (at 119.38 259.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 78670eb4-0e1b-51b4-9f6b-6fbb9169e7e5))
     (pin "2"
@@ -9116,12 +8552,6 @@
     (property "Notes" "Alt: 0603WAF3300T5E (C23138, Basic)"
       (at 133.35 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R_LED_C"
-      (at 133.35 259.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 133.35 259.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 979d8f94-70ab-5f36-84db-bea2a6b7d014))
     (pin "2"
@@ -9161,12 +8591,6 @@
       (at 176.53 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 176.53 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD8"
-      (at 176.53 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:406"
       (at 176.53 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9211,12 +8635,6 @@
       (at 184.15 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Alt: 1206B474K500NT (C1871)"
-      (at 184.15 184.15 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C22"
-      (at 184.15 184.15 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:264"
       (at 184.15 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9285,12 +8703,6 @@
       (at 198.12 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 198.12 184.15 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R40"
-      (at 198.12 184.15 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 198.12 184.15 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9364,12 +8776,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 227.33 172.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VT6"
-      (at 227.33 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:441"
-      (at 227.33 172.72 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid acce6dd4-0525-528f-bd87-95195597d3fc))
     (pin "2"
@@ -9411,12 +8817,6 @@
       (at 259.08 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 259.08 177.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R42"
-      (at 259.08 177.8 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
       (at 259.08 177.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9464,12 +8864,6 @@
       (at 170.18 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
-      (at 170.18 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_XS3"
-      (at 170.18 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:580"
       (at 170.18 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -9569,12 +8963,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 187.96 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R39"
-      (at 187.96 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 187.96 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 0d46f155-f0e4-57d9-9af0-fe49f30ab265))
     (pin "2"
@@ -9617,12 +9005,6 @@
       (at 205.74 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "Alt: BAT54S,215 (C47546)"
-      (at 205.74 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VD7"
-      (at 205.74 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:419"
       (at 205.74 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9699,12 +9081,6 @@
     (property "Notes" "Explicit B gain bin"
       (at 226.06 245.11 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_VT5"
-      (at 226.06 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:478"
-      (at 226.06 245.11 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 8d9c7747-e770-5f08-adca-bdf2c79284bc))
     (pin "2"
@@ -9775,12 +9151,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 228.6 228.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R41"
-      (at 228.6 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:179"
-      (at 228.6 228.6 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid a35c7500-391f-5c40-b2ca-7e305bdca95e))
     (pin "2"
@@ -9823,12 +9193,6 @@
       (at 228.6 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Silkscreen" "DECAY"
-      (at 228.6 207.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_R4"
-      (at 228.6 207.01 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:635"
       (at 228.6 207.01 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9906,12 +9270,6 @@
     (property "Notes" "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)"
       (at 367.03 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_U1"
-      (at 367.03 194.31 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:494"
-      (at 367.03 194.31 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "4"
       (uuid 3a91bdf8-54ca-5472-a531-5b93f2f7d38c))
     (pin "11"
@@ -9953,12 +9311,6 @@
     (property "JLCPCB_Class" "Basic"
       (at 356.87 186.69 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C17"
-      (at 356.87 186.69 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
-      (at 356.87 186.69 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
       (uuid 11b8f97b-7272-5182-a34f-2c1b7ed42b0e))
     (pin "2"
@@ -9998,12 +9350,6 @@
       (at 356.87 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "JLCPCB_Class" "Basic"
-      (at 356.87 201.93 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_C18"
-      (at 356.87 201.93 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:204"
       (at 356.87 201.93 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10075,12 +9421,6 @@
       (at 393.7 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Notes" "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited"
-      (at 393.7 194.31 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Tag" "H_DD1"
-      (at 393.7 194.31 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:516"
       (at 393.7 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "7"

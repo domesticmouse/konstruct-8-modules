@@ -293,25 +293,24 @@ def trimmer_smd_3x3(value: str, *, ref: str, tag: str = "") -> Part:
 
 
 def c_elec_47u_35v(*, ref: str, tag: str = "") -> Part:
-    """Instantiate a 47uF 35V SMD aluminum electrolytic bulk reservoir (D6.3xL5.4mm)."""
+    """Instantiate a 47uF 35V THT radial aluminum electrolytic bulk reservoir (D5xL11mm, P2.0mm)."""
     part = Part(
         "Device",
         "C_Polarized",
         value="47uF/35V",
         ref=ref,
-        footprint="Capacitor_SMD:CP_Elec_6.3x5.4",
+        footprint="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
         tag=tag or ref,
     )
-    return _apply_catalog(
-        part,
-        CatalogSpec(
-            "C2836440",
-            "RVT47UF35V67RV0039",
-            "KNSCHA",
-            "Extended",
-            "Alt: RVT1V470M0605 (C970678)",
-        ),
+    part.fields["MPN"] = "EWH1VM470D11OT"
+    part.fields["Manufacturer"] = "AISHI"
+    part.fields["Tayda"] = "A-6764"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Notes"] = (
+        "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads"
     )
+    part.exclude_from_pos_files = True
+    return part
 
 
 def c_elec_100u_35v(*, ref: str, tag: str = "") -> Part:
