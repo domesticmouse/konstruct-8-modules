@@ -10,6 +10,8 @@ from collections.abc import Sequence
 
 import pcbnew
 
+from .fillet import enable_pth_and_via_teardrops, fillet_board_tracks
+
 
 def _wide_clearance_offsets(tier: int) -> tuple[tuple[int, int], ...]:
     """Extra 0.25 mm grid offsets needed so wide tracks clear existing 0.25 mm tracks."""
@@ -2388,6 +2390,8 @@ def route_and_pour_board(
     stitch_grid_mm: float = 9.0,
     max_expansions: int = 0,
     min_island_area_mm2: float = 6.0,
+    fillet_radius_mm: float = 1.0,
+    enable_teardrops: bool = True,
 ) -> None:
     """Route all non-GND nets with DFM rules, stitch GND vias, and pour GND zones."""
     promoted_nets: list[str] = []
@@ -2454,6 +2458,31 @@ def route_and_pour_board(
 
     if failed_net is not None or router is None:
         raise RuntimeError(last_err)
+
+    if fillet_radius_mm > 0.0:
+        routing_pcb_layers = (
+            (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In2_Cu)
+            if board.GetCopperLayerCount() >= 4
+            else (pcbnew.F_Cu, pcbnew.B_Cu)
+        )
+        filleted, eligible = fillet_board_tracks(
+            board,
+            x0,
+            y0,
+            x1,
+            y1,
+            max_radius_mm=fillet_radius_mm,
+            clearance=clearance,
+            edge_clearance=edge_clearance,
+            qr_rects=qr_rects,
+            router=router,
+            routing_pcb_layers=routing_pcb_layers,
+        )
+        print(
+            f"  Filleted {filleted}/{eligible} track corner(s) "
+            f"(adaptive r <= {fillet_radius_mm:.2f} mm).",
+            flush=True,
+        )
 
     # Board-wide GND stitching vias on a regular grid (skipping keepouts/pads/tracks).
     gnd_net = net_items.get("GND")
@@ -2629,3 +2658,11 @@ def route_and_pour_board(
                     f"(threshold >= {min_island_area_mm2:.1f} mm^2).",
                     flush=True,
                 )
+
+    if enable_teardrops:
+        td_pth, td_vias = enable_pth_and_via_teardrops(board)
+        print(
+            f"  Enabled KiCad teardrops on {td_pth} PTH pad(s) and {td_vias} via(s) "
+            "(SMD pads off).",
+            flush=True,
+        )

@@ -34,6 +34,7 @@ else:
         load_footprint,
         populate_footprints,
     )
+    from .fillet import enable_pth_and_via_teardrops, fillet_board_tracks
     from .placement import (
         load_placement,
         mounting_holes_to_board_coords,
@@ -75,10 +76,12 @@ else:
         "assign_nets",
         "create_base_board",
         "custom_fp_dirs",
+        "enable_pth_and_via_teardrops",
         "ensure_kicad_python",
         "export_mainboard_production",
         "extract_keepout_circles",
         "extract_pad_geometry",
+        "fillet_board_tracks",
         "get_footprint_field",
         "inspect_pcb_silkscreen",
         "load_footprint",
