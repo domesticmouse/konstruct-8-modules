@@ -54,25 +54,47 @@ SILK_LAYOUT_PATH = MODULE_DIR / "silk_layout.json"
 
 
 def _relieve_xs3_sleeve_thermal(board: pcbnew.BOARD, x0: float, y0: float) -> bool:
-    """Delay DECAY_POT_BOT's 45 deg bend past XS3.S so B.Cu pour forms >= 2 thermal spokes."""
+    """Nudge tracks around XS3.S and XS1.S so F.Cu/B.Cu GND pours form >= 2 thermal spokes."""
     moved = False
-    for trk in board.GetTracks():
+    degenerate: list[pcbnew.PCB_TRACK] = []
+    for trk in list(board.GetTracks()):
         if isinstance(trk, pcbnew.PCB_VIA) or not isinstance(trk, pcbnew.PCB_TRACK):
             continue
-        if trk.GetLayer() != pcbnew.B_Cu or trk.GetNetname() != "DECAY_POT_BOT":
-            continue
+        layer = trk.GetLayer()
+        net = trk.GetNetname()
         for setter, getter in (
             (trk.SetStart, trk.GetStart),
             (trk.SetEnd, trk.GetEnd),
         ):
             pt = getter()
             lx, ly = pt.x / 1e6 - x0, pt.y / 1e6 - y0
-            if abs(lx - 32.50) < 0.02 and abs(ly - 73.50) < 0.02:
-                setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 32.50), pcbnew.FromMM(y0 + 75.50)))
-                moved = True
-            elif abs(lx - 30.75) < 0.02 and abs(ly - 75.25) < 0.02:
-                setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 30.75), pcbnew.FromMM(y0 + 77.25)))
-                moved = True
+            if layer == pcbnew.B_Cu and net == "DECAY_POT_BOT":
+                if abs(lx - 32.50) < 0.02 and abs(ly - 73.50) < 0.02:
+                    setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 32.50), pcbnew.FromMM(y0 + 75.50)))
+                    moved = True
+                elif abs(lx - 30.75) < 0.02 and abs(ly - 75.25) < 0.02:
+                    setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 30.75), pcbnew.FromMM(y0 + 77.25)))
+                    moved = True
+            elif layer == pcbnew.F_Cu and net == "VCA_OUT":
+                if abs(lx - 28.75) < 0.02 and abs(ly - 74.00) < 0.02:
+                    setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 27.75), pcbnew.FromMM(y0 + 73.00)))
+                    moved = True
+                elif abs(lx - 30.50) < 0.02 and abs(ly - 74.00) < 0.02:
+                    setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 29.50), pcbnew.FromMM(y0 + 73.00)))
+                    moved = True
+            elif layer == pcbnew.B_Cu and net == "ACC_NORM":
+                if abs(lx - 17.50) < 0.02 and abs(ly - 91.00) < 0.02:
+                    setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 17.00), pcbnew.FromMM(y0 + 91.00)))
+                    moved = True
+                elif (abs(lx - 17.50) < 0.02 and abs(ly - 93.25) < 0.02) or (
+                    abs(lx - 17.25) < 0.02 and abs(ly - 93.50) < 0.02
+                ):
+                    setter(pcbnew.VECTOR2I(pcbnew.FromMM(x0 + 17.00), pcbnew.FromMM(y0 + 93.25)))
+                    moved = True
+        if trk.GetStart() == trk.GetEnd():
+            degenerate.append(trk)
+    for trk in degenerate:
+        board.Remove(trk)
     if moved:
         board.BuildConnectivity()
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
