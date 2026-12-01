@@ -2165,6 +2165,195 @@ def _attempt_route(
     return router, None, "", cell_penalty, unlinked_post
 
 
+def _compute_cell_depths(valid_cells: list[tuple[int, int]]) -> dict[tuple[int, int], int]:
+    """Compute 4-connected interior BFS depth (1 at boundary) for a set of grid cells."""
+    valid_set = set(valid_cells)
+    depth: dict[tuple[int, int], int] = {}
+    queue: deque[tuple[int, int]] = deque()
+    for gx, gy in valid_cells:
+        if any(
+            (gx + dx, gy + dy) not in valid_set
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+        ):
+            depth[(gx, gy)] = 1
+            queue.append((gx, gy))
+    while queue:
+        gx, gy = queue.popleft()
+        next_d = depth[(gx, gy)] + 1
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nb = (gx + dx, gy + dy)
+            if nb in valid_set and nb not in depth:
+                depth[nb] = next_d
+                queue.append(nb)
+    return depth
+
+
+def _stitch_removed_gnd_pockets(
+    board: pcbnew.BOARD,
+    router: GridRouter,
+    gnd_net: pcbnew.NETINFO_ITEM,
+    zones_list: list[pcbnew.ZONE],
+    *,
+    min_island_area_mm2: float = 6.0,
+    min_via_spacing_mm: float = 3.5,
+) -> int:
+    """Stitch isolated GND pour pockets >= min_island_area_mm2 to the opposite GND plane."""
+    if (
+        min_island_area_mm2 <= 0.0
+        or len(zones_list) < 2
+        or not hasattr(pcbnew, "ISLAND_REMOVAL_MODE_NEVER")
+        or not hasattr(pcbnew, "ISLAND_REMOVAL_MODE_ALWAYS")
+    ):
+        return 0
+
+    in1_zone = next((z for z in zones_list if z.GetFirstLayer() == pcbnew.In1_Cu), None)
+    gnd_code = gnd_net.GetNetCode()
+    min_spacing_sq = min_via_spacing_mm * min_via_spacing_mm
+    total_added = 0
+
+    for _pass in range(2):
+        always_polys = {
+            z.GetFirstLayer(): pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(z.GetFirstLayer()))
+            for z in zones_list
+        }
+        try:
+            for z in zones_list:
+                z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_NEVER)
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+            never_polys = {
+                z.GetFirstLayer(): pcbnew.SHAPE_POLY_SET(z.GetFilledPolysList(z.GetFirstLayer()))
+                for z in zones_list
+            }
+        finally:
+            for z in zones_list:
+                z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
+
+        pockets: list[tuple[float, pcbnew.SHAPE_POLY_SET, pcbnew.SHAPE_POLY_SET]] = []
+        for z in zones_list:
+            ly_id = z.GetFirstLayer()
+            if ly_id == pcbnew.In1_Cu:
+                continue
+            if in1_zone is not None:
+                opp_ly = pcbnew.In1_Cu
+            elif ly_id == pcbnew.F_Cu:
+                opp_ly = pcbnew.B_Cu
+            elif ly_id == pcbnew.B_Cu:
+                opp_ly = pcbnew.F_Cu
+            else:
+                continue
+            opp_poly = always_polys.get(opp_ly)
+            if opp_poly is None:
+                continue
+            removed = pcbnew.SHAPE_POLY_SET(never_polys[ly_id])
+            removed.BooleanSubtract(always_polys[ly_id])
+            for idx_r in range(removed.OutlineCount()):
+                ps = removed.Subset(idx_r, idx_r + 1)
+                area_mm2 = ps.Area() / 1e12
+                if area_mm2 >= min_island_area_mm2:
+                    pockets.append((area_mm2, opp_poly, ps))
+
+        pockets.sort(key=lambda item: item[0], reverse=True)
+        pass_vias: list[pcbnew.PCB_VIA] = []
+
+        for area_mm2, opp_poly, ps in pockets:
+            bb = ps.BBox()
+            bx0_g = max(2, math.floor((pcbnew.ToMM(bb.GetLeft()) - router.x0) / router.step))
+            bx1_g = min(
+                router.nx - 3,
+                math.ceil((pcbnew.ToMM(bb.GetRight()) - router.x0) / router.step),
+            )
+            by0_g = max(2, math.floor((pcbnew.ToMM(bb.GetTop()) - router.y0) / router.step))
+            by1_g = min(
+                router.ny - 3,
+                math.ceil((pcbnew.ToMM(bb.GetBottom()) - router.y0) / router.step),
+            )
+            valid_cells: list[tuple[int, int]] = []
+            for gy_i in range(by0_g, by1_g + 1):
+                vm = router.y0 + gy_i * router.step
+                for gx_i in range(bx0_g, bx1_g + 1):
+                    um = router.x0 + gx_i * router.step
+                    pt_c = pcbnew.VECTOR2I(pcbnew.FromMM(um), pcbnew.FromMM(vm))
+                    if (
+                        ps.Contains(pt_c)
+                        and opp_poly.Contains(pt_c)
+                        and router.can_place_via(gx_i, gy_i, gnd_code)
+                    ):
+                        valid_cells.append((gx_i, gy_i))
+            if not valid_cells:
+                continue
+
+            depth = _compute_cell_depths(valid_cells)
+            sum_x = 0.0
+            sum_y = 0.0
+            for gx_i, gy_i in valid_cells:
+                um, vm = router.to_mm(gx_i, gy_i)
+                sum_x += um
+                sum_y += vm
+            cx_bb = sum_x / len(valid_cells)
+            cy_bb = sum_y / len(valid_cells)
+
+            target_vias = 1 if area_mm2 < 16.0 else min(4, int(area_mm2 // 16.0) + 1)
+            placed_mm: list[tuple[float, float]] = []
+
+            for via_idx in range(target_vias):
+                if via_idx == 0:
+                    best_cell = max(
+                        valid_cells,
+                        key=lambda cell: (
+                            min(depth[cell], 3),
+                            -(
+                                (router.to_mm(cell[0], cell[1])[0] - cx_bb) ** 2
+                                + (router.to_mm(cell[0], cell[1])[1] - cy_bb) ** 2
+                            ),
+                        ),
+                    )
+                else:
+                    spaced: list[tuple[tuple[int, int], float]] = []
+                    for cell in valid_cells:
+                        if not router.can_place_via(cell[0], cell[1], gnd_code):
+                            continue
+                        um, vm = router.to_mm(cell[0], cell[1])
+                        min_d2 = min((um - px) ** 2 + (vm - py) ** 2 for px, py in placed_mm)
+                        if min_d2 >= min_spacing_sq:
+                            spaced.append((cell, min_d2))
+                    if not spaced:
+                        break
+                    best_cell = max(spaced, key=lambda item: (min(depth[item[0]], 2), item[1]))[0]
+
+                vx, vy = router.to_mm(best_cell[0], best_cell[1])
+                pass_vias.append(add_via(board, vx, vy, gnd_net))
+                placed_mm.append((vx, vy))
+                router.mark_via_obstacle(vx, vy, 0.70, gnd_code)
+
+        # Always refill with ISLAND_REMOVAL_MODE_ALWAYS restored so NEVER islands never linger.
+        board.BuildConnectivity()
+        pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        board.BuildConnectivity()
+
+        kept = 0
+        pruned = 0
+        for via in pass_vias:
+            vpos = via.GetPosition()
+            connected_layers = sum(
+                1 for z in zones_list if z.HitTestFilledArea(z.GetFirstLayer(), vpos)
+            )
+            if connected_layers < 2:
+                board.Delete(via)
+                pruned += 1
+            else:
+                kept += 1
+        if pruned > 0:
+            board.BuildConnectivity()
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+            board.BuildConnectivity()
+
+        total_added += kept
+        if kept == 0:
+            break
+
+    return total_added
+
+
 def route_and_pour_board(
     board: pcbnew.BOARD,
     footprints: dict[str, pcbnew.FOOTPRINT],
@@ -2198,6 +2387,7 @@ def route_and_pour_board(
     max_retries: int = 12,
     stitch_grid_mm: float = 9.0,
     max_expansions: int = 0,
+    min_island_area_mm2: float = 6.0,
 ) -> None:
     """Route all non-GND nets with DFM rules, stitch GND vias, and pour GND zones."""
     promoted_nets: list[str] = []
@@ -2423,5 +2613,19 @@ def route_and_pour_board(
                 board.BuildConnectivity()
                 print(
                     f"  Added {added_island_vias} targeted GND island stitching via(s).",
+                    flush=True,
+                )
+
+            added_pocket_vias = _stitch_removed_gnd_pockets(
+                board,
+                router,
+                gnd_net,
+                zones_list,
+                min_island_area_mm2=min_island_area_mm2,
+            )
+            if added_pocket_vias > 0:
+                print(
+                    f"  Added {added_pocket_vias} GND pocket stitching via(s) "
+                    f"(threshold >= {min_island_area_mm2:.1f} mm^2).",
                     flush=True,
                 )
