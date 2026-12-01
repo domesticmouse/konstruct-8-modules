@@ -2069,7 +2069,7 @@
     (property "Value" "100uF/35V"
       (at 72.39 67.31 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -2078,19 +2078,19 @@
     (property "Description" "Polarized capacitor"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836437"
+    (property "MPN" "JRB1V101M02500630120000B"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVE100UF35V67RV0072"
+    (property "Manufacturer" "JB Capacitors"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-987"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "D6.3xL7.7mm 230mA ripple; Alt: RVT100UF35V67RV0034 (C2836442)"
+    (property "Notes" "Tayda A-987 (alt A-4538); JB Capacitors JRB 100uF 35V 105C radial, D6.3xL11mm, 2.5mm pitch, 0.5mm leads"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2279,7 +2279,7 @@
     (property "Value" "100uF/35V"
       (at 72.39 105.41 0)
       (effects (font (size 1.27 1.27)) (justify right)))
-    (property "Footprint" "Capacitor_SMD:CP_Elec_6.3x7.7"
+    (property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "~"
@@ -2288,19 +2288,19 @@
     (property "Description" "Polarized capacitor"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2836437"
+    (property "MPN" "JRB1V101M02500630120000B"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RVE100UF35V67RV0072"
+    (property "Manufacturer" "JB Capacitors"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "KNSCHA"
+    (property "Tayda" "A-987"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
+    (property "JLCPCB_Class" "Manual THT"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "D6.3xL7.7mm 230mA ripple; Alt: RVT100UF35V67RV0034 (C2836442)"
+    (property "Notes" "Tayda A-987 (alt A-4538); JB Capacitors JRB 100uF 35V 105C radial, D6.3xL11mm, 2.5mm pitch, 0.5mm leads"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"

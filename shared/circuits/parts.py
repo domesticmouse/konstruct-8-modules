@@ -314,25 +314,25 @@ def c_elec_47u_35v(*, ref: str, tag: str = "") -> Part:
 
 
 def c_elec_100u_35v(*, ref: str, tag: str = "") -> Part:
-    """Instantiate a 100uF 35V SMD aluminum electrolytic bulk reservoir (D6.3xL7.7mm)."""
+    """Instantiate a 100uF 35V THT radial electrolytic reservoir (D6.3xL11mm, P2.5mm)."""
     part = Part(
         "Device",
         "C_Polarized",
         value="100uF/35V",
         ref=ref,
-        footprint="Capacitor_SMD:CP_Elec_6.3x7.7",
+        footprint="Capacitor_THT:CP_Radial_D6.3mm_P2.50mm",
         tag=tag or ref,
     )
-    return _apply_catalog(
-        part,
-        CatalogSpec(
-            "C2836437",
-            "RVE100UF35V67RV0072",
-            "KNSCHA",
-            "Extended",
-            "D6.3xL7.7mm 230mA ripple; Alt: RVT100UF35V67RV0034 (C2836442)",
-        ),
+    part.fields["MPN"] = "JRB1V101M02500630120000B"
+    part.fields["Manufacturer"] = "JB Capacitors"
+    part.fields["Tayda"] = "A-987"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Notes"] = (
+        "Tayda A-987 (alt A-4538); JB Capacitors JRB 100uF 35V 105C radial, "
+        "D6.3xL11mm, 2.5mm pitch, 0.5mm leads"
     )
+    part.exclude_from_pos_files = True
+    return part
 
 
 def c_film_wima(

@@ -1,13 +1,14 @@
 # Combined Unit — Tayda THT Hardware BOM
 
 - **Sources**: [`modules/combined-unit/kicad/combined_unit.net`](../kicad/combined_unit.net), [`docs/specs/combined-unit.md`](../../../docs/specs/combined-unit.md), [`modules/combined-unit/placement.json`](../placement.json), [`shared/circuits/parts.py`](../../../shared/circuits/parts.py)
-- **Live Verification Date**: `2026-12-01` (`A-6764`; prior panel hardware `2026-11-30`, `taydaelectronics.com`, MOQ = 1 on all SKUs; re-check live stock and pricing before placing an order)
-- **Scope**: 92 active manual THT components per board (`19` consolidated core SKUs + `2` required mating hardware items: 29× jack nuts + 4× `A-4819` red tact caps, plus `A-7900` knurled nut alt), plus 1 optional DNP avalanche fallback (`S_VT2_THT`, `A-141`), excluding the 33× DNP `RH-5001` test points (`TP_*`).
+- **Live Verification Date**: `2026-12-02` (`A-987` / `A-4538`; `A-6764` `2026-12-01`; prior panel hardware `2026-11-30`, `taydaelectronics.com`, MOQ = 1 on all SKUs; re-check live stock and pricing before placing an order)
+- **Scope**: 94 active manual THT components per board (`20` consolidated core SKUs + `2` required mating hardware items: 29× jack nuts + 4× `A-4819` red tact caps, plus `A-7900` knurled nut alt), plus 1 optional DNP avalanche fallback (`S_VT2_THT`, `A-141`), excluding the 33× DNP `RH-5001` test points (`TP_*`).
 
 ## Core THT Hardware (Per Board)
 
 | Refs | Qty/Board | Part / Function | MPN | Tayda SKU | Stock | Unit (USD) | Ext. (USD) | Notes |
 | --- | :---: | --- | --- | --- | --- | ---: | ---: | --- |
+| `C_BULK_N`, `C_BULK_P` | 2 | `100µF` 35V 105°C radial electrolytic cap (`6.3 × 11 mm`, `2.5 mm` pitch) | `JRB1V101M02500630120000B` | [A-987](https://www.taydaelectronics.com/catalogsearch/result/?q=A-987) | In Stock (20,060; `2026-12-02`) | $0.03 | $0.06 | JB Capacitors `JRB Series`; `0.5 mm` leads fit `CP_Radial_D6.3mm_P2.50mm` (`0.8 mm` PTH drills) on `B.Cu` (in-stock general-purpose alt: `A-4538` $0.03) |
 | `C_PWR_F_N`, `C_PWR_F_P`, `C_PWR_HP_N`, `C_PWR_HP_P`, `C_PWR_H_N`, `C_PWR_H_P`, `C_PWR_K_N`, `C_PWR_K_P`, `C_PWR_M_N`, `C_PWR_M_P`, `C_PWR_S_N`, `C_PWR_S_P` | 12 | `47µF` 35V 105°C radial electrolytic cap (`5 × 11 mm`, `2.0 mm` pitch) | `EWH1VM470D11OT` | [A-6764](https://www.taydaelectronics.com/47uf-35v-105c-aluminum-radial-electrolytic-capacitor-aishi.html) | In Stock (398,878; `2026-12-01`) | $0.06 | $0.72 | AISHI `WH Series`; `0.5 mm` leads fit `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills) on `B.Cu` |
 | `F_C19`, `H_C16`, `M_C11`, `S_C10` | 4 | `1µF` 63V 5% WIMA MKS2 film cap (`5.0 mm` pitch) | `MKS2C041001F00JSSD` / `MKS2C041001F00` | [A-933](https://www.taydaelectronics.com/wima-mks2-1uf-63v-5-polyester-film-box-type-capacitor.html) | In Stock (2,707) | $0.69 | $2.76 | `7.2 × 5.0 × 10.0 mm`; fits `7.2 × 5.5 mm` footprint on `B.Cu` (in-stock 63V 5% alts: `A-8409` $0.25, `A-4755` $0.30) |
 | `K_C8A`, `K_C8B` | 2 | `220nF` 63V 5% WIMA MKS2 film cap (`5.0 mm` pitch) | `MKS2-.22/63/5T` (`MKS2C032201B00`) | [A-934](https://www.taydaelectronics.com/wima-mks2-0-22uf-63v-5-polyester-film-box-type-capacitor.html) | In Stock (2,297) | $0.39 | $0.78 | `7.2 × 3.0 × 7.5 mm`; fits `7.2 × 4.5 mm` footprint on `B.Cu`, clears `J_PWR` height |
@@ -46,9 +47,9 @@
 
 | Configuration | Core THT | Mating Hardware | 1-Board Total | 5-Board Batch (No Spares) |
 | --- | ---: | ---: | ---: | ---: |
-| **Standard (`A-4819` Red Caps + 29× Jack Nuts)** | $60.14 | $1.48 | **$61.62** | **$308.10** |
+| **Standard (`A-4819` Red Caps + 29× Jack Nuts)** | $60.20 | $1.48 | **$61.68** | **$308.40** |
 
-*All SKUs have MOQ = 1. Adding optional DNP fallback `S_VT2_THT` (`A-141`) adds `$0.04`/board (`$0.20` for 5 boards: `$61.66` / `$308.30`). Substituting `1µF` film caps with in-stock `63V 5%` drop-ins `A-8409` (`$0.25`) or `A-4755` (`$0.30`) lowers 1-board total to `$59.86` or `$60.06` (`$299.30` or `$300.30` for 5 boards). Totals exclude shipping and non-BOM items below.*
+*All SKUs have MOQ = 1. Adding optional DNP fallback `S_VT2_THT` (`A-141`) adds `$0.04`/board (`$0.20` for 5 boards: `$61.72` / `$308.60`). Substituting `1µF` film caps with in-stock `63V 5%` drop-ins `A-8409` (`$0.25`) or `A-4755` (`$0.30`) lowers 1-board total to `$59.92` or `$60.12` (`$299.60` or `$300.60` for 5 boards). Totals exclude shipping and non-BOM items below.*
 
 ## Excluded & Non-BOM Items
 
@@ -70,4 +71,4 @@
 - **Mixer TRS Jack Bay Clearance (`M_XS5` `PHONES`, `M_XS10` `LINE`)**: Both `WQP-WQP419GR` (`WQP-PJ366ST`, `A-7897`) TRS bodies measure **`10.0 mm W × 10.5 mm L × 9.0 mm H`** (`Ø6 mm` bushing, `4.5 mm` thread). In `placement.json`, `M_XS10` (`x=262.5, y=77.27`) and `M_XS5` (`x=262.5, y=92.77`) sit at **`15.50 mm`** horizontal pitch from `M_XS8`/`M_XS9` (`9.0 mm` mono bodies → `6.00 mm` side body gap) and **`15.50 mm`** vertical pitch between each other (`5.00 mm` vertical body gap), with `2.50 mm` clearance from the right PCB edge (`270.0 mm`). All 29 jacks across the board maintain `>= 14.50 mm` X-pitch × `15.50 mm` Y-pitch (`>= 12.7 mm` spec minimum).
 - **Hardware Inclusion Summary**: All 32 potentiometers and all 3 Dailywell `A-6087` toggles (`10/48 UNS-2A`, `5.2 mm` panel drill) include nuts and washers; all **29 jacks** (`27× A-7896` mono + `2× A-7897` TRS) **exclude nuts** and must be paired with `29× A-7899` (hex) or `A-7900` (knurled).
 - **Avalanche Fallback (`S_VT2_THT`, `A-141`) — Build Notes & THT Purchase List**: KEC `BC548B` (`A-141.pdf`) flat-face pinout `1=C (NC), 2=B (GND), 3=E (S_NOISE_RAW)` matches `TO-92_Inline`. **Include `A-141` on the THT purchase list** (`$0.04`/board bench-fallback insurance) and **call it out in the build notes** (leave unstuffed by default; verify SMD `S_VT2` avalanche noise at `TP_S_NOISE` first, and only remove `S_VT2` and solder `S_VT2_THT` if the SMD reel fails breakdown).
-- **Per-Branch Bulk Electrolytics (`12× C_PWR_*`, `A-6764`)**: AISHI `EWH1VM470D11OT` (`47µF / 35V`, `105°C`, `5 × 11 mm`, `2.0 mm` pitch, `0.5 mm` leads) mounts on `B.Cu` using `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills); `11.0 mm` body height extends `2.0 mm` taller than `J_PWR`'s `9.0 mm` shroud (shared `100µF / 35V` entry caps `C_BULK_P`/`C_BULK_N` remain SMD `CP_Elec_6.3x7.7`).
+- **Bulk Electrolytics (`2× C_BULK_*` `A-987` + `12× C_PWR_*` `A-6764`)**: Shared entry caps `C_BULK_P`/`C_BULK_N` use JB Capacitors `JRB1V101M02500630120000B` (`100µF / 35V`, `105°C`, `6.3 × 11 mm`, `2.5 mm` pitch, `0.5 mm` leads; general-purpose alt `A-4538`) mounted on `B.Cu` via `CP_Radial_D6.3mm_P2.50mm` (`0.8 mm` PTH drills); per-branch caps `C_PWR_*` use AISHI `EWH1VM470D11OT` (`47µF / 35V`, `105°C`, `5 × 11 mm`, `2.0 mm` pitch, `0.5 mm` leads) on `B.Cu` via `CP_Radial_D5.0mm_P2.00mm` (`0.8 mm` PTH drills). Their `11.0 mm` body height extends `2.0 mm` taller than `J_PWR`'s `9.0 mm` shroud.
