@@ -2,195 +2,10 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/01/2026 01:12 PM")
+    (date "12/02/2026 05:36 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/hi_hat_voice/")
-      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 2)
-      (name "/hi_hat_voice/tune_oscillator_bank/")
-      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/54876160-dbab-569c-a8ce-4a979d40417c/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 3)
-      (name "/hi_hat_voice/trigger_accent/")
-      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/77e54d86-0283-5818-8eeb-ac17a6949220/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 4)
-      (name "/hi_hat_voice/vca_output_hpf/")
-      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a71308ac-7469-5210-a155-18f731948b0c/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 5)
-      (name "/hi_hat_voice/bandpass_filter/")
-      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a8193243-2fe0-5b1f-b4c8-e824281d2ab3/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 6)
       (name "/hi_hat_voice/decay_envelope/")
       (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/ced433c1-4684-5333-a0c9-bcc84635989d/")
       (title_block
@@ -227,7 +42,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 7)
+      (number 2)
       (name "/hi_hat_voice/led_indicator/")
       (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/")
       (title_block
@@ -264,9 +79,194 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 8)
+      (number 3)
       (name "/power_input/")
       (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 4)
+      (name "/hi_hat_voice/")
+      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 5)
+      (name "/hi_hat_voice/tune_oscillator_bank/")
+      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/54876160-dbab-569c-a8ce-4a979d40417c/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 6)
+      (name "/hi_hat_voice/trigger_accent/")
+      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/77e54d86-0283-5818-8eeb-ac17a6949220/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 7)
+      (name "/hi_hat_voice/vca_output_hpf/")
+      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a71308ac-7469-5210-a155-18f731948b0c/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 8)
+      (name "/hi_hat_voice/bandpass_filter/")
+      (tstamps "/fd57e77b-a604-56b7-be60-37356a19db58/a8193243-2fe0-5b1f-b4c8-e824281d2ab3/")
       (title_block
         (title)
         (company)
@@ -365,7 +365,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -397,7 +397,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -429,7 +429,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -461,7 +461,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/bandpass_filter/")
@@ -495,7 +495,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/power_input/")
@@ -529,7 +529,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/power_input/")
@@ -561,7 +561,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/power_input/")
@@ -593,7 +593,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/power_input/")
@@ -627,7 +627,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:347"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -659,7 +659,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/")
@@ -691,7 +691,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/")
@@ -725,7 +725,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -757,7 +757,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -791,7 +791,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:269"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -823,7 +823,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -855,7 +855,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -889,7 +889,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -923,7 +923,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -957,7 +957,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -991,7 +991,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:254"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1023,7 +1023,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/bandpass_filter/")
@@ -1055,7 +1055,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1087,7 +1087,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/bandpass_filter/")
@@ -1119,7 +1119,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:224"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -1189,7 +1189,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:748"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "LED"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -1225,7 +1225,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:564"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym")
+        (lib "Connector_Generic")
         (part "Conn_02x05_Odd_Even"))
       (sheetpath
         (names "/power_input/")
@@ -1259,7 +1259,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1291,7 +1291,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1323,7 +1323,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1355,7 +1355,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1387,7 +1387,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1419,7 +1419,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1451,7 +1451,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1483,7 +1483,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1515,7 +1515,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1547,7 +1547,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1579,7 +1579,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1613,7 +1613,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1645,7 +1645,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1677,7 +1677,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1709,7 +1709,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1741,7 +1741,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -1773,7 +1773,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/bandpass_filter/")
@@ -1805,7 +1805,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -1839,7 +1839,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/bandpass_filter/")
@@ -1873,7 +1873,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/power_input/")
@@ -1907,7 +1907,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/power_input/")
@@ -1939,7 +1939,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/bandpass_filter/")
@@ -1973,7 +1973,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/hi_hat_voice/bandpass_filter/")
@@ -2005,7 +2005,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2037,7 +2037,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2069,7 +2069,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2101,7 +2101,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -2133,7 +2133,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2165,7 +2165,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2197,7 +2197,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -2229,7 +2229,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2261,7 +2261,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2293,7 +2293,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -2327,7 +2327,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -2359,7 +2359,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -2391,7 +2391,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -2423,7 +2423,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -2455,7 +2455,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -2487,7 +2487,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -2519,7 +2519,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -2551,7 +2551,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -2583,7 +2583,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -2615,7 +2615,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2647,7 +2647,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2679,7 +2679,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -2711,7 +2711,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -2743,7 +2743,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -2775,7 +2775,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -2807,7 +2807,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -2839,7 +2839,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -2873,7 +2873,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -2905,7 +2905,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -2937,7 +2937,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -2969,7 +2969,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -3439,7 +3439,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (lib "Amplifier_Operational")
         (part "TL074"))
       (sheetpath
         (names "/hi_hat_voice/")
@@ -3471,7 +3471,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -3503,7 +3503,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -3535,7 +3535,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -3569,7 +3569,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D_Schottky"))
       (sheetpath
         (names "/power_input/")
@@ -3603,7 +3603,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D_Schottky"))
       (sheetpath
         (names "/power_input/")
@@ -3635,7 +3635,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -3701,7 +3701,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -3767,7 +3767,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -3799,7 +3799,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -3867,7 +3867,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -3901,7 +3901,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")
@@ -3935,7 +3935,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC858"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -3969,7 +3969,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -4003,7 +4003,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC858"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -4037,7 +4037,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -4071,7 +4071,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/hi_hat_voice/led_indicator/")
@@ -4107,7 +4107,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -4143,7 +4143,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/hi_hat_voice/tune_oscillator_bank/")
@@ -4179,7 +4179,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/hi_hat_voice/decay_envelope/")
@@ -4215,7 +4215,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/hi_hat_voice/trigger_accent/")
@@ -4251,7 +4251,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/hi_hat_voice/vca_output_hpf/")

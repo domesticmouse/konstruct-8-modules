@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/circuit.py</source>
-    <date>12/01/2026 01:13 PM</date>
+    <date>12/02/2026 05:39 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -17,7 +17,7 @@
         (field (name "Silkscreen") "-12V / RED STRIPE")
         (field (name "Notes") "Tayda A-2939: ULO Group BHD10PHZT (9.0mm shroud)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym" part=""Conn_02x05_Odd_Even""/>
+      <libsource lib="Connector_Generic" part=""Conn_02x05_Odd_Even""/>
     </comp>
     <comp ref="VD1">
       <value>"B5819W"</value>
@@ -29,7 +29,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D_Schottky""/>
+      <libsource lib="Device" part=""D_Schottky""/>
     </comp>
     <comp ref="VD2">
       <value>"B5819W"</value>
@@ -41,7 +41,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D_Schottky""/>
+      <libsource lib="Device" part=""D_Schottky""/>
     </comp>
     <comp ref="R11">
       <value>"10R"</value>
@@ -53,7 +53,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R12">
       <value>"10R"</value>
@@ -65,7 +65,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C1">
       <value>"47uF/35V"</value>
@@ -77,7 +77,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+      <libsource lib="Device" part=""C_Polarized""/>
     </comp>
     <comp ref="C2">
       <value>"47uF/35V"</value>
@@ -89,7 +89,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+      <libsource lib="Device" part=""C_Polarized""/>
     </comp>
     <comp ref="C3">
       <value>"100nF"</value>
@@ -100,7 +100,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C4">
       <value>"100nF"</value>
@@ -111,7 +111,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R11B">
       <value>"10R"</value>
@@ -123,7 +123,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R12B">
       <value>"10R"</value>
@@ -135,7 +135,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C1B">
       <value>"47uF/35V"</value>
@@ -147,7 +147,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+      <libsource lib="Device" part=""C_Polarized""/>
     </comp>
     <comp ref="C2B">
       <value>"47uF/35V"</value>
@@ -159,7 +159,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+      <libsource lib="Device" part=""C_Polarized""/>
     </comp>
     <comp ref="TP_P12">
       <value>"+12V_MIX"</value>
@@ -210,7 +210,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym" part=""TL074""/>
+      <libsource lib="Amplifier_Operational" part=""TL074""/>
     </comp>
     <comp ref="C5">
       <value>"100nF"</value>
@@ -221,7 +221,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C6">
       <value>"100nF"</value>
@@ -232,7 +232,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="U2">
       <value>"TL074H"</value>
@@ -244,7 +244,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym" part=""TL074""/>
+      <libsource lib="Amplifier_Operational" part=""TL074""/>
     </comp>
     <comp ref="C7">
       <value>"100nF"</value>
@@ -255,7 +255,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C8">
       <value>"100nF"</value>
@@ -266,7 +266,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="U3">
       <value>"OPA1688IDR"</value>
@@ -278,7 +278,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Dual +/-75mA SoundPlus audio op-amp (SOIC-8 JEDEC); replaces NJM4556AM DMP-8")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym" part=""OPA1678""/>
+      <libsource lib="Amplifier_Operational" part=""OPA1678""/>
     </comp>
     <comp ref="C9">
       <value>"100nF"</value>
@@ -289,7 +289,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C10">
       <value>"100nF"</value>
@@ -300,7 +300,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="XS1">
       <value>"IN 1"</value>
@@ -313,7 +313,7 @@
         (field (name "Silkscreen") "IN 1")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R1">
       <value>"A100k"</value>
@@ -326,7 +326,7 @@
         (field (name "Silkscreen") "LVL 1")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R5">
       <value>"A100k"</value>
@@ -339,7 +339,7 @@
         (field (name "Silkscreen") "SEND 1")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R14">
       <value>"100k"</value>
@@ -350,7 +350,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R18">
       <value>"100k"</value>
@@ -361,7 +361,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS2">
       <value>"IN 2"</value>
@@ -374,7 +374,7 @@
         (field (name "Silkscreen") "IN 2")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R2">
       <value>"A100k"</value>
@@ -387,7 +387,7 @@
         (field (name "Silkscreen") "LVL 2")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R6">
       <value>"A100k"</value>
@@ -400,7 +400,7 @@
         (field (name "Silkscreen") "SEND 2")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R15">
       <value>"100k"</value>
@@ -411,7 +411,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R19">
       <value>"100k"</value>
@@ -422,7 +422,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS3">
       <value>"IN 3"</value>
@@ -435,7 +435,7 @@
         (field (name "Silkscreen") "IN 3")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R3">
       <value>"A100k"</value>
@@ -448,7 +448,7 @@
         (field (name "Silkscreen") "LVL 3")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R7">
       <value>"A100k"</value>
@@ -461,7 +461,7 @@
         (field (name "Silkscreen") "SEND 3")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R16">
       <value>"100k"</value>
@@ -472,7 +472,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R20">
       <value>"100k"</value>
@@ -483,7 +483,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS4">
       <value>"IN 4"</value>
@@ -496,7 +496,7 @@
         (field (name "Silkscreen") "IN 4")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R4">
       <value>"A100k"</value>
@@ -509,7 +509,7 @@
         (field (name "Silkscreen") "LVL 4")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R8">
       <value>"A100k"</value>
@@ -522,7 +522,7 @@
         (field (name "Silkscreen") "SEND 4")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R17">
       <value>"100k"</value>
@@ -533,7 +533,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R21">
       <value>"100k"</value>
@@ -544,7 +544,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS7">
       <value>"RETURN"</value>
@@ -557,7 +557,7 @@
         (field (name "Silkscreen") "RETURN")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R9">
       <value>"A100k"</value>
@@ -570,7 +570,7 @@
         (field (name "Silkscreen") "RETURN")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R13">
       <value>"100k"</value>
@@ -581,7 +581,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R22">
       <value>"100k"</value>
@@ -592,7 +592,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="TP1">
       <value>"DRIVE_CCW"</value>
@@ -616,7 +616,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R25">
       <value>"100k"</value>
@@ -627,7 +627,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R26">
       <value>"100k"</value>
@@ -638,7 +638,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R29">
       <value>"470R"</value>
@@ -649,7 +649,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS6">
       <value>"SEND"</value>
@@ -662,7 +662,7 @@
         (field (name "Silkscreen") "SEND")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="TP_SEND">
       <value>"SEND_INV2_OUT"</value>
@@ -686,7 +686,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD3">
       <value>"1N4148WS"</value>
@@ -697,7 +697,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="VD4">
       <value>"1N4148WS"</value>
@@ -708,7 +708,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="R27">
       <value>"15k"</value>
@@ -719,7 +719,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R28">
       <value>"100k"</value>
@@ -730,7 +730,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R10">
       <value>"B100k"</value>
@@ -743,7 +743,7 @@
         (field (name "Silkscreen") "DRIVE")
         (field (name "Notes") "Bushingless 25mm black 40T plastic tall trimmer; Ø6.0mm shaft; ~12.9mm above panel")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="TP2">
       <value>"DRIVE_CW"</value>
@@ -780,7 +780,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS8">
       <value>"INS OUT"</value>
@@ -793,7 +793,7 @@
         (field (name "Silkscreen") "INS OUT")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="XS9">
       <value>"INS IN"</value>
@@ -806,7 +806,7 @@
         (field (name "Silkscreen") "INS IN")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="C11">
       <value>"1uF"</value>
@@ -818,7 +818,7 @@
         (field (name "Tayda") "A-933")
         (field (name "Notes") "Alt: A-8409 (Faratronic), A-4755 (KEMET)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R30">
       <value>"100k"</value>
@@ -829,7 +829,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R_INS_PROT">
       <value>"1k"</value>
@@ -840,7 +840,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD_INS">
       <value>"BAT54S"</value>
@@ -863,7 +863,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="D_SIG">
       <value>"Tayda_A-1076"</value>
@@ -876,7 +876,7 @@
         (field (name "Silkscreen") "SIG")
         (field (name "Notes") "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""LED""/>
+      <libsource lib="Device" part=""LED""/>
     </comp>
     <comp ref="TP_POST">
       <value>"POST_INS_BUF"</value>
@@ -900,7 +900,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R37">
       <value>"33k"</value>
@@ -911,7 +911,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C14">
       <value>"22pF"</value>
@@ -922,7 +922,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R40">
       <value>"470R"</value>
@@ -933,7 +933,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R41">
       <value>"470R"</value>
@@ -944,7 +944,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS10">
       <value>"LINE"</value>
@@ -957,7 +957,7 @@
         (field (name "Silkscreen") "LINE")
         (field (name "Notes") "WQP-PJ366ST; 10.0mm body width; sold without nut — pair with Tayda A-7899 or A-7900")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack3""/>
+      <libsource lib="Connector_Audio" part=""AudioJack3""/>
     </comp>
     <comp ref="R32">
       <value>"10k"</value>
@@ -968,7 +968,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R35">
       <value>"3.3k"</value>
@@ -979,7 +979,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C12">
       <value>"220pF"</value>
@@ -990,7 +990,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R38">
       <value>"10R"</value>
@@ -1002,7 +1002,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "0.25W sacrificial fuse")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R33">
       <value>"10k"</value>
@@ -1013,7 +1013,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R36">
       <value>"3.3k"</value>
@@ -1024,7 +1024,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C13">
       <value>"220pF"</value>
@@ -1035,7 +1035,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R39">
       <value>"10R"</value>
@@ -1047,7 +1047,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "0.25W sacrificial fuse")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS5">
       <value>"PHONES"</value>
@@ -1060,7 +1060,7 @@
         (field (name "Silkscreen") "PHONES")
         (field (name "Notes") "WQP-PJ366ST; 10.0mm body width; sold without nut — pair with Tayda A-7899 or A-7900")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack3""/>
+      <libsource lib="Connector_Audio" part=""AudioJack3""/>
     </comp>
   </components>
   <nets>
@@ -1101,9 +1101,9 @@
     <net code="4" name="GND">
       <node ref="XS2" pin="S"/>
       <node ref="XS7" pin="S"/>
-      <node ref="R5" pin="MP"/>
-      <node ref="J_PWR" pin="5"/>
       <node ref="C1B" pin="2"/>
+      <node ref="J_PWR" pin="5"/>
+      <node ref="R5" pin="MP"/>
       <node ref="R8" pin="1"/>
       <node ref="XS3" pin="S"/>
       <node ref="C3" pin="2"/>
@@ -1338,10 +1338,10 @@
       <node ref="R38" pin="2"/>
     </net>
     <net code="37" name="PHONES_RING_INV">
-      <node ref="U3" pin="2"/>
       <node ref="C13" pin="1"/>
       <node ref="R36" pin="1"/>
       <node ref="R33" pin="2"/>
+      <node ref="U3" pin="2"/>
     </net>
     <net code="38" name="PHONES_RING_DRV">
       <node ref="R39" pin="1"/>

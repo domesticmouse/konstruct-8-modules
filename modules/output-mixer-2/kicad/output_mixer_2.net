@@ -2,12 +2,12 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/01/2026 01:13 PM")
+    (date "12/02/2026 05:39 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/mixer_power_input/")
-      (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/")
+      (name "/output_mixer_2/")
+      (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/")
       (title_block
         (title)
         (company)
@@ -43,8 +43,8 @@
           (value ""))))
     (sheet
       (number 2)
-      (name "/output_mixer_2/")
-      (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/")
+      (name "/mixer_power_input/")
+      (tstamps "/02fa7be0-4ced-5a75-8d21-8cc507de16d7/")
       (title_block
         (title)
         (company)
@@ -143,7 +143,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -175,7 +175,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -209,7 +209,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:347"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -241,7 +241,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -273,7 +273,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -305,7 +305,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -339,7 +339,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -373,7 +373,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -407,7 +407,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -439,7 +439,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -471,7 +471,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -503,7 +503,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -535,7 +535,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -567,7 +567,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -599,7 +599,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -631,7 +631,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -667,7 +667,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:770"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "LED"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -703,7 +703,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:564"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym")
+        (lib "Connector_Generic")
         (part "Conn_02x05_Odd_Even"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -739,7 +739,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -775,7 +775,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -809,7 +809,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -843,7 +843,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -877,7 +877,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -911,7 +911,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -943,7 +943,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -975,7 +975,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1007,7 +1007,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1039,7 +1039,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1071,7 +1071,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1103,7 +1103,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1135,7 +1135,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1171,7 +1171,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1203,7 +1203,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1235,7 +1235,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1267,7 +1267,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1299,7 +1299,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1331,7 +1331,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1363,7 +1363,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1395,7 +1395,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1427,7 +1427,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1459,7 +1459,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1491,7 +1491,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1527,7 +1527,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1559,7 +1559,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1591,7 +1591,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1623,7 +1623,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1655,7 +1655,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1687,7 +1687,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1719,7 +1719,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1751,7 +1751,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1783,7 +1783,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1817,7 +1817,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1851,7 +1851,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1887,7 +1887,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1919,7 +1919,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1951,7 +1951,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -1987,7 +1987,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2023,7 +2023,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2059,7 +2059,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2095,7 +2095,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2131,7 +2131,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2163,7 +2163,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2195,7 +2195,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2549,7 +2549,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (lib "Amplifier_Operational")
         (part "TL074"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2583,7 +2583,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (lib "Amplifier_Operational")
         (part "TL074"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2617,7 +2617,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:542"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (lib "Amplifier_Operational")
         (part "OPA1678"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2651,7 +2651,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D_Schottky"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -2685,7 +2685,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D_Schottky"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -2717,7 +2717,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2749,7 +2749,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2819,7 +2819,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2855,7 +2855,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:606"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack3"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2891,7 +2891,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2927,7 +2927,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2963,7 +2963,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2999,7 +2999,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:606"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack3"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -3035,7 +3035,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -3071,7 +3071,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -3107,7 +3107,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -3143,7 +3143,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/output_mixer_2/")

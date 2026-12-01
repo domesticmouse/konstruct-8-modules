@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/circuit.py</source>
-    <date>12/01/2026 01:12 PM</date>
+    <date>12/02/2026 05:35 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -17,7 +17,7 @@
         (field (name "Silkscreen") "-12V / RED STRIPE")
         (field (name "Notes") "Tayda A-2939: ULO Group BHD10PHZT (9.0mm shroud)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym" part=""Conn_02x05_Odd_Even""/>
+      <libsource lib="Connector_Generic" part=""Conn_02x05_Odd_Even""/>
     </comp>
     <comp ref="VD1">
       <value>"B5819W"</value>
@@ -29,7 +29,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D_Schottky""/>
+      <libsource lib="Device" part=""D_Schottky""/>
     </comp>
     <comp ref="R14">
       <value>"10R"</value>
@@ -41,7 +41,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "0.25W sacrificial fuse")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD2">
       <value>"B5819W"</value>
@@ -53,7 +53,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D_Schottky""/>
+      <libsource lib="Device" part=""D_Schottky""/>
     </comp>
     <comp ref="R15">
       <value>"10R"</value>
@@ -65,7 +65,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "0.25W sacrificial fuse")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C1">
       <value>"47uF/35V"</value>
@@ -77,7 +77,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+      <libsource lib="Device" part=""C_Polarized""/>
     </comp>
     <comp ref="C2">
       <value>"47uF/35V"</value>
@@ -89,7 +89,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Notes") "Tayda A-6764; AISHI WH Series 47uF 35V 105C radial, D5xL11mm, 2.0mm pitch, 0.5mm leads")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C_Polarized""/>
+      <libsource lib="Device" part=""C_Polarized""/>
     </comp>
     <comp ref="C3">
       <value>"100nF"</value>
@@ -100,7 +100,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C4">
       <value>"100nF"</value>
@@ -111,7 +111,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="TP_P12">
       <value>"+12V"</value>
@@ -162,7 +162,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Pin-compatible fallback: TL074CDR (C12594) / TL074IDR (C6964)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym" part=""TL074""/>
+      <libsource lib="Amplifier_Operational" part=""TL074""/>
     </comp>
     <comp ref="C6">
       <value>"100nF"</value>
@@ -173,7 +173,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C7">
       <value>"100nF"</value>
@@ -184,7 +184,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="XS1">
       <value>"TRIG"</value>
@@ -197,7 +197,7 @@
         (field (name "Silkscreen") "TRIG")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R8">
       <value>"100k"</value>
@@ -208,7 +208,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C5">
       <value>"10nF"</value>
@@ -219,7 +219,7 @@
         (field (name "Manufacturer") "Walsin")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R10">
       <value>"39k"</value>
@@ -230,7 +230,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD9">
       <value>"1N4148WS"</value>
@@ -241,7 +241,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="SW2">
       <value>"TRIG"</value>
@@ -265,7 +265,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R33">
       <value>"100k"</value>
@@ -276,7 +276,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C5B">
       <value>"10nF"</value>
@@ -287,7 +287,7 @@
         (field (name "Manufacturer") "Walsin")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="VD10">
       <value>"1N4148WS"</value>
@@ -298,7 +298,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="VD11">
       <value>"1N4148WS"</value>
@@ -309,7 +309,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="R11">
       <value>"100k"</value>
@@ -320,7 +320,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R9">
       <value>"33k"</value>
@@ -331,7 +331,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="TP1">
       <value>"TRIG_COMP_OUT"</value>
@@ -357,7 +357,7 @@
         (field (name "Silkscreen") "ACC")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R12">
       <value>"1k"</value>
@@ -368,7 +368,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD3">
       <value>"BAT54S"</value>
@@ -392,7 +392,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Explicit B gain bin")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC858""/>
+      <libsource lib="Transistor_BJT" part=""BC858""/>
     </comp>
     <comp ref="R16">
       <value>"22k"</value>
@@ -403,7 +403,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R34">
       <value>"100k"</value>
@@ -414,7 +414,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD14">
       <value>"1N4148WS"</value>
@@ -425,7 +425,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="R13">
       <value>"100k"</value>
@@ -436,7 +436,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R17">
       <value>"120k"</value>
@@ -447,7 +447,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VT2">
       <value>"BC848B"</value>
@@ -459,7 +459,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Explicit B gain bin")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+      <libsource lib="Transistor_BJT" part=""BC848""/>
     </comp>
     <comp ref="VD13">
       <value>"1N4148WS"</value>
@@ -470,7 +470,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="TP5">
       <value>"TRIG_PULSE"</value>
@@ -494,7 +494,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD12">
       <value>"1N4148WS"</value>
@@ -505,7 +505,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="C14">
       <value>"1uF"</value>
@@ -516,7 +516,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R36">
       <value>"33k"</value>
@@ -527,7 +527,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VT6">
       <value>"BC848B"</value>
@@ -539,7 +539,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Explicit B gain bin")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+      <libsource lib="Transistor_BJT" part=""BC848""/>
     </comp>
     <comp ref="R37">
       <value>"470R"</value>
@@ -550,7 +550,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R38">
       <value>"1k"</value>
@@ -561,7 +561,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="D_TRIG">
       <value>"LED_3mm"</value>
@@ -574,7 +574,7 @@
         (field (name "Silkscreen") "TRIG")
         (field (name "Notes") "Tayda A-261 3mm red diffused LED (or color-matched 3mm diffused equivalent)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""LED""/>
+      <libsource lib="Device" part=""LED""/>
     </comp>
     <comp ref="VD4">
       <value>"1N4148WS"</value>
@@ -585,7 +585,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="C8A">
       <value>"220nF"</value>
@@ -596,7 +596,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Tayda") "A-934")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C8B">
       <value>"220nF"</value>
@@ -607,7 +607,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Tayda") "A-934")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="SW1">
       <value>"SWEEP"</value>
@@ -631,7 +631,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R5">
       <value>"B100k"</value>
@@ -643,7 +643,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TUNE DECAY")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="VT3">
       <value>"BC858B"</value>
@@ -655,7 +655,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Explicit B gain bin")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC858""/>
+      <libsource lib="Transistor_BJT" part=""BC858""/>
     </comp>
     <comp ref="VD15">
       <value>"B5819W"</value>
@@ -667,7 +667,7 @@
         (field (name "JLCPCB_Class") "Basic")
         (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D_Schottky""/>
+      <libsource lib="Device" part=""D_Schottky""/>
     </comp>
     <comp ref="XS3">
       <value>"PITCH CV"</value>
@@ -680,7 +680,7 @@
         (field (name "Silkscreen") "PITCH CV")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
     <comp ref="R20">
       <value>"1k"</value>
@@ -691,7 +691,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD5">
       <value>"BAT54S"</value>
@@ -715,7 +715,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "PITCH CV")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="VT4">
       <value>"BC848B"</value>
@@ -727,7 +727,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Explicit B gain bin")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+      <libsource lib="Transistor_BJT" part=""BC848""/>
     </comp>
     <comp ref="TP4">
       <value>"PITCH_ENV"</value>
@@ -751,7 +751,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="VD6">
       <value>"1N4148WS"</value>
@@ -762,7 +762,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="R23">
       <value>"1M"</value>
@@ -773,7 +773,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R19">
       <value>"100k"</value>
@@ -784,7 +784,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VT5">
       <value>"BC848B"</value>
@@ -796,7 +796,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Explicit B gain bin")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym" part=""BC848""/>
+      <libsource lib="Transistor_BJT" part=""BC848""/>
     </comp>
     <comp ref="R24">
       <value>"2k"</value>
@@ -807,7 +807,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R4">
       <value>"B10k"</value>
@@ -819,7 +819,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TUNE DEPTH")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R21">
       <value>"100k"</value>
@@ -830,7 +830,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R22">
       <value>"14k"</value>
@@ -841,7 +841,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="C10">
       <value>"15nF"</value>
@@ -852,7 +852,7 @@
         (field (name "Manufacturer") "Murata")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="C11">
       <value>"15nF"</value>
@@ -863,7 +863,7 @@
         (field (name "Manufacturer") "Murata")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R25">
       <value>"1M"</value>
@@ -874,7 +874,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R2">
       <value>"B250k"</value>
@@ -886,7 +886,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "PITCH")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R27">
       <value>"10k"</value>
@@ -897,7 +897,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="TP2">
       <value>"RES_OUT"</value>
@@ -921,7 +921,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R30">
       <value>"47k"</value>
@@ -932,7 +932,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R1">
       <value>"B1M"</value>
@@ -944,7 +944,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "DECAY")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="R28">
       <value>"470k"</value>
@@ -955,7 +955,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="TP3">
       <value>"DECAY_FB_OUT"</value>
@@ -980,7 +980,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "TONE")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="C12">
       <value>"15nF"</value>
@@ -991,7 +991,7 @@
         (field (name "Manufacturer") "Murata")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="R31">
       <value>"33k"</value>
@@ -1002,7 +1002,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="R7">
       <value>"A100k"</value>
@@ -1014,7 +1014,7 @@
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "DISTORTION")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R_Potentiometer_MountingPin""/>
+      <libsource lib="Device" part=""R_Potentiometer_MountingPin""/>
     </comp>
     <comp ref="C13">
       <value>"3.3nF"</value>
@@ -1025,7 +1025,7 @@
         (field (name "Manufacturer") "YAGEO")
         (field (name "JLCPCB_Class") "Extended")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""C""/>
+      <libsource lib="Device" part=""C""/>
     </comp>
     <comp ref="VD7">
       <value>"1N4148WS"</value>
@@ -1036,7 +1036,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="VD8">
       <value>"1N4148WS"</value>
@@ -1047,7 +1047,7 @@
         (field (name "Manufacturer") "Jiangsu Changjing")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""D""/>
+      <libsource lib="Device" part=""D""/>
     </comp>
     <comp ref="TP6">
       <value>"DIST_OUT"</value>
@@ -1071,7 +1071,7 @@
         (field (name "Manufacturer") "UNI-ROYAL")
         (field (name "JLCPCB_Class") "Basic")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym" part=""R""/>
+      <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="XS4">
       <value>"OUT"</value>
@@ -1084,49 +1084,53 @@
         (field (name "Silkscreen") "OUT")
         (field (name "Notes") "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym" part=""AudioJack2_SwitchT""/>
+      <libsource lib="Connector_Audio" part=""AudioJack2_SwitchT""/>
     </comp>
   </components>
   <nets>
     <net code="0" name="+12V">
-      <node ref="U1" pin="4"/>
-      <node ref="R14" pin="2"/>
-      <node ref="C3" pin="1"/>
-      <node ref="SW2" pin="1"/>
-      <node ref="C6" pin="1"/>
-      <node ref="R38" pin="2"/>
-      <node ref="VD5" pin="2"/>
-      <node ref="C1" pin="1"/>
-      <node ref="VT2" pin="3"/>
       <node ref="VD3" pin="2"/>
       <node ref="R11" pin="1"/>
       <node ref="R34" pin="2"/>
       <node ref="TP_P12" pin="1"/>
+      <node ref="C6" pin="1"/>
       <node ref="VT4" pin="3"/>
+      <node ref="U1" pin="4"/>
+      <node ref="R14" pin="2"/>
+      <node ref="C3" pin="1"/>
+      <node ref="SW2" pin="1"/>
+      <node ref="R38" pin="2"/>
+      <node ref="VD5" pin="2"/>
+      <node ref="C1" pin="1"/>
+      <node ref="VT2" pin="3"/>
     </net>
     <net code="1" name="-12V">
-      <node ref="C4" pin="1"/>
-      <node ref="TP_N12" pin="1"/>
-      <node ref="U1" pin="11"/>
       <node ref="C2" pin="2"/>
       <node ref="R15" pin="2"/>
       <node ref="C7" pin="1"/>
+      <node ref="C4" pin="1"/>
+      <node ref="TP_N12" pin="1"/>
+      <node ref="U1" pin="11"/>
     </net>
     <net code="2" name="GND">
-      <node ref="R3" pin="1"/>
+      <node ref="R10" pin="2"/>
+      <node ref="R1" pin="MP"/>
+      <node ref="XS1" pin="S"/>
+      <node ref="R36" pin="2"/>
+      <node ref="J_PWR" pin="4"/>
+      <node ref="XS4" pin="S"/>
       <node ref="R9" pin="2"/>
       <node ref="R17" pin="2"/>
+      <node ref="R3" pin="1"/>
       <node ref="J_PWR" pin="5"/>
       <node ref="C7" pin="2"/>
       <node ref="XS3" pin="S"/>
       <node ref="C12" pin="2"/>
       <node ref="C3" pin="2"/>
       <node ref="C8A" pin="2"/>
-      <node ref="R36" pin="2"/>
       <node ref="J_PWR" pin="6"/>
       <node ref="XS1" pin="TN"/>
       <node ref="VD6" pin="1"/>
-      <node ref="XS1" pin="S"/>
       <node ref="XS2" pin="S"/>
       <node ref="R5" pin="MP"/>
       <node ref="J_PWR" pin="7"/>
@@ -1134,18 +1138,20 @@
       <node ref="VD13" pin="2"/>
       <node ref="XS3" pin="TN"/>
       <node ref="R31" pin="2"/>
-      <node ref="C4" pin="2"/>
+      <node ref="J_PWR" pin="3"/>
       <node ref="VD9" pin="2"/>
+      <node ref="C4" pin="2"/>
       <node ref="C8B" pin="2"/>
       <node ref="R3" pin="MP"/>
+      <node ref="J_PWR" pin="8"/>
       <node ref="C1" pin="2"/>
-      <node ref="R8" pin="2"/>
       <node ref="TP_GND" pin="1"/>
       <node ref="U1" pin="5"/>
-      <node ref="J_PWR" pin="8"/>
+      <node ref="R8" pin="2"/>
       <node ref="R22" pin="2"/>
       <node ref="C2" pin="1"/>
       <node ref="R37" pin="2"/>
+      <node ref="R33" pin="2"/>
       <node ref="VT1" pin="3"/>
       <node ref="R2" pin="MP"/>
       <node ref="VT3" pin="3"/>
@@ -1155,41 +1161,35 @@
       <node ref="VD3" pin="1"/>
       <node ref="R7" pin="MP"/>
       <node ref="SW1" pin="1"/>
-      <node ref="J_PWR" pin="3"/>
-      <node ref="C6" pin="2"/>
-      <node ref="R33" pin="2"/>
       <node ref="R4" pin="MP"/>
-      <node ref="R27" pin="2"/>
+      <node ref="C6" pin="2"/>
       <node ref="R6" pin="MP"/>
-      <node ref="R1" pin="MP"/>
-      <node ref="R10" pin="2"/>
-      <node ref="J_PWR" pin="4"/>
-      <node ref="XS4" pin="S"/>
+      <node ref="R27" pin="2"/>
     </net>
     <net code="3" name="PWR_IN_POS">
       <node ref="J_PWR" pin="10"/>
-      <node ref="VD1" pin="2"/>
       <node ref="J_PWR" pin="9"/>
+      <node ref="VD1" pin="2"/>
     </net>
     <net code="4" name="PWR_PROT_POS">
       <node ref="R14" pin="1"/>
       <node ref="VD1" pin="1"/>
     </net>
     <net code="5" name="PWR_IN_NEG">
-      <node ref="VD2" pin="1"/>
       <node ref="J_PWR" pin="2"/>
       <node ref="J_PWR" pin="1"/>
+      <node ref="VD2" pin="1"/>
     </net>
     <net code="6" name="PWR_PROT_NEG">
       <node ref="R15" pin="1"/>
       <node ref="VD2" pin="2"/>
     </net>
     <net code="7" name="TRIG_DIFF">
-      <node ref="VD9" pin="1"/>
-      <node ref="R10" pin="1"/>
       <node ref="U1" pin="12"/>
       <node ref="C5" pin="2"/>
       <node ref="VD11" pin="1"/>
+      <node ref="VD9" pin="1"/>
+      <node ref="R10" pin="1"/>
     </net>
     <net code="8" name="TRIG_THRESH">
       <node ref="U1" pin="13"/>
@@ -1202,29 +1202,29 @@
       <node ref="R13" pin="1"/>
     </net>
     <net code="10" name="TRIG_PULSE">
-      <node ref="R21" pin="1"/>
       <node ref="R35" pin="1"/>
       <node ref="VD4" pin="2"/>
       <node ref="TP5" pin="1"/>
       <node ref="VT2" pin="2"/>
+      <node ref="R21" pin="1"/>
     </net>
     <net code="11" name="T_MID">
+      <node ref="VT5" pin="3"/>
+      <node ref="R28" pin="2"/>
+      <node ref="C10" pin="2"/>
       <node ref="R2" pin="1"/>
       <node ref="C11" pin="1"/>
       <node ref="R23" pin="2"/>
       <node ref="R2" pin="2"/>
-      <node ref="VT5" pin="3"/>
-      <node ref="R28" pin="2"/>
-      <node ref="C10" pin="2"/>
     </net>
     <net code="12" name="RES_OUT">
+      <node ref="R25" pin="2"/>
+      <node ref="C11" pin="2"/>
+      <node ref="TP2" pin="1"/>
       <node ref="R6" pin="1"/>
       <node ref="R29" pin="1"/>
       <node ref="U1" pin="1"/>
       <node ref="R6" pin="2"/>
-      <node ref="R25" pin="2"/>
-      <node ref="C11" pin="2"/>
-      <node ref="TP2" pin="1"/>
     </net>
     <net code="13" name="RES_INV_IN">
       <node ref="R25" pin="1"/>
@@ -1232,23 +1232,23 @@
       <node ref="C10" pin="1"/>
     </net>
     <net code="14" name="RES_TRIG_IN">
-      <node ref="R22" pin="1"/>
       <node ref="R21" pin="2"/>
       <node ref="U1" pin="3"/>
+      <node ref="R22" pin="1"/>
     </net>
     <net code="15" name="DECAY_INV_IN">
+      <node ref="R1" pin="2"/>
+      <node ref="R29" pin="2"/>
       <node ref="R1" pin="3"/>
       <node ref="R30" pin="1"/>
       <node ref="U1" pin="6"/>
-      <node ref="R1" pin="2"/>
-      <node ref="R29" pin="2"/>
     </net>
     <net code="16" name="DECAY_FB_OUT">
+      <node ref="R30" pin="2"/>
+      <node ref="U1" pin="7"/>
       <node ref="TP3" pin="1"/>
       <node ref="R1" pin="1"/>
       <node ref="R28" pin="1"/>
-      <node ref="R30" pin="2"/>
-      <node ref="U1" pin="7"/>
     </net>
     <net code="17" name="TONE_OUT">
       <node ref="U1" pin="10"/>
@@ -1256,27 +1256,27 @@
       <node ref="R6" pin="3"/>
     </net>
     <net code="18" name="DIST_INV_IN">
-      <node ref="VD7" pin="2"/>
       <node ref="VD8" pin="1"/>
       <node ref="U1" pin="9"/>
       <node ref="C13" pin="1"/>
       <node ref="R7" pin="1"/>
       <node ref="R31" pin="1"/>
+      <node ref="VD7" pin="2"/>
     </net>
     <net code="19" name="DIST_OUT">
+      <node ref="VD7" pin="1"/>
+      <node ref="R7" pin="3"/>
+      <node ref="R26" pin="1"/>
       <node ref="VD8" pin="2"/>
       <node ref="C13" pin="2"/>
       <node ref="U1" pin="8"/>
       <node ref="R7" pin="2"/>
       <node ref="TP6" pin="1"/>
-      <node ref="VD7" pin="1"/>
-      <node ref="R7" pin="3"/>
-      <node ref="R26" pin="1"/>
     </net>
     <net code="20" name="TRIG_IN">
-      <node ref="R8" pin="1"/>
       <node ref="XS1" pin="T"/>
       <node ref="C5" pin="1"/>
+      <node ref="R8" pin="1"/>
     </net>
     <net code="21" name="ACC_IN">
       <node ref="XS2" pin="T"/>
@@ -1292,37 +1292,37 @@
       <node ref="VD14" pin="1"/>
     </net>
     <net code="24" name="TRIG_LEVEL">
+      <node ref="R17" pin="1"/>
+      <node ref="VD13" pin="1"/>
       <node ref="R13" pin="2"/>
       <node ref="R16" pin="2"/>
       <node ref="VT2" pin="1"/>
-      <node ref="R17" pin="1"/>
-      <node ref="VD13" pin="1"/>
     </net>
     <net code="25" name="SW2_OUT">
       <node ref="R32" pin="1"/>
       <node ref="SW2" pin="2"/>
     </net>
     <net code="26" name="SW2_LIM">
-      <node ref="R32" pin="2"/>
       <node ref="C5B" pin="1"/>
       <node ref="R33" pin="1"/>
+      <node ref="R32" pin="2"/>
     </net>
     <net code="27" name="SW2_DIFF">
-      <node ref="VD11" pin="2"/>
       <node ref="VD10" pin="1"/>
       <node ref="C5B" pin="2"/>
+      <node ref="VD11" pin="2"/>
     </net>
     <net code="28" name="ACC_NORM">
-      <node ref="XS2" pin="TN"/>
       <node ref="R34" pin="1"/>
+      <node ref="XS2" pin="TN"/>
     </net>
     <net code="29" name="ACC_EMIT_R">
       <node ref="R16" pin="1"/>
       <node ref="VD14" pin="2"/>
     </net>
     <net code="30" name="LED_CHG">
-      <node ref="VD12" pin="2"/>
       <node ref="R35" pin="2"/>
+      <node ref="VD12" pin="2"/>
     </net>
     <net code="31" name="LED_ENV">
       <node ref="VD12" pin="1"/>
@@ -1335,41 +1335,41 @@
       <node ref="D_TRIG" pin="1"/>
     </net>
     <net code="33" name="LED_EMIT">
-      <node ref="R37" pin="1"/>
       <node ref="VT6" pin="2"/>
+      <node ref="R37" pin="1"/>
     </net>
     <net code="34" name="LED_ANODE">
       <node ref="D_TRIG" pin="2"/>
       <node ref="R38" pin="1"/>
     </net>
     <net code="35" name="PITCH_ENV_CAP">
+      <node ref="R18" pin="1"/>
       <node ref="VT4" pin="1"/>
       <node ref="C8A" pin="1"/>
       <node ref="VD4" pin="1"/>
       <node ref="SW1" pin="3"/>
-      <node ref="R18" pin="1"/>
     </net>
     <net code="36" name="C8B_SW">
-      <node ref="C8B" pin="1"/>
       <node ref="SW1" pin="2"/>
+      <node ref="C8B" pin="1"/>
     </net>
     <net code="37" name="TUNE_DECAY_TOP">
       <node ref="R5" pin="1"/>
       <node ref="R18" pin="2"/>
     </net>
     <net code="38" name="TUNE_DECAY_BOT">
-      <node ref="R5" pin="2"/>
       <node ref="R5" pin="3"/>
       <node ref="VD15" pin="2"/>
+      <node ref="R5" pin="2"/>
     </net>
     <net code="39" name="PITCH_CV_IN">
       <node ref="R20" pin="1"/>
       <node ref="XS3" pin="T"/>
     </net>
     <net code="40" name="PITCH_CV_POT">
-      <node ref="R20" pin="2"/>
       <node ref="R3" pin="3"/>
       <node ref="VD5" pin="3"/>
+      <node ref="R20" pin="2"/>
     </net>
     <net code="41" name="PITCH_CV_BASE">
       <node ref="VT3" pin="1"/>
@@ -1382,9 +1382,9 @@
       <node ref="VT4" pin="2"/>
     </net>
     <net code="43" name="CLICK_NODE">
-      <node ref="R23" pin="1"/>
       <node ref="VD6" pin="2"/>
       <node ref="C9" pin="2"/>
+      <node ref="R23" pin="1"/>
     </net>
     <net code="44" name="VT5_BASE">
       <node ref="VT5" pin="1"/>
@@ -1395,9 +1395,9 @@
       <node ref="VT5" pin="2"/>
     </net>
     <net code="46" name="TUNE_DEPTH_TOP">
-      <node ref="R24" pin="2"/>
       <node ref="R4" pin="2"/>
       <node ref="R4" pin="1"/>
+      <node ref="R24" pin="2"/>
     </net>
     <net code="47" name="VT3_EMIT">
       <node ref="VT3" pin="2"/>

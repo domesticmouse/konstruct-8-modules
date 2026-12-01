@@ -2,158 +2,10 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/01/2026 01:13 PM")
+    (date "12/02/2026 05:34 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/fm_drum_voice/ring_mod_hpf/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/721d7574-4615-5dca-880f-4062a0c73909/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 2)
-      (name "/power_input/")
-      (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 3)
-      (name "/fm_drum_voice/fm_led_driver/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 4)
-      (name "/fm_drum_voice/sine_shaper_click/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/d00e0930-5974-5725-bd66-a6242443371b/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 5)
       (name "/fm_drum_voice/")
       (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/")
       (title_block
@@ -190,7 +42,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 6)
+      (number 2)
       (name "/fm_drum_voice/dual_hard_sync_vcos/")
       (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/01f33d7a-1a4e-52a8-9e71-887010b53faf/")
       (title_block
@@ -227,9 +79,9 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 7)
-      (name "/")
-      (tstamps "/")
+      (number 3)
+      (name "/power_input/")
+      (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
       (title_block
         (title)
         (company)
@@ -264,7 +116,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 8)
+      (number 4)
       (name "/fm_drum_voice/pitch_control_and_envelope/")
       (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/c531baba-f413-5fa3-bcaa-ccb6c62f8efa/")
       (title_block
@@ -301,7 +153,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 9)
+      (number 5)
       (name "/fm_drum_voice/fm_trigger_accent/")
       (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/c6b91ec4-76a8-5f36-8e72-1ba4926ede16/")
       (title_block
@@ -338,9 +190,157 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 10)
+      (number 6)
+      (name "/fm_drum_voice/sine_shaper_click/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/d00e0930-5974-5725-bd66-a6242443371b/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 7)
       (name "/fm_drum_voice/decay_vca_output/")
       (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/9dbb4f6b-ff5e-544d-b07d-9a7544cfac27/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 8)
+      (name "/fm_drum_voice/ring_mod_hpf/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/721d7574-4615-5dca-880f-4062a0c73909/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 9)
+      (name "/fm_drum_voice/fm_led_driver/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 10)
+      (name "/")
+      (tstamps "/")
       (title_block
         (title)
         (company)
@@ -400,7 +400,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -432,7 +432,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/")
@@ -464,7 +464,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -496,7 +496,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/")
@@ -528,7 +528,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/")
@@ -560,7 +560,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -592,7 +592,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -624,7 +624,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -658,7 +658,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:347"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -690,7 +690,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -722,7 +722,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -756,7 +756,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:269"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -790,7 +790,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/power_input/")
@@ -824,7 +824,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C_Polarized"))
       (sheetpath
         (names "/power_input/")
@@ -856,7 +856,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/power_input/")
@@ -888,7 +888,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/power_input/")
@@ -920,7 +920,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -952,7 +952,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/")
@@ -984,7 +984,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:224"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "C"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -1020,7 +1020,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:748"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "LED"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -1056,7 +1056,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:564"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Generic.kicad_sym")
+        (lib "Connector_Generic")
         (part "Conn_02x05_Odd_Even"))
       (sheetpath
         (names "/power_input/")
@@ -1090,7 +1090,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1122,7 +1122,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -1154,7 +1154,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1186,7 +1186,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1218,7 +1218,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1250,7 +1250,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1282,7 +1282,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -1314,7 +1314,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1346,7 +1346,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1378,7 +1378,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1410,7 +1410,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1444,7 +1444,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1476,7 +1476,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -1508,7 +1508,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1540,7 +1540,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -1572,7 +1572,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1604,7 +1604,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1636,7 +1636,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1668,7 +1668,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1700,7 +1700,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -1732,7 +1732,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1764,7 +1764,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1798,7 +1798,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1830,7 +1830,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -1862,7 +1862,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1894,7 +1894,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1926,7 +1926,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -1960,7 +1960,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/power_input/")
@@ -1994,7 +1994,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/power_input/")
@@ -2026,7 +2026,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -2058,7 +2058,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -2090,7 +2090,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -2122,7 +2122,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -2156,7 +2156,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -2188,7 +2188,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -2220,7 +2220,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -2252,7 +2252,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -2284,7 +2284,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -2316,7 +2316,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -2348,7 +2348,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -2380,7 +2380,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -2412,7 +2412,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -2444,7 +2444,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -2476,7 +2476,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -2510,7 +2510,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -2542,7 +2542,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -2574,7 +2574,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2606,7 +2606,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -2638,7 +2638,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2670,7 +2670,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2702,7 +2702,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2734,7 +2734,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2766,7 +2766,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2798,7 +2798,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2830,7 +2830,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2864,7 +2864,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_MountingPin"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2896,7 +2896,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2930,7 +2930,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:284"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R_Potentiometer_Trim"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -2962,7 +2962,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -2994,7 +2994,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -3026,7 +3026,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -3058,7 +3058,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -3090,7 +3090,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -3122,7 +3122,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -3154,7 +3154,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -3186,7 +3186,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -3218,7 +3218,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -3250,7 +3250,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -3282,7 +3282,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -3314,7 +3314,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -3346,7 +3346,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -3378,7 +3378,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "R"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -4120,7 +4120,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (lib "Amplifier_Operational")
         (part "TL074"))
       (sheetpath
         (names "/fm_drum_voice/")
@@ -4154,7 +4154,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Amplifier_Operational.kicad_sym")
+        (lib "Amplifier_Operational")
         (part "TL074"))
       (sheetpath
         (names "/fm_drum_voice/")
@@ -4186,7 +4186,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -4218,7 +4218,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -4250,7 +4250,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -4282,7 +4282,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -4314,7 +4314,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -4346,7 +4346,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -4378,7 +4378,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -4410,7 +4410,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -4442,7 +4442,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -4474,7 +4474,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -4506,7 +4506,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -4538,7 +4538,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -4570,7 +4570,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -4602,7 +4602,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -4634,7 +4634,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -4668,7 +4668,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D_Schottky"))
       (sheetpath
         (names "/power_input/")
@@ -4700,7 +4700,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -4734,7 +4734,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D_Schottky"))
       (sheetpath
         (names "/power_input/")
@@ -4834,7 +4834,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Device.kicad_sym")
+        (lib "Device")
         (part "D"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -4902,7 +4902,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC858"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -4936,7 +4936,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -4970,7 +4970,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -5004,7 +5004,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -5038,7 +5038,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC858"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -5072,7 +5072,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/fm_led_driver/")
@@ -5106,7 +5106,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -5140,7 +5140,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -5174,7 +5174,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC858"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -5208,7 +5208,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC858"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -5242,7 +5242,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -5276,7 +5276,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -5310,7 +5310,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:445"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -5344,7 +5344,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:482"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Transistor_BJT.kicad_sym")
+        (lib "Transistor_BJT")
         (part "BC858"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -5380,7 +5380,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -5416,7 +5416,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -5452,7 +5452,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -5488,7 +5488,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -5524,7 +5524,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector_Audio.kicad_sym")
+        (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
