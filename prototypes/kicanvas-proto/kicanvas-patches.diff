@@ -1,0 +1,469 @@
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/base/local-storage.ts /tmp/kicanvas-proto/kicanvas/src/base/local-storage.ts
+--- /tmp/kicanvas/src/base/local-storage.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/base/local-storage.ts	2026-12-02 10:47:20
+@@ -6,6 +6,9 @@
+ 
+ type Reviver = (this: any, key: string, value: any) => any;
+ 
++export let localStorageFallbackUsed = false;
++const memoryStorage = new Map<string, string>();
++
+ export class LocalStorage {
+     constructor(
+         public readonly prefix: string = "kc",
+@@ -17,18 +20,29 @@
+     }
+ 
+     set(key: string, val: unknown, exp?: Date) {
+-        window.localStorage.setItem(
+-            this.key_for(key),
+-            JSON.stringify({
+-                val: val,
+-                exp: exp,
+-            }),
+-        );
++        const fullKey = this.key_for(key);
++        const serialized = JSON.stringify({
++            val: val,
++            exp: exp,
++        });
++        try {
++            window.localStorage.setItem(fullKey, serialized);
++        } catch {
++            localStorageFallbackUsed = true;
++            memoryStorage.set(fullKey, serialized);
++        }
+     }
+ 
+     get<T>(key: string, fallback: T): T;
+     get(key: string, fallback?: unknown): unknown {
+-        const item_data = window.localStorage.getItem(this.key_for(key));
++        const fullKey = this.key_for(key);
++        let item_data: string | null = null;
++        try {
++            item_data = window.localStorage.getItem(fullKey);
++        } catch {
++            localStorageFallbackUsed = true;
++            item_data = memoryStorage.get(fullKey) ?? null;
++        }
+ 
+         if (item_data === null) {
+             return fallback;
+@@ -45,6 +59,12 @@
+     }
+ 
+     delete(key: string) {
+-        window.localStorage.removeItem(this.key_for(key));
++        const fullKey = this.key_for(key);
++        try {
++            window.localStorage.removeItem(fullKey);
++        } catch {
++            localStorageFallbackUsed = true;
++            memoryStorage.delete(fullKey);
++        }
+     }
+ }
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/graphics/webgl/renderer.ts /tmp/kicanvas-proto/kicanvas/src/graphics/webgl/renderer.ts
+--- /tmp/kicanvas/src/graphics/webgl/renderer.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/graphics/webgl/renderer.ts	2026-12-02 10:47:24
+@@ -87,6 +87,7 @@
+ 
+         this.canvas.width = pixel_w;
+         this.canvas.height = pixel_h;
++        this.canvas_size.set(pixel_w, pixel_h);
+ 
+         this.gl.viewport(0, 0, pixel_w, pixel_h);
+         this.projection_matrix = Matrix3.orthographic(logical_w, logical_h);
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kc-ui/icon.ts /tmp/kicanvas-proto/kicanvas/src/kc-ui/icon.ts
+--- /tmp/kicanvas/src/kc-ui/icon.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kc-ui/icon.ts	2026-12-02 10:44:11
+@@ -6,7 +6,10 @@
+ 
+ import { css, html } from "../base/web-components";
+ import { KCUIElement } from "./element";
++import { INLINE_ICONS } from "./inline-icons";
+ 
++const svgParser = new DOMParser();
++
+ /**
+  * kc-ui-icon is a material symbol
+  */
+@@ -16,44 +19,38 @@
+     static override styles = [
+         css`
+             :host {
++                display: inline-flex;
++                align-items: center;
++                justify-content: center;
+                 box-sizing: border-box;
+-                font-family: "Material Symbols Outlined";
++                font-family: inherit;
+                 font-weight: normal;
+                 font-style: normal;
+                 font-size: inherit;
+                 line-height: 1;
+-                letter-spacing: normal;
+-                text-transform: none;
+-                white-space: nowrap;
+-                word-wrap: normal;
+-                direction: ltr;
+-                -webkit-font-feature-settings: "liga";
+-                -moz-font-feature-settings: "liga";
+-                font-feature-settings: "liga";
+-                -webkit-font-smoothing: antialiased;
+                 user-select: none;
+             }
+ 
+             svg {
+                 width: 1.2em;
+-                height: auto;
++                height: 1.2em;
+                 fill: currentColor;
++                display: block;
+             }
+         `,
+     ];
+ 
+     override render() {
+-        const text = this.textContent ?? "";
+-        if (text.startsWith("svg:")) {
+-            const name = text.slice(4);
+-            // TODO: 404 error?
+-            const url = `${KCUIIconElement.sprites_url}#${name}`;
+-            return html`<svg viewBox="0 0 48 48" width="48">
+-                <use xlink:href="${url}" />
+-            </svg>`;
+-        } else {
+-            return html`<slot></slot>`;
++        const key = (this.textContent ?? "").trim();
++        const svgMarkup = INLINE_ICONS[key];
++        if (svgMarkup) {
++            const doc = svgParser.parseFromString(svgMarkup, "image/svg+xml");
++            return document.importNode(
++                doc.documentElement,
++                true,
++            ) as unknown as HTMLElement;
+         }
++        return html`<slot></slot>`;
+     }
+ }
+ 
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kicad/board.ts /tmp/kicanvas-proto/kicanvas/src/kicad/board.ts
+--- /tmp/kicanvas/src/kicad/board.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kicad/board.ts	2026-12-02 10:53:35
+@@ -47,6 +47,7 @@
+     properties = new Map<string, Property>();
+     layers: Layer[] = [];
+     nets: Net[] = [];
++    #nets_by_name = new Map<string, Net>();
+     footprints: Footprint[] = [];
+     zones: Zone[] = [];
+     segments: (LineSegment | ArcSegment)[] = [];
+@@ -154,6 +155,33 @@
+     get_netname_by_number(net_number: number): string | undefined {
+         return this.nets[net_number]?.name;
+     }
++
++    resolve_net_by_name(name: string): Net {
++        if (this.nets.length === 0) {
++            const empty = Object.assign(Object.create(Net.prototype), {
++                number: 0,
++                name: "",
++            }) as Net;
++            this.nets.push(empty);
++            this.#nets_by_name.set("", empty);
++        }
++        if (this.#nets_by_name.size === 0 && this.nets.length > 0) {
++            for (const n of this.nets) {
++                this.#nets_by_name.set(n.name, n);
++            }
++        }
++        let net = this.#nets_by_name.get(name);
++        if (!net) {
++            const number = this.nets.length;
++            net = Object.assign(Object.create(Net.prototype), {
++                number,
++                name,
++            }) as Net;
++            this.nets.push(net);
++            this.#nets_by_name.set(name, net);
++        }
++        return net;
++    }
+ }
+ 
+ export class Property {
+@@ -205,12 +233,17 @@
+                 P.vec2("end"),
+                 P.pair("width", T.number),
+                 P.pair("layer", T.string),
+-                P.pair("net", T.number),
++                P.pair("net", T.any),
+                 P.atom("locked"),
+                 P.pair("uuid", T.string),
+                 P.pair("tstamp", T.string),
+             ),
+         );
++        if (typeof (this.net as unknown) === "string") {
++            this.net = this.parent.resolve_net_by_name(
++                this.net as unknown as string,
++            ).number;
++        }
+     }
+ 
+     get unique_id(): string | undefined {
+@@ -257,12 +290,17 @@
+                 P.vec2("end"),
+                 P.pair("width", T.number),
+                 P.pair("layer", T.string),
+-                P.pair("net", T.number),
++                P.pair("net", T.any),
+                 P.atom("locked"),
+                 P.pair("tstamp", T.string),
+                 P.pair("uuid", T.string),
+             ),
+         );
++        if (typeof (this.net as unknown) === "string") {
++            this.net = this.parent.resolve_net_by_name(
++                this.net as unknown as string,
++            ).number;
++        }
+     }
+ 
+     get unique_id(): string | undefined {
+@@ -302,7 +340,7 @@
+                 P.pair("size", T.number),
+                 P.pair("drill", T.number),
+                 P.list("layers", T.string),
+-                P.pair("net", T.number),
++                P.pair("net", T.any),
+                 P.atom("locked"),
+                 P.atom("free"),
+                 P.atom("remove_unused_layers"),
+@@ -311,6 +349,11 @@
+                 P.pair("uuid", T.string),
+             ),
+         );
++        if (typeof (this.net as unknown) === "string") {
++            this.net = this.parent.resolve_net_by_name(
++                this.net as unknown as string,
++            ).number;
++        }
+     }
+ 
+     get unique_id(): string | undefined {
+@@ -354,9 +397,8 @@
+                 expr,
+                 P.start("zone"),
+                 P.atom("locked"),
+-                P.pair("net", T.number),
++                P.pair("net", T.any),
+                 P.pair("net_name", T.string),
+-                P.pair("net_name", T.string),
+                 P.pair("name", T.string),
+                 P.pair("layer", T.string),
+                 P.list("layers", T.string),
+@@ -387,6 +429,18 @@
+                 P.pair("uuid", T.string),
+             ),
+         );
++        if (
++            typeof (this.net as unknown) === "string" &&
++            this.parent instanceof KicadPCB
++        ) {
++            const resolved = this.parent.resolve_net_by_name(
++                this.net as unknown as string,
++            );
++            this.net = resolved.number;
++            if (!this.net_name) {
++                this.net_name = resolved.name;
++            }
++        }
+     }
+ 
+     get unique_id(): string | undefined {
+@@ -1712,6 +1766,13 @@
+         );
+ 
+         Object.assign(this, parsed);
++        if (
++            this.net &&
++            this.net.number === -1 &&
++            this.parent?.parent instanceof KicadPCB
++        ) {
++            this.net = this.parent.parent.resolve_net_by_name(this.net.name);
++        }
+     }
+ 
+     get unique_id(): string | undefined {
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kicad/common.ts /tmp/kicanvas-proto/kicanvas/src/kicad/common.ts
+--- /tmp/kicanvas/src/kicad/common.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kicad/common.ts	2026-12-02 10:53:15
+@@ -452,6 +452,15 @@
+     name: string;
+ 
+     constructor(expr: Parseable) {
++        if (
++            Array.isArray(expr) &&
++            expr.length === 2 &&
++            typeof expr[1] === "string"
++        ) {
++            this.number = -1;
++            this.name = expr[1];
++            return;
++        }
+         // (net 2 "+3V3")
+         Object.assign(
+             this,
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kicanvas/elements/common/viewer.ts /tmp/kicanvas-proto/kicanvas/src/kicanvas/elements/common/viewer.ts
+--- /tmp/kicanvas/src/kicanvas/elements/common/viewer.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kicanvas/elements/common/viewer.ts	2026-12-02 10:47:31
+@@ -91,6 +91,7 @@
+                 }
+ 
+                 canvas {
++                    display: block;
+                     width: 100%;
+                     height: 100%;
+                 }
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kicanvas/elements/kc-board/viewer.ts /tmp/kicanvas-proto/kicanvas/src/kicanvas/elements/kc-board/viewer.ts
+--- /tmp/kicanvas/src/kicanvas/elements/kc-board/viewer.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kicanvas/elements/kc-board/viewer.ts	2026-12-02 10:47:28
+@@ -51,6 +51,7 @@
+                 }
+ 
+                 canvas {
++                    display: block;
+                     width: 100%;
+                     height: 100%;
+                 }
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kicanvas/elements/kicanvas-embed.ts /tmp/kicanvas-proto/kicanvas/src/kicanvas/elements/kicanvas-embed.ts
+--- /tmp/kicanvas/src/kicanvas/elements/kicanvas-embed.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kicanvas/elements/kicanvas-embed.ts	2026-12-02 10:53:57
+@@ -24,13 +24,17 @@
+ } from "../services/vfs";
+ import type { KCBoardAppElement } from "./kc-board/app";
+ import type { KCSchematicAppElement } from "./kc-schematic/app";
++import "./kc-board/app";
++import "./kc-schematic/app";
+ 
++export { LocalFileSystem };
++
+ const log = new Logger("kicanvas:embedtag");
+ 
+ /**
+  * kicanvas-embed tag
+  */
+-class KiCanvasEmbedElement extends KCUIElement {
++export class KiCanvasEmbedElement extends KCUIElement {
+     static override styles = [
+         ...KCUIElement.styles,
+         new CSS(kc_ui_styles),
+@@ -40,9 +44,10 @@
+                 display: flex;
+                 position: relative;
+                 width: 100%;
++                height: 100%;
+                 max-height: 100%;
+-                aspect-ratio: 1.414;
+-                background-color: aqua;
++                aspect-ratio: auto;
++                background-color: transparent;
+                 color: var(--fg);
+                 font-family:
+                     "Nunito", ui-rounded, "Hiragino Maru Gothic ProN",
+@@ -96,11 +101,43 @@
+ 
+     #schematic_app: KCSchematicAppElement;
+     #board_app: KCBoardAppElement;
++    #programmatic_load = false;
+ 
++    public get project() {
++        return this.#project;
++    }
++
++    public get active_viewer() {
++        try {
++            return this.#project.active_page?.type === "pcb"
++                ? this.#board_app?.viewer
++                : this.#schematic_app?.viewer;
++        } catch {
++            return undefined;
++        }
++    }
++
++    public async load_vfs(vfs: IFileSystem) {
++        this.#programmatic_load = true;
++        return this.#setup_project(vfs);
++    }
++
++    public dispose() {
++        try {
++            this.#schematic_app?.viewer?.dispose();
++        } catch {}
++        try {
++            this.#board_app?.viewer?.dispose();
++        } catch {}
++        this.#project.dispose();
++    }
++
+     override initialContentCallback() {
+         this.#setup_events();
+         later(() => {
+-            this.#load_src();
++            if (!this.#programmatic_load) {
++                this.#load_src();
++            }
+         });
+     }
+ 
+@@ -307,7 +344,7 @@
+             case KiCanvasSourceType.Worksheet:
+                 return ".kicad_wks";
+             case KiCanvasSourceType.Project:
+-                return ".kicad_prj";
++                return ".kicad_pro";
+         }
+     }
+ 
+@@ -322,13 +359,3 @@
+ }
+ 
+ window.customElements.define("kicanvas-source", KiCanvasSourceElement);
+-
+-/* Import required fonts.
+- * TODO: Package these up as part of KiCanvas
+- */
+-document.body.appendChild(
+-    html`<link
+-        rel="stylesheet"
+-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0&family=Nunito:wght@300;400;500;600;700&display=swap"
+-        crossorigin="anonymous" />`,
+-);
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kicanvas/icons/sprites.ts /tmp/kicanvas-proto/kicanvas/src/kicanvas/icons/sprites.ts
+--- /tmp/kicanvas/src/kicanvas/icons/sprites.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kicanvas/icons/sprites.ts	2026-12-02 10:44:16
+@@ -4,8 +4,4 @@
+     Full text available at: https://opensource.org/licenses/MIT
+ */
+ 
+-import sprites_src from "./sprites.svg";
+-
+-export const sprites_url = URL.createObjectURL(
+-    new Blob([sprites_src], { type: "image/svg+xml" }),
+-);
++export const sprites_url = "";
+diff -ruN --exclude=inline-icons.ts /tmp/kicanvas/src/kicanvas/project.ts /tmp/kicanvas-proto/kicanvas/src/kicanvas/project.ts
+--- /tmp/kicanvas/src/kicanvas/project.ts	2026-12-02 07:24:30
++++ /tmp/kicanvas-proto/kicanvas/src/kicanvas/project.ts	2026-12-02 10:47:34
+@@ -271,7 +271,9 @@
+         }
+ 
+         // Finally, if no root schematic was found, just use the first one we saw.
+-        this.#root_schematic_page = first(this.#pages_by_path.values());
++        if (!this.#root_schematic_page) {
++            this.#root_schematic_page = first(this.#pages_by_path.values());
++        }
+ 
+         if (!this.#root_schematic_page) {
+             log.error("No vaild root schematic was found.");

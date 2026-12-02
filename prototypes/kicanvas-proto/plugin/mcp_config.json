@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "kicanvas_proto": {
+      "command": "/opt/homebrew/bin/node",
+      "args": ["${PLUGIN_ROOT}/bin/server.cjs"],
+      "env": {
+        "KICANVAS_PROTO_REPO": "/Users/brett/Documents/GitHub/konstruct-8-rebuild",
+        "KICANVAS_PROTO_HTML": "${PLUGIN_ROOT}/dist/app.html"
+      }
+    }
+  }
+}
