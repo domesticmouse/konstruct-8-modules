@@ -6,9 +6,9 @@ An open-source, code-generated Eurorack hardware rebuild of the four [Moritz Kle
 
 ---
 
-![Konstruct-8 54 HP Combined unit front-panel concept sketch](modules/combined-unit/prototype_sketches/hybrid/preview_clean.png)
+![Konstruct-8 54 HP Combined unit front-panel concept sketch (cockpit style with mechanical keepouts)](modules/combined-unit/prototype_sketches/cockpit/preview_keepouts.png)
 
-*Concept sketch (`hybrid` style) for the 54 HP Combined unit front panel — also explore the [`cockpit`](modules/combined-unit/prototype_sketches/cockpit/preview_clean.png) and [`hud`](modules/combined-unit/prototype_sketches/hud/preview_clean.png) concept variants.*
+*Concept sketch (`cockpit` style with mechanical keepout overlays) for the 54 HP Combined unit front panel — also explore the clean [`cockpit`](modules/combined-unit/prototype_sketches/cockpit/preview_clean.png), [`hybrid`](modules/combined-unit/prototype_sketches/hybrid/preview_clean.png), and [`hud`](modules/combined-unit/prototype_sketches/hud/preview_clean.png) concept variants.*
 
 <table>
   <tr>
