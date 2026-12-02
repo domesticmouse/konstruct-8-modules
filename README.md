@@ -24,7 +24,7 @@ An open-source, code-generated Eurorack hardware rebuild of the four [Moritz Kle
         <img src="modules/combined-unit/analysis/routed_bottom.png" alt="Combined unit PCB bottom view (B.Cu)" />
       </a>
       <br />
-      <sub><em>Combined unit PCB — Bottom (<code>B.Cu</code> single-sided SMT + star power rails)</em></sub>
+      <sub><em>Combined unit PCB — Bottom (<code>B.Cu</code> single-sided SMT)</em></sub>
     </td>
   </tr>
 </table>
