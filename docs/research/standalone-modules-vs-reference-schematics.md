@@ -46,7 +46,7 @@ Across all four **Voices** and the **Mixer**, **zero unintended passive-value, o
 | **HIGH** | **Snare Drum** | `VD9`, `C_LED` (`1 µF`), `VT3.E`, `U2B`, `D_TRIG` | **`C_LED` (`1 µF`) direct on `TRIG_PULSE` (`0 Ω` series) + dim unaccented `D_TRIG`**: Triples direct load on `VT3.E` (`470 nF → 1.47 µF`), starving `+5 V` (`40–53%`) and `+3.3 V` (`~0.75 V`) triggers. Also **(MED-HIGH)**: unaccented `U2B.7` reaches only `1.5–2.23 V` (`0–0.13 mA` in `D_TRIG`). | `shared/circuits/snare_drum.py` (`snare_led_driver`) |
 | **HIGH** | **Hi-Hat** | `VT5` (`BC858B`), `VD7` (`BAT54S`), `R41`, `R4`, `C22` | **Unprotected `VT5` reverse `V_EBO` causes idle hi-hat drone above `~7.5 V` `DECAY CV`**: Inherited from `EDUHHAT2.sch`; `VD7` clamps at `+11.85 V`, allowing `+10 V` `DECAY CV` with short `DECAY` to charge `C22` to `~+3.1 V` continuously. | `shared/circuits/hi_hat.py` |
 | **HIGH** | **FM Drum** | `VT4` (`BC858B`), `VT6` (`BC848B`), `R64` (`100k`), `U2A` | **Missing `V_EBO` protection on `ACC`/`TRIG`**: Idle `U2A.1 = -11.3 V` vs. `R64` `+11.5 V` creates **`22.8 V` open-circuit reverse bias** across `VT4` (`~301 µA` unpatched, `0.61–0.94 mA` with `+5–10 V` `ACC`) and pulls `VT6.B` to `-8.29 V > 6 V` abs max. | `shared/circuits/fm_drum.py` (`fm_trigger_accent`) |
-| **HIGH** *(Ref Erratum)* | **Output Mixer 2** | [`schematics/output-mixer-2.pdf`](../../schematics/output-mixer-2.pdf) vs. `.md` & `C11` | **Undocumented `EMIXDR1.sch` PDF bug & `.md` mis-transcription on `C11` (`1 µF`)**: Reference PDF draws `C11` between `DRIVE` (`R10` wiper) and `DA2D.12` (`+`) with **no DC bias resistor to `GND`** (floating JFET input bug) and DC-couples `INSERT_FX_IN` straight to `R30`/`DA2B.5`. Both `output-mixer-2.md` and rebuilt `output_mixer_2.pdf` place `C11` between `INSERT_FX_IN` and `R30`/`U2B.5` (fixing the bug silently). | `schematics/output-mixer-2.pdf`, `schematics/output-mixer-2.md` |
+| **HIGH** *(Ref Erratum)* | **Output Mixer 2** | `schematics/output-mixer-2.pdf` vs. `.md` & `C11` | **Undocumented `EMIXDR1.sch` PDF bug & `.md` mis-transcription on `C11` (`1 µF`)**: Reference PDF draws `C11` between `DRIVE` (`R10` wiper) and `DA2D.12` (`+`) with **no DC bias resistor to `GND`** (floating JFET input bug) and DC-couples `INSERT_FX_IN` straight to `R30`/`DA2B.5`. Both `output-mixer-2.md` and rebuilt `output_mixer_2.pdf` place `C11` between `INSERT_FX_IN` and `R30`/`U2B.5` (fixing the bug silently). | `schematics/output-mixer-2.pdf`, `schematics/output-mixer-2.md` |
 | **MEDIUM** | **Kick Drum** | `VD15` (`B5819W`), `VD14` (`1N4148WS`), `VT1`, `VT3` | **`VD15` leakage defeats DC blocking + `VD14` narrows Accent range**: `B5819W` (`8–100 µA` `I_R` @ `25–75 °C`) pulls `VT3.E` into reverse avalanche on positive `PITCH CV` (thermal pitch-floor drift). `VD14` (`~0.60 V`) raises unaccented `TRIG_PULSE` `+30%` (`1.42 V → 1.85 V`, `-2.3 dB` contrast). | `shared/circuits/kick_drum.py`, `shared/circuits/blocks.py` |
 | **MEDIUM** | **Hi-Hat / FM Drum** | `C_LED` (`330 nF` / `1 µF`), `R_LED_CHG` (`100R`), `D_TRIG` | **`C_LED` attack-phase loading & `+3.3 V` unaccented LED dropout**: Drops accented `C22` (Hi-Hat) `-17%..-25%` and `C19` (FM) `-10%..-14.3%`; `+3.3 V` unaccented triggers leave `D_TRIG` dark (`0 mA`) on both. | `shared/circuits/blocks.py`, `shared/circuits/hi_hat.py`, `shared/circuits/fm_drum.py` |
 | **MEDIUM** | **FM Drum** | `U2B`, `U2C`, `U2D`, `R61` (`100k`), `R56` (`1 MΩ`), `VT12` | **Bipolar VCA offset-null range runs out for `U2D` `V_os ≤ -2 mV`**: `±10.0 µA` limit through `R56 = 1 MΩ` plus `+3.3 µA` baseline `VT12` current leaves `V_os = -2..-4 mV` (within `TL074H` `±4 mV` spec) un-nullable (up to `-2.4 V` thump). | `shared/circuits/fm_drum.py` (`R56`) |
@@ -56,7 +56,7 @@ Across all four **Voices** and the **Mixer**, **zero unintended passive-value, o
 
 ## 2. Per-Module Detailed Comparisons
 
-### 2.1 Kick Drum — `EDUKICK2.sch` ([`schematics/kick-drum.pdf`](../../schematics/kick-drum.pdf)) vs. [`modules/kick-drum/kicad/kick_drum.pdf`](../../modules/kick-drum/kicad/kick_drum.pdf)
+### 2.1 Kick Drum — `EDUKICK2.sch` (`schematics/kick-drum.pdf`) vs. [`modules/kick-drum/kicad/kick_drum.pdf`](../../modules/kick-drum/kicad/kick_drum.pdf)
 
 #### Component Count & Allocation
 
@@ -113,7 +113,7 @@ Verified against `.kicad_sch` coordinates:
 
 ---
 
-### 2.2 Snare Drum — `EDUSNAR2.sch` ([`schematics/snare-drum.pdf`](../../schematics/snare-drum.pdf)) vs. [`modules/snare-drum/kicad/snare_drum.pdf`](../../modules/snare-drum/kicad/snare_drum.pdf)
+### 2.2 Snare Drum — `EDUSNAR2.sch` (`schematics/snare-drum.pdf`) vs. [`modules/snare-drum/kicad/snare_drum.pdf`](../../modules/snare-drum/kicad/snare_drum.pdf)
 
 #### Component Count & Allocation
 
@@ -165,7 +165,7 @@ Verified against [`docs/specs/snare-drum.md`](../specs/snare-drum.md) and [`docs
 
 ---
 
-### 2.3 Hi-Hat — `EDUHHAT2.sch` ([`schematics/hi-hat.pdf`](../../schematics/hi-hat.pdf)) vs. [`modules/hi-hat/kicad/hi_hat.pdf`](../../modules/hi-hat/kicad/hi_hat.pdf)
+### 2.3 Hi-Hat — `EDUHHAT2.sch` (`schematics/hi-hat.pdf`) vs. [`modules/hi-hat/kicad/hi_hat.pdf`](../../modules/hi-hat/kicad/hi_hat.pdf)
 
 #### Component Count & Allocation
 
@@ -210,7 +210,7 @@ Zero text-to-text overlaps, but **6 wire-through-text crossings** and minor nits
 
 ---
 
-### 2.4 FM Drum — `EDUFMD2.sch` ([`schematics/fm-drum.pdf`](../../schematics/fm-drum.pdf)) vs. [`modules/fm-drum/kicad/fm_drum.pdf`](../../modules/fm-drum/kicad/fm_drum.pdf)
+### 2.4 FM Drum — `EDUFMD2.sch` (`schematics/fm-drum.pdf`) vs. [`modules/fm-drum/kicad/fm_drum.pdf`](../../modules/fm-drum/kicad/fm_drum.pdf)
 
 #### Component Count & Allocation
 
@@ -253,7 +253,7 @@ Verified against [`docs/specs/fm-drum.md`](../specs/fm-drum.md) and [`docs/stand
 
 ---
 
-### 2.5 Output Mixer 2 — `EMIXDR1.sch` ([`schematics/output-mixer-2.pdf`](../../schematics/output-mixer-2.pdf)) vs. [`modules/output-mixer-2/kicad/output_mixer_2.pdf`](../../modules/output-mixer-2/kicad/output_mixer_2.pdf)
+### 2.5 Output Mixer 2 — `EMIXDR1.sch` (`schematics/output-mixer-2.pdf`) vs. [`modules/output-mixer-2/kicad/output_mixer_2.pdf`](../../modules/output-mixer-2/kicad/output_mixer_2.pdf)
 
 #### Component Count & Allocation
 
@@ -300,11 +300,11 @@ Verified against [`docs/specs/output-mixer-2.md`](../specs/output-mixer-2.md) an
 
 | Reference Pair | Severity | Discrepancies Found |
 | --- | :---: | --- |
-| [`output-mixer-2.pdf`](../../schematics/output-mixer-2.pdf) vs. [`output-mixer-2.md`](../../schematics/output-mixer-2.md) | **HIGH** | **Mis-transcribes `C11` (`1 µF`) placement (directly verified on PDF):** `EMIXDR1.sch` PDF draws `C11` between `DRIVE` (`R10` wiper) and `DA2D.12` (`+`) with **no DC bias resistor to `GND`** (floating JFET input bug) and DC-couples `INSERT_FX_IN` straight to `R30` (`100 kΩ`) + `DA2B.5`. `output-mixer-2.md` (and rebuilt `output_mixer_2.pdf`) instead place `C11` between `INSERT_FX_IN` and `R30`/`U2B.5` — silently fixing the floating-input bug, though undocumented as a PDF erratum. |
-| [`kick-drum.pdf`](../../schematics/kick-drum.pdf) vs. [`kick-drum.md`](../../schematics/kick-drum.md) | **MEDIUM** | BOM (`106` items) & netlist (`38` nets + `NC`) are 100% accurate, but 3 prose errors exist: line 104 claims `R6` (`TONE`) `50 kΩ` (`212 Hz`) is at CCW (it is at **CW** in the PDF); line 97 says `VD6` clamps negative-going recovery (PDF shows `VD6.A=CLICK_NODE, VD6.K=GND`, clamping **positive** edges); line 90 retains an unedited self-correction (*"—wait: VT1 is a PNP..."*). |
-| [`fm-drum.pdf`](../../schematics/fm-drum.pdf) vs. [`fm-drum.md`](../../schematics/fm-drum.md) | **LOW** | BOM (`130`) & netlist (`77`) are 100% accurate; 2 prose inaccuracies: line 124 reverses `VT9` (PNP) ring-mod current direction (conventional current enters `VT9.E` and exits `VT9.B`); line 129 reverses `VT12` thump polarity into inverting `DA2B`. |
-| [`snare-drum.pdf`](../../schematics/snare-drum.pdf) vs. [`snare-drum.md`](../../schematics/snare-drum.md) | **TRIVIAL** | Zero electrical errors; PDF misspells `"33nF,Flim"` on `C12`/`C13` (cleaned in `.md`); `XS5.SW` lacks red `×` NC marker on PDF; line 103 calls `BODY_OUT` "higher-impedance" (low-Z op-amp out, higher voltage); PDF visually confirms `VD8.A` taps `TRIG_PULSE` (`VT3.E`). |
-| [`hi-hat.pdf`](../../schematics/hi-hat.pdf) vs. [`hi-hat.md`](../../schematics/hi-hat.md) | **NONE** | Zero electrical or netlist discrepancies across all `97` BOM items and `58` nets. |
+| `output-mixer-2.pdf` vs. [`output-mixer-2.md`](../../schematics/output-mixer-2.md) | **HIGH** | **Mis-transcribes `C11` (`1 µF`) placement (directly verified on PDF):** `EMIXDR1.sch` PDF draws `C11` between `DRIVE` (`R10` wiper) and `DA2D.12` (`+`) with **no DC bias resistor to `GND`** (floating JFET input bug) and DC-couples `INSERT_FX_IN` straight to `R30` (`100 kΩ`) + `DA2B.5`. `output-mixer-2.md` (and rebuilt `output_mixer_2.pdf`) instead place `C11` between `INSERT_FX_IN` and `R30`/`U2B.5` — silently fixing the floating-input bug, though undocumented as a PDF erratum. |
+| `kick-drum.pdf` vs. [`kick-drum.md`](../../schematics/kick-drum.md) | **MEDIUM** | BOM (`106` items) & netlist (`38` nets + `NC`) are 100% accurate, but 3 prose errors exist: line 104 claims `R6` (`TONE`) `50 kΩ` (`212 Hz`) is at CCW (it is at **CW** in the PDF); line 97 says `VD6` clamps negative-going recovery (PDF shows `VD6.A=CLICK_NODE, VD6.K=GND`, clamping **positive** edges); line 90 retains an unedited self-correction (*"—wait: VT1 is a PNP..."*). |
+| `fm-drum.pdf` vs. [`fm-drum.md`](../../schematics/fm-drum.md) | **LOW** | BOM (`130`) & netlist (`77`) are 100% accurate; 2 prose inaccuracies: line 124 reverses `VT9` (PNP) ring-mod current direction (conventional current enters `VT9.E` and exits `VT9.B`); line 129 reverses `VT12` thump polarity into inverting `DA2B`. |
+| `snare-drum.pdf` vs. [`snare-drum.md`](../../schematics/snare-drum.md) | **TRIVIAL** | Zero electrical errors; PDF misspells `"33nF,Flim"` on `C12`/`C13` (cleaned in `.md`); `XS5.SW` lacks red `×` NC marker on PDF; line 103 calls `BODY_OUT` "higher-impedance" (low-Z op-amp out, higher voltage); PDF visually confirms `VD8.A` taps `TRIG_PULSE` (`VT3.E`). |
+| `hi-hat.pdf` vs. [`hi-hat.md`](../../schematics/hi-hat.md) | **NONE** | Zero electrical or netlist discrepancies across all `97` BOM items and `58` nets. |
 
 ---
 

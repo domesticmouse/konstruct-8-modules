@@ -17,7 +17,7 @@ The FM Drum **Standalone module** is an all-analog 3U Eurorack dual-VCO FM percu
 
 ## Reference Schematic & Errata Resolution
 
-- **Primary Sources**: [`schematics/fm-drum.md`](../../schematics/fm-drum.md), [`schematics/fm-drum.pdf`](../../schematics/fm-drum.pdf) (`EDUFMD2.sch` v2.0, 2025-02-24), `manuals/FM_DRUM_MANUAL_v2.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
+- **Primary Sources**: [`schematics/fm-drum.md`](../../schematics/fm-drum.md), `schematics/fm-drum.pdf` (`EDUFMD2.sch` v2.0, 2025-02-24), `manuals/FM_DRUM_MANUAL_v2.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
 
 | Item / Discrepancy | Source Observation | Locked Disposition |
 | --- | --- | --- |

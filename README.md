@@ -5,14 +5,16 @@ Rebuilding the [MKI](https://www.youtube.com/@MoritzKlein0)
 
 ## Modules
 
-| Module | HP | Manual | Reference Schematic | Circuit Description | Rebuild Schematic | Board / Production |
-| --- | --- | --- | --- | --- | --- | --- |
-| [EDU DIY Kick Drum](https://www.ericasynths.lv/edu-diy-kick-drum-2714/) | 10 HP | [Manual](manuals/KICKDRUM_MANUAL_5wVQsEK.pdf) | [Schematic (v2.0)](schematics/kick-drum.pdf) | [Circuit Description](schematics/kick-drum.md) | [PDF](modules/kick-drum/kicad/kick_drum.pdf) | [Module](modules/kick-drum/) · [Production](modules/kick-drum/production/) |
-| [EDU DIY Snare Drum](https://www.ericasynths.lv/edu-diy-snare-drum-2984/) | 10 HP | [Manual](manuals/snare.pdf) | [Schematic (v2.1)](schematics/snare-drum.pdf) | [Circuit Description](schematics/snare-drum.md) | [PDF](modules/snare-drum/kicad/snare_drum.pdf) | [Module](modules/snare-drum/) · [Production](modules/snare-drum/production/) |
-| [EDU DIY Hi-Hat](https://www.ericasynths.lv/edu-diy-hi-hat-2845/) | 8 HP | [Manual](manuals/HIHAT_MANUAL_1.pdf) | [Schematic (v2.1)](schematics/hi-hat.pdf) | [Circuit Description](schematics/hi-hat.md) | [PDF](modules/hi-hat/kicad/hi_hat.pdf) | [Module](modules/hi-hat/) · [Production](modules/hi-hat/production/) |
-| [EDU DIY FM Drum](https://www.ericasynths.lv/edu-diy-fm-drum-3458/) | 16 HP | [Manual](manuals/FM_DRUM_MANUAL_v2.pdf) | [Schematic (v2.0)](schematics/fm-drum.pdf) | [Circuit Description](schematics/fm-drum.md) | [PDF](modules/fm-drum/kicad/fm_drum.pdf) | [Module](modules/fm-drum/) · [Production](modules/fm-drum/production/) |
-| [EDU DIY Output Mixer 2](https://www.ericasynths.lv/edu-diy-drum-mixer-3695/) | 12 HP | [Manual](manuals/OUTPUT_MIXER2_MANUAL_v2.pdf) | [Schematic (v1.0)](schematics/output-mixer-2.pdf) | [Circuit Description](schematics/output-mixer-2.md) | [PDF](modules/output-mixer-2/kicad/output_mixer_2.pdf) | [Module](modules/output-mixer-2/) · [Production](modules/output-mixer-2/production/) |
-| Combined Unit | 54 HP | — | — | — | [PDF](modules/combined-unit/kicad/combined_unit.pdf) | [Module](modules/combined-unit/) · [Production](modules/combined-unit/production/) |
+| Module | HP | Circuit Description | Rebuild Schematic | Board / Production |
+| --- | --- | --- | --- | --- |
+| [EDU DIY Kick Drum](https://www.ericasynths.lv/edu-diy-kick-drum-2714/) | 10 HP | [Circuit Description](schematics/kick-drum.md) | [PDF](modules/kick-drum/kicad/kick_drum.pdf) | [Module](modules/kick-drum/) · [Production](modules/kick-drum/production/) |
+| [EDU DIY Snare Drum](https://www.ericasynths.lv/edu-diy-snare-drum-2984/) | 10 HP | [Circuit Description](schematics/snare-drum.md) | [PDF](modules/snare-drum/kicad/snare_drum.pdf) | [Module](modules/snare-drum/) · [Production](modules/snare-drum/production/) |
+| [EDU DIY Hi-Hat](https://www.ericasynths.lv/edu-diy-hi-hat-2845/) | 8 HP | [Circuit Description](schematics/hi-hat.md) | [PDF](modules/hi-hat/kicad/hi_hat.pdf) | [Module](modules/hi-hat/) · [Production](modules/hi-hat/production/) |
+| [EDU DIY FM Drum](https://www.ericasynths.lv/edu-diy-fm-drum-3458/) | 16 HP | [Circuit Description](schematics/fm-drum.md) | [PDF](modules/fm-drum/kicad/fm_drum.pdf) | [Module](modules/fm-drum/) · [Production](modules/fm-drum/production/) |
+| [EDU DIY Output Mixer 2](https://www.ericasynths.lv/edu-diy-drum-mixer-3695/) | 12 HP | [Circuit Description](schematics/output-mixer-2.md) | [PDF](modules/output-mixer-2/kicad/output_mixer_2.pdf) | [Module](modules/output-mixer-2/) · [Production](modules/output-mixer-2/production/) |
+| Combined Unit | 54 HP | — | [PDF](modules/combined-unit/kicad/combined_unit.pdf) | [Module](modules/combined-unit/) · [Production](modules/combined-unit/production/) |
+
+> Official Erica Synths manuals and schematic PDFs are available on each linked product page (and are gitignored locally under `manuals/` and `schematics/*.pdf`).
 
 ## Building with Make
 
@@ -47,5 +49,5 @@ Run from the repository root (`Makefile` recurses across all modules in `BOARDS`
 - `Makefile`: Root recursive build orchestrator across all 6 boards.
 - [shared/](shared/): Reusable SKiDL circuit blocks (`circuits/`), PCB placement/routing/production modules (`layout/`), custom footprints (`footprints/`), and shared build rules ([module.mk](shared/module.mk)).
 - [modules/](modules/): Per-board sources, KiCad projects, production packages, and analysis outputs.
-- [manuals/](manuals/) & [schematics/](schematics/): Original Erica Synths × Moritz Klein manuals, reference schematics, and rebuild circuit descriptions.
+- [schematics/](schematics/): Extracted Markdown circuit descriptions for the Erica Synths × Moritz Klein circuits (original PDFs in `manuals/` and `schematics/*.pdf` are gitignored and not tracked in this repository).
 - [docs/](docs/): Project documentation, standards, and ADRs.

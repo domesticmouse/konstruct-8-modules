@@ -17,7 +17,7 @@ The Output Mixer 2 **Standalone module** is an all-analog 3U Eurorack 4-channel 
 
 ## Reference Schematic & Errata Resolution
 
-- **Primary Sources**: [`schematics/output-mixer-2.md`](../../schematics/output-mixer-2.md), [`schematics/output-mixer-2.pdf`](../../schematics/output-mixer-2.pdf) (`EMIXDR1.sch` v1.0, 2025-10-07), `manuals/OUTPUT_MIXER2_MANUAL_v2.pdf`, and [`docs/research/output-mixer-2-schematic-audit.md`](../research/output-mixer-2-schematic-audit.md).
+- **Primary Sources**: [`schematics/output-mixer-2.md`](../../schematics/output-mixer-2.md), `schematics/output-mixer-2.pdf` (`EMIXDR1.sch` v1.0, 2025-10-07), `manuals/OUTPUT_MIXER2_MANUAL_v2.pdf`, and [`docs/research/output-mixer-2-schematic-audit.md`](../research/output-mixer-2-schematic-audit.md).
 
 | Item / Discrepancy | Source Observation | Locked Disposition |
 | --- | --- | --- |

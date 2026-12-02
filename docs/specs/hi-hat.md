@@ -17,7 +17,7 @@ The Hi-Hat **Standalone module** is an all-analog 3U Eurorack metallic percussio
 
 ## Reference Schematic & Errata Resolution
 
-- **Primary Sources**: [`schematics/hi-hat.md`](../../schematics/hi-hat.md), [`schematics/hi-hat.pdf`](../../schematics/hi-hat.pdf) (`EDUHHAT2.sch` v2.1, 2023-12-04), `manuals/HIHAT_MANUAL_1.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
+- **Primary Sources**: [`schematics/hi-hat.md`](../../schematics/hi-hat.md), `schematics/hi-hat.pdf` (`EDUHHAT2.sch` v2.1, 2023-12-04), `manuals/HIHAT_MANUAL_1.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
 
 | Item / Discrepancy | Source Observation | Locked Disposition |
 | --- | --- | --- |

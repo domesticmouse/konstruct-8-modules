@@ -18,3 +18,8 @@ __pycache__/
 
 # Ignore root-level analyzer scratch output
 /analysis/
+
+# Local Erica Synths manuals and schematic PDFs (not tracked in git)
+manuals/*
+!manuals/.gitkeep
+schematics/*.pdf

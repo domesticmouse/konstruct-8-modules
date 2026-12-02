@@ -17,7 +17,7 @@ The Kick Drum **Standalone module** is an all-analog 3U Eurorack bass drum synth
 
 ## Reference Schematic & Errata Resolution
 
-- **Primary Sources**: [`schematics/kick-drum.md`](../../schematics/kick-drum.md), [`schematics/kick-drum.pdf`](../../schematics/kick-drum.pdf) (`EDUKICK2.sch` v2.0, 2023-06-09), `manuals/KICKDRUM_MANUAL_5wVQsEK.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
+- **Primary Sources**: [`schematics/kick-drum.md`](../../schematics/kick-drum.md), `schematics/kick-drum.pdf` (`EDUKICK2.sch` v2.0, 2023-06-09), `manuals/KICKDRUM_MANUAL_5wVQsEK.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
 
 | Item / Discrepancy | Source Observation | Locked Disposition |
 | --- | --- | --- |

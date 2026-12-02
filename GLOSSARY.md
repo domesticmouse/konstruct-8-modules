@@ -13,7 +13,7 @@ The Moritz Klein × Erica Synths EDU DIY Output Mixer 2 circuit (`EMIXDR1.sch`) 
 _Avoid_: Output module, drum mixer, utility board
 
 **Reference schematic**:
-The original Moritz Klein × Erica Synths EDU DIY schematic PDF and extracted circuit description stored under `schematics/` for a **Voice** or the **Mixer**.
+The original Moritz Klein × Erica Synths EDU DIY schematic (kept locally as gitignored PDFs, not committed) and its extracted Markdown circuit description stored under `schematics/` for a **Voice** or the **Mixer**.
 _Avoid_: Original schematic, source PDF, old circuit
 
 **Standalone module**:

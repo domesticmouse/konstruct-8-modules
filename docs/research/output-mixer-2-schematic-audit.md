@@ -199,7 +199,7 @@ All candidate improvements preserve the exact topology and musical character of 
 
 ## References (Primary Sources)
 
-1. **Moritz Klein × Erica Synths `EMIXDR1.sch` (v1.0, 2025-10-07)**: [`schematics/output-mixer-2.pdf`](../../schematics/output-mixer-2.pdf) and [`schematics/output-mixer-2.md`](../../schematics/output-mixer-2.md).
+1. **Moritz Klein × Erica Synths `EMIXDR1.sch` (v1.0, 2025-10-07)**: `schematics/output-mixer-2.pdf` and [`schematics/output-mixer-2.md`](../../schematics/output-mixer-2.md).
 2. **Erica Synths / Moritz Klein Build Manual**: `manuals/OUTPUT_MIXER2_MANUAL_v2.pdf` (pp. 1–58: BOM pp. 3–4, Labor Ch. 1–6 pp. 7–23, Assembly Appendix pp. 40–51, Troubleshooting pp. 55–58).
 3. **Erica Synths Official Product Specs (`Output Mixer 2`, 12 HP, 35 mm, +25 mA / -20 mA)**: <https://www.ericasynths.lv> / Found Sound specification listing.
 4. **Nisshinbo Micro Devices (JRC) `NJM4556A` Datasheet (`NJM4556A_E.pdf`)**: `DIP8` (`700 mW`), `DMP8` (`300 mW`, `5.0 × 6.8 mm`, `1.27 mm` pitch), `SSOP8` (`250 mW`), `T_j(max) = 125°C`, `I_CC = 9 mA` typ / `12 mA` max, `I_O = ±70 mA`; LCSC `C4366085` (`NJM4556AM-TE1`).

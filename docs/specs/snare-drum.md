@@ -17,7 +17,7 @@ The Snare Drum **Standalone module** is an all-analog 3U Eurorack snare drum syn
 
 ## Reference Schematic & Errata Resolution
 
-- **Primary Sources**: [`schematics/snare-drum.md`](../../schematics/snare-drum.md), [`schematics/snare-drum.pdf`](../../schematics/snare-drum.pdf) (`EDUSNAR2.sch` v2.1, 2024-04-08), `manuals/snare.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
+- **Primary Sources**: [`schematics/snare-drum.md`](../../schematics/snare-drum.md), `schematics/snare-drum.pdf` (`EDUSNAR2.sch` v2.1, 2024-04-08), `manuals/snare.pdf`, and [`docs/research/cross-voice-schematic-audit.md`](../research/cross-voice-schematic-audit.md).
 
 | Item / Discrepancy | Source Observation | Locked Disposition |
 | --- | --- | --- |
