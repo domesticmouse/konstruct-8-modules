@@ -1,31 +1,143 @@
-# Konstruct-8 Rebuild
+# Konstruct-8 Modules
 
-Rebuilding the [MKI](https://www.youtube.com/@MoritzKlein0)
-[Konstruct-8](https://www.ericasynths.lv/edu-diy-drum-system-konstrukt-8/) Eurorack drum voices and mixer using SKiDL, KiCad 10, and JLCPCB-ready SMT + THT layouts.
+An open-source, code-generated Eurorack hardware rebuild of the four [Moritz Klein](https://www.youtube.com/@MoritzKlein0) × [Erica Synths](https://www.ericasynths.lv/edu-diy-drum-system-konstrukt-8/) **EDU DIY Konstruct-8** analog drum **Voices** (Kick Drum, Snare Drum, Hi-Hat, FM Drum) and **Output Mixer 2**. Built programmatically in Python (SKiDL + KiCad 10 `pcbnew`) for single-sided JLCPCB SMT assembly (`B.Cu`) paired with off-the-shelf Tayda Electronics THT panel hardware (`F.Cu`), available both as **five Standalone modules (`56 HP` total)** and as a **single 54 HP semi-modular Combined unit**.
+
+[Status](#project-status) · [Modules](#modules) · [What Changed](#what-changed-vs-the-original-kits) · [Ordering & Building](#ordering--building-overview) · [Rebuilding from Source](#rebuilding-from-source) · [Repository Layout](#repository-layout) · [Credits & License](#credits--license)
+
+---
+
+![Konstruct-8 54 HP Combined unit front-panel concept sketch](modules/combined-unit/prototype_sketches/hybrid/preview_clean.png)
+
+*Concept sketch (`hybrid` style) for the 54 HP Combined unit front panel — also explore the [`cockpit`](modules/combined-unit/prototype_sketches/cockpit/preview_clean.png) and [`hud`](modules/combined-unit/prototype_sketches/hud/preview_clean.png) concept variants.*
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="modules/combined-unit/analysis/routed_top.png">
+        <img src="modules/combined-unit/analysis/routed_top.png" alt="Combined unit PCB top view (F.Cu)" />
+      </a>
+      <br />
+      <sub><em>Combined unit PCB — Top (<code>F.Cu</code> panel controls, 73 panel elements)</em></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="modules/combined-unit/analysis/routed_bottom.png">
+        <img src="modules/combined-unit/analysis/routed_bottom.png" alt="Combined unit PCB bottom view (B.Cu)" />
+      </a>
+      <br />
+      <sub><em>Combined unit PCB — Bottom (<code>B.Cu</code> single-sided SMT + star power rails)</em></sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Project Status
+
+> [!WARNING]
+> **Pre-fabrication work in progress — do not order PCBs yet.** The boards have not been fabricated or bench-tested, and open electrical audit findings must be resolved before ordering prototypes.
+
+- **Done**: All 6 boards compile from Python sources to KiCad 10 schematics and PDFs, routed PCBs (`0` KiCad DRC violations across all 6 boards), JLCPCB Gerber/BOM/CPL production archives, and live-verified Tayda Electronics THT BOMs.
+- **Open before fabrication**: Exhaustive schematic audits ([Standalone audit](docs/research/standalone-modules-vs-reference-schematics.md) and [Combined unit audit](docs/research/combined-unit-vs-reference-schematics.md)) identified open analog/electrical issues — including missing BJT reverse-`V_EBO` protection across Voices and the shared `ACC` cascade, as well as `TRIG_PULSE` capacitive loading from LED pulse stretchers — that are being resolved before prototype fabrication.
+- **Not yet done**: Physical PCB fabrication, hardware bench bring-up/verification, and finalized production front-panel Gerbers (currently only 54 HP concept sketches exist in [`modules/combined-unit/prototype_sketches/`](modules/combined-unit/prototype_sketches/)).
+
+Follow ongoing design fixes and bring-up progress in [GitHub Issues](https://github.com/domesticmouse/konstruct-8-modules/issues).
+
+---
 
 ## Modules
 
-| Module | HP | Circuit Description | Rebuild Schematic | Board / Production |
+This repository supports two ways to build the system:
+
+- **Five Standalone modules** (`10 + 10 + 8 + 16 + 12 = 56 HP` total, 2-layer sandwich PCBs) — build only the individual **Voices** or **Mixer** you want.
+- **Combined unit** (`54 HP`, 4-layer monolithic `270 × 108 mm` PCB) — integrates all four **Voices** and **Output Mixer 2** with all 73 panel controls preserved, non-breaking `Voice OUT` jacks normalled into `Mixer IN 1–4`, and a left-to-right cascaded `ACC` bus.
+
+<table>
+  <tr>
+    <td width="18%" align="center">
+      <a href="modules/kick-drum/">
+        <img src="modules/kick-drum/analysis/routed_top.png" alt="Kick Drum 10 HP routed PCB top" />
+      </a>
+      <br />
+      <sub><a href="modules/kick-drum/">Kick Drum</a> (10 HP)</sub>
+    </td>
+    <td width="18%" align="center">
+      <a href="modules/snare-drum/">
+        <img src="modules/snare-drum/analysis/routed_top.png" alt="Snare Drum 10 HP routed PCB top" />
+      </a>
+      <br />
+      <sub><a href="modules/snare-drum/">Snare Drum</a> (10 HP)</sub>
+    </td>
+    <td width="15%" align="center">
+      <a href="modules/hi-hat/">
+        <img src="modules/hi-hat/analysis/routed_top.png" alt="Hi-Hat 8 HP routed PCB top" />
+      </a>
+      <br />
+      <sub><a href="modules/hi-hat/">Hi-Hat</a> (8 HP)</sub>
+    </td>
+    <td width="28%" align="center">
+      <a href="modules/fm-drum/">
+        <img src="modules/fm-drum/analysis/routed_top.png" alt="FM Drum 16 HP routed PCB top" />
+      </a>
+      <br />
+      <sub><a href="modules/fm-drum/">FM Drum</a> (16 HP)</sub>
+    </td>
+    <td width="21%" align="center">
+      <a href="modules/output-mixer-2/">
+        <img src="modules/output-mixer-2/analysis/routed_top.png" alt="Output Mixer 2 12 HP routed PCB top" />
+      </a>
+      <br />
+      <sub><a href="modules/output-mixer-2/">Output Mixer 2</a> (12 HP)</sub>
+    </td>
+  </tr>
+</table>
+
+| Module | Width / Layers | Highlights | Docs & Schematic | Production |
 | --- | --- | --- | --- | --- |
-| [EDU DIY Kick Drum](https://www.ericasynths.lv/edu-diy-kick-drum-2714/) | 10 HP | [Circuit Description](schematics/kick-drum.md) | [PDF](modules/kick-drum/kicad/kick_drum.pdf) | [Module](modules/kick-drum/) · [Production](modules/kick-drum/production/) |
-| [EDU DIY Snare Drum](https://www.ericasynths.lv/edu-diy-snare-drum-2984/) | 10 HP | [Circuit Description](schematics/snare-drum.md) | [PDF](modules/snare-drum/kicad/snare_drum.pdf) | [Module](modules/snare-drum/) · [Production](modules/snare-drum/production/) |
-| [EDU DIY Hi-Hat](https://www.ericasynths.lv/edu-diy-hi-hat-2845/) | 8 HP | [Circuit Description](schematics/hi-hat.md) | [PDF](modules/hi-hat/kicad/hi_hat.pdf) | [Module](modules/hi-hat/) · [Production](modules/hi-hat/production/) |
-| [EDU DIY FM Drum](https://www.ericasynths.lv/edu-diy-fm-drum-3458/) | 16 HP | [Circuit Description](schematics/fm-drum.md) | [PDF](modules/fm-drum/kicad/fm_drum.pdf) | [Module](modules/fm-drum/) · [Production](modules/fm-drum/production/) |
-| [EDU DIY Output Mixer 2](https://www.ericasynths.lv/edu-diy-drum-mixer-3695/) | 12 HP | [Circuit Description](schematics/output-mixer-2.md) | [PDF](modules/output-mixer-2/kicad/output_mixer_2.pdf) | [Module](modules/output-mixer-2/) · [Production](modules/output-mixer-2/production/) |
-| Combined Unit | 54 HP | — | [PDF](modules/combined-unit/kicad/combined_unit.pdf) | [Module](modules/combined-unit/) · [Production](modules/combined-unit/production/) |
+| [EDU DIY Kick Drum](https://www.ericasynths.lv/edu-diy-kick-drum-2714/) | `10 HP` · 2L | Bridged-T kick, `SWEEP` toggle (`SHORT`/`LONG`), CW-bright `TONE`, soft-clip drive, manual `TRIG` | [Spec](docs/specs/kick-drum.md) · [Ref Notes](schematics/kick-drum.md) · [PDF](modules/kick-drum/kicad/kick_drum.pdf) | [Module](modules/kick-drum/) · [JLCPCB](modules/kick-drum/production/) · [Tayda BOM](modules/kick-drum/production/tayda_tht_bom.md) |
+| [EDU DIY Snare Drum](https://www.ericasynths.lv/edu-diy-snare-drum-2984/) | `10 HP` · 2L | Bridged-T body + avalanche white noise (`TO-92` fallback), Sallen-Key HPF, snappy VCA | [Spec](docs/specs/snare-drum.md) · [Ref Notes](schematics/snare-drum.md) · [PDF](modules/snare-drum/kicad/snare_drum.pdf) | [Module](modules/snare-drum/) · [JLCPCB](modules/snare-drum/production/) · [Tayda BOM](modules/snare-drum/production/tayda_tht_bom.md) |
+| [EDU DIY Hi-Hat](https://www.ericasynths.lv/edu-diy-hi-hat-2845/) | `8 HP` · 2L | 6-oscillator `CD40106BM` metallic cluster, variable-`VDD` pitch/CV, resonant BPF + HPF | [Spec](docs/specs/hi-hat.md) · [Ref Notes](schematics/hi-hat.md) · [PDF](modules/hi-hat/kicad/hi_hat.pdf) | [Module](modules/hi-hat/) · [JLCPCB](modules/hi-hat/production/) · [Tayda BOM](modules/hi-hat/production/tayda_tht_bom.md) |
+| [EDU DIY FM Drum](https://www.ericasynths.lv/edu-diy-fm-drum-3458/) | `16 HP` · 2L | Hard-synced dual triangle VCOs, diode sine shaper, XOR ring mod, bipolar-nulled VCA | [Spec](docs/specs/fm-drum.md) · [Ref Notes](schematics/fm-drum.md) · [PDF](modules/fm-drum/kicad/fm_drum.pdf) | [Module](modules/fm-drum/) · [JLCPCB](modules/fm-drum/production/) · [Tayda BOM](modules/fm-drum/production/tayda_tht_bom.md) |
+| [EDU DIY Output Mixer 2](https://www.ericasynths.lv/edu-diy-drum-mixer-3695/) | `12 HP` · 2L | 4-ch summing, pre-fader Aux Send/Return, diode Drive, Insert FX, `OPA1688` phones + Line TRS | [Spec](docs/specs/output-mixer-2.md) · [Ref Notes](schematics/output-mixer-2.md) · [PDF](modules/output-mixer-2/kicad/output_mixer_2.pdf) | [Module](modules/output-mixer-2/) · [JLCPCB](modules/output-mixer-2/production/) · [Tayda BOM](modules/output-mixer-2/production/tayda_tht_bom.md) |
+| **Combined Unit** | `54 HP` · 4L | All 4 Voices + Mixer on one `270 × 108 mm` board; normalled `OUT→IN`, cascaded `ACC`, 6-branch star power | [Spec](docs/specs/combined-unit.md) · [PDF](modules/combined-unit/kicad/combined_unit.pdf) · [Panel Concepts](modules/combined-unit/prototype_sketches/) | [Module](modules/combined-unit/) · [JLCPCB](modules/combined-unit/production/) · [Tayda BOM](modules/combined-unit/production/tayda_tht_bom.md) |
 
-> Official Erica Synths manuals and schematic PDFs are available on each linked product page (and are gitignored locally under `manuals/` and `schematics/*.pdf`).
+> Official Erica Synths manuals and **Reference schematic** PDFs are available on each linked product page (and are intentionally gitignored locally under `manuals/` and `schematics/*.pdf`).
 
-## Building with Make
+---
+
+## What Changed vs. the Original Kits
+
+Every board preserves the core analog synthesis and summing topologies of the **Reference schematics** while modernizing assembly, protection, and playability:
+
+- **Single-sided SMT + THT sandwich**: Populates passives and semiconductors on `B.Cu` for JLCPCB PCBA (`0603` 1% resistors, `C0G`/`NP0` audio/filter/timing capacitors, `TL074H` op-amps, and explicit `B`-bin `BC848B`/`BC858B` transistors), leaving only panel controls, `35 V` radial bulk electrolytics, WIMA MKS2 film caps, and the power header for manual THT soldering.
+- **Hardened power & I/O**: Adds keyed, shrouded `2×5` power headers with a prominent `-12V / RED STRIPE` silkscreen callout, Schottky reverse-polarity protection (`B5819W` / `SS34`), `35 V` bulk reservoirs, `BAT54S` dual-rail CV/Accent clamping, and `+12V` normalling on `ACC` inputs.
+- **Playability & bench ergonomics**: Adds manual `TRIG` pushbuttons and `3 mm` `TRIG` LEDs on every **Voice**, a bipolar Red/Green `SIG` LED and `OPA1688IDR` headphone driver on Output Mixer 2, a Kick `SWEEP` toggle and CW-bright `TONE` taper, rear `B.Cu` `RH-5001` test-point footprints (DNP), and a `TO-92` `BC548B` avalanche-noise fallback footprint on Snare (`VT2_THT`).
+- **Semi-modular 54 HP Combined unit**: Reclaims inter-module margins to fit all 73 panel controls into `54 HP`, adding non-breaking `Voice OUT` jacks normalled into `Mixer IN 1–4`, a left-to-right cascaded `ACC` bus, and 6 star-filtered rail domains (`±12V_KICK`, `±12V_SNARE`, `±12V_HHAT`, `±12V_FM`, `±12V_MIX`, `±12V_HP`).
+- **Reproducible code-first pipeline**: Schematics, PCB placement, routing, silkscreens, Gerbers, and BOMs are generated from Python (`circuit.py`, `schematic.py`, `layout.py`) and verified with KiCad ERC/DRC and automated hardware analyzers.
+
+For full engineering rules and circuit-level diffs, see [Shared Module Standards](docs/standards/shared-module-standards.md), the [Standalone Audit](docs/research/standalone-modules-vs-reference-schematics.md), and the [Combined Unit Audit](docs/research/combined-unit-vs-reference-schematics.md).
+
+---
+
+## Ordering & Building (Overview)
+
+> Reminder: wait until the open [audit findings](#project-status) are closed before sending boards to fabrication.
+
+1. **JLCPCB (PCB + `B.Cu` SMT assembly)**: Upload `*_gerbers.zip`, `*_jlcpcb_bom.csv`, and `*_jlcpcb_cpl.csv` from `modules/<board>/production/` (2-layer for Standalone modules; 4-layer for the Combined unit).
+2. **Tayda Electronics (Manual THT & panel hardware)**: Order the consolidated SKUs in each module's `production/tayda_tht_bom.md` (Alpha 9 mm pots or tall trimmers, QingPu 3.5 mm jacks + nuts, Dailywell toggles, `TS-1112F` tact switches + red caps, 3 mm LEDs, WIMA MKS2 film caps, 35 V radial electrolytics, shrouded `2×5` power header, plus non-BOM knobs, standoffs, ribbon cable, and M3 rack screws).
+3. **Front Panel**: Production panel Gerbers are not yet finalized; 54 HP front-panel concept artwork and SVG specifications live in [`modules/combined-unit/prototype_sketches/`](modules/combined-unit/prototype_sketches/).
+
+---
+
+## Rebuilding from Source
 
 ### Prerequisites
 
 - **KiCad 10** (`KICAD_CLI` and `KICAD_PYTHON` default to `/Applications/KiCad/KiCad.app/...` on macOS and can be overridden on the `make` command line).
-- **Python virtualenv** at `.venv/` (with `skidl`, analyzer, and Pillow dependencies; overridable via `VENV_PYTHON`).
+- **Python 3.14+ virtualenv** at `.venv/` (with `skidl`, analyzer, and Pillow dependencies; overridable via `VENV_PYTHON`).
 
 ### Common Commands
 
-Run from the repository root (`Makefile` recurses across all modules in `BOARDS`):
+Run from the repository root ([`Makefile`](Makefile) recurses across all modules in `BOARDS`):
 
 - `make` (or `make all`): Rebuild any stale circuit netlists/BOMs, schematics/PDFs, routed PCBs, JLCPCB production packages, and analysis artifacts across all 6 boards.
 - `make circuit`: Regenerate `.net` netlists, XML BOMs, and JLCPCB BOM CSVs from each board's `circuit.py`.
@@ -44,10 +156,25 @@ Run from the repository root (`Makefile` recurses across all modules in `BOARDS`
 - `make BOARDS="fm-drum hi-hat" <target>`: Restrict a recursive target to a subset of boards.
 - `make -C modules/<board> place` / `make -C modules/<board> silk`: Run `--place-only` or `--silk-only` inside a module directory (`make -C modules/<board> help` lists all module targets).
 
+---
+
 ## Repository Layout
 
-- `Makefile`: Root recursive build orchestrator across all 6 boards.
-- [shared/](shared/): Reusable SKiDL circuit blocks (`circuits/`), PCB placement/routing/production modules (`layout/`), custom footprints (`footprints/`), and shared build rules ([module.mk](shared/module.mk)).
-- [modules/](modules/): Per-board sources, KiCad projects, production packages, and analysis outputs.
-- [schematics/](schematics/): Extracted Markdown circuit descriptions for the Erica Synths × Moritz Klein circuits (original PDFs in `manuals/` and `schematics/*.pdf` are gitignored and not tracked in this repository).
-- [docs/](docs/): Project documentation, standards, and ADRs.
+- [`modules/`](modules/): Per-board SKiDL/pcbnew sources (`circuit.py`, `schematic.py`, `layout.py`), placement/silkscreen configs, KiCad projects/PDFs, JLCPCB + Tayda production outputs, and analyzer reports/renders.
+- [`shared/`](shared/): Reusable SKiDL `@subcircuit` blocks (`circuits/`), PCB placement/routing/silkscreen/production helpers (`layout/`), custom footprints (`footprints/`), and shared build rules ([`module.mk`](shared/module.mk)).
+- [`schematics/`](schematics/): Extracted Markdown circuit descriptions for the **Reference schematics** (original PDFs in `manuals/` and `schematics/*.pdf` are gitignored and not tracked).
+- [`docs/`](docs/): Locked module **Design specs** ([`docs/specs/`](docs/specs/)), cross-module standards ([`docs/standards/`](docs/standards/shared-module-standards.md)), and comparison audits ([`docs/research/`](docs/research/)).
+- [`GLOSSARY.md`](GLOSSARY.md): Canonical project terminology (**Voice**, **Mixer**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).
+- [`Makefile`](Makefile) & [`pyproject.toml`](pyproject.toml): Root recursive build orchestrator and Python project configuration.
+
+---
+
+## Credits & License
+
+This project builds on the open educational hardware designs and manuals by **Moritz Klein** and **Erica Synths** for the [EDU DIY Konstruct-8](https://www.ericasynths.lv/edu-diy-drum-system-konstrukt-8/) series. If you want a ready-to-solder kit and the full printed educational build guides, please support them directly via Erica Synths.
+
+This repository is an independent community hardware rebuild and is not affiliated with or endorsed by Erica Synths or Moritz Klein.
+
+This is not an officially supported Google product.
+
+Licensed under the [Apache License 2.0](LICENSE).
