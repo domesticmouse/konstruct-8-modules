@@ -2,8 +2,8 @@
 
 > **Status**: Locked *(Architectural — panel title and visual design intentionally `TBD`)*  
 > **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Mixer**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**) and [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md).  
-> **Wayfinder Ticket**: [Lock architectural design spec: Combined unit](https://github.com/domesticmouse/konstruct-8-rebuild/issues/15)  
-> **Downstream Feasibility Prototype**: [Prototype Combined unit HP and panel layout feasibility](https://github.com/domesticmouse/konstruct-8-rebuild/issues/16)
+> **Wayfinder Ticket**: [Lock architectural design spec: Combined unit](https://github.com/domesticmouse/konstruct-8-modules/issues/13)  
+> **Downstream Feasibility Prototype**: [Prototype Combined unit HP and panel layout feasibility](https://github.com/domesticmouse/konstruct-8-modules/issues/14)
 
 ---
 
@@ -14,7 +14,7 @@ The **Combined unit** is a unified all-analog 3U Eurorack percussion instrument 
 - **Target Width**: **54 HP (`274.00 mm` × `128.50 mm` 3U panel; centered `~270.0 mm` × `108.0 mm` single monolithic 2-layer sandwich PCB, `~29,160 mm²`)**
 - **Macro-Layout**: Dedicated right-hand **Mixer** bay (**`KICK | SNARE | HI-HAT | FM DRUM | MIXER`**) spanning `12` potentiometer columns at `~21–22 mm` average pitch (`>= 18 mm` standard), allocating `~193–198 mm` (`~38–39 HP`) across the four **Voices** and `~76–81 mm` (`~15–16 HP`) to the full `21`-element **Mixer** bay.
 - **Panel Title & Visual Theme (`TBD`)**: Both the **Combined unit**'s front-panel title and overall visual/aesthetic identity are **intentionally `TBD`**. Although built directly on the Konstruct-8 **Voices** and **Mixer**, this **Combined unit** is conceived as a distinct instrument whose visual design will be brought in from another module during panel artwork.
-- **Effort Scope**: Per [`Konstruct-8 Rebuild Map`](https://github.com/domesticmouse/konstruct-8-rebuild/issues/1), this effort delivers this architectural **Design spec** and the downstream `54 HP` panel/layout feasibility prototype ([Prototype Combined unit HP and panel layout feasibility](https://github.com/domesticmouse/konstruct-8-rebuild/issues/16)); full SKiDL implementation, PCB routing, silkscreen markup, and fabrication export for the **Combined unit** are deferred to a separate follow-on effort if pursued.
+- **Effort Scope**: Per [`Konstruct-8 Rebuild Map`](https://github.com/domesticmouse/konstruct-8-modules/issues/1), this effort delivers this architectural **Design spec** and the downstream `54 HP` panel/layout feasibility prototype ([Prototype Combined unit HP and panel layout feasibility](https://github.com/domesticmouse/konstruct-8-modules/issues/14)); full SKiDL implementation, PCB routing, silkscreen markup, and fabrication export for the **Combined unit** are deferred to a separate follow-on effort if pursued.
 
 ---
 
@@ -115,7 +115,7 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
   - **Indicator LEDs (`5×`)**: `4×` `3 mm` unipolar diffused THT (`D_TRIG`, Tayda `A-261`) + `1×` `3 mm` `Tayda A-1076` bipolar Red/Green (`D_SIG`) (`3.2 mm` NPTH drill, `4.0 mm` keepout). **No bezel**: all 5 LEDs are PCB-mounted proud through `3.2 mm` NPTH faceplate holes sized for the `Ø3.0 mm` LED body, restrained from behind by each LED's rear body flange (dry-fit panel before soldering leads).
   - **Mono Switched Jacks (`27×`)**: QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`, `6.2 mm` PTH GND drill, `9.5 mm` keepout, `(0.00, +6.48 mm)` bushing offset — `19` across the four **Voices** + `8` on the **Mixer**).
   - **Stereo TRS Non-Switching Jacks (`2×`)**: QingPu `WQP-WQP419GR` (`WQP-PJ366ST`, Tayda `A-7897` + nut `A-7899`/`A-7900`, `Eurorack_Custom:Jack_3.5mm_QingPu_WQP-PJ366ST_Vertical`, `10.0 mm` body width, `6.2 mm` drill, `(0.00, +6.48 mm)` bushing offset).
-  - **Mid-Span Mechanical Standoffs (`2×`)**: `10.5 mm` `M3` female-female brass/steel standoffs (panel-to-PCB structural stiffening across the `270.0 mm` span; mounting pattern finalized in [#16](https://github.com/domesticmouse/konstruct-8-rebuild/issues/16)).
+  - **Mid-Span Mechanical Standoffs (`2×`)**: `10.5 mm` `M3` female-female brass/steel standoffs (panel-to-PCB structural stiffening across the `270.0 mm` span; mounting pattern finalized in [#14](https://github.com/domesticmouse/konstruct-8-modules/issues/14)).
 - **Curated Test Points (`33×` `B.Cu`, THT `RH-5001` `LCSC C5199801`, `DNP` — optional, not stocked at Tayda)**:
   - **Power Entry & Distributed Ground (`4×`)**: `TP_P12_RAW` (`PWR_PROT_POS`), `TP_N12_RAW` (`PWR_PROT_NEG`), `TP_GND_L` (Kick/Snare ground clip), `TP_GND_R` (FM/**Mixer** ground clip).
   - **Per-Branch Filtered Rails (`12×`)**: `TP_P12_KICK` / `TP_N12_KICK`, `TP_P12_SNARE` / `TP_N12_SNARE`, `TP_P12_HHAT` / `TP_N12_HHAT`, `TP_P12_FM` / `TP_N12_FM`, `TP_P12_MIX` / `TP_N12_MIX`, `TP_P12_HP` / `TP_N12_HP` (verifies every `10Ω` branch resistor directly).
@@ -145,7 +145,7 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
 - **Vertical Architecture**: Preserves the `108.00 mm` centered PCB (`10.25 mm` top/bottom rail margins) and 5-row vertical ergonomics across all five bays (`~21–22 mm` row pitch), keeping all patch jacks in the bottom rows so cables drape downward clear of knobs.
 - **Horizontal Zoning (`~21–22 mm` pot column pitch across `12` columns)**:
   - **Left-to-Right Order**: `KICK` (`~2–3` cols) | `SNARE` (`2` cols) | `HI-HAT` (`2` cols) | `FM DRUM` (`2` cols + center-staggered toggles) | `MIXER` (`4` pot cols + full `2 × 5`-jack bottom bay: Row 4 `IN 1–4 | RETURN`, Row 5 `SEND | INS OUT | INS IN | LINE | PHONES` at `14.0–15.0 mm` pitch `>= 12.7 mm`).
-  - Exact XY grid, jack pitch (`>= 12.7 mm` across `WQP-PJ398SM` and `10.0 mm` `WQP-PJ366ST` TRS bodies), `12.0 mm` `A-4812` / `A-4819` tactile-cap clearances, and standoff coordinates are validated in [Prototype Combined unit HP and panel layout feasibility](https://github.com/domesticmouse/konstruct-8-rebuild/issues/16).
+  - Exact XY grid, jack pitch (`>= 12.7 mm` across `WQP-PJ398SM` and `10.0 mm` `WQP-PJ366ST` TRS bodies), `12.0 mm` `A-4812` / `A-4819` tactile-cap clearances, and standoff coordinates are validated in [Prototype Combined unit HP and panel layout feasibility](https://github.com/domesticmouse/konstruct-8-modules/issues/14).
 - **Rail Mounting & Standoffs**:
   - **`6×` Doepfer A-100 `M3` Mounting Slots** (`5.50 × 3.20 mm` NPTH at `Y = 3.00 mm` and `Y = 125.50 mm`): left, center (aligned on the `5.08 mm` HP rail grid), and right.
   - **`2×` Mid-Span `10.5 mm` `M3` Standoffs**: Coupling panel to main PCB near the 1/3 and 2/3 span points to eliminate flex during jack patching.
@@ -160,7 +160,7 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
   - Generated via `eurorack-panel --blank-front --spec-md` + custom 1:1 mm `panel_art/` Plain SVGs (`front_silkscreen.svg` → `F.SilkS`, `front_soldermask.svg` → `F.Mask`) on `1.6 mm` FR4 with solid grounded `F.Cu`/`B.Cu` `GND` shield planes (surface finish/colorway finalized with the `TBD` visual theme; `shared-module-standards.md` §8 Matte Black / White / ENIG baseline unless overridden).
   - **Mandatory `B.SilkS` markings on BOTH mainboard and front panel**:
     - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
-    - `github.com/domesticmouse/konstruct-8-rebuild` (plus `-12V / RED STRIPE` bar beside `J_PWR` on mainboard `B.SilkS`, and mirrored `<TBD Title>`, rev, and `54 HP` on panel `B.SilkS`).
+    - `github.com/domesticmouse/konstruct-8-modules` (plus `-12V / RED STRIPE` bar beside `J_PWR` on mainboard `B.SilkS`, and mirrored `<TBD Title>`, rev, and `54 HP` on panel `B.SilkS`).
 
 ---
 
@@ -187,7 +187,7 @@ All active/passive SMD parts populate **`B.Cu` (single-sided JLCPCB SMD PCBA)** 
 
 ## Verification Criteria
 
-### Phase 1 — In-Map Feasibility Prototype ([Issue #16](https://github.com/domesticmouse/konstruct-8-rebuild/issues/16))
+### Phase 1 — In-Map Feasibility Prototype ([Issue #14](https://github.com/domesticmouse/konstruct-8-modules/issues/14))
 
 1. **54 HP Envelope Fit**: Confirm all **`73` panel elements** (`32` pots, `3` toggles, `4` buttons, `5` LEDs, `27` mono jacks, `2` TRS jacks) fit cleanly inside `274.00 mm × 128.50 mm` (`~270.0 mm × 108.0 mm` PCB) with `>= 18.0 mm` pot column pitch, `>= 12.7 mm` jack pitch across the `2 × 5`-jack **Mixer** bottom bay (explicitly clearing `10.0 mm` `WQP-PJ366ST` TRS bodies and `12.0 mm` `A-4812` / `A-4819` tactile cap cutouts), and `10.25 mm` top/bottom rail margins.
 2. **Mounting & Standoff Clearances**: Confirm `6×` Doepfer A-100 `M3` rail slots (`5.08 mm` HP grid) and `2×` mid-span `10.5 mm` `M3` panel-to-PCB standoffs clear all `F.Cu` panel hardware and `B.Cu` keepout zones.

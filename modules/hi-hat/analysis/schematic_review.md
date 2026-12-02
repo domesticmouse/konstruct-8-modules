@@ -1,14 +1,14 @@
 # Konstruct-8 Hi-Hat (`hi_hat`) Schematic Verification Review
 
 **Project:** Konstruct-8 Hi-Hat (`v1.0`, KiCad `10.0.1`, 1 A3 sheet)  
-**Scope:** Schematic-stage `/kicad` verification for Wayfinder ticket `#21` (pre-PCB layout; PCB/Gerber/EMC/thermal checks run after [#26](https://github.com/domesticmouse/konstruct-8-rebuild/issues/26))  
+**Scope:** Schematic-stage `/kicad` verification for Wayfinder ticket `#18` (pre-PCB layout; PCB/Gerber/EMC/thermal checks run after [#23](https://github.com/domesticmouse/konstruct-8-modules/issues/23))  
 **Analyzers Run:** `analyze_schematic.py` (`--analysis-dir modules/hi-hat/analysis/`), `inspect_schematic_inputs.py --verify`, `kicad-cli sch erc --severity-all`, SKiDL `ERC()`, and LCSC datasheet sync (`sync_datasheets_lcsc.py`).
 
 ---
 
 ## Summary & Verdict
 
-**PASS (Schematic Stage Ready for PCB Layout `#26`)** — `0` errors and `0` warnings across SKiDL `ERC()`, `kicad-cli sch erc --severity-all`, and `analyze_schematic.py` (run `2026-11-30_0634`: `61` info findings, `98.4%` provenance coverage). All `117` unique components (`127` raw non-power schematic symbol instances; `204` total symbols including `77` `power:*` instances; `361` wires) and `66` netlist pin-groups (`67` schematic nets including `NC`) match `hi_hat.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `.net` / `_bom.xml` / `_jlcpcb_bom.csv`.
+**PASS (Schematic Stage Ready for PCB Layout `#23`)** — `0` errors and `0` warnings across SKiDL `ERC()`, `kicad-cli sch erc --severity-all`, and `analyze_schematic.py` (run `2026-11-30_0634`: `61` info findings, `98.4%` provenance coverage). All `117` unique components (`127` raw non-power schematic symbol instances; `204` total symbols including `77` `power:*` instances; `361` wires) and `66` netlist pin-groups (`67` schematic nets including `NC`) match `hi_hat.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `.net` / `_bom.xml` / `_jlcpcb_bom.csv`.
 
 ---
 
@@ -44,6 +44,6 @@ All active semiconductors, power header, and polarized capacitors were cross-che
 - **Locked Errata & Spec Compliance:** `R2` (`TUNE CV`) permanently set to `B10k`; production `EDUHHAT2.sch` BPF values (`C9=C11=330pF`, `R26=820k`, `R3=B10k`) preserved; `R11=51k` (`DD1_VDD_min >= 3.23V`); `1206` `50V` C0G `100nF` oscillator caps (`C1–C6`); `C16` `1µF` THT WIMA MKS2 box film (`MKS2C041001F00`); `ACC` normalled to `+12V` via `R50=100k`; `DECAY CV` and `TUNE CV` normalled to `GND`.
 - **Combined-Unit Smoke Test (`hi_hat_voice`):** Verified in-memory with `ref_prefix="H_"`, `acc_norm_in`, `acc_tip_out`, `audio_out_pre`, and `test_points={"trig_pulse": "TP_H_TRIG", "dd1_vdd": "TP_H_VDD", "hp_out": "TP_H_OUT"}` (`100` parts, SKiDL `ERC()` `0` errors / `0` warnings).
 - **Skipped Downstream Analyses (Expected at Schematic Stage):**
-  - **PCB / Cross-Analysis / EMC / Thermal / Gerber (`analyze_pcb.py`, `cross_analysis.py`, `analyze_emc.py`, `analyze_thermal.py`, `analyze_gerbers.py`):** Deferred until Hi-Hat PCB layout (`#26`) and fabrication export (`#32`).
+  - **PCB / Cross-Analysis / EMC / Thermal / Gerber (`analyze_pcb.py`, `cross_analysis.py`, `analyze_emc.py`, `analyze_thermal.py`, `analyze_gerbers.py`):** Deferred until Hi-Hat PCB layout (`#23`) and fabrication export (`#29`).
   - **SPICE Simulation:** Skipped (`ngspice` / `ltspice` / `xyce` not installed in environment).
   - **Lifecycle Audit (`--lifecycle`):** Not run at schematic stage.

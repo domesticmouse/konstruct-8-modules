@@ -2,7 +2,7 @@
 
 > **Status**: Locked  
 > **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**) and [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md).  
-> **Wayfinder Ticket**: [Review improvements and lock design spec: FM Drum](https://github.com/domesticmouse/konstruct-8-rebuild/issues/8)
+> **Wayfinder Ticket**: [Review improvements and lock design spec: FM Drum](https://github.com/domesticmouse/konstruct-8-modules/issues/8)
 
 ---
 
@@ -138,7 +138,7 @@ Centered `78.90 × 108.00 mm` PCB (`1.00 mm` left/right and `10.25 mm` top/botto
 - Finish: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes.
 - **Mandatory markings on BOTH mainboard (`B.SilkS`) and front panel (`B.SilkS`)**:
   - `5.0 × 5.0 mm` solid white JLCPCB QR square (with copper/via/track keepout beneath).
-  - `github.com/domesticmouse/konstruct-8-rebuild` (plus mirrored `FM DRUM`, rev, and `16 HP` on panel `B.SilkS`).
+  - `github.com/domesticmouse/konstruct-8-modules` (plus mirrored `FM DRUM`, rev, and `16 HP` on panel `B.SilkS`).
 
 ---
 

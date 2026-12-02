@@ -1,9 +1,9 @@
 # KiCanvas KiCad 10 Format and Multi-Sheet Compatibility
 
-**Ticket:** Wayfinder #51 (`domesticmouse/konstruct-8-rebuild`)  
+**Ticket:** Wayfinder #42 (`domesticmouse/konstruct-8-modules`)  
 **Branch:** `research/kicanvas-kicad10-compat`  
 **Primary Sources Audited:**
-- [`theacodes/kicanvas`](https://github.com/theacodes/kicanvas) (`HEAD` `b031159`, 2026-04-28), built and executed locally in `/tmp/kicanvas` against `konstruct-8-rebuild`'s KiCad 10 files (Node `v26.13.1`, `esbuild` `0.27.1`, `tsc` `5.9.3`).
+- [`theacodes/kicanvas`](https://github.com/theacodes/kicanvas) (`HEAD` `b031159`, 2026-04-28), built and executed locally in `/tmp/kicanvas` against `konstruct-8-modules`'s KiCad 10 files (Node `v26.13.1`, `esbuild` `0.27.1`, `tsc` `5.9.3`).
 - [`Huaqiu-Electronics/ecad-viewer`](https://github.com/Huaqiu-Electronics/ecad-viewer) (`HEAD` `47ea654`, 2026-12-01).
 - [`LuYanFCP/dsh-kicad`](https://github.com/LuYanFCP/dsh-kicad) (`scripts/vendor-kicanvas.mjs`).
 - Repo KiCad 10 fixtures: `modules/kick-drum/kicad/` (`kick_drum.kicad_pcb`, `kick_drum.kicad_sch`) and `modules/combined-unit/kicad/` (`combined_unit.kicad_pro`, `combined_unit.kicad_sch` + 6 child `.kicad_sch` sheets, `13 MiB` `combined_unit.kicad_pcb`).
@@ -23,7 +23,7 @@
 
 ## 1. KiCad 10 Format & Multi-Sheet Compatibility
 
-### 1.1 Empirical Parse & Paint Results on `konstruct-8-rebuild` Files
+### 1.1 Empirical Parse & Paint Results on `konstruct-8-modules` Files
 
 All KiCad 10 files in `modules/kick-drum/kicad/` and `modules/combined-unit/kicad/` were loaded through upstream `theacodes/kicanvas` (`b031159`) `LocalFileSystem` -> `Project.load()` and painted through `SchematicPainter` / `BoardPainter` (`NullRenderer`):
 

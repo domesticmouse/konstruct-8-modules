@@ -1,6 +1,6 @@
 # Large-File Transport, CSP, Bundle Budget, and WebGL2 Sizing in Antigravity MCP Apps
 
-**Ticket:** `domesticmouse/konstruct-8-rebuild#52`  
+**Ticket:** `domesticmouse/konstruct-8-modules#43`  
 **Branch:** `research/mcp-app-large-file-csp`  
 **Primary sources inspected:**
 - `modelcontextprotocol/ext-apps` @ [`87bcdc8`](https://github.com/modelcontextprotocol/ext-apps/tree/87bcdc8cb626d214917f7485595169d1540db61d) (`specification/2026-01-26/apps.mdx`, `specification/draft/apps.mdx`, `src/app.ts`, `src/app-bridge.ts`, `src/message-transport.ts`, `docs/patterns.md`, `examples/pdf-server/`, `examples/threejs-server/`, `examples/video-resource-server/`) and published npm package `@modelcontextprotocol/ext-apps@2.0.4`

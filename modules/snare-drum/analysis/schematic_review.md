@@ -1,14 +1,14 @@
 # Konstruct-8 Snare Drum (`snare_drum`) Schematic Verification Review
 
 **Project:** Konstruct-8 Snare Drum (`v1.0`, KiCad `10.0.1`, 1 A3 sheet)  
-**Scope:** Schematic-stage `/kicad` verification for Wayfinder ticket `#20` (pre-PCB layout; PCB/Gerber/EMC/thermal checks run after [#25](https://github.com/domesticmouse/konstruct-8-rebuild/issues/25))  
+**Scope:** Schematic-stage `/kicad` verification for Wayfinder ticket `#17` (pre-PCB layout; PCB/Gerber/EMC/thermal checks run after [#22](https://github.com/domesticmouse/konstruct-8-modules/issues/22))  
 **Analyzers Run:** `analyze_schematic.py` (`--analysis-dir modules/snare-drum/analysis/`), `inspect_schematic_inputs.py --verify`, `kicad-cli sch erc --severity-all`, SKiDL `ERC()`, and LCSC datasheet sync (`sync_datasheets_lcsc.py`).
 
 ---
 
 ## Summary & Verdict
 
-**PASS (Schematic Stage Ready for PCB Layout `#25`)** — `0` errors and `0` warnings across SKiDL `ERC()`, `kicad-cli sch erc --severity-all`, and `analyze_schematic.py` (`57` info findings, `98.2%` provenance coverage, run `2026-11-30_0618`). All `111` unique components (`115` non-power schematic symbol instances) and `61` netlist pin-groups (`64` schematic nets including power, `370` wires) match `snare_drum.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `.net` / `_bom.xml` / `_jlcpcb_bom.csv`.
+**PASS (Schematic Stage Ready for PCB Layout `#22`)** — `0` errors and `0` warnings across SKiDL `ERC()`, `kicad-cli sch erc --severity-all`, and `analyze_schematic.py` (`57` info findings, `98.2%` provenance coverage, run `2026-11-30_0618`). All `111` unique components (`115` non-power schematic symbol instances) and `61` netlist pin-groups (`64` schematic nets including power, `370` wires) match `snare_drum.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `.net` / `_bom.xml` / `_jlcpcb_bom.csv`.
 
 ---
 
@@ -43,6 +43,6 @@ All active semiconductors, power header, trimmer, and polarized capacitors were 
 
 - **Avalanche Breakdown (`VT2` / `VT2_THT`) & Accent `VEBO`:** `VT2` intentionally operates in reverse emitter-base avalanche breakdown (`+12V` via `R15 = 100k`, `C=NC`) with parallel DNP `TO-92` site `VT2_THT` and `RV_NOISE` gain trim per `docs/specs/snare-drum.md`.
 - **Skipped Downstream Analyses (Expected at Schematic Stage):**
-  - **PCB / Cross-Analysis / EMC / Thermal / Gerber (`analyze_pcb.py`, `cross_analysis.py`, `analyze_emc.py`, `analyze_thermal.py`, `analyze_gerbers.py`):** Deferred until Snare Drum PCB layout (`#25`) and fabrication export (`#30`).
+  - **PCB / Cross-Analysis / EMC / Thermal / Gerber (`analyze_pcb.py`, `cross_analysis.py`, `analyze_emc.py`, `analyze_thermal.py`, `analyze_gerbers.py`):** Deferred until Snare Drum PCB layout (`#22`) and fabrication export (`#27`).
   - **SPICE Simulation:** Skipped (`ngspice` / `ltspice` / `xyce` not installed in environment).
   - **Lifecycle Audit (`--lifecycle`):** Not run at schematic stage (`LC-007`).

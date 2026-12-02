@@ -18,7 +18,7 @@ Comparing the Stage 2 PCB review ([pcb_analysis.json](file:///Users/brett/Docume
 
 | Status | Count | Notes |
 | --- | --- | --- |
-| Fixed | 2 | Resolved both Stage 3 documentation items: `B.Fab` stackup fabrication notes `0/6 -> 6/6` (`100% pass`) and `board_text_count` `1 -> 3` (`"FM Drum v1.0"` at `(39.58, 33.97)` and `"github.com/domesticmouse/konstruct-8-rebuild"` at `(39.45, 38.35)` on `F.SilkS`, plus `"Konstruct-8 FM Drum v1.0"` at `(39.45, 57.0)` on `B.SilkS`). Placed `5.0 × 5.0 mm` solid white QR square on `F.SilkS` (`[3.9, 3.43] -> [8.9, 8.43]`), upgraded `R61` silkscreen to `"VCA NULL"` + `"100k CW+"`, upgraded `D_TRIG` to `"TRIG LED"` + `"+"` polarity marker on `F.SilkS`, added `modules/fm-drum/silk_layout.json` and Stage 3 CLI hooks (`--silk-only`, `--sync-silk`, `--show-silk`, `--check-silk`, `--export-production`), and exported `modules/fm-drum/production/` Gerbers, Excellon drills, zip, BOM, and BOM-filtered CPL (`14` files, `122/122` SMD parity). |
+| Fixed | 2 | Resolved both Stage 3 documentation items: `B.Fab` stackup fabrication notes `0/6 -> 6/6` (`100% pass`) and `board_text_count` `1 -> 3` (`"FM Drum v1.0"` at `(39.58, 33.97)` and `"github.com/domesticmouse/konstruct-8-modules"` at `(39.45, 38.35)` on `F.SilkS`, plus `"Konstruct-8 FM Drum v1.0"` at `(39.45, 57.0)` on `B.SilkS`). Placed `5.0 × 5.0 mm` solid white QR square on `F.SilkS` (`[3.9, 3.43] -> [8.9, 8.43]`), upgraded `R61` silkscreen to `"VCA NULL"` + `"100k CW+"`, upgraded `D_TRIG` to `"TRIG LED"` + `"+"` polarity marker on `F.SilkS`, added `modules/fm-drum/silk_layout.json` and Stage 3 CLI hooks (`--silk-only`, `--sync-silk`, `--show-silk`, `--check-silk`, `--export-production`), and exported `modules/fm-drum/production/` Gerbers, Excellon drills, zip, BOM, and BOM-filtered CPL (`14` files, `122/122` SMD parity). |
 | Still open | 2 | `PM-002` (`TP_TRIG` `0.65 mm` from left board edge, `> 0.40 mm` DRC minimum) and `TE-001` automated ICT test-point coverage (`13/88` non-power nets, `15%`, intentional). |
 | New findings | 1 | `GR-004` (`warning`, heuristic): `B.Paste` has `286` flashes vs. `627` `B.Cu` copper flashes (`46%`) — **dismissed as expected** (`286/286` populated SMD pads have paste; remaining `341` copper features are `84` THT pads, `254` vias, and `3` fiducials). |
 
@@ -99,7 +99,7 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 ### DFM & Silkscreen
 
 - **DFM:** JLCPCB Standard Tier compliant (`min track 0.25 mm`, `approx min spacing 0.4571 mm`, `min drill 0.30 mm`, `min annular ring 0.15 mm`). `DFM-001` (`info`) notes `78.9 × 108.0 mm` exceeds `100 × 100 mm` base pricing tier (standard 3U Eurorack PCB height).
-- **Silkscreen (`silk_annotator.py --inspect` & `pcb.json`):** **`RESULT: PASS`** (`154/154` labeled on `SilkS`: `18` `F.SilkS` texts incl. `"FM Drum v1.0"`, `"github.com/domesticmouse/konstruct-8-rebuild"`, `D_TRIG` `"TRIG LED"` + `"+"`, `SW1` `"FM"`, `SW2` `"SHAPE"`, `SW3` `"TRIG"` + `141` `B.SilkS` texts incl. `"Konstruct-8 FM Drum v1.0"`, `0.80 mm` `-12V / RED STRIPE` bar + text below `J_PWR`, `R61` `"VCA NULL"` + `"100k CW+"`, `15×` functional `TP*` labels, plus `1` `F.SilkS` `5.0 × 5.0 mm` QR square and `1` `B.SilkS` filled bar; `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift, `0` split pairs). `B.Fab` fabrication notes pass **`6/6` (`100% pass`)**; 3D full-side and zoomed mm-ruler previews visually verified in `analysis/silk_*.png`.
+- **Silkscreen (`silk_annotator.py --inspect` & `pcb.json`):** **`RESULT: PASS`** (`154/154` labeled on `SilkS`: `18` `F.SilkS` texts incl. `"FM Drum v1.0"`, `"github.com/domesticmouse/konstruct-8-modules"`, `D_TRIG` `"TRIG LED"` + `"+"`, `SW1` `"FM"`, `SW2` `"SHAPE"`, `SW3` `"TRIG"` + `141` `B.SilkS` texts incl. `"Konstruct-8 FM Drum v1.0"`, `0.80 mm` `-12V / RED STRIPE` bar + text below `J_PWR`, `R61` `"VCA NULL"` + `"100k CW+"`, `15×` functional `TP*` labels, plus `1` `F.SilkS` `5.0 × 5.0 mm` QR square and `1` `B.SilkS` filled bar; `0` overlaps, `0` keepout/pad hits, `0` out-of-bounds, `0` QR via/track hits, `0` tether drift, `0` split pairs). `B.Fab` fabrication notes pass **`6/6` (`100% pass`)**; 3D full-side and zoomed mm-ruler previews visually verified in `analysis/silk_*.png`.
 
 ---
 
@@ -170,7 +170,7 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 ---
 
-## Notes for #35 (16 HP Front Panel)
+## Notes for #32 (16 HP Front Panel)
 
 - Target **16 HP Option B** (`80.90 × 128.50 mm` 3U panel, no Sound Guide explainer box; design reference [option_b_performance_corner.svg](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/fm-drum/analysis/layouts_16hp/option_b_performance_corner.svg)).
 - `SW3` (`Button_Switch_THT:SW_PUSH-12mm`) uses a **`12.0 mm` NPTH** cutout for the Tayda `A-4819` round tactile cap (`Ø11.5 mm` upper OD / `Ø12.8 mm` captive retention flange).
@@ -180,7 +180,7 @@ Eurorack Bus (J_PWR, IDC2.54-2*5PZ, B.Cu)
 
 ## Final Verdict / Readiness
 
-**Status: PASS — Fabrication-Ready Mainboard Package Exported (`#34`); Ready for Front Panel (`#35`)**
+**Status: PASS — Fabrication-Ready Mainboard Package Exported (`#31`); Ready for Front Panel (`#32`)**
 
 1. **Zero Electrical, DRC, or Connectivity Defects:** `kicad-cli pcb drc --severity-all --refill-zones` confirms `0` violations, `0` unconnected items, and `0` schematic parity issues across `90/90` routed nets (`1,467` segments / `3,410.92 mm`, `254` vias, `0` `VP-001` warnings, `0` `KO-001` keepout violations).
 2. **Verified Silkscreen & Fabrication Deliverables:** `silk_annotator.py --inspect` passes (`154/154`, `0` overlaps/keepout hits/tether drift/QR hits), `fab_notes_completeness` is `6/6` (`100%`), `analyze_gerbers.py` confirms `9/9` Gerber layers + PTH/NPTH drills cleanly aligned in `production/fm_drum_gerbers.zip`, and `production/fm_drum_jlcpcb_cpl.csv` matches `production/fm_drum_jlcpcb_bom.csv` at `122/122` SMD parity (`40` grouped rows, `0` orphans, `100%` MPN coverage with explicit `B`-bin `BC848B` on `VT12` and all 9 NPNs).

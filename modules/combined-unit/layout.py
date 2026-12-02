@@ -299,7 +299,7 @@ def generate_initial_placement() -> dict:
             "x1": 120.0,
             "y1": 107.6,
             "side": "B.Cu",
-            "note": "github.com/domesticmouse/konstruct-8-rebuild",
+            "note": "github.com/domesticmouse/konstruct-8-modules",
         },
     }
 

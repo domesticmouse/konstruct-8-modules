@@ -2,14 +2,14 @@
 
 > **Scope**: Canonical cross-module engineering, mechanical, schematic, PCB layout, and front-panel standards governing all five **Standalone modules** (the four **Voices** — Kick Drum, Snare Drum, Hi-Hat, FM Drum — plus the **Mixer**: Output Mixer 2) and informing the 54 HP **Combined unit** design spec.  
 > **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Mixer**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).  
-> **Primary Inputs**: [Cross-Voice Schematic Audit](../research/cross-voice-schematic-audit.md), [SKiDL 3 KiCad 10 Schematic Generation](../research/skidl-kicad10-schematics.md), and [Define shared module standards and repository layout](https://github.com/domesticmouse/konstruct-8-rebuild/issues/4).
+> **Primary Inputs**: [Cross-Voice Schematic Audit](../research/cross-voice-schematic-audit.md), [SKiDL 3 KiCad 10 Schematic Generation](../research/skidl-kicad10-schematics.md), and [Define shared module standards and repository layout](https://github.com/domesticmouse/konstruct-8-modules/issues/4).
 
 ---
 
 ## 1. Repository Directory Layout
 
 ```text
-konstruct-8-rebuild/
+konstruct-8-modules/
 ├── pyproject.toml                       # Root Python 3.14 project (.venv, skidl, ruff)
 ├── GLOSSARY.md                          # Canonical domain vocabulary
 ├── docs/
@@ -213,7 +213,7 @@ Following and extending the workflow proven in `EnvelopeFollowerWithSkewLimiter`
 Every **Standalone module** must include both of the following markings on **both** its mainboard PCB and the back (`B.SilkS`) of its front panel:
 
 1. **`5.0 × 5.0 mm` Solid White JLCPCB QR Code Square** (`qr_rects` filled white silkscreen square with copper/via/track keepout beneath), replacing legacy `JLCJLCJLCJLC` text.
-2. **GitHub Repository URL**: `github.com/domesticmouse/konstruct-8-rebuild` (placed legibly on the mainboard silkscreen and mirrored on the panel `B.SilkS`).
+2. **GitHub Repository URL**: `github.com/domesticmouse/konstruct-8-modules` (placed legibly on the mainboard silkscreen and mirrored on the panel `B.SilkS`).
 
 ---
 
@@ -227,4 +227,4 @@ All five **Standalone modules** standardize on the custom SVG faceplate pipeline
   - `front_soldermask.svg` → `F.Mask` (exposed ENIG gold copper accents obeying `>= 0.60 mm` edge pullback and `>= 0.20 mm` `F.SilkS` clearance).
   - Imported deterministically into `*_panel.kicad_pcb` at Scale `1.0` via `panel_art/import_svgs_to_kicad.py` (paths-only Plain SVG with `(0, 0) → (panel_w, 128.50)` registration frame, ungrouped and deleted before zone refill and DRC).
 - **Finish & Shielding**: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** surface finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes, tented `F.Mask` front over jack/pot/switch cutouts, and exposed `B.Mask` annular grounding rings on the rear.
-- **Back-Face Metadata (`B.SilkS`)**: Mirrored module title, revision + HP width, `github.com/domesticmouse/konstruct-8-rebuild`, and the `5.0 × 5.0 mm` solid white JLCPCB QR square, all clear of `B.Mask` pads, M3 slots, and edges.
+- **Back-Face Metadata (`B.SilkS`)**: Mirrored module title, revision + HP width, `github.com/domesticmouse/konstruct-8-modules`, and the `5.0 × 5.0 mm` solid white JLCPCB QR square, all clear of `B.Mask` pads, M3 slots, and edges.

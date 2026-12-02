@@ -287,7 +287,7 @@ Per JLCPCB Standard Tier thresholds (`standards-compliance.md`, lines 609–623)
 
 - `0` `silk_overlap` / `silk_over_copper` / `text_height` DRC violations ([drc.json](file:///Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/analysis/drc.json)), and `silk_annotator.py --inspect` passes (`93/93` labeled, `0` overlaps, `0` keepout hits, `0` out-of-bounds, `0` tether drift hits, `0` split-pair hits, `0` QR via/track hits).
 - **Stage 3 `silk_layout.json` & 3D Previews:** `modules/kick-drum/silk_layout.json` (`93` pinned footprints, `2` board texts, `2` `B.SilkS` shapes) restamps deterministically via `--silk-only` without touching copper or zones. Full-board (`silk_top.png`, `silk_bottom.png`) and zoomed `9.0 mm`-padded (`silk_zoom_J_PWR.png`, `silk_zoom_U1.png`, `silk_zoom_VD1.png`, `silk_zoom_SW2.png`, `silk_zoom_VT1.png`) mm-ruler 3D renders visually confirm zero silkscreen collisions or clipped text.
-- **Mandatory Markings & `B.Fab` Notes Present:** `Konstruct-8 Kick Drum v1.0` board title, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` solid white `B.SilkS` JLCPCB QR square (over `B.Cu` keepout), `0.80 mm` `-12V / RED STRIPE` bar directly below `J_PWR` pins 1–2, and `4` `B.Fab` fabrication note lines placed cleanly below `Edge.Cuts` (`y0 + bh + 5.0`, `100%` `6/6` checks in `2026-11-30_1127-2/pcb.json`).
+- **Mandatory Markings & `B.Fab` Notes Present:** `Konstruct-8 Kick Drum v1.0` board title, `github.com/domesticmouse/konstruct-8-modules`, `5.0 × 5.0 mm` solid white `B.SilkS` JLCPCB QR square (over `B.Cu` keepout), `0.80 mm` `-12V / RED STRIPE` bar directly below `J_PWR` pins 1–2, and `4` `B.Fab` fabrication note lines placed cleanly below `Edge.Cuts` (`y0 + bh + 5.0`, `100%` `6/6` checks in `2026-11-30_1127-2/pcb.json`).
 
 ### Gerber & Drill Analysis
 
@@ -356,7 +356,7 @@ No digital communication buses (`I2C`, `SPI`, `UART`, `CAN`, `USB`) exist (`bus_
 | Severity | Rule / Source | Evidence Basis | Issue & Recommendation |
 | :--- | :--- | :--- | :--- |
 | **RESOLVED** | Manual Transistor Audit (`VT1`, `VT2`, `VT3`) | **Datasheet-verified + Raw-file verified** | Added `VD13` (`1N4148WS` clamp on `TRIG_LEVEL`), `VD14` (`1N4148WS` series on `VT1.E`), and `VD15` (`B5819W` series on `VT3.E`), holding all idle/transient `V_EB` within datasheet limits (`VEBO = 6 V` / `-5 V`). |
-| **RESOLVED** | `fab_notes_completeness` / `missing_board_name` / Mandatory `B.SilkS` | **Raw-file verified** | Added `4` `B.Fab` fab note lines (`100%`), `Konstruct-8 Kick Drum v1.0`, `github.com/domesticmouse/konstruct-8-rebuild`, `5.0 × 5.0 mm` QR square + `B.Cu` keepout, and `0.80 mm` `-12V / RED STRIPE` bar. |
+| **RESOLVED** | `fab_notes_completeness` / `missing_board_name` / Mandatory `B.SilkS` | **Raw-file verified** | Added `4` `B.Fab` fab note lines (`100%`), `Konstruct-8 Kick Drum v1.0`, `github.com/domesticmouse/konstruct-8-modules`, `5.0 × 5.0 mm` QR square + `B.Cu` keepout, and `0.80 mm` `-12V / RED STRIPE` bar. |
 | **RESOLVED** | `SS-003` (`D_TRIG` MPN) & `bom_optimization` (`C3`/`C4`) | **Raw-file verified** | Populated `D_TRIG` `MPN = A-261` and `SW2` `MPN = TS-1112F` (`100%` MPN coverage); unified `C3`/`C4` onto `0603` `100nF` (`C14663`). |
 | **WARNING** | `TE-001` | **Analyzer-derived** | Only `7/48` (`15%`) schematic nets have test points (adequate for hand bring-up, below automated ICT targets). |
 | **SUGGESTION** | `OR-001` | **Analyzer-derived** | `10` `B.Cu` passives deviate from `0°` majority (acceptable trade-off for tight `10 HP` decoupling/routing). |

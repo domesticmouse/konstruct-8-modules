@@ -152,7 +152,7 @@ def apply_value_silkscreen(
         gx0, gy0 = x0 + float(gh["x0"]), y0 + float(gh["y0"])
         gx1, gy1 = x0 + float(gh["x1"]), y0 + float(gh["y1"])
         gh_cx, gh_cy = (gx0 + gx1) * 0.5, (gy0 + gy1) * 0.5
-        url_text = "github.com/domesticmouse/konstruct-8-rebuild"
+        url_text = "github.com/domesticmouse/konstruct-8-modules"
         sa.add_silk_text(
             board, pcbnew.B_SilkS, url_text, gh_cx, gh_cy, 0.0, 0.80, 0.15, mirrored=True
         )

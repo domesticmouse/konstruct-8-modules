@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/snare-drum/circuit.py</source>
-    <date>12/02/2026 05:35 AM</date>
+    <date>12/02/2026 11:11 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -1337,6 +1337,7 @@
       <node ref="XS3" pin="S"/>
       <node ref="VD4" pin="1"/>
       <node ref="J_PWR" pin="5"/>
+      <node ref="J_PWR" pin="3"/>
       <node ref="C8" pin="2"/>
       <node ref="C4" pin="2"/>
       <node ref="R44" pin="2"/>
@@ -1351,7 +1352,6 @@
       <node ref="R3" pin="MP"/>
       <node ref="VT6" pin="2"/>
       <node ref="C3" pin="2"/>
-      <node ref="J_PWR" pin="3"/>
       <node ref="XS4" pin="S"/>
       <node ref="J_PWR" pin="7"/>
       <node ref="R8" pin="2"/>
@@ -1386,9 +1386,9 @@
       <node ref="VD6" pin="1"/>
     </net>
     <net code="3" name="PWR_IN_POS">
+      <node ref="J_PWR" pin="10"/>
       <node ref="J_PWR" pin="9"/>
       <node ref="VD1" pin="2"/>
-      <node ref="J_PWR" pin="10"/>
     </net>
     <net code="4" name="PWR_PROT_POS">
       <node ref="R9" pin="1"/>
@@ -1552,10 +1552,10 @@
       <node ref="VT1" pin="2"/>
     </net>
     <net code="34" name="TRIG_LEVEL">
-      <node ref="R16" pin="1"/>
       <node ref="R14" pin="2"/>
-      <node ref="VT3" pin="1"/>
+      <node ref="R16" pin="1"/>
       <node ref="R13" pin="2"/>
+      <node ref="VT3" pin="1"/>
     </net>
     <net code="35" name="SW2_OUT">
       <node ref="R43" pin="1"/>

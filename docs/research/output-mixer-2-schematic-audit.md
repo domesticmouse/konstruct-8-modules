@@ -2,7 +2,7 @@
 
 > **Scope**: Primary-source engineering audit of the **Mixer** **Reference schematic** (`EMIXDR1.sch` v1.0, `schematics/output-mixer-2.pdf`), its extracted circuit description and pin-to-pin netlist ([`schematics/output-mixer-2.md`](../../schematics/output-mixer-2.md)), and the published build manual (`manuals/OUTPUT_MIXER2_MANUAL_v2.pdf`), evaluated against [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) and the four locked **Voice** **Design specs**.  
 > **Terminology**: Follows [`GLOSSARY.md`](../../GLOSSARY.md) (**Voice**, **Mixer**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).  
-> **Wayfinder Ticket**: [Audit Output Mixer 2 reference schematic for errata, shared blocks, and SMD/hardware risks](https://github.com/domesticmouse/konstruct-8-rebuild/issues/17)
+> **Wayfinder Ticket**: [Audit Output Mixer 2 reference schematic for errata, shared blocks, and SMD/hardware risks](https://github.com/domesticmouse/konstruct-8-modules/issues/15)
 
 ---
 

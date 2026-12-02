@@ -1,6 +1,6 @@
 # SKiDL 3 KiCad 10 `.kicad_sch` Schematic Generation for Eurorack Analog Circuits
 
-**Ticket:** `domesticmouse/konstruct-8-rebuild#2`  
+**Ticket:** `domesticmouse/konstruct-8-modules#2`  
 **Branch:** `research/skidl-kicad10-schematics`  
 **Environment verified:** `skidl==3.0.0`, `schematizer==0.2.0`, `simp-sexp==0.3.2`, Python `3.14.10`, `kicad-cli` `10.0.1` (macOS).
 

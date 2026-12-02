@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/02/2026 05:35 AM")
+    (date "12/02/2026 11:11 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -43,6 +43,43 @@
           (value ""))))
     (sheet
       (number 2)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 3)
       (name "/snare_drum_voice/output_mixer/")
       (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/1486b312-c67e-5c57-9b48-bb4abc780e2a/")
       (title_block
@@ -79,7 +116,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 3)
+      (number 4)
       (name "/snare_drum_voice/trigger_accent/")
       (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/77e54d86-0283-5818-8eeb-ac17a6949220/")
       (title_block
@@ -116,46 +153,9 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 4)
+      (number 5)
       (name "/snare_drum_voice/snappy_vca_hpf/")
       (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/d321b2dc-5d34-59dc-a588-44ed69f69e7e/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 5)
-      (name "/snare_drum_voice/avalanche_noise_preamp/")
-      (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/791185b2-893f-5fac-8ab9-07c64cb5df16/")
       (title_block
         (title)
         (company)
@@ -228,8 +228,8 @@
           (value ""))))
     (sheet
       (number 7)
-      (name "/snare_drum_voice/snare_led_driver/")
-      (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/0813d19b-e68e-5d11-8524-1e15b0b78796/")
+      (name "/snare_drum_voice/avalanche_noise_preamp/")
+      (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/791185b2-893f-5fac-8ab9-07c64cb5df16/")
       (title_block
         (title)
         (company)
@@ -302,8 +302,8 @@
           (value ""))))
     (sheet
       (number 9)
-      (name "/")
-      (tstamps "/")
+      (name "/snare_drum_voice/snare_led_driver/")
+      (tstamps "/dffec920-75a1-58ed-82bc-c053eb581047/0813d19b-e68e-5d11-8524-1e15b0b78796/")
       (title_block
         (title)
         (company)

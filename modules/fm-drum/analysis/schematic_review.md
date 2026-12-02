@@ -1,14 +1,14 @@
 # Konstruct-8 FM Drum (`fm_drum`) Schematic Verification Review
 
 **Project:** Konstruct-8 FM Drum (`v1.0`, KiCad `10.0.1`, 1 A3 sheet)  
-**Scope:** Schematic-stage `/kicad` verification for Wayfinder ticket `#22` (pre-PCB layout; PCB/Gerber/EMC/thermal checks run after [#27](https://github.com/domesticmouse/konstruct-8-rebuild/issues/27))  
+**Scope:** Schematic-stage `/kicad` verification for Wayfinder ticket `#19` (pre-PCB layout; PCB/Gerber/EMC/thermal checks run after [#24](https://github.com/domesticmouse/konstruct-8-modules/issues/24))  
 **Analyzers Run:** `analyze_schematic.py` (`--analysis-dir modules/fm-drum/analysis/`), `inspect_schematic_inputs.py --verify`, `kicad-cli sch erc --severity-all`, SKiDL `ERC()`, and LCSC datasheet sync (`sync_datasheets_lcsc.py`).
 
 ---
 
 ## Summary & Verdict
 
-**PASS (Schematic Stage Ready for PCB Layout `#27`)** — `0` errors across SKiDL `ERC()`, `kicad-cli sch erc --severity-all` (verified with global KiCad 10 library tables accessible: `0` violations total, `0` `lib_symbol_mismatch` warnings), `inspect_schematic_inputs.py --verify`, and `analyze_schematic.py` (run `2026-11-30_0635`: `79` findings total — `78` info findings, `98.7%` provenance coverage, and `1` expected heuristic warning `LR-001` on `D_TRIG` current-sink driver; see note below). All `154` unique components (`162` raw non-power schematic symbol instances; `243` total symbols including `81` `power:*` instances; `470` wires) and `90` netlist pin-groups (`91` schematic nets) match `fm_drum.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `fm_drum.net`, `fm_drum_bom.xml`, or `fm_drum_jlcpcb_bom.csv`.
+**PASS (Schematic Stage Ready for PCB Layout `#24`)** — `0` errors across SKiDL `ERC()`, `kicad-cli sch erc --severity-all` (verified with global KiCad 10 library tables accessible: `0` violations total, `0` `lib_symbol_mismatch` warnings), `inspect_schematic_inputs.py --verify`, and `analyze_schematic.py` (run `2026-11-30_0635`: `79` findings total — `78` info findings, `98.7%` provenance coverage, and `1` expected heuristic warning `LR-001` on `D_TRIG` current-sink driver; see note below). All `154` unique components (`162` raw non-power schematic symbol instances; `243` total symbols including `81` `power:*` instances; `470` wires) and `90` netlist pin-groups (`91` schematic nets) match `fm_drum.net` at **100% parity**, with `0` `PWR_FLAG` leaks in `fm_drum.net`, `fm_drum_bom.xml`, or `fm_drum_jlcpcb_bom.csv`.
 
 - **Expected Heuristic Note (`LR-001`):** `analyze_schematic.py` flags `D_TRIG` (`~45 mA` through `R_LED_C = 220R` from `+12V`) because its heuristic assumes a direct LED-to-ground connection (`(12V - 2V) / 220R`), whereas `D_TRIG` is actually driven by `VT14` (`BC848B`) configured as an emitter-degenerated current sink (`R_LED_E = 560R`, `R_LED_TOP = 10k` / `R_LED_BOT = 22k` divider), capping LED current at `~1.0 mA` unaccented and `~10.4 mA` accented per [`docs/specs/fm-drum.md`](../../../docs/specs/fm-drum.md).
 
@@ -47,6 +47,6 @@ All active semiconductors, power header, trimmer, and polarized capacitors were 
 - **Locked Errata & Spec Compliance:** `R22 = 3.3k` (`EDUFMD2.sch` value); all `6× 100nF` decoupling caps (`C6`, `C7`, `C9`, `C10`, `C12`, `C13`); `1%` `0603` VCO core resistors (`100k ×6`, `51k ×2`); `U2B`/`U2C` bipolar `±DECAY_ENV_BUF` VCA offset null with `100k` `B.Cu` SMD trimmer (`R61`) into `R56` (`1M`); `0805` C0G (`<= 15 nF`), `C3` `1206` `50V` X7R `470nF`, `C19` `1µF` WIMA MKS2 THT film (`MKS2C041001F00`); `ACC` normalled to `+12V` via `R64 = 100k`; `TUNE CV` (`R65 = 1k` + `VD_TCV`) and `DECAY CV` (`R59 = 1k` + `VD_DCV`) normalled to `GND`; `TP7` at buffered `U2B.7`; `TP_VCA` at `U2D.14`.
 - **Combined-Unit Smoke Test (`fm_drum_voice`):** Verified in-memory with `ref_prefix="F_"`, `acc_norm_in`, `acc_tip_out`, `audio_out_pre`, and `test_points={"trig_acc": "TP_F_TRIG", "vco1_tri": "TP_F_VCO1", "decay_env_buf": "TP_F_ENV", "vca_out": "TP_F_VCA"}` (`133` parts, SKiDL `ERC()` `0` errors / `1` expected single-pin warning on stub net `HHAT_ACC_T`).
 - **Skipped Downstream Analyses (Expected at Schematic Stage):**
-  - **PCB / Cross-Analysis / EMC / Thermal / Gerber (`analyze_pcb.py`, `cross_analysis.py`, `analyze_emc.py`, `analyze_thermal.py`, `analyze_gerbers.py`):** Deferred until FM Drum PCB layout (`#27`) and fabrication export (`#34`).
+  - **PCB / Cross-Analysis / EMC / Thermal / Gerber (`analyze_pcb.py`, `cross_analysis.py`, `analyze_emc.py`, `analyze_thermal.py`, `analyze_gerbers.py`):** Deferred until FM Drum PCB layout (`#24`) and fabrication export (`#31`).
   - **SPICE Simulation:** Skipped (`ngspice` / `ltspice` / `xyce` not installed in environment).
   - **Lifecycle Audit (`--lifecycle`):** Not run at schematic stage.

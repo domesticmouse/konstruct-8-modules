@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/circuit.py</source>
-    <date>12/02/2026 05:39 AM</date>
+    <date>12/02/2026 11:15 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -1108,6 +1108,7 @@
       <node ref="XS3" pin="S"/>
       <node ref="C3" pin="2"/>
       <node ref="C5" pin="2"/>
+      <node ref="J_PWR" pin="4"/>
       <node ref="XS8" pin="S"/>
       <node ref="R6" pin="MP"/>
       <node ref="C2B" pin="1"/>
@@ -1123,6 +1124,7 @@
       <node ref="J_PWR" pin="7"/>
       <node ref="U1" pin="10"/>
       <node ref="TP_GND" pin="1"/>
+      <node ref="XS10" pin="S"/>
       <node ref="R2" pin="1"/>
       <node ref="C4" pin="2"/>
       <node ref="C6" pin="2"/>
@@ -1130,7 +1132,6 @@
       <node ref="R9" pin="1"/>
       <node ref="XS6" pin="S"/>
       <node ref="D_SIG" pin="1"/>
-      <node ref="XS10" pin="S"/>
       <node ref="U2" pin="10"/>
       <node ref="C1" pin="2"/>
       <node ref="J_PWR" pin="8"/>
@@ -1160,7 +1161,6 @@
       <node ref="R3" pin="MP"/>
       <node ref="J_PWR" pin="3"/>
       <node ref="R27" pin="2"/>
-      <node ref="J_PWR" pin="4"/>
       <node ref="R7" pin="1"/>
       <node ref="R4" pin="MP"/>
     </net>
