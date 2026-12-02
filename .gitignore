@@ -19,6 +19,12 @@ __pycache__/
 # Ignore root-level analyzer scratch output
 /analysis/
 
+# Ignore macOS metadata
+.DS_Store
+
+# Ignore local GitHub Pages build output
+_site/
+
 # Local Erica Synths manuals and schematic PDFs (not tracked in git)
 manuals/*
 !manuals/.gitkeep
