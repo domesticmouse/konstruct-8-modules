@@ -1,0 +1,399 @@
+{
+  "full_filename": "hi_hat_full.svg",
+  "stages": [
+    {
+      "filename": "stage0_power_decoupling.svg",
+      "x0": 292.10,
+      "y0": 148.59,
+      "x1": 403.86,
+      "y1": 253.50,
+      "pad": 2.5,
+      "boxes": [
+        {
+          "x": 293.5,
+          "y": 159.5,
+          "w": 60.8,
+          "h": 66.5,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.14
+        },
+        {
+          "x": 355.5,
+          "y": 154.0,
+          "w": 47.0,
+          "h": 76.5,
+          "stroke": "#15803D",
+          "fill": "#22C55E",
+          "fill_opacity": 0.12
+        }
+      ],
+      "pills": [
+        {
+          "x": 293.5,
+          "y": 246.0,
+          "w": 64.5,
+          "h": 8.8,
+          "lines": [
+            "OMIT ON BREADBOARD (J_PWR, VD2/3, R27/28, C14/15)",
+            "Use Erica Synths Labor +-12V & GND rails directly"
+          ],
+          "stroke": "#64748B",
+          "fill": "#F1F5F9",
+          "text_color": "#334155"
+        },
+        {
+          "x": 364.0,
+          "y": 234.0,
+          "w": 42.0,
+          "h": 14.0,
+          "lines": [
+            "WIRE ON BREADBOARD:",
+            "U1: Pin 4 (+12V), Pin 11 (-12V) + C17/18",
+            "DD1: Pin 14 = DD1_VDD (NOT +12V!)",
+            "Optional: C12/C13 (47uF) on rails"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage1a_tune_oscillators.svg",
+      "x0": 17.78,
+      "y0": 17.78,
+      "x1": 242.57,
+      "y1": 144.78,
+      "pad": 3.5,
+      "boxes": [
+        {
+          "x": 63.5,
+          "y": 24.0,
+          "w": 15.5,
+          "h": 38.0,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.14
+        }
+      ],
+      "pills": [
+        {
+          "x": 20.0,
+          "y": 103.5,
+          "w": 57.5,
+          "h": 14.0,
+          "lines": [
+            "REBUILD FIXES (TUNE & OSC):",
+            "R2 (TUNE CV) = B10k (erratum fixed!)",
+            "R1 (TUNE B100k): 1=+12V, 3=GND (inverted!)",
+            "R11 = 51k -> DD1_VDD >= 3.2V (use CD40106BE)"
+          ],
+          "stroke": "#C2410C",
+          "fill": "#FFF7ED",
+          "text_color": "#7C2D12"
+        },
+        {
+          "x": 20.0,
+          "y": 119.5,
+          "w": 57.5,
+          "h": 14.0,
+          "lines": [
+            "STAGE 1A LABOR HOOKUPS:",
+            "Labor CV (0..+5V) -> TUNE_CV_IN (omit VD_TCV)",
+            "Probe TP5 (DD1_VDD) across R1 sweep",
+            "DD1.14 = DD1_VDD (NEVER tie to +12V!)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        },
+        {
+          "x": 80.5,
+          "y": 128.0,
+          "w": 62.0,
+          "h": 11.2,
+          "lines": [
+            "DD1 PINOUT WATCH (CD40106BE):",
+            "Pins 1,3,5 = IN; 2,4,6 = OUT (left)",
+            "Pins 9,11,13 = IN; 8,10,12 = OUT (right!)"
+          ],
+          "stroke": "#1D4ED8",
+          "fill": "#EFF6FF",
+          "text_color": "#1E3A8A"
+        }
+      ]
+    },
+    {
+      "filename": "stage1b_bandpass_filter.svg",
+      "x0": 246.38,
+      "y0": 17.78,
+      "x1": 403.86,
+      "y1": 78.00,
+      "pad": 3.0,
+      "boxes": [],
+      "pills": [
+        {
+          "x": 356.0,
+          "y": 24.0,
+          "w": 46.5,
+          "h": 14.0,
+          "lines": [
+            "TONE POT (R3 B10k, CW=BRIGHT):",
+            "Pins 1+2 -> R29 (4.7k to GND)",
+            "Pin 3 -> BP_MID (C9/C11)",
+            "Production MFB: C9=C11=330pF"
+          ],
+          "stroke": "#1D4ED8",
+          "fill": "#EFF6FF",
+          "text_color": "#1E3A8A"
+        },
+        {
+          "x": 356.0,
+          "y": 54.0,
+          "w": 46.5,
+          "h": 14.0,
+          "lines": [
+            "STAGE 1B FIRST SOUND:",
+            "Park U1C & U1D as unity buffers",
+            "TP2 (U1.1) -> 1k -> Labor AMP",
+            "Sweep R1 (TUNE) & R3 (TONE)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage2_trigger_accent.svg",
+      "x0": 17.78,
+      "y0": 148.59,
+      "x1": 156.21,
+      "y1": 251.50,
+      "pad": 2.0,
+      "boxes": [
+        {
+          "x": 50.0,
+          "y": 221.0,
+          "w": 21.0,
+          "h": 32.0,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.14
+        },
+        {
+          "x": 74.5,
+          "y": 224.0,
+          "w": 27.5,
+          "h": 28.5,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.11
+        },
+        {
+          "x": 114.5,
+          "y": 181.5,
+          "w": 24.0,
+          "h": 40.5,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.11
+        }
+      ],
+      "pills": [
+        {
+          "x": 91.5,
+          "y": 153.5,
+          "w": 63.0,
+          "h": 14.0,
+          "lines": [
+            "LABOR HOOKUPS (STAGE 2):",
+            "OSC (LFO Sq) -> TRIG_IN (XS4.T)",
+            "CV (0V / +5V) -> ACC_IN (XS1.T)",
+            "Omit VD5 (BAT54S) for unipolar CV"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        },
+        {
+          "x": 103.5,
+          "y": 233.5,
+          "w": 52.0,
+          "h": 14.0,
+          "lines": [
+            "STAGE 5C V_EBO AUDIT (VT3/VT4):",
+            "Idle U1D (-11.4V) -> -6.2V at VT4.B",
+            "R50 (+12V) -> 17.8V rev across VT3!",
+            "Fix: add VD13/VD14 protection"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        }
+      ]
+    },
+    {
+      "filename": "stage3_decay_envelope.svg",
+      "x0": 160.02,
+      "y0": 148.59,
+      "x1": 288.29,
+      "y1": 281.94,
+      "pad": 3.5,
+      "boxes": [
+        {
+          "x": 193.5,
+          "y": 227.5,
+          "w": 20.5,
+          "h": 36.0,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.14
+        },
+        {
+          "x": 215.5,
+          "y": 221.5,
+          "w": 25.5,
+          "h": 39.5,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.11
+        }
+      ],
+      "pills": [
+        {
+          "x": 243.0,
+          "y": 193.0,
+          "w": 43.5,
+          "h": 14.0,
+          "lines": [
+            "DECAY POT (R4 B250k):",
+            "Pin 1 -> ENV_CAP (C22/VT6.B)",
+            "Pins 2+3 -> R41 (10k to VT5.E)",
+            "CW = longer sustain (4.6->79ms)"
+          ],
+          "stroke": "#0F766E",
+          "fill": "#F0FDFA",
+          "text_color": "#134E4A"
+        },
+        {
+          "x": 243.0,
+          "y": 210.0,
+          "w": 43.5,
+          "h": 14.0,
+          "lines": [
+            "LABOR DECAY CV (STAGE 3):",
+            "CV (0..+5V) -> DECAY_CV_IN (XS3.T)",
+            "Omit VD7 (BAT54S) in Stage 3",
+            "Probe TP6: 0V=choke, +5V=470k"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        },
+        {
+          "x": 243.0,
+          "y": 227.0,
+          "w": 43.5,
+          "h": 14.0,
+          "lines": [
+            "STAGE 5B VT5 V_EBO AUDIT:",
+            "Test >+7.5V (+10V) DECAY CV:",
+            "VT5 avalanches -> idle drone!",
+            "Fix: blocking diode in DECAY_EMIT"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        }
+      ]
+    },
+    {
+      "filename": "stage4_vca_output_hpf.svg",
+      "x0": 246.38,
+      "y0": 81.50,
+      "x1": 403.86,
+      "y1": 147.00,
+      "pad": 2.0,
+      "boxes": [
+        {
+          "x": 370.0,
+          "y": 99.0,
+          "w": 32.0,
+          "h": 25.5,
+          "stroke": "#15803D",
+          "fill": "#22C55E",
+          "fill_opacity": 0.12
+        }
+      ],
+      "pills": [
+        {
+          "x": 248.0,
+          "y": 137.0,
+          "w": 56.0,
+          "h": 11.5,
+          "lines": [
+            "SWING VCA CHECK (STAGE 4): C16=1uF film",
+            "Check VD6 band faces VT2.C (C21)!",
+            "Feed ENV_BUF_OUT (TP6) -> R42 (33k)"
+          ],
+          "stroke": "#C2410C",
+          "fill": "#FFF7ED",
+          "text_color": "#7C2D12"
+        },
+        {
+          "x": 362.0,
+          "y": 126.0,
+          "w": 40.5,
+          "h": 14.0,
+          "lines": [
+            "SALLEN-KEY HPF & OUT:",
+            "fc=3.39 kHz, Gain=2x, Q=1.0",
+            "TP7 (U1.8) = 0V DC resting",
+            "XS5 -> Labor AMP (start LOW)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage5a_led_driver.svg",
+      "x0": 17.78,
+      "y0": 248.00,
+      "x1": 157.50,
+      "y1": 281.94,
+      "pad": 1.5,
+      "boxes": [
+        {
+          "x": 29.0,
+          "y": 251.5,
+          "w": 118.0,
+          "h": 28.0,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.12
+        }
+      ],
+      "pills": [
+        {
+          "x": 110.5,
+          "y": 265.5,
+          "w": 47.0,
+          "h": 14.0,
+          "lines": [
+            "STAGE 5A AUDIT A/B (D_TRIG):",
+            "100R + 330nF: -17..-25% C22,",
+            "dark on +3.3V unaccented trig.",
+            "Fix: 1-2.2k R_LED_CHG + 47-100nF"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        }
+      ]
+    }
+  ]
+}
