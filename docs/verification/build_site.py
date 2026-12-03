@@ -24,6 +24,10 @@ ALERT_META: dict[str, tuple[str, str]] = {
     "CAUTION": ("Caution", "caution"),
 }
 
+NAV_LABELS: dict[str, str] = {
+    "fm-drum": "FM Drum",
+}
+
 CSS = """\
 :root {
   --bg: #fafbfd;
@@ -455,7 +459,7 @@ def _discover_nav_items() -> list[tuple[str, str]]:
         ):
             continue
         if (subdir / "README.md").is_file():
-            label = subdir.name.replace("-", " ").title()
+            label = NAV_LABELS.get(subdir.name, subdir.name.replace("-", " ").title())
             items.append((label, f"{subdir.name}/"))
     return items
 

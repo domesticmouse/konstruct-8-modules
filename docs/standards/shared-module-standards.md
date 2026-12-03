@@ -118,14 +118,15 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 
 | Signal | Standardized Label | Normalling (Switch Pin `TN`) | Input / Output Conditioning & Protection |
 | --- | --- | --- | --- |
-| **Trigger Input** | `TRIG` | `GND` (grounded when unpatched) | `100k` pull-down to `GND` → `10nF` / `39k` differentiator (`τ = 0.39 ms`) → `1N4148W` negative clamp → `TL072`/`TL074` comparator (`33k`/`100k` divider from `+12V`, `V_th ≈ 2.98V`). |
+| **Trigger Input** | `TRIG` | `GND` (grounded when unpatched) | `100k` pull-down to `GND` → `10nF` / `39k` differentiator (`τ = 0.39 ms`) → `1N4148W` negative clamp → `TL074H` comparator (`33k`/`100k` divider from `+12V`, `V_th ≈ 2.98V`). |
 | **Accent Input** | `ACC` | **`+12V` via `100k`** (never `GND`) | `1k` series resistor + dual-rail **`BAT54S`** clamp (`+12V`/`GND`) feeding the PNP accent shunt base. **Why never pull down to `GND`:** the PNP accent shunt (`BC858B`) conducts when its base is low (`0V` patched = soft/unaccented), so unpatched **must** hold the PNP cut off (`unpatched = full/accented`). Normalling `TN` to `+12V` via `100k` holds the base cleanly off without floating noise pickup when unpatched and disconnects immediately when a plug is inserted. |
 | **CV Inputs** | Per-**Voice** (`PITCH CV`, `TUNE CV`, `SNAPPY CV`, `DECAY CV`) | Preserve **Reference schematic** (`GND` vs. `NC`) | Upgrade all CV inputs to dual-rail **`BAT54S`** clamping (`+12V`/`GND`) + series current limiting (`1k` on direct/BJT-base paths; `100k` pot/summing impedance on op-amp paths). |
 | **Audio Output** | `OUT` | `NC` (unconnected) | `1k` series output protection resistor (`R_out`); native peak-to-peak levels and clipping character documented in each **Voice**'s **Design spec**. |
 
-### 5.2 Op-Amps (`TL072` vs. `TL074`)
+### 5.2 Op-Amps (`TL074H` Standard)
 
-- Choose **`TL072` (`SOIC-8`)** vs. **`TL074` (`SOIC-14`)** per **Voice** as best fits circuit partitioning, analog isolation, and routing density (e.g., preserving `TL074` + `TL072` on FM Drum or selecting `TL072`/`TL074` mixes where appropriate).
+- Standardize exclusively on quad **`TL074H` (`SOIC-14`, TI `TL074HIDR`, LCSC `C2878713`; pin-compatible fallbacks `TL074CDR` `C12594` / `TL074IDR` `C6964`)** across all **Voices** and the **Mixer**—do **not** mix `TL072` (`SOIC-8`) and `TL074` (`SOIC-14`), which adds an extra $3 JLCPCB PCBA extended-part fee.
+- Put spare quad sections to useful work wherever practical (e.g., buffering outputs, LEDs, or reference/offset-null rails). Any genuinely unused section must be properly terminated as a unity-gain voltage follower with its non-inverting input tied to `GND` (never left floating).
 
 ### 5.3 Panel LEDs
 
@@ -176,7 +177,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
   - `<= 33 nF` (plus Hi-Hat `100 nF` oscillator caps if C0G-feasible): **`0805`/`1206` C0G/NP0 (`50V`, `5%`)** SMD MLCCs to eliminate Class-II DC-bias collapse, drift, and piezoelectric microphonics.
   - `220 nF – 470 nF` DC-only envelope caps: `1206`/`1210` `50V` X7R (or THT `5.0 mm` film where noted in the **Design spec**).
   - `1 µF` audio/envelope film capacitors: keep **THT `5.0 mm` box film** (e.g., WIMA MKS2 `50V/63V`) on `B.Cu`/`F.Cu` or document validated alternatives in the **Design spec**.
-- **Semiconductors**: `SOIC-8`/`SOIC-14` (`TL072`/`TL074`), `SOT-23` (`BC848B`/`BC858B` — explicit `B` bin MPNs), `SOD-323` (`1N4148W`), `SOT-23` (`BAT54S`), `SOD-123` (`B5819W`/`SS14`). Analog-sensitive parts (`VT2` Snare avalanche noise, `VT12` FM Drum VCA, `CD40106BM` Hi-Hat) receive explicit per-**Voice** mitigations/fallbacks in their **Design spec**.
+- **Semiconductors**: `SOIC-14` (`TL074H`, fallback `TL074`), `SOT-23` (`BC848B`/`BC858B` — explicit `B` bin MPNs), `SOD-323` (`1N4148W`), `SOT-23` (`BAT54S`), `SOD-123` (`B5819W`/`SS14`). Analog-sensitive parts (`VT2` Snare avalanche noise, `VT12` FM Drum VCA, `CD40106BM` Hi-Hat) receive explicit per-**Voice** mitigations/fallbacks in their **Design spec**.
 
 ### 6.4 Test Points (`RH-5001` / Keystone `5001` THT Loops)
 
@@ -196,7 +197,7 @@ Every **Standalone module** shares an identical `±12V` power-entry `@subcircuit
 Following and extending the workflow proven in `EnvelopeFollowerWithSkewLimiter`, every **Standalone module** `layout.py` implements a **three-stage interactive PCB workflow**:
 
 1. **Stage 1 — Placement (`--place-only` & `placement.json`)**:
-   - Place the `108.0 mm` board outline, `F.Cu` panel controls (aligned to front-panel ergonomics), and major `B.Cu` parts (`J_PWR` with reserved `B.SilkS` **`-12V` indicator strip** clearance, bulk electrolytics, ICs, THT film caps, trimmers, `B.Cu` THT `RH-5001` test points clear of `F.Cu` controls, `5 × 5 mm` QR keepout, GitHub URL zone).
+   - Place the `108.0 mm` board outline, `F.Cu` panel controls (aligned to front-panel ergonomics) with reserved `F.SilkS` zones for the module name/revision, `5.0 × 5.0 mm` JLCPCB QR code square, and GitHub URL, and major `B.Cu` parts (`J_PWR` with reserved `B.SilkS` **`-12V` indicator strip** clearance, bulk electrolytics, ICs, THT film caps, trimmers, and `B.Cu` THT `RH-5001` test points clear of `F.Cu` controls).
    - Render top and bottom **mm-ruler previews** for human inspection and guidance **before** running trace routing.
    - Support `--sync-placement` to pull manual KiCad GUI adjustments back into `placement.json`.
 2. **Stage 2 — Route & Pour (Full Build)**:
@@ -208,12 +209,13 @@ Following and extending the workflow proven in `EnvelopeFollowerWithSkewLimiter`
      - `--show-silk <REF>` and `--check-silk`: targeted inspection and strict tether/overlap/keepout checks (`silk_annotator.py --inspect`).
      - Zoomed cropped and full-side **mm-ruler 3D previews** on `F.SilkS` and `B.SilkS`.
 
-### Mandatory Markings on BOTH Mainboard and Panel Back
+### Mandatory Markings on Mainboard `F.SilkS` and Faceplate `B.SilkS`
 
-Every **Standalone module** must include both of the following markings on **both** its mainboard PCB and the back (`B.SilkS`) of its front panel:
+Every **Standalone module** must include all three of the following markings on the **mainboard front silkscreen (`F.SilkS`)** and mirrored on the **back of the faceplate (`B.SilkS`)** (never placing the URL or QR code square on the faceplate front):
 
-1. **`5.0 × 5.0 mm` Solid White JLCPCB QR Code Square** (`qr_rects` filled white silkscreen square with copper/via/track keepout beneath), replacing legacy `JLCJLCJLCJLC` text.
-2. **GitHub Repository URL**: `github.com/domesticmouse/konstruct-8-modules` (placed legibly on the mainboard silkscreen and mirrored on the panel `B.SilkS`).
+1. **Module Name & Revision**: e.g., `Kick Drum v1.0` on mainboard `F.SilkS`, and mirrored module name + revision + HP width on faceplate `B.SilkS`.
+2. **`5.0 × 5.0 mm` Solid White JLCPCB QR Code Square** (`qr_rects` filled white silkscreen square with copper/via/track keepout beneath), replacing legacy `JLCJLCJLCJLC` text.
+3. **GitHub Repository URL**: `github.com/domesticmouse/konstruct-8-modules`.
 
 ---
 
@@ -222,9 +224,10 @@ Every **Standalone module** must include both of the following markings on **bot
 All five **Standalone modules** standardize on the custom SVG faceplate pipeline from `EnvelopeFollowerWithSkewLimiter`:
 
 - **Blank-Front + Spec Generation**: Invoke `eurorack-panel` with `--blank-front` and `--spec-md kicad/panel_svg_spec.md` so the panel PCB starts with zero `F.SilkS` clutter while generating a 1:1 mm coordinate and keepout specification.
-- **Custom 1:1 mm Plain SVGs (`panel_art/`)**:
-  - `front_silkscreen.svg` → `F.SilkS` (unified `KONSTRUCT-8` series styling; module titles `KICK`, `SNARE`, `HI-HAT`, `FM DRUM`, `MIXER`; `TRIG` / `ACC` / `OUT` I/O labels; dial ticks; polarity markers).
+- **Front Faceplate Artwork (`panel_art/` 1:1 mm Plain SVGs)**:
+  - The front of the faceplate (`F.SilkS` / `F.Mask`) carries **only** the face of the faceplate (user-facing artwork and labels — never the GitHub URL or JLCPCB QR code square):
+  - `front_silkscreen.svg` → `F.SilkS` (unified `KONSTRUCT-8` series styling; faceplate module titles `KICK`, `SNARE`, `HI-HAT`, `FM DRUM`, `MIXER`; `TRIG` / `ACC` / `OUT` I/O labels; dial ticks; polarity markers).
   - `front_soldermask.svg` → `F.Mask` (exposed ENIG gold copper accents obeying `>= 0.60 mm` edge pullback and `>= 0.20 mm` `F.SilkS` clearance).
   - Imported deterministically into `*_panel.kicad_pcb` at Scale `1.0` via `panel_art/import_svgs_to_kicad.py` (paths-only Plain SVG with `(0, 0) → (panel_w, 128.50)` registration frame, ungrouped and deleted before zone refill and DRC).
 - **Finish & Shielding**: **`1.6 mm` Matte Black FR4**, **White silkscreen**, **ENIG gold** surface finish, solid grounded `F.Cu`/`B.Cu` `GND` shield planes, tented `F.Mask` front over jack/pot/switch cutouts, and exposed `B.Mask` annular grounding rings on the rear.
-- **Back-Face Metadata (`B.SilkS`)**: Mirrored module title, revision + HP width, `github.com/domesticmouse/konstruct-8-modules`, and the `5.0 × 5.0 mm` solid white JLCPCB QR square, all clear of `B.Mask` pads, M3 slots, and edges.
+- **Back-Face Metadata (`B.SilkS`)**: Mirrored module name, revision + HP width, `github.com/domesticmouse/konstruct-8-modules`, and the `5.0 × 5.0 mm` solid white JLCPCB QR square sit on the **back** of the faceplate (`B.SilkS`), all clear of `B.Mask` pads, M3 slots, and edges.
