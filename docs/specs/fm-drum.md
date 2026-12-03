@@ -90,7 +90,7 @@ All improvements remain strictly within the preservation envelope—both hard-sy
 - **Panel Hardware (`F.Cu`, THT — all marked `DNP` in JLCPCB CPL)**:
   - **Jacks (`XS1`–`XS5`)**: `5×` QingPu `WQP-WQP518MA` (`WQP-PJ398SM`, Tayda `A-7896` + nut `A-7899`/`A-7900`) vertical 3.5 mm mono switched (`6.2 mm` PTH GND drill, `9.5 mm` keepout).
   - **Potentiometers (`R1`–`R6`)**: `6×` `pot_9mm` (Alpha `RD901F-40-15R1-*`, M7×0.75 metal bushing, `10.0 mm` body height, `15 mm` round shaft, `Eurorack_Custom:Potentiometer_Alpha_RD901F-40-00D_Single_Vertical_CircularHoles_MP` with `MP` grounded to `GND`, `7.2 mm` PTH GND drill, `11.0 mm` keepout) preserving **all 6 original tapers** via Tayda SKUs: `A100k ×2` (`A-1855`, `R1`, `R2`), `B1M` (`A-1882`, `R3`), `B250k` (`A-1843`, `R4`), `B100k` (`A-1848`, `R5`), and `A500k` (`A-1661`, `R6`).
-  - **Toggles (`SW1`, `SW2`)**: `2×` `10-48` SPDT `ON-ON` sub-miniature toggles (`Dailywell 2MS1` / Tayda `A-6087`, `5.2 mm` PTH GND drill, `8.2 mm` keepout).
+  - **Toggles (`SW1`, `SW2`)**: `2×` `10-48` SPDT `ON-ON` sub-miniature toggles (`Dailywell 2MS1` / Tayda `A-6087`, `5.2 mm` PTH GND drill, `8.2 mm` keepout). Both footprints are placed at **`rot = 180°`** (Pad `1` at `(0, +2.54 mm)` DOWN, Pad `3` at `(0, -2.54 mm)` UP) while preserving 100% `EDUFMD2.sch` pin numbering (`SW1.1 = VCO2_TRI`, `SW1.3 = GND`; `SW2.1 = SINE_OUT`, `SW2.3 = PULSE_OUT`) so flipping the bat **UP** closes `2 ↔ 1` (**`FM ON`** / **`SINE`**) and **DOWN** closes `2 ↔ 3` (**`FM OFF`** / **`PULSE`**).
   - **Manual `TRIG` Push-Button (`SW3`)**: `1×` Tayda `A-4812` (`TS-1112F`, `12×12×7.3 mm` THT tactile switch, `3.8 × 3.8 mm` square stem, `Button_Switch_THT:SW_PUSH-12mm`) + snap-on Round Tactile Cap (Tayda `A-4819` red; series datasheet `A-4814.pdf`: `Ø11.5 mm` upper button OD, `Ø12.8 mm` bottom retention flange OD, `7.6 mm` cap height). Tighten front-panel cutout to **`12.0 mm` NPTH** for `0.25 mm` radial clearance around the `Ø11.5 mm` button while keeping the `Ø12.8 mm` flange captive behind the panel, and physically test-fit assembled height (`~11.9–12.5 mm`) against the `10.5 mm + 1.6 mm = 12.1 mm` PCB-to-panel stack before freezing panel Gerbers.
   - **Indicator LED (`D_TRIG`)**: `1×` `3 mm` diffused THT LED (Tayda `A-261`, `LED_THT:LED_D3.0mm`, `3.2 mm` NPTH drill, `4.0 mm` keepout). **No bezel**: PCB-mounted proud through the `3.2 mm` NPTH faceplate hole sized for the `Ø3.0 mm` LED body, restrained from behind by the LED's rear body flange (dry-fit panel before soldering leads).
 - **Test Points (`B.Cu`, THT `RH-5001`, marked `DNP` in SMD CPL)**:
@@ -109,10 +109,10 @@ All improvements remain strictly within the preservation envelope—both hard-sy
 | --- | --- | --- | --- | --- |
 | `R1` | `TUNE 1` | 9 mm vertical pot | `A100k` | Carrier VCO1 base pitch |
 | `R2` | `TUNE 2` | 9 mm vertical pot | `A100k` | Modulator VCO2 base pitch |
-| `SW1` | `FM` (`ON`/`OFF`) | `10-48` SPDT toggle (`A-6087`) | `ON-ON` | Connects or mutes VCO2 triangle linear FM into VCO1 |
+| `SW1` | `FM` (**UP: `ON`** / **DOWN: `OFF`**) | `10-48` SPDT toggle (`A-6087`, `rot = 180°`) | `ON-ON` | Connects (UP) or mutes (DOWN) VCO2 triangle linear FM into VCO1 |
 | `R3` | `TUNE DEPTH` | 9 mm vertical pot | `B1M` | Pitch-sweep envelope depth into VCO1 |
 | `R4` | `TUNE DECAY` | 9 mm vertical pot | `B250k` | Pitch-sweep envelope decay time |
-| `SW2` | `SHAPE` (`SINE`/`PULSE`) | `10-48` SPDT toggle (`A-6087`) | `ON-ON` | Selects sine-shaped VCO1 (`SINE`) or high-passed ring-mod (`PULSE`) |
+| `SW2` | `SHAPE` (**UP: `SINE`** / **DOWN: `PULSE`**) | `10-48` SPDT toggle (`A-6087`, `rot = 180°`) | `ON-ON` | Selects sine-shaped VCO1 (UP: `SINE`) or high-passed ring-mod (DOWN: `PULSE`) |
 | `R5` | `TUNE CV` | 9 mm vertical pot | `B100k` | Attenuator for `TUNE CV` input |
 | `D_TRIG` | *(LED)* | `3 mm` diffused THT LED | Unipolar | Trigger / Accent visual indicator (`~29 ms` buffered current-sink stretch) |
 | `R6` | `DECAY` | 9 mm vertical pot | `A500k` | Amplitude VCA decay envelope time |

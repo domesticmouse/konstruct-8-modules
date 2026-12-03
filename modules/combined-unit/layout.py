@@ -251,10 +251,12 @@ def generate_initial_placement() -> dict:
                 "note": comp["label"],
             }
         elif kind == "switch_submini":
+            # F_SW1 (FM) and F_SW2 (SHAPE) keep EDUFMD2.sch pinout (1=ON/SINE, 3=OFF/PULSE);
+            # rotate 180 deg so Pad 1 is DOWN (bat UP = 2<->1 ON/SINE, DOWN = 2<->3 OFF/PULSE).
             parts[ref] = {
                 "x": round(bx, 3),
                 "y": round(by, 3),
-                "rot": 0.0,
+                "rot": 180.0 if ref in ("F_SW1", "F_SW2") else 0.0,
                 "side": "F.Cu",
                 "note": comp["label"],
             }
