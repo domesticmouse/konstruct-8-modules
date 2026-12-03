@@ -4,13 +4,30 @@ from __future__ import annotations
 
 import os
 import pathlib
+import shutil
 import sys
 
-KICAD_PYTHON = pathlib.Path(
+_DEFAULT_KICAD_PYTHON = (
     "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"
 )
-KICAD_CLI = pathlib.Path("/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli")
-FP_DIR = pathlib.Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints")
+_DEFAULT_KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+_DEFAULT_FP_DIR = "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints"
+
+
+def _resolve_kicad_cli() -> pathlib.Path:
+    env_val = os.environ.get("KICAD_CLI")
+    if env_val:
+        return pathlib.Path(env_val)
+    default = pathlib.Path(_DEFAULT_KICAD_CLI)
+    if default.exists():
+        return default
+    found = shutil.which("kicad-cli")
+    return pathlib.Path(found) if found else default
+
+
+KICAD_PYTHON = pathlib.Path(os.environ.get("KICAD_PYTHON", _DEFAULT_KICAD_PYTHON))
+KICAD_CLI = _resolve_kicad_cli()
+FP_DIR = pathlib.Path(os.environ.get("KICAD10_FOOTPRINT_DIR", _DEFAULT_FP_DIR))
 
 
 def repo_root() -> pathlib.Path:

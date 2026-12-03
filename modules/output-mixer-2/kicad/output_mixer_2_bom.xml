@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/circuit.py</source>
-    <date>12/02/2026 11:15 PM</date>
+    <date>12/04/2026 06:35 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -172,7 +172,7 @@
         (field (name "Silkscreen") "+12V_MIX")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="TP_N12">
       <value>"-12V_MIX"</value>
@@ -185,7 +185,7 @@
         (field (name "Silkscreen") "-12V_MIX")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="TP_GND">
       <value>"GND"</value>
@@ -198,7 +198,7 @@
         (field (name "Silkscreen") "GND")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="U1">
       <value>"TL074H"</value>
@@ -605,7 +605,7 @@
         (field (name "Silkscreen") "DRIVE_CCW")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="R23">
       <value>"100k"</value>
@@ -675,7 +675,7 @@
         (field (name "Silkscreen") "SEND_INV2_OUT")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="R24">
       <value>"15k"</value>
@@ -756,7 +756,7 @@
         (field (name "Silkscreen") "DRIVE_CW")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="TP_INS">
       <value>"INSERT_FX_IN_NORM"</value>
@@ -769,7 +769,7 @@
         (field (name "Silkscreen") "INSERT_FX_IN_NORM")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="R31">
       <value>"470R"</value>
@@ -852,7 +852,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Alt: BAT54S,215 (C47546)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym" part=""BAT54S""/>
+      <libsource lib="Diode" part=""BAT54S""/>
     </comp>
     <comp ref="R_LED">
       <value>"1k"</value>
@@ -889,7 +889,7 @@
         (field (name "Silkscreen") "POST_INS_BUF")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="R34">
       <value>"100k"</value>
@@ -1338,10 +1338,10 @@
       <node ref="R38" pin="2"/>
     </net>
     <net code="37" name="PHONES_RING_INV">
+      <node ref="U3" pin="2"/>
       <node ref="C13" pin="1"/>
       <node ref="R36" pin="1"/>
       <node ref="R33" pin="2"/>
-      <node ref="U3" pin="2"/>
     </net>
     <net code="38" name="PHONES_RING_DRV">
       <node ref="R39" pin="1"/>

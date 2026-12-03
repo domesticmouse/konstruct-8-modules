@@ -6,6 +6,7 @@ from .bootstrap import FP_DIR, KICAD_CLI, KICAD_PYTHON, custom_fp_dirs, ensure_k
 from .netlist import parse_netlist, parse_schematic_unit1_uuids, parse_sexpr
 from .preview import render_board_previews, render_zoomed_silk_previews
 from .production import export_mainboard_production
+from .standalone import StandaloneBoardConfig
 
 try:
     import pcbnew as _pcbnew  # noqa: F401
@@ -14,6 +15,7 @@ except ModuleNotFoundError:
         "FP_DIR",
         "KICAD_CLI",
         "KICAD_PYTHON",
+        "StandaloneBoardConfig",
         "custom_fp_dirs",
         "ensure_kicad_python",
         "export_mainboard_production",
@@ -60,12 +62,14 @@ else:
         show_silk_layout,
         sync_silk_layout_from_pcb,
     )
+    from .standalone import build_standalone_board, run_standalone_cli
 
     __all__ = [
         "FP_DIR",
         "GridRouter",
         "KICAD_CLI",
         "KICAD_PYTHON",
+        "StandaloneBoardConfig",
         "add_fiducials",
         "add_keepout_guides",
         "add_mounting_holes",
@@ -74,6 +78,7 @@ else:
         "apply_silk_layout_file",
         "apply_value_silkscreen",
         "assign_nets",
+        "build_standalone_board",
         "create_base_board",
         "custom_fp_dirs",
         "enable_pth_and_via_teardrops",
@@ -97,6 +102,7 @@ else:
         "render_zoomed_silk_previews",
         "restamp_silk_only",
         "route_and_pour_board",
+        "run_standalone_cli",
         "save_placement",
         "show_silk_layout",
         "sync_placement_from_pcb",

@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/circuit.py</source>
-    <date>12/02/2026 11:12 PM</date>
+    <date>12/04/2026 06:31 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -124,7 +124,7 @@
         (field (name "Silkscreen") "+12V")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="TP_N12">
       <value>"-12V"</value>
@@ -137,7 +137,7 @@
         (field (name "Silkscreen") "-12V")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="TP_GND">
       <value>"GND"</value>
@@ -150,7 +150,7 @@
         (field (name "Silkscreen") "GND")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="U1">
       <value>"TL074H"</value>
@@ -254,7 +254,7 @@
         (field (name "Silkscreen") "TRIG")
         (field (name "Notes") "Pair with snap-on red round cap (Tayda A-4819)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym" part=""SW_Push""/>
+      <libsource lib="Switch" part=""SW_Push""/>
     </comp>
     <comp ref="R48">
       <value>"1k"</value>
@@ -344,7 +344,7 @@
         (field (name "Silkscreen") "TRIG_COMP_OUT")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="XS1">
       <value>"ACC"</value>
@@ -380,7 +380,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Alt: BAT54S,215 (C47546)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym" part=""BAT54S""/>
+      <libsource lib="Diode" part=""BAT54S""/>
     </comp>
     <comp ref="VT3">
       <value>"BC858B"</value>
@@ -461,7 +461,7 @@
         (field (name "Silkscreen") "TRIG_PULSE")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="R_LED_CHG">
       <value>"100R"</value>
@@ -646,7 +646,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Alt: BAT54S,215 (C47546)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym" part=""BAT54S""/>
+      <libsource lib="Diode" part=""BAT54S""/>
     </comp>
     <comp ref="VD1">
       <value>"1N4148WS"</value>
@@ -715,7 +715,7 @@
         (field (name "Silkscreen") "DD1_VDD")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="DD1">
       <value>"CD40106BM"</value>
@@ -727,7 +727,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/4xxx.kicad_sym" part=""40106""/>
+      <libsource lib="4xxx" part=""40106""/>
     </comp>
     <comp ref="C1">
       <value>"100nF"</value>
@@ -1034,7 +1034,7 @@
         (field (name "Silkscreen") "BP_OUT")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="VD8">
       <value>"1N4148WS"</value>
@@ -1139,7 +1139,7 @@
         (field (name "JLCPCB_Class") "Extended")
         (field (name "Notes") "Alt: BAT54S,215 (C47546)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym" part=""BAT54S""/>
+      <libsource lib="Diode" part=""BAT54S""/>
     </comp>
     <comp ref="VT6">
       <value>"BC848B"</value>
@@ -1175,7 +1175,7 @@
         (field (name "Silkscreen") "ENV_BUF_OUT")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="C16">
       <value>"1uF"</value>
@@ -1256,7 +1256,7 @@
         (field (name "Silkscreen") "VCA_OUT")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
     <comp ref="C23">
       <value>"1nF"</value>
@@ -1359,7 +1359,7 @@
         (field (name "Silkscreen") "HP_OUT")
         (field (name "Notes") "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)")
       </fields>
-      <libsource lib="/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym" part=""TestPoint""/>
+      <libsource lib="Connector" part=""TestPoint""/>
     </comp>
   </components>
   <nets>
@@ -1409,6 +1409,7 @@
       <node ref="J_PWR" pin="7"/>
       <node ref="R2" pin="1"/>
       <node ref="XS4" pin="TN"/>
+      <node ref="XS4" pin="S"/>
       <node ref="C15" pin="2"/>
       <node ref="R29" pin="2"/>
       <node ref="XS1" pin="S"/>
@@ -1440,7 +1441,6 @@
       <node ref="C8" pin="2"/>
       <node ref="R38" pin="2"/>
       <node ref="R44" pin="2"/>
-      <node ref="XS4" pin="S"/>
       <node ref="J_PWR" pin="3"/>
       <node ref="R40" pin="2"/>
       <node ref="VD5" pin="1"/>

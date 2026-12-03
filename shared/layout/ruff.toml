@@ -1,0 +1,3 @@
+# KiCad 10's bundled pcbnew runtime is Python 3.9; enforce 3.9 compatibility here.
+extend = "../../pyproject.toml"
+target-version = "py39"

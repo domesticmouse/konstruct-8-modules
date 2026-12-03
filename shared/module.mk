@@ -2,6 +2,7 @@
 # Included by modules/<board>/Makefile after defining:
 #   STEM            - base filename stem (e.g. fm_drum, kick_drum)
 #   CIRCUIT_DEPS    - board-specific shared/circuits/*.py dependencies
+#   SCH_DEPS        - optional extra schematic-only dependencies (e.g. hier_sch.py)
 #   EXTRA_SCH_FILES - optional extra hierarchical .kicad_sch outputs
 
 REPO_ROOT := $(abspath ../..)
@@ -77,15 +78,12 @@ VERIF_SCH_DIR := $(VERIF_DIR)/schematics
 VERIF_IMG_DIR := $(VERIF_DIR)/images
 VERIF_EXPORT_SCRIPT := $(REPO_ROOT)/.agents/skills/breadboard-verification/scripts/export_stage_svgs.py
 VERIF_STAGES_JSON := $(wildcard $(VERIF_DIR)/stages.json)
-VERIF_CUSTOM_EXPORT := $(wildcard $(VERIF_DIR)/export_kicad_schematics.py)
 VERIF_GEN_DIAGRAMS := $(wildcard $(VERIF_DIR)/generate_diagrams.py)
 VERIF_FULL_SVG := $(VERIF_SCH_DIR)/$(STEM)_full.svg
 VERIF_DIAGRAM_MARKER := $(VERIF_IMG_DIR)/01_verification_roadmap_and_signal_flow.png
 
 VERIF_TARGETS :=
 ifneq ($(VERIF_STAGES_JSON),)
-VERIF_TARGETS += $(VERIF_FULL_SVG)
-else ifneq ($(VERIF_CUSTOM_EXPORT),)
 VERIF_TARGETS += $(VERIF_FULL_SVG)
 endif
 ifneq ($(VERIF_GEN_DIAGRAMS),)
@@ -171,9 +169,6 @@ $(THERMAL_JSON): $(SCHEMATIC_JSON) $(PCB_JSON)
 ifneq ($(VERIF_STAGES_JSON),)
 $(VERIF_FULL_SVG): $(SCH_FILE) $(EXTRA_SCH_FILES) $(VERIF_STAGES_JSON) $(VERIF_EXPORT_SCRIPT)
 	$(VENV_PYTHON) "$(VERIF_EXPORT_SCRIPT)" --sch "$(SCH_FILE)" --config "$(VERIF_STAGES_JSON)" --out "$(VERIF_SCH_DIR)" --kicad-cli "$(KICAD_CLI)"
-else ifneq ($(VERIF_CUSTOM_EXPORT),)
-$(VERIF_FULL_SVG): $(SCH_FILE) $(EXTRA_SCH_FILES) $(VERIF_CUSTOM_EXPORT)
-	$(VENV_PYTHON) "$(VERIF_CUSTOM_EXPORT)"
 endif
 
 ifneq ($(VERIF_GEN_DIAGRAMS),)
@@ -189,7 +184,7 @@ place:
 silk:
 	$(KICAD_PYTHON) layout.py --silk-only
 
-check:
+check: $(PCB_FILE)
 	@mkdir -p analysis
 	$(KICAD_CLI) pcb drc --severity-all --refill-zones --exit-code-violations --format json --output "$(DRC_JSON)" "$(PCB_FILE)"
 	$(KICAD_PYTHON) layout.py --check-silk

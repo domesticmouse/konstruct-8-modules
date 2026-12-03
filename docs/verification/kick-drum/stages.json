@@ -1,0 +1,320 @@
+{
+  "full_filename": "kick_drum_full.svg",
+  "stages": [
+    {
+      "filename": "stage0_power_decoupling.svg",
+      "x0": 17.78,
+      "y0": 160.02,
+      "x1": 154.94,
+      "y1": 276.86,
+      "pad": 3.5,
+      "boxes": [
+        {
+          "x": 19.0,
+          "y": 178.5,
+          "w": 88.0,
+          "h": 61.0,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.14
+        },
+        {
+          "x": 110.5,
+          "y": 181.5,
+          "w": 32.5,
+          "h": 55.0,
+          "stroke": "#15803D",
+          "fill": "#22C55E",
+          "fill_opacity": 0.12
+        }
+      ],
+      "pills": [
+        {
+          "x": 20.0,
+          "y": 167.5,
+          "w": 68.0,
+          "h": 8.8,
+          "lines": [
+            "OMIT ON BREADBOARD (J_PWR, VD1/2, R14/15, C3/4)",
+            "Use Erica Synths Labor +-12V & GND rails directly"
+          ],
+          "stroke": "#64748B",
+          "fill": "#F1F5F9",
+          "text_color": "#334155"
+        },
+        {
+          "x": 101.0,
+          "y": 252.0,
+          "w": 51.5,
+          "h": 11.0,
+          "lines": [
+            "WIRE ON BREADBOARD:",
+            "U1 pins 4 (+12V) & 11 (-12V)",
+            "+ C6/C7 (100nF) to GND"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage1_resonator_decay.svg",
+      "x0": 281.94,
+      "y0": 17.78,
+      "x1": 403.86,
+      "y1": 156.5,
+      "pad": 3.5,
+      "pills": [
+        {
+          "x": 284.0,
+          "y": 27.5,
+          "w": 52.0,
+          "h": 11.8,
+          "lines": [
+            "STAGE 1 TEMP EXCITATION:",
+            "Labor OSC (LFO Sq) -> 10nF -> R21",
+            "Monitor U1.1 (TP2) via 1k -> Labor AMP"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        },
+        {
+          "x": 351.0,
+          "y": 137.0,
+          "w": 50.5,
+          "h": 9.0,
+          "lines": [
+            "BREADBOARD POT NOTE:",
+            "Pot MP pins not needed; tie R1 2+3, R2 1+2"
+          ],
+          "stroke": "#1D4ED8",
+          "fill": "#EFF6FF",
+          "text_color": "#1E3A8A"
+        }
+      ]
+    },
+    {
+      "filename": "stage2_trigger_accent.svg",
+      "x0": 17.78,
+      "y0": 17.78,
+      "x1": 152.4,
+      "y1": 154.94,
+      "pad": 3.5,
+      "boxes": [
+        {
+          "x": 55.0,
+          "y": 121.0,
+          "w": 21.0,
+          "h": 27.0,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.16
+        },
+        {
+          "x": 127.0,
+          "y": 89.5,
+          "w": 22.5,
+          "h": 16.5,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.14
+        },
+        {
+          "x": 89.5,
+          "y": 122.5,
+          "w": 14.5,
+          "h": 13.0,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.14
+        }
+      ],
+      "pills": [
+        {
+          "x": 96.0,
+          "y": 20.0,
+          "w": 54.0,
+          "h": 11.8,
+          "lines": [
+            "BREADBOARD INPUTS:",
+            "Labor OSC (LFO Sq) -> R8/C5 (TRIG_IN)",
+            "R34 (100k) pulls ACC_IN to +12V idle"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        },
+        {
+          "x": 19.5,
+          "y": 99.0,
+          "w": 42.5,
+          "h": 8.5,
+          "lines": [
+            "GRAY (VD3 BAT54S): OMIT",
+            "Wire R12.2 straight to VT1.B"
+          ],
+          "stroke": "#64748B",
+          "fill": "#F1F5F9",
+          "text_color": "#334155"
+        },
+        {
+          "x": 90.5,
+          "y": 142.0,
+          "w": 59.0,
+          "h": 9.0,
+          "lines": [
+            "ROSE (VD13, VD14): STAGE 5B Optional V_EBO",
+            "Omit in Stage 2 (wire VT1.E -> R16 directly)"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        }
+      ]
+    },
+    {
+      "filename": "stage3_pitch_envelope_click.svg",
+      "x0": 157.48,
+      "y0": 17.78,
+      "x1": 280.0,
+      "y1": 154.94,
+      "pad": 3.5,
+      "boxes": [
+        {
+          "x": 191.5,
+          "y": 118.5,
+          "w": 21.0,
+          "h": 27.5,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.16
+        },
+        {
+          "x": 213.0,
+          "y": 86.8,
+          "w": 16.8,
+          "h": 10.2,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.14
+        }
+      ],
+      "pills": [
+        {
+          "x": 162.0,
+          "y": 26.5,
+          "w": 45.5,
+          "h": 9.0,
+          "lines": [
+            "STAGE 3 NOTE:",
+            "SW1 switches C8B to GND or CAP"
+          ],
+          "stroke": "#0F766E",
+          "fill": "#F0FDFA",
+          "text_color": "#134E4A"
+        },
+        {
+          "x": 163.0,
+          "y": 93.0,
+          "w": 40.5,
+          "h": 9.0,
+          "lines": [
+            "ROSE (VD15): STAGE 5B",
+            "Wire R5.2+3 -> VT3.E first"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        },
+        {
+          "x": 233.5,
+          "y": 122.5,
+          "w": 43.0,
+          "h": 11.8,
+          "lines": [
+            "BREADBOARD PITCH CV:",
+            "Labor CV (0..+5V) -> R20",
+            "OMIT VD5 (R20.2 -> R3.3)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage4_tone_distortion_output.svg",
+      "x0": 266.7,
+      "y0": 160.02,
+      "x1": 403.86,
+      "y1": 241.3,
+      "pad": 3.5,
+      "pills": [
+        {
+          "x": 269.0,
+          "y": 169.0,
+          "w": 42.5,
+          "h": 11.8,
+          "lines": [
+            "REBUILD FIX (R6 TONE):",
+            "Pin 1+2 -> RES_OUT, Pin 3 -> C12",
+            "Full CW = brightest tone"
+          ],
+          "stroke": "#C2410C",
+          "fill": "#FFF7ED",
+          "text_color": "#7C2D12"
+        },
+        {
+          "x": 354.5,
+          "y": 169.0,
+          "w": 46.5,
+          "h": 9.0,
+          "lines": [
+            "BREADBOARD OUTPUT:",
+            "R26 (1k) -> Labor AMP/OUT (Vol LOW)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage5a_led_indicator.svg",
+      "x0": 160.02,
+      "y0": 160.02,
+      "x1": 261.62,
+      "y1": 276.86,
+      "pad": 3.5,
+      "boxes": [
+        {
+          "x": 176.5,
+          "y": 219.0,
+          "w": 52.0,
+          "h": 36.5,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.12
+        }
+      ],
+      "pills": [
+        {
+          "x": 163.0,
+          "y": 168.5,
+          "w": 67.0,
+          "h": 11.8,
+          "lines": [
+            "STAGE 5A AUDIT EXPERIMENT:",
+            "1) Measure TP4/TP5 droop with R35=100R, C14=1uF, R36=33k",
+            "2) Test fix: R35=2.2k, C14=100nF, R36=330k"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        }
+      ]
+    }
+  ]
+}

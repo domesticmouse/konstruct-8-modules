@@ -1,0 +1,2461 @@
+{
+  "description": "Deduplicated shared component datasheets for all Konstruct-8 modules.",
+  "parts": {
+    "0603WAF1000T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF1000T5E'",
+      "last_attempt": "2026-11-28T11:55:08.382601+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R_LED_CHG"
+        ],
+        "hi-hat": [
+          "R36",
+          "R_LED_CHG"
+        ],
+        "kick-drum": [
+          "R35"
+        ]
+      }
+    },
+    "0603WAF1001T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "1kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "1k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C21190",
+      "downloaded_date": "2026-11-28T11:43:51.613224+00:00",
+      "source": "lcsc",
+      "lcsc": "C21190",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R15",
+          "F_R25",
+          "F_R59",
+          "F_R60",
+          "F_R62",
+          "F_R65",
+          "H_R34",
+          "H_R39",
+          "H_R47",
+          "H_R48",
+          "K_R12",
+          "K_R20",
+          "K_R26",
+          "K_R32",
+          "K_R38",
+          "M_R_INS_PROT",
+          "M_R_LED",
+          "R_NORM1",
+          "R_NORM2",
+          "R_NORM3",
+          "R_NORM4",
+          "S_R12",
+          "S_R21",
+          "S_R26",
+          "S_R33",
+          "S_R34",
+          "S_R36",
+          "S_R42",
+          "S_R43",
+          "S_R_LED"
+        ],
+        "fm-drum": [
+          "R15",
+          "R25",
+          "R59",
+          "R60",
+          "R62",
+          "R65"
+        ],
+        "hi-hat": [
+          "R34",
+          "R39",
+          "R47",
+          "R48"
+        ],
+        "kick-drum": [
+          "R12",
+          "R20",
+          "R26",
+          "R32",
+          "R38"
+        ],
+        "output-mixer-2": [
+          "R_INS_PROT",
+          "R_LED"
+        ],
+        "snare-drum": [
+          "R12",
+          "R21",
+          "R26",
+          "R33",
+          "R34",
+          "R36",
+          "R42",
+          "R43",
+          "R_LED"
+        ]
+      }
+    },
+    "0603WAF1002T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF1002T5E'",
+      "last_attempt": "2026-11-28T11:55:08.382856+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R20",
+          "R21",
+          "R40",
+          "R41",
+          "R44",
+          "R46",
+          "R49",
+          "R_LED_TOP"
+        ],
+        "hi-hat": [
+          "R41"
+        ],
+        "kick-drum": [
+          "R18",
+          "R27"
+        ],
+        "output-mixer-2": [
+          "R32",
+          "R33"
+        ],
+        "snare-drum": [
+          "R18A",
+          "R19",
+          "R39",
+          "R_LED_G"
+        ]
+      }
+    },
+    "0603WAF1003T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF1003T5E'",
+      "last_attempt": "2026-11-28T11:55:08.382932+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R12",
+          "R13",
+          "R17",
+          "R18",
+          "R24",
+          "R26",
+          "R27",
+          "R29",
+          "R32",
+          "R33",
+          "R37",
+          "R38",
+          "R39",
+          "R43",
+          "R63",
+          "R64",
+          "R66",
+          "R67",
+          "R7",
+          "R8"
+        ],
+        "hi-hat": [
+          "R10",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R32",
+          "R35",
+          "R43",
+          "R45",
+          "R49",
+          "R50"
+        ],
+        "kick-drum": [
+          "R11",
+          "R13",
+          "R19",
+          "R21",
+          "R33",
+          "R34",
+          "R8"
+        ],
+        "output-mixer-2": [
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R25",
+          "R26",
+          "R28",
+          "R30",
+          "R34"
+        ],
+        "snare-drum": [
+          "R11",
+          "R13",
+          "R15",
+          "R17",
+          "R37",
+          "R40",
+          "R44",
+          "R45",
+          "R46",
+          "R6"
+        ]
+      }
+    },
+    "0603WAF1004T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF1004T5E'",
+      "last_attempt": "2026-11-28T11:55:08.383042+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R11",
+          "R16",
+          "R31",
+          "R56"
+        ],
+        "hi-hat": [
+          "R33"
+        ],
+        "kick-drum": [
+          "R23",
+          "R25"
+        ],
+        "snare-drum": [
+          "R20",
+          "R27"
+        ]
+      }
+    },
+    "0603WAF1203T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF1203T5E'",
+      "last_attempt": "2026-11-28T11:55:09.947674+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "R38"
+        ],
+        "kick-drum": [
+          "R17"
+        ],
+        "snare-drum": [
+          "R16"
+        ]
+      }
+    },
+    "0603WAF1402T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "14kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "14k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22803",
+      "downloaded_date": "2026-11-28T11:43:49.103271+00:00",
+      "source": "lcsc",
+      "lcsc": "C22803",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "K_R22"
+        ],
+        "kick-drum": [
+          "R22"
+        ]
+      }
+    },
+    "0603WAF1502T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "15kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "15k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22809",
+      "downloaded_date": "2026-11-28T11:43:54.299856+00:00",
+      "source": "lcsc",
+      "lcsc": "C22809",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "M_R24",
+          "M_R27",
+          "S_R_LED_F"
+        ],
+        "output-mixer-2": [
+          "R24",
+          "R27"
+        ],
+        "snare-drum": [
+          "R_LED_F"
+        ]
+      }
+    },
+    "0603WAF1802T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "18kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "18k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25810",
+      "downloaded_date": "2026-11-28T11:43:45.670651+00:00",
+      "source": "lcsc",
+      "lcsc": "C25810",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R50"
+        ],
+        "fm-drum": [
+          "R50"
+        ]
+      }
+    },
+    "0603WAF2001T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "2kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "2k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22975",
+      "downloaded_date": "2026-11-28T11:43:45.318702+00:00",
+      "source": "lcsc",
+      "lcsc": "C22975",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R45",
+          "F_R51",
+          "K_R24"
+        ],
+        "fm-drum": [
+          "R45",
+          "R51"
+        ],
+        "kick-drum": [
+          "R24"
+        ]
+      }
+    },
+    "0603WAF2003T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "200kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "200k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C25811",
+      "downloaded_date": "2026-11-28T11:43:45.653587+00:00",
+      "source": "lcsc",
+      "lcsc": "C25811",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R48"
+        ],
+        "fm-drum": [
+          "R48"
+        ]
+      }
+    },
+    "0603WAF2200T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "220Ω ±1% 100mW 0603 Thick Film Resistor",
+      "value": "220R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22962",
+      "downloaded_date": "2026-11-28T11:43:46.789731+00:00",
+      "source": "lcsc",
+      "lcsc": "C22962",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R_LED_C"
+        ],
+        "fm-drum": [
+          "R_LED_C"
+        ]
+      }
+    },
+    "0603WAF2202T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF2202T5E'",
+      "last_attempt": "2026-11-28T11:55:09.981843+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R_LED_BOT"
+        ],
+        "hi-hat": [
+          "R37"
+        ],
+        "kick-drum": [
+          "R16"
+        ],
+        "snare-drum": [
+          "R14",
+          "R29",
+          "R35"
+        ]
+      }
+    },
+    "0603WAF2702T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "27kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "27k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22967",
+      "downloaded_date": "2026-11-28T11:43:53.810039+00:00",
+      "source": "lcsc",
+      "lcsc": "C22967",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "S_R32"
+        ],
+        "snare-drum": [
+          "R32"
+        ]
+      }
+    },
+    "0603WAF3301T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "3.3kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "3.3k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C22978",
+      "downloaded_date": "2026-11-28T11:43:50.492902+00:00",
+      "source": "lcsc",
+      "lcsc": "C22978",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R22",
+          "M_R35",
+          "M_R36"
+        ],
+        "fm-drum": [
+          "R22"
+        ],
+        "output-mixer-2": [
+          "R35",
+          "R36"
+        ]
+      }
+    },
+    "0603WAF3302T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF3302T5E'",
+      "last_attempt": "2026-11-28T11:55:10.132769+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R23",
+          "R28",
+          "R9"
+        ],
+        "hi-hat": [
+          "R31",
+          "R42"
+        ],
+        "kick-drum": [
+          "R31",
+          "R36",
+          "R9"
+        ],
+        "output-mixer-2": [
+          "R37"
+        ],
+        "snare-drum": [
+          "R41",
+          "R8",
+          "R_LED_DIS"
+        ]
+      }
+    },
+    "0603WAF3303T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF3303T5E'",
+      "last_attempt": "2026-11-28T11:55:10.174366+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R58"
+        ],
+        "hi-hat": [
+          "R_LED_DIS"
+        ]
+      }
+    },
+    "0603WAF3902T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF3902T5E'",
+      "last_attempt": "2026-11-28T11:55:11.370042+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R10",
+          "R52"
+        ],
+        "hi-hat": [
+          "R30"
+        ],
+        "kick-drum": [
+          "R10"
+        ],
+        "snare-drum": [
+          "R7"
+        ]
+      }
+    },
+    "0603WAF4700T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF4700T5E'",
+      "last_attempt": "2026-11-28T11:55:11.699536+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R19"
+        ],
+        "hi-hat": [
+          "R_LED_E"
+        ],
+        "kick-drum": [
+          "R37"
+        ],
+        "output-mixer-2": [
+          "R29",
+          "R31",
+          "R40",
+          "R41"
+        ],
+        "snare-drum": [
+          "R25"
+        ]
+      }
+    },
+    "0603WAF4701T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF4701T5E'",
+      "last_attempt": "2026-11-28T11:55:11.806969+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R57"
+        ],
+        "hi-hat": [
+          "R29"
+        ]
+      }
+    },
+    "0603WAF4702T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF4702T5E'",
+      "last_attempt": "2026-11-28T11:55:11.952715+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R30"
+        ],
+        "hi-hat": [
+          "R44",
+          "R46",
+          "R5"
+        ],
+        "kick-drum": [
+          "R29",
+          "R30"
+        ],
+        "snare-drum": [
+          "R28",
+          "R30",
+          "R31"
+        ]
+      }
+    },
+    "0603WAF4703T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF4703T5E'",
+      "last_attempt": "2026-11-28T11:55:12.829474+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R47",
+          "R54",
+          "R55"
+        ],
+        "hi-hat": [
+          "R40"
+        ],
+        "kick-drum": [
+          "R28"
+        ],
+        "snare-drum": [
+          "R23"
+        ]
+      }
+    },
+    "0603WAF470JT5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "47Ω ±1% 100mW 0603 Thick Film Resistor",
+      "value": "47R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23182",
+      "downloaded_date": "2026-11-28T11:43:46.083481+00:00",
+      "source": "lcsc",
+      "lcsc": "C23182",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R53"
+        ],
+        "fm-drum": [
+          "R53"
+        ]
+      }
+    },
+    "0603WAF5102T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF5102T5E'",
+      "last_attempt": "2026-11-28T11:55:13.135531+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R14",
+          "R36"
+        ],
+        "hi-hat": [
+          "R11",
+          "R6"
+        ]
+      }
+    },
+    "0603WAF5600T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "560Ω ±1% 100mW 0603 Thick Film Resistor",
+      "value": "560R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23204",
+      "downloaded_date": "2026-11-28T11:43:47.085849+00:00",
+      "source": "lcsc",
+      "lcsc": "C23204",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_R_LED_E"
+        ],
+        "fm-drum": [
+          "R_LED_E"
+        ]
+      }
+    },
+    "0603WAF5602T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF5602T5E'",
+      "last_attempt": "2026-11-28T11:55:13.233999+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "R7"
+        ]
+      }
+    },
+    "0603WAF6800T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF6800T5E'",
+      "last_attempt": "2026-11-28T11:55:13.424278+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "R20"
+        ]
+      }
+    },
+    "0603WAF6802T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF6802T5E'",
+      "last_attempt": "2026-11-28T11:55:14.235629+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "R42"
+        ],
+        "hi-hat": [
+          "R8"
+        ]
+      }
+    },
+    "0603WAF8202T5E": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0603WAF8202T5E'",
+      "last_attempt": "2026-11-28T11:55:14.793450+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "R9"
+        ]
+      }
+    },
+    "0603WAF9103T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "910kΩ ±1% 100mW 0603 Thick Film Resistor",
+      "value": "910k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C23263",
+      "downloaded_date": "2026-11-28T11:43:53.127430+00:00",
+      "source": "lcsc",
+      "lcsc": "C23263",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "S_R22"
+        ],
+        "snare-drum": [
+          "R22"
+        ]
+      }
+    },
+    "0805N103J500CT": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '0805N103J500CT'",
+      "last_attempt": "2026-11-28T11:55:14.793521+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "0805N103J500CT_10nF_pm5pct_50V_Ceramic_Capacitor_NP0_0805.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "C1",
+          "C1B"
+        ],
+        "hi-hat": [
+          "C10",
+          "C10B"
+        ],
+        "kick-drum": [
+          "C5",
+          "C5B"
+        ],
+        "snare-drum": [
+          "C1",
+          "C1B",
+          "C20"
+        ]
+      }
+    },
+    "1206N104J500CT": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for '1206N104J500CT'",
+      "last_attempt": "2026-11-28T11:55:15.030493+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "1206N104J500CT_100nF_pm5pct_50V_Ceramic_Capacitor_NP0_1206.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      }
+    },
+    "1206W4F100JT5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "10Ω ±1% 250mW 1206 Thick Film Resistor",
+      "value": "10R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf?productCode=C17903",
+      "downloaded_date": "2026-11-28T11:43:50.687543+00:00",
+      "source": "lcsc",
+      "lcsc": "C17903",
+      "status": "ok",
+      "size_bytes": 467557,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "M_R38",
+          "M_R39",
+          "R_PWR_F_N",
+          "R_PWR_F_P",
+          "R_PWR_H_N",
+          "R_PWR_H_P",
+          "R_PWR_K_N",
+          "R_PWR_K_P",
+          "R_PWR_S_N",
+          "R_PWR_S_P"
+        ],
+        "fm-drum": [
+          "R34",
+          "R35"
+        ],
+        "hi-hat": [
+          "R27",
+          "R28"
+        ],
+        "kick-drum": [
+          "R14",
+          "R15"
+        ],
+        "output-mixer-2": [
+          "R38",
+          "R39"
+        ],
+        "snare-drum": [
+          "R10",
+          "R9"
+        ]
+      }
+    },
+    "1N4148WS": {
+      "file": "1N4148WS_Diode_Independent_100V_150mA_Surface_Mount_SOD-323.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Diode Independent 100V 150mA Surface Mount SOD-323",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/460cf88f750c4519b4ed435068ee729e.pdf?productCode=C2128",
+      "downloaded_date": "2026-11-28T11:55:15.661751+00:00",
+      "source": "lcsc",
+      "lcsc": "C2128",
+      "status": "ok",
+      "size_bytes": 774532,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "VD1",
+          "VD10",
+          "VD11",
+          "VD12",
+          "VD13",
+          "VD14",
+          "VD15",
+          "VD16",
+          "VD17",
+          "VD2",
+          "VD21",
+          "VD22",
+          "VD3",
+          "VD5",
+          "VD6",
+          "VD8",
+          "VD_LED"
+        ],
+        "hi-hat": [
+          "VD1",
+          "VD10",
+          "VD11",
+          "VD4",
+          "VD6",
+          "VD8",
+          "VD9"
+        ],
+        "kick-drum": [
+          "VD10",
+          "VD11",
+          "VD12",
+          "VD4",
+          "VD6",
+          "VD7",
+          "VD8",
+          "VD9"
+        ],
+        "output-mixer-2": [
+          "VD3",
+          "VD4"
+        ],
+        "snare-drum": [
+          "VD10",
+          "VD11",
+          "VD3",
+          "VD5",
+          "VD7",
+          "VD8",
+          "VD9"
+        ]
+      }
+    },
+    "2MS1T1B1M2QES": {
+      "manufacturer": "Dailywell",
+      "description": "Switch, single pole double throw",
+      "value": "FM",
+      "status": "not_found",
+      "error": "No matching LCSC result for '2MS1T1B1M2QES' (closest: '2MS1T1B1M2QES-5', a different part)",
+      "last_attempt": "2026-11-28T11:43:47.643042+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "F_SW1",
+          "F_SW2",
+          "K_SW1"
+        ],
+        "fm-drum": [
+          "SW1",
+          "SW2"
+        ],
+        "kick-drum": [
+          "SW1"
+        ]
+      }
+    },
+    "3ARG4HWC": {
+      "manufacturer": "Kento / Tayda",
+      "description": "Light emitting diode",
+      "value": "Tayda_A-1076",
+      "status": "not_found",
+      "error": "No LCSC results for '3ARG4HWC'",
+      "last_attempt": "2026-11-28T11:43:50.178679+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "M_D_SIG"
+        ],
+        "output-mixer-2": [
+          "D_SIG"
+        ]
+      }
+    },
+    "A-4812": {
+      "manufacturer": "Tayda",
+      "description": "Push button switch, generic, two pins",
+      "value": "TRIG",
+      "status": "not_found",
+      "error": "No matching LCSC result for 'A-4812' (closest: '530481210', a different part)",
+      "last_attempt": "2026-11-28T08:42:55.871501+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "fm-drum": [
+          "SW3"
+        ],
+        "hi-hat": [
+          "SW1"
+        ],
+        "kick-drum": [
+          "SW2"
+        ],
+        "snare-drum": [
+          "SW1"
+        ]
+      }
+    },
+    "B5819W SL": {
+      "file": "B5819W_SL_Diode_40V_1A_Surface_Mount_SOD-123.pdf",
+      "manufacturer": "JSCJ",
+      "description": "Diode 40V 1A Surface Mount SOD-123",
+      "value": "B5819W",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4ac2c059be7c462694ab0715ce987a85.pdf?productCode=C8598",
+      "downloaded_date": "2026-11-28T08:42:59.666316+00:00",
+      "source": "lcsc",
+      "lcsc": "C8598",
+      "status": "ok",
+      "size_bytes": 745783,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/5 keywords)",
+      "modules": {
+        "fm-drum": [
+          "VD7",
+          "VD9"
+        ],
+        "hi-hat": [
+          "VD2",
+          "VD3"
+        ],
+        "kick-drum": [
+          "VD1",
+          "VD2"
+        ],
+        "output-mixer-2": [
+          "VD1",
+          "VD2"
+        ],
+        "snare-drum": [
+          "VD1",
+          "VD2"
+        ]
+      }
+    },
+    "BAT54SLT1G": {
+      "file": "BAT54SLT1G_Diode_Array_1_Pair_Series_Connection_30V_200mA_Surface_Mount_SOT-23.pdf",
+      "manufacturer": "onsemi",
+      "description": "Diode Array 1 Pair Series Connection 30V 200mA Surface Mount SOT-23",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/46cb550ea5604e38b1c44b1ec0935405.pdf?productCode=C19726",
+      "downloaded_date": "2026-11-28T11:55:16.406235+00:00",
+      "source": "lcsc",
+      "lcsc": "C19726",
+      "status": "ok",
+      "size_bytes": 132804,
+      "verification": "verified",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "VD_ACC",
+          "VD_DCV",
+          "VD_TCV"
+        ],
+        "hi-hat": [
+          "VD5",
+          "VD7",
+          "VD_TCV"
+        ],
+        "kick-drum": [
+          "VD3",
+          "VD5"
+        ],
+        "output-mixer-2": [
+          "VD_INS"
+        ],
+        "snare-drum": [
+          "VD4",
+          "VD6",
+          "VD_TCV"
+        ]
+      }
+    },
+    "BC848B": {
+      "file": "BC848B_Bipolar_BJT_Transistor_NPN_30V_100mA_100MHz_200mW_Surface_Mount_SOT-23.pdf",
+      "manufacturer": "GOODWORK",
+      "description": "1 NPN 100MHz 100mA 100nA 200mW 30V 500mV 6V 800 NPN SOT-23 Bipolar (BJT) ROHS",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/0e7c974fe7f23e88bd1cef048235aa98.pdf?productCode=C53477867",
+      "downloaded_date": "2026-11-28T11:55:16.580316+00:00",
+      "source": "lcsc",
+      "lcsc": "C53477867",
+      "status": "ok",
+      "size_bytes": 653085,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/12 keywords)",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "VT10",
+          "VT11",
+          "VT12",
+          "VT14",
+          "VT2",
+          "VT3",
+          "VT6",
+          "VT7",
+          "VT8"
+        ],
+        "hi-hat": [
+          "VT1",
+          "VT2",
+          "VT4",
+          "VT6",
+          "VT7"
+        ],
+        "kick-drum": [
+          "VT2",
+          "VT4",
+          "VT5",
+          "VT6"
+        ],
+        "snare-drum": [
+          "VT2",
+          "VT3",
+          "VT4",
+          "VT6"
+        ]
+      }
+    },
+    "BC858B": {
+      "file": "BC858B_0.1A_Ic_30V_Vce_PNP_Transistor_SOT-23.pdf",
+      "manufacturer": "BORN",
+      "description": "Bipolar (BJT) Transistor PNP 30V 100mA 100MHz 200mW Surface Mount SOT-23",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/9c80c60bb9c8b9defb70a1299172b993.pdf?productCode=C7461206",
+      "downloaded_date": "2026-11-28T11:55:16.698756+00:00",
+      "source": "lcsc",
+      "lcsc": "C7461206",
+      "status": "ok",
+      "size_bytes": 209214,
+      "verification": "unverified",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "VT1",
+          "VT13",
+          "VT4",
+          "VT5",
+          "VT9"
+        ],
+        "hi-hat": [
+          "VT3",
+          "VT5"
+        ],
+        "kick-drum": [
+          "VT1",
+          "VT3"
+        ],
+        "snare-drum": [
+          "VT1",
+          "VT5"
+        ]
+      }
+    },
+    "CC0603KRX7R9BB104": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'CC0603KRX7R9BB104'",
+      "last_attempt": "2026-11-28T11:55:17.804980+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Yageo_CC_Series_X7R_MLCC.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "C10",
+          "C12",
+          "C13",
+          "C9"
+        ],
+        "hi-hat": [
+          "C17",
+          "C18",
+          "C8"
+        ],
+        "kick-drum": [
+          "C6",
+          "C7"
+        ],
+        "output-mixer-2": [
+          "C10",
+          "C5",
+          "C6",
+          "C7",
+          "C8",
+          "C9"
+        ],
+        "snare-drum": [
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ]
+      }
+    },
+    "CC0805JKNPO9BN332": {
+      "file": "Yageo_CC_Series_NP0_MLCC.pdf",
+      "manufacturer": "YAGEO",
+      "description": "3.3nF ±5% 50V Ceramic Capacitor NP0 0805",
+      "value": "3.3nF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C113816",
+      "downloaded_date": "2026-11-28T11:43:48.106160+00:00",
+      "source": "lcsc",
+      "lcsc": "C113816",
+      "status": "ok",
+      "size_bytes": 844174,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "K_C13"
+        ],
+        "kick-drum": [
+          "C13"
+        ]
+      }
+    },
+    "CC0805JKNPO9BN562": {
+      "file": "Yageo_CC_Series_NP0_MLCC.pdf",
+      "manufacturer": "YAGEO",
+      "description": "5.6nF ±5% 50V Ceramic Capacitor NP0 0805",
+      "value": "5.6nF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C576945",
+      "downloaded_date": "2026-11-28T11:43:44.574761+00:00",
+      "source": "lcsc",
+      "lcsc": "C576945",
+      "status": "ok",
+      "size_bytes": 844174,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_C17",
+          "K_C9"
+        ],
+        "fm-drum": [
+          "C17"
+        ],
+        "kick-drum": [
+          "C9"
+        ]
+      }
+    },
+    "CC0805JRNPO9BN101": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'CC0805JRNPO9BN101'",
+      "last_attempt": "2026-11-28T11:55:18.315094+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Yageo_CC_Series_NP0_MLCC.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "C7"
+        ]
+      }
+    },
+    "CC0805JRNPO9BN220": {
+      "file": "Yageo_CC_Series_NP0_MLCC.pdf",
+      "manufacturer": "YAGEO",
+      "description": "22pF ±5% 50V Ceramic Capacitor NP0 0805",
+      "value": "22pF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C105623",
+      "downloaded_date": "2026-11-28T11:43:50.123571+00:00",
+      "source": "lcsc",
+      "lcsc": "C105623",
+      "status": "ok",
+      "size_bytes": 844174,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "M_C14"
+        ],
+        "output-mixer-2": [
+          "C14"
+        ]
+      }
+    },
+    "CC0805JRNPO9BN221": {
+      "file": "Yageo_CC_Series_NP0_MLCC.pdf",
+      "manufacturer": "YAGEO",
+      "description": "220pF ±5% 50V Ceramic Capacitor NP0 0805",
+      "value": "220pF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C107112",
+      "downloaded_date": "2026-11-28T11:43:49.378471+00:00",
+      "source": "lcsc",
+      "lcsc": "C107112",
+      "status": "ok",
+      "size_bytes": 844174,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "M_C12",
+          "M_C13"
+        ],
+        "output-mixer-2": [
+          "C12",
+          "C13"
+        ]
+      }
+    },
+    "CC0805JRNPO9BN331": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'CC0805JRNPO9BN331'",
+      "last_attempt": "2026-11-28T11:55:19.681342+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Yageo_CC_Series_NP0_MLCC.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "C8"
+        ],
+        "hi-hat": [
+          "C11",
+          "C9"
+        ]
+      }
+    },
+    "CC0805JRNPO9BN471": {
+      "file": "Yageo_CC_Series_NP0_MLCC.pdf",
+      "manufacturer": "YAGEO",
+      "description": "470pF ±5% 50V Ceramic Capacitor NP0 0805",
+      "value": "470pF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4eca2bb4b507f1633db47e922d632b95.pdf?productCode=C62771",
+      "downloaded_date": "2026-11-28T11:43:42.910151+00:00",
+      "source": "lcsc",
+      "lcsc": "C62771",
+      "status": "ok",
+      "size_bytes": 844174,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_C11",
+          "F_C16"
+        ],
+        "fm-drum": [
+          "C11",
+          "C16"
+        ]
+      }
+    },
+    "CC0805KKX7R9BB105": {
+      "file": "Yageo_CC_Series_X7R_MLCC.pdf",
+      "manufacturer": "YAGEO",
+      "description": "1uF ±10% 50V Ceramic Capacitor X7R 0805",
+      "value": "1uF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C91185",
+      "downloaded_date": "2026-11-28T11:43:52.697625+00:00",
+      "source": "lcsc",
+      "lcsc": "C91185",
+      "status": "ok",
+      "size_bytes": 1131214,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_C_LED",
+          "K_C14",
+          "S_C_LED"
+        ],
+        "fm-drum": [
+          "C_LED"
+        ],
+        "kick-drum": [
+          "C14"
+        ],
+        "snare-drum": [
+          "C_LED"
+        ]
+      }
+    },
+    "CC0805KKX7R9BB334": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'CC0805KKX7R9BB334'",
+      "last_attempt": "2026-11-28T11:55:19.857150+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Yageo_CC_Series_X7R_MLCC.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "C_LED"
+        ]
+      }
+    },
+    "CC0805KRX7R9BB104": {
+      "file": "Yageo_CC_Series_X7R_MLCC.pdf",
+      "manufacturer": "YAGEO",
+      "description": "100nF ±10% 50V Ceramic Capacitor X7R 0805",
+      "value": "100nF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf?productCode=C49678",
+      "downloaded_date": "2026-11-28T11:43:42.910010+00:00",
+      "source": "lcsc",
+      "lcsc": "C49678",
+      "status": "ok",
+      "size_bytes": 1131214,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "C_DEC_F_N",
+          "C_DEC_F_P",
+          "C_DEC_HP_N",
+          "C_DEC_HP_P",
+          "C_DEC_H_N",
+          "C_DEC_H_P",
+          "C_DEC_K_N",
+          "C_DEC_K_P",
+          "C_DEC_M_N",
+          "C_DEC_M_P",
+          "C_DEC_S_N",
+          "C_DEC_S_P",
+          "C_ENT_N",
+          "C_ENT_P"
+        ],
+        "fm-drum": [
+          "C6",
+          "C7"
+        ],
+        "hi-hat": [
+          "C14",
+          "C15"
+        ],
+        "kick-drum": [
+          "C3",
+          "C4"
+        ],
+        "output-mixer-2": [
+          "C3",
+          "C4"
+        ],
+        "snare-drum": [
+          "C8",
+          "C9"
+        ]
+      }
+    },
+    "CD40106BM96": {
+      "file": "TI_CD40106BM96_Hex_Schmitt_Trigger.pdf",
+      "manufacturer": "TI",
+      "description": "-55℃~+125℃ 1 120ns@15V,50pF 3.4mA 3.4mA 3.6V~10.8V 3V~18V 4.95V~5V 4000B Series 4uA 50mV 6 900mV~4V Schmitt trigger 噪声抑制功能 SOIC-14 Inverters ROHS",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/a977f59efaf8494493383549d2c017a7.pdf?productCode=C38184",
+      "downloaded_date": "2026-11-28T11:55:21.222449+00:00",
+      "source": "lcsc",
+      "lcsc": "C38184",
+      "status": "ok",
+      "size_bytes": 1181501,
+      "verification": "unverified",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "DD1"
+        ]
+      }
+    },
+    "CL21C102JBCNNNC": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'CL21C102JBCNNNC'",
+      "last_attempt": "2026-11-28T11:55:21.282353+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Samsung_CL21C_0805_C0G_MLCC.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "C23",
+          "C24"
+        ],
+        "snare-drum": [
+          "C17",
+          "C19"
+        ]
+      }
+    },
+    "CL21C222JBFNNNE": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'CL21C222JBFNNNE'",
+      "last_attempt": "2026-11-28T11:55:21.498394+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Samsung_CL21C_0805_C0G_MLCC.pdf",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "C2"
+        ],
+        "hi-hat": [
+          "C21"
+        ],
+        "snare-drum": [
+          "C15",
+          "C16"
+        ]
+      }
+    },
+    "GRM2195C1H153JA01D": {
+      "file": "GRM2195C1H153JA01D_15nF_pm5pct_50V_Ceramic_Capacitor_C0G_0805.pdf",
+      "manufacturer": "muRata",
+      "description": "15nF ±5% 50V Ceramic Capacitor C0G 0805",
+      "value": "15nF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/c0324b7efe014db19a882de11a39573a.pdf?productCode=C97907",
+      "downloaded_date": "2026-11-28T11:43:44.603889+00:00",
+      "source": "lcsc",
+      "lcsc": "C97907",
+      "status": "ok",
+      "size_bytes": 843739,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "F_C18",
+          "K_C10",
+          "K_C11",
+          "K_C12"
+        ],
+        "fm-drum": [
+          "C18"
+        ],
+        "kick-drum": [
+          "C10",
+          "C11",
+          "C12"
+        ]
+      }
+    },
+    "GRM3195C1H333JA01D": {
+      "file": "GRM3195C1H333JA01D_33nF_pm5pct_50V_Ceramic_Capacitor_C0G_1206.pdf",
+      "manufacturer": "muRata",
+      "description": "33nF ±5% 50V Ceramic Capacitor C0G 1206",
+      "value": "33nF",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/16c7b27b630741938d8451573fde892c.pdf?productCode=C97930",
+      "downloaded_date": "2026-11-28T11:43:51.698544+00:00",
+      "source": "lcsc",
+      "lcsc": "C97930",
+      "status": "ok",
+      "size_bytes": 852176,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [
+          "S_C11",
+          "S_C12",
+          "S_C13"
+        ],
+        "snare-drum": [
+          "C11",
+          "C12",
+          "C13"
+        ]
+      }
+    },
+    "GRM31MR71H474KA01L": {
+      "file": "GRM31MR71H474KA01L_470nF_pm10pct_50V_Ceramic_Capacitor_X7R_1206.pdf",
+      "manufacturer": "muRata",
+      "description": "470nF ±10% 50V Ceramic Capacitor X7R 1206",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/cadf0bd199f4454b8f7b8f8f2b326032.pdf?productCode=C97963",
+      "downloaded_date": "2026-11-28T11:55:21.524156+00:00",
+      "source": "lcsc",
+      "lcsc": "C97963",
+      "status": "ok",
+      "size_bytes": 793533,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "C3"
+        ],
+        "hi-hat": [
+          "C22"
+        ],
+        "snare-drum": [
+          "C14",
+          "C18"
+        ]
+      }
+    },
+    "IDC2.54-2*5PZ": {
+      "file": "IDC2.54-2_5PZ_-40C_to_105C_2_2.54mm_2.54mm_250V_2x5P_3A_5_Black_IDC_Header_Throu.pdf",
+      "manufacturer": "JXTCONN",
+      "description": "-40℃~+105℃ 2 2.54mm 2.54mm 250V 2x5P 3A 5 Black IDC Header Through Hole Plugin,P=2.54mm IDC Connectors ROHS",
+      "value": "Eurorack_Power_2x5",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/e1915578882770f2245c2f317951deda.pdf?productCode=C53207560",
+      "downloaded_date": "2026-11-28T11:43:47.766001+00:00",
+      "source": "lcsc",
+      "lcsc": "C53207560",
+      "status": "ok",
+      "size_bytes": 87331,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/15 keywords)",
+      "modules": {
+        "combined-unit": [
+          "J_PWR"
+        ],
+        "fm-drum": [
+          "J_PWR"
+        ],
+        "hi-hat": [
+          "J_PWR"
+        ],
+        "kick-drum": [
+          "J_PWR"
+        ],
+        "output-mixer-2": [
+          "J_PWR"
+        ],
+        "snare-drum": [
+          "J_PWR"
+        ]
+      }
+    },
+    "JER33X-1-54": {
+      "file": "JER33X-1-54_1_150mW_50kOhm_pm25pct_pm250ppm_C_SMD-3P_3.4x3.1mm_Potentiometers_Va.pdf",
+      "manufacturer": "JIERR",
+      "description": "1 150mW 50kΩ ±25% ±250ppm/℃ SMD-3P,3.4x3.1mm Potentiometers, Variable Resistors ROHS",
+      "value": "50k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/a71ed300129ec1d5f43001e06570069a.pdf?productCode=C48997890",
+      "downloaded_date": "2026-11-28T11:43:54.188837+00:00",
+      "source": "lcsc",
+      "lcsc": "C48997890",
+      "status": "ok",
+      "size_bytes": 255744,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/10 keywords)",
+      "modules": {
+        "combined-unit": [
+          "S_RV_NOISE"
+        ],
+        "snare-drum": [
+          "RV_NOISE"
+        ]
+      }
+    },
+    "LED_3mm": {
+      "manufacturer": "",
+      "description": "Light emitting diode",
+      "value": "LED_3mm",
+      "status": "not_found",
+      "error": "No matching LCSC result for 'LED_3mm' (closest: 'F.0805.00006/P2-0805R1TS2-08T-002', a different part)",
+      "last_attempt": "2026-11-28T08:42:09.776856+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "fm-drum": [
+          "D_TRIG"
+        ],
+        "hi-hat": [
+          "D_TRIG"
+        ],
+        "kick-drum": [
+          "D_TRIG"
+        ],
+        "snare-drum": [
+          "D_TRIG"
+        ]
+      }
+    },
+    "MKS2C032201B00": {
+      "manufacturer": "WIMA",
+      "description": "Unpolarized capacitor",
+      "value": "220nF",
+      "status": "not_found",
+      "error": "No LCSC results for 'MKS2C032201B00'",
+      "last_attempt": "2026-11-28T11:43:48.765437+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "K_C8A",
+          "K_C8B"
+        ],
+        "kick-drum": [
+          "C8A",
+          "C8B"
+        ]
+      }
+    },
+    "MKS2C041001F00": {
+      "manufacturer": "WIMA",
+      "description": "Unpolarized capacitor",
+      "value": "1uF",
+      "status": "not_found",
+      "error": "No LCSC results for 'MKS2C041001F00'",
+      "last_attempt": "2026-11-28T08:41:56.543468+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "fm-drum": [
+          "C19"
+        ],
+        "hi-hat": [
+          "C16"
+        ],
+        "output-mixer-2": [
+          "C11"
+        ],
+        "snare-drum": [
+          "C10"
+        ]
+      }
+    },
+    "OPA1688IDR": {
+      "file": "OPA1688IDR_Low-Distortion_Audio_Operational_Amplifiers_SOIC-8_VSSOP-8.pdf",
+      "manufacturer": "Texas Instruments",
+      "description": "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8",
+      "value": "OPA1688IDR",
+      "datasheet_url": "http://www.ti.com/lit/ds/symlink/opa1678.pdf",
+      "downloaded_date": "2026-11-28T11:43:51.170377+00:00",
+      "source": "schematic",
+      "status": "ok",
+      "size_bytes": 3857370,
+      "verification": "unverified",
+      "modules": {
+        "combined-unit": [
+          "M_U3"
+        ],
+        "output-mixer-2": [
+          "U3"
+        ]
+      }
+    },
+    "RC0603FR-07330RL": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'RC0603FR-07330RL'",
+      "last_attempt": "2026-11-28T11:55:22.874521+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Yageo_RC0603_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "R_LED_C"
+        ],
+        "snare-drum": [
+          "R24"
+        ]
+      }
+    },
+    "RC0603FR-07820KL": {
+      "manufacturer": "",
+      "description": "",
+      "value": "",
+      "status": "ok",
+      "error": "No LCSC results for 'RC0603FR-07820KL'",
+      "last_attempt": "2026-11-28T11:55:23.149452+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "Yageo_RC0603_Thick_Film_Resistors.pdf",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "R26"
+        ]
+      }
+    },
+    "RH-5001": {
+      "file": "RH-5001_2.5mm_Black_Pin_Type_Through-Board_-_Test_Points_Test_Rings_ROHS.pdf",
+      "manufacturer": "ronghe",
+      "description": "2.5mm Black Pin Type (Through-Board) - Test Points / Test Rings ROHS",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/4adec3e10718fa4444bfddc0d5622733.pdf?productCode=C5199801",
+      "downloaded_date": "2026-11-28T11:55:23.588279+00:00",
+      "source": "lcsc",
+      "lcsc": "C5199801",
+      "status": "ok",
+      "size_bytes": 33694,
+      "verification": "unverified",
+      "modules": {
+        "combined-unit": []
+      }
+    },
+    "RV09AF-40-20K-A100k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "A100k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-A100k'",
+      "last_attempt": "2026-11-28T11:43:54.160228+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "F_R1",
+          "F_R2",
+          "K_R7",
+          "M_R1",
+          "M_R2",
+          "M_R3",
+          "M_R4",
+          "M_R5",
+          "M_R6",
+          "M_R7",
+          "M_R8",
+          "M_R9",
+          "S_R5"
+        ],
+        "fm-drum": [
+          "R1",
+          "R2"
+        ],
+        "kick-drum": [
+          "R7"
+        ],
+        "output-mixer-2": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9"
+        ],
+        "snare-drum": [
+          "R5"
+        ]
+      }
+    },
+    "RV09AF-40-20K-A500k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "A500k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-A500k'",
+      "last_attempt": "2026-11-28T11:43:46.330474+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "F_R6"
+        ],
+        "fm-drum": [
+          "R6"
+        ]
+      }
+    },
+    "RV09AF-40-20K-B100k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B100k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B100k'",
+      "last_attempt": "2026-11-28T08:42:34.391391+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "fm-drum": [
+          "R5"
+        ],
+        "hi-hat": [
+          "R1"
+        ],
+        "kick-drum": [
+          "R3",
+          "R5"
+        ],
+        "output-mixer-2": [
+          "R10"
+        ],
+        "snare-drum": [
+          "R4"
+        ]
+      }
+    },
+    "RV09AF-40-20K-B10k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B10k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B10k'",
+      "last_attempt": "2026-11-28T07:24:04.883180+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "hi-hat": [
+          "R2",
+          "R3"
+        ],
+        "kick-drum": [
+          "R4"
+        ]
+      }
+    },
+    "RV09AF-40-20K-B1M": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B1M",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B1M'",
+      "last_attempt": "2026-11-28T11:43:44.625213+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "F_R3",
+          "K_R1"
+        ],
+        "fm-drum": [
+          "R3"
+        ],
+        "kick-drum": [
+          "R1"
+        ]
+      }
+    },
+    "RV09AF-40-20K-B1k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B1k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B1k'",
+      "last_attempt": "2026-11-28T11:43:52.847940+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "S_R1"
+        ],
+        "snare-drum": [
+          "R1"
+        ]
+      }
+    },
+    "RV09AF-40-20K-B250k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B250k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B250k'",
+      "last_attempt": "2026-11-28T08:42:27.222872+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "fm-drum": [
+          "R4"
+        ],
+        "hi-hat": [
+          "R4"
+        ],
+        "kick-drum": [
+          "R2"
+        ],
+        "snare-drum": [
+          "R3"
+        ]
+      }
+    },
+    "RV09AF-40-20K-B50k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B50k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B50k'",
+      "last_attempt": "2026-11-28T11:43:49.104330+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "K_R6"
+        ],
+        "kick-drum": [
+          "R6"
+        ]
+      }
+    },
+    "RV09AF-40-20K-B5k": {
+      "manufacturer": "Alpha",
+      "description": "Potentiometer",
+      "value": "B5k",
+      "status": "not_found",
+      "error": "No LCSC results for 'RV09AF-40-20K-B5k'",
+      "last_attempt": "2026-11-28T11:43:52.869908+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "S_R2"
+        ],
+        "snare-drum": [
+          "R2"
+        ]
+      }
+    },
+    "RVE100UF35V67RV0072": {
+      "file": "RVE100UF35V67RV0072_100uF_pm20pct_35V_Aluminum_Electrolytic_Capacitors_2000hrs_a.pdf",
+      "manufacturer": "KNSCHA",
+      "description": "100uF ±20% 35V Aluminum Electrolytic Capacitors 2000hrs@105℃",
+      "value": "100uF/35V",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/2a2e14abd3666289f90d1a942d658f0c.pdf?productCode=C2836437",
+      "downloaded_date": "2026-11-28T11:43:42.909747+00:00",
+      "source": "lcsc",
+      "lcsc": "C2836437",
+      "status": "ok",
+      "size_bytes": 974170,
+      "verification": "unverified",
+      "modules": {
+        "combined-unit": [
+          "C_BULK_N",
+          "C_BULK_P"
+        ]
+      }
+    },
+    "RVT47UF35V67RV0039": {
+      "file": "RVT47UF35V67RV0039_47uF_pm20pct_35V_Aluminum_Electrolytic_Capacitors_2000hrs_at.pdf",
+      "manufacturer": "KNSCHA",
+      "description": "47uF ±20% 35V Aluminum Electrolytic Capacitors 2000hrs@105℃",
+      "value": "47uF/35V",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/debcdf4d223094869e826280eda8fffc.pdf?productCode=C2836440",
+      "downloaded_date": "2026-11-28T11:43:42.910054+00:00",
+      "source": "lcsc",
+      "lcsc": "C2836440",
+      "status": "ok",
+      "size_bytes": 1928988,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)",
+      "modules": {
+        "combined-unit": [
+          "C_PWR_F_N",
+          "C_PWR_F_P",
+          "C_PWR_HP_N",
+          "C_PWR_HP_P",
+          "C_PWR_H_N",
+          "C_PWR_H_P",
+          "C_PWR_K_N",
+          "C_PWR_K_P",
+          "C_PWR_M_N",
+          "C_PWR_M_P",
+          "C_PWR_S_N",
+          "C_PWR_S_P"
+        ],
+        "fm-drum": [
+          "C4",
+          "C5"
+        ],
+        "hi-hat": [
+          "C12",
+          "C13"
+        ],
+        "kick-drum": [
+          "C1",
+          "C2"
+        ],
+        "output-mixer-2": [
+          "C1",
+          "C1B",
+          "C2",
+          "C2B"
+        ],
+        "snare-drum": [
+          "C6",
+          "C7"
+        ]
+      }
+    },
+    "SR1206JR-7W10RL": {
+      "file": "SR1206JR-7W10RL_-55C_to_155C_10Ohm_200V_500mW_Thick_Film_Resistor_pm200ppm_C_pm5.pdf",
+      "manufacturer": "YAGEO",
+      "description": "-55℃~+155℃ 10Ω 200V 500mW Thick Film Resistor ±200ppm/℃ ±5% 1206 Chip Resistor - Surface Mount ROHS",
+      "value": "10R",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/621f51fb3bcccb79a4b0a14f88737b23.pdf?productCode=C874067",
+      "downloaded_date": "2026-11-28T11:43:51.621622+00:00",
+      "source": "lcsc",
+      "lcsc": "C874067",
+      "status": "ok",
+      "size_bytes": 634815,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/14 keywords)",
+      "modules": {
+        "combined-unit": [
+          "R_PWR_HP_N",
+          "R_PWR_HP_P",
+          "R_PWR_M_N",
+          "R_PWR_M_P"
+        ],
+        "output-mixer-2": [
+          "R11",
+          "R11B",
+          "R12",
+          "R12B"
+        ]
+      }
+    },
+    "SS34": {
+      "file": "SS34_Diode_Independent_40V_3A_Surface_Mount_SMADO-214AC.pdf",
+      "manufacturer": "MDD(Microdiode Semiconductor)",
+      "description": "Diode Independent 40V 3A Surface Mount SMA(DO-214AC)",
+      "value": "SS34",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/dfa1ff67dea875d0135103ba9ada713a.pdf?productCode=C8678",
+      "downloaded_date": "2026-11-28T11:43:54.789206+00:00",
+      "source": "lcsc",
+      "lcsc": "C8678",
+      "status": "ok",
+      "size_bytes": 1300729,
+      "verification": "wrong",
+      "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/7 keywords)",
+      "modules": {
+        "combined-unit": [
+          "VD_PWR_NEG",
+          "VD_PWR_POS"
+        ]
+      }
+    },
+    "TC33X-2-104E": {
+      "file": "TC33X-2-104E_1_100kOhm_150mW_pm25pct_pm250ppm_C_SMD-3P_3.8x3.6mm_Potentiometers.pdf",
+      "manufacturer": "BOURNS",
+      "description": "1 100kΩ 150mW ±25% ±250ppm/℃ SMD-3P,3.8x3.6mm Potentiometers, Variable Resistors ROHS",
+      "value": "100k",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/5c387af8290b34e88da110ca2b30ca45.pdf?productCode=C719186",
+      "downloaded_date": "2026-11-28T11:43:46.637589+00:00",
+      "source": "lcsc",
+      "lcsc": "C719186",
+      "status": "ok",
+      "size_bytes": 586371,
+      "verification": "unverified",
+      "modules": {
+        "combined-unit": [
+          "F_R61"
+        ],
+        "fm-drum": [
+          "R61"
+        ]
+      }
+    },
+    "TL074HIDR": {
+      "file": "TL074HIDR_-20V_to_-2.25V_2.25V_to_20V_-40C_to_125C_105dB_1mV_1pA_20V_us_250pA_26.pdf",
+      "manufacturer": "TI",
+      "description": "-20V~-2.25V、2.25V~20V -40℃~+125℃ 105dB 1mV 1pA 20V/us 250pA 26mA 2uV/℃ 37nV/√Hz@1kHz 4.5V~40V 5.25MHz 940uA Four channels Short-Circuit  Protection、EMI filtering/RF suppression SOIC-14 FET Input Amplifiers ROHS",
+      "value": "",
+      "datasheet_url": "https://datasheet.lcsc.com/datasheet/pdf/2797305bbdd7c255716f4cf8a3436ab2.pdf?productCode=C2878713",
+      "downloaded_date": "2026-11-28T11:55:23.803174+00:00",
+      "source": "lcsc",
+      "lcsc": "C2878713",
+      "status": "ok",
+      "size_bytes": 5390839,
+      "verification": "unverified",
+      "modules": {
+        "combined-unit": [],
+        "fm-drum": [
+          "U1",
+          "U2"
+        ],
+        "hi-hat": [
+          "U1"
+        ],
+        "kick-drum": [
+          "U1"
+        ],
+        "output-mixer-2": [
+          "U1",
+          "U2"
+        ],
+        "snare-drum": [
+          "U1",
+          "U2"
+        ]
+      }
+    },
+    "WQP-PJ366ST": {
+      "manufacturer": "QingPu",
+      "description": "Audio Jack, 3 Poles (Stereo / TRS)",
+      "value": "LINE",
+      "status": "not_found",
+      "error": "No LCSC results for 'WQP-PJ366ST'",
+      "last_attempt": "2026-11-28T11:43:51.465487+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "M_XS10",
+          "M_XS5"
+        ],
+        "output-mixer-2": [
+          "XS10",
+          "XS5"
+        ]
+      }
+    },
+    "WQP-PJ398SM": {
+      "manufacturer": "QingPu",
+      "description": "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)",
+      "value": "ACC",
+      "status": "not_found",
+      "error": "No LCSC results for 'WQP-PJ398SM'",
+      "last_attempt": "2026-11-28T11:43:47.651845+00:00",
+      "failed_providers": [
+        "lcsc"
+      ],
+      "file": "",
+      "modules": {
+        "combined-unit": [
+          "F_XS1",
+          "F_XS2",
+          "F_XS3",
+          "F_XS4",
+          "F_XS5",
+          "H_XS1",
+          "H_XS2",
+          "H_XS3",
+          "H_XS4",
+          "H_XS5",
+          "K_XS1",
+          "K_XS2",
+          "K_XS3",
+          "K_XS4",
+          "M_XS1",
+          "M_XS2",
+          "M_XS3",
+          "M_XS4",
+          "M_XS6",
+          "M_XS7",
+          "M_XS8",
+          "M_XS9",
+          "S_XS1",
+          "S_XS2",
+          "S_XS3",
+          "S_XS4",
+          "S_XS5"
+        ],
+        "fm-drum": [
+          "XS1",
+          "XS2",
+          "XS3",
+          "XS4",
+          "XS5"
+        ],
+        "hi-hat": [
+          "XS1",
+          "XS2",
+          "XS3",
+          "XS4",
+          "XS5"
+        ],
+        "kick-drum": [
+          "XS1",
+          "XS2",
+          "XS3",
+          "XS4"
+        ],
+        "output-mixer-2": [
+          "XS1",
+          "XS2",
+          "XS3",
+          "XS4",
+          "XS6",
+          "XS7",
+          "XS8",
+          "XS9"
+        ],
+        "snare-drum": [
+          "XS1",
+          "XS2",
+          "XS3",
+          "XS4",
+          "XS5"
+        ]
+      }
+    }
+  }
+}

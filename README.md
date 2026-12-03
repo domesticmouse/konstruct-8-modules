@@ -2,7 +2,7 @@
 
 An open-source, code-generated Eurorack hardware rebuild of the four [Moritz Klein](https://www.youtube.com/@MoritzKlein0) × [Erica Synths](https://www.ericasynths.lv/edu-diy-drum-system-konstrukt-8/) **EDU DIY Konstruct-8** analog drum **Voices** (Kick Drum, Snare Drum, Hi-Hat, FM Drum) and **Output Mixer 2**. Built programmatically in Python (SKiDL + KiCad 10 `pcbnew`) for single-sided JLCPCB SMT assembly (`B.Cu`) paired with off-the-shelf Tayda Electronics THT panel hardware (`F.Cu`), available both as **five Standalone modules (`56 HP` total)** and as a **single 54 HP semi-modular Combined unit**.
 
-[Status](#project-status) · [Modules](#modules) · [What Changed](#what-changed-vs-the-original-kits) · [Ordering & Building](#ordering--building-overview) · [Rebuilding from Source](#rebuilding-from-source) · [Repository Layout](#repository-layout) · [Credits & License](#credits--license)
+[Status](#project-status) · [Modules](#modules) · [What Changed](#what-changed-vs-the-original-kits) · [Ordering & Building](#ordering--building-overview) · [Verification](docs/verification/README.md) · [Rebuilding from Source](#rebuilding-from-source) · [Repository Layout](#repository-layout) · [Credits & License](#credits--license)
 
 ---
 
@@ -36,7 +36,7 @@ An open-source, code-generated Eurorack hardware rebuild of the four [Moritz Kle
 > [!WARNING]
 > **Pre-fabrication work in progress — do not order PCBs yet.** The boards have not been fabricated or bench-tested, and open electrical audit findings must be resolved before ordering prototypes.
 
-- **Done**: All 6 boards compile from Python sources to KiCad 10 schematics and PDFs, routed PCBs (`0` KiCad DRC violations across all 6 boards), JLCPCB Gerber/BOM/CPL production archives, and live-verified Tayda Electronics THT BOMs.
+- **Done**: All 6 boards compile from Python sources to KiCad 10 schematics and PDFs, routed PCBs (`0` KiCad DRC violations across all 6 boards), JLCPCB Gerber/BOM/CPL production archives, live-verified Tayda Electronics THT BOMs, and stage-by-stage Erica Synths Labor [breadboard verification guides](docs/verification/README.md) (published via GitHub Pages).
 - **Open before fabrication**: Exhaustive schematic audits ([Standalone audit](docs/research/standalone-modules-vs-reference-schematics.md) and [Combined unit audit](docs/research/combined-unit-vs-reference-schematics.md)) identified open analog/electrical issues — including missing BJT reverse-`V_EBO` protection across Voices and the shared `ACC` cascade, as well as `TRIG_PULSE` capacitive loading from LED pulse stretchers — that are being resolved before prototype fabrication.
 - **Not yet done**: Physical PCB fabrication, hardware bench bring-up/verification, and finalized production front-panel Gerbers (currently only 54 HP concept sketches exist in [`modules/combined-unit/prototype_sketches/`](modules/combined-unit/prototype_sketches/)).
 
@@ -139,14 +139,15 @@ For full engineering rules and circuit-level diffs, see [Shared Module Standards
 
 Run from the repository root ([`Makefile`](Makefile) recurses across all modules in `BOARDS`):
 
-- `make` (or `make all`): Rebuild any stale circuit netlists/BOMs, schematics/PDFs, routed PCBs, JLCPCB production packages, and analysis artifacts across all 6 boards.
+- `make` (or `make all`): Rebuild any stale circuit netlists/BOMs, schematics/PDFs, routed PCBs, JLCPCB production packages, analysis artifacts, and verification SVGs/diagrams across all 6 boards.
 - `make circuit`: Regenerate `.net` netlists, XML BOMs, and JLCPCB BOM CSVs from each board's `circuit.py`.
 - `make schematic`: Regenerate `.kicad_sch` files and `.pdf` schematic exports.
 - `make pcb`: Run Stage 1/2 PCB placement, routing, zone fills, and silkscreen application.
 - `make production`: Export JLCPCB Gerbers, Excellon drills, zip archives, BOMs, and BOM-filtered CPLs into each module's `production/` directory.
 - `make analysis`: Run ERC, DRC, CPL export check, schematic/PCB/Gerber/cross/thermal analyzers, and full-board PNG previews into each module's `analysis/` directory.
+- `make verification`: Regenerate targeted KiCad stage SVGs and Matplotlib workbench diagrams under [`docs/verification/`](docs/verification/README.md).
 - `make check`: Run strict KiCad DRC (`--exit-code-violations`) and `layout.py --check-silk` across all boards.
-- `make clean-analysis` / `make clean-production` / `make clean`: Remove generated analysis, production, or all build artifacts while preserving curated source files (`*.py`, `placement.json`, `silk_layout.json`, `kicad/*.kicad_pro`, `kicad/datasheets/`, `production/tayda_tht_bom.md`, `analysis/manifest.json`, and `analysis/*_review.md`).
+- `make clean-analysis` / `make clean-production` / `make clean`: Remove generated analysis, production, or all build artifacts while preserving curated source files (`*.py`, `placement.json`, `silk_layout.json`, `kicad/*.kicad_pro`, `modules/datasheets/`, `production/tayda_tht_bom.md`, `analysis/manifest.json`, and `analysis/*_review.md`).
 - `make help`: Print all root targets and variables.
 
 ### Per-Board Targets
@@ -160,10 +161,12 @@ Run from the repository root ([`Makefile`](Makefile) recurses across all modules
 
 ## Repository Layout
 
-- [`modules/`](modules/): Per-board SKiDL/pcbnew sources (`circuit.py`, `schematic.py`, `layout.py`), placement/silkscreen configs, KiCad projects/PDFs, JLCPCB + Tayda production outputs, and analyzer reports/renders.
+- [`modules/`](modules/): Per-board SKiDL/pcbnew sources (`circuit.py`, `schematic.py`, `layout.py`), placement/silkscreen configs, KiCad projects/PDFs, JLCPCB + Tayda production outputs, analyzer reports/renders, and deduplicated shared component datasheets ([`modules/datasheets/`](modules/datasheets/)).
 - [`shared/`](shared/): Reusable SKiDL `@subcircuit` blocks (`circuits/`), PCB placement/routing/silkscreen/production helpers (`layout/`), custom footprints (`footprints/`), and shared build rules ([`module.mk`](shared/module.mk)).
 - [`schematics/`](schematics/): Extracted Markdown circuit descriptions for the **Reference schematics** (original PDFs in `manuals/` and `schematics/*.pdf` are gitignored and not tracked).
-- [`docs/`](docs/): Locked module **Design specs** ([`docs/specs/`](docs/specs/)), cross-module standards ([`docs/standards/`](docs/standards/shared-module-standards.md)), and comparison audits ([`docs/research/`](docs/research/)).
+- [`docs/`](docs/): Locked module **Design specs** ([`docs/specs/`](docs/specs/)), cross-module standards ([`docs/standards/`](docs/standards/shared-module-standards.md)), comparison audits ([`docs/research/`](docs/research/)), and Erica Synths Labor breadboard verification guides + GitHub Pages builder ([`docs/verification/`](docs/verification/README.md)).
+- [`tests/`](tests/): Automated unit and repository-integrity tests (`python -m unittest discover -s tests`).
+- [`assets/`](assets/): Project banners and visual assets.
 - [`GLOSSARY.md`](GLOSSARY.md): Canonical project terminology (**Voice**, **Mixer**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).
 - [`Makefile`](Makefile) & [`pyproject.toml`](pyproject.toml): Root recursive build orchestrator and Python project configuration.
 

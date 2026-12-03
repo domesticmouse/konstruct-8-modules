@@ -4,8 +4,9 @@ CIRCUIT_DEPS := \
 	../../shared/circuits/kick_drum.py \
 	../../shared/circuits/snare_drum.py \
 	../../shared/circuits/hi_hat.py \
-	../../shared/circuits/output_mixer_2.py \
-	../../shared/circuits/hier_sch.py
+	../../shared/circuits/output_mixer_2.py
+
+SCH_DEPS := ../../shared/circuits/hier_sch.py
 
 EXTRA_SCH_FILES := \
 	kicad/combined_power.kicad_sch \

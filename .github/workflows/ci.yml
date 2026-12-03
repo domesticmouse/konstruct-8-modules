@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install CI dependencies
+        run: python -m pip install --upgrade pip && pip install ruff markdown-it-py
+
+      - name: Lint Python sources with Ruff
+        run: ruff check .
+
+      - name: Run unit and repository-integrity tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify static verification site build
+        run: python docs/verification/build_site.py --out _site

@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/02/2026 11:10 PM")
+    (date "12/04/2026 06:30 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -3414,7 +3414,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:708"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym")
+        (lib "Switch")
         (part "SW_SPDT"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -3450,7 +3450,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:708"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym")
+        (lib "Switch")
         (part "SW_SPDT"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -3486,7 +3486,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:728"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Switch.kicad_sym")
+        (lib "Switch")
         (part "SW_Push"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -3522,7 +3522,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")
@@ -3562,7 +3562,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -3602,7 +3602,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -3642,7 +3642,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -3682,7 +3682,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/sine_shaper_click/")
@@ -3722,7 +3722,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -3762,7 +3762,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -3802,7 +3802,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/dual_hard_sync_vcos/")
@@ -3842,7 +3842,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/ring_mod_hpf/")
@@ -3882,7 +3882,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -3922,7 +3922,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/power_input/")
@@ -3962,7 +3962,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/power_input/")
@@ -4002,7 +4002,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/power_input/")
@@ -4042,7 +4042,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -4082,7 +4082,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -4768,7 +4768,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
+        (lib "Diode")
         (part "BAT54S"))
       (sheetpath
         (names "/fm_drum_voice/fm_trigger_accent/")
@@ -4802,7 +4802,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
+        (lib "Diode")
         (part "BAT54S"))
       (sheetpath
         (names "/fm_drum_voice/decay_vca_output/")
@@ -4868,7 +4868,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
+        (lib "Diode")
         (part "BAT54S"))
       (sheetpath
         (names "/fm_drum_voice/pitch_control_and_envelope/")

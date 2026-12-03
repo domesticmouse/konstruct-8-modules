@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/02/2026 11:15 PM")
+    (date "12/04/2026 06:35 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -2231,7 +2231,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2271,7 +2271,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2311,7 +2311,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -2351,7 +2351,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2391,7 +2391,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -2431,7 +2431,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/mixer_power_input/")
@@ -2471,7 +2471,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2511,7 +2511,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Connector.kicad_sym")
+        (lib "Connector")
         (part "TestPoint"))
       (sheetpath
         (names "/output_mixer_2/")
@@ -2783,7 +2783,7 @@
         (field
           (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
       (libsource
-        (lib "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")
+        (lib "Diode")
         (part "BAT54S"))
       (sheetpath
         (names "/output_mixer_2/")

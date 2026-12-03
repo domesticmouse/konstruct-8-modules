@@ -26,6 +26,7 @@ ALERT_META: dict[str, tuple[str, str]] = {
 
 NAV_LABELS: dict[str, str] = {
     "fm-drum": "FM Drum",
+    "hi-hat": "Hi-Hat",
 }
 
 CSS = """\
@@ -555,7 +556,7 @@ def build_site(out_dir: Path) -> None:
 
     nav_items = _discover_nav_items()
     skip_dirs = {"_site", "__pycache__"}
-    skip_suffixes = {".py", ".pyc"}
+    skip_suffixes = {".py", ".pyc", ".json"}
 
     md_count = 0
     asset_count = 0
