@@ -174,24 +174,26 @@ def trigger_accent(
     vd9["K"] += trig_diff
 
     if include_manual_button:
-        sw2_out = scoped_net("SW2_OUT", np)
-        sw2_lim = scoped_net("SW2_LIM", np)
-        sw2_diff = scoped_net("SW2_DIFF", np)
+        sw_ref = r("sw2", "SW2")
+        sw_base = sw_ref.removeprefix(ref_prefix) if ref_prefix else sw_ref
+        sw_out = scoped_net(f"{sw_base}_OUT", np)
+        sw_lim = scoped_net(f"{sw_base}_LIM", np)
+        sw_diff = scoped_net(f"{sw_base}_DIFF", np)
 
-        sw2 = sw_tact_12mm("TRIG", ref=r("sw2", "SW2"))
+        sw2 = sw_tact_12mm("TRIG", ref=sw_ref)
         r32 = r_0603("1k", ref=r("r32", "R32"))
         r33 = r_0603("100k", ref=r("r33", "R33"))
         c5b = c_0805_c0g("10nF", ref=r("c5b", "C5B"))
         vd10 = d_1n4148w(ref=r("vd10", "VD10"))
         vd11 = d_1n4148w(ref=r("vd11", "VD11"))
 
-        sw2[1, 2] += vp, sw2_out
-        r32[1, 2] += sw2_out, sw2_lim
-        r33[1, 2] += sw2_lim, gnd
-        c5b[1, 2] += sw2_lim, sw2_diff
+        sw2[1, 2] += vp, sw_out
+        r32[1, 2] += sw_out, sw_lim
+        r33[1, 2] += sw_lim, gnd
+        c5b[1, 2] += sw_lim, sw_diff
         vd10["A"] += gnd
-        vd10["K"] += sw2_diff
-        vd11["A"] += sw2_diff
+        vd10["K"] += sw_diff
+        vd11["A"] += sw_diff
         vd11["K"] += trig_diff
 
     r11 = r_0603("100k", ref=r("r11", "R11"))

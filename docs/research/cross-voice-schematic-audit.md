@@ -43,12 +43,12 @@ Every **Voice** uses the exact same **gate-to-trigger differentiator + `~2.98V` 
 | **Accent Jack & Input Clamp** | `XS2` (`ACC`, norm. `NC`), `R12` (`1k`), `VD3` (neg `GND` only) | `XS1` (`ACC`, norm. `NC`), `R12` (`1k`), `VD4` (neg `GND` only) | `XS1` (`ACC`, norm. `NC`), `R34` (`1k`), `VD5` (neg `GND` only) | `XS2` (`ACC`, norm. `NC`), `R15` (`1k`), **`VD19` (`GND`) + `VD4` (`+12V`)** |
 | **Accent Shunt Divider** | `R13` (`100k`), `R17` (`120k`), `VT1` (`BC558`) + `R16` (`22k`) | `R13` (`100k`), `R16` (`120k`), `VT1` (`BC558`) + `R14` (`22k`) | `R35` (`100k`), `R38` (`120k`), `VT3` (`BC558`) + `R37` (`22k`) | **`R20` (`10k`), no shunt-to-GND resistor, `VT4` (`BC558`) + `R22` (`3.3k`)** |
 | **Trigger Buffer (`NPN`)** | `VT2` (`BC548`), no emitter pull-down | `VT3` (`BC548`), no emitter pull-down | `VT4` (`BC548`), no emitter pull-down | `VT6` (`BC548B`), **`R27` (`100k`) emitter pull-down** |
-| **Unaccented vs. Accented Pulse** | `~1.8V` unacc. / `~5.8V` acc. *(at `VT2.E`)* | `~1.8V` unacc. / `~5.8V` acc. *(plus raw `DA3A.1` for attack)* | `~1.8V` unacc. / `~5.8V` acc. | `~2.2V` unacc. / `~10.5V` acc. *(plus raw `DA2A.1` for sync/pitch/click)* |
+| **Unaccented vs. Accented Pulse** | `~1.8V` unacc. / `~5.8V` acc. *(at `VT2.E`)* | `~1.8V` unacc. / `~5.8V` acc. *(at `VT3.E`, feeding body, Snappy, and Attack `VD8`)* | `~1.8V` unacc. / `~5.8V` acc. | `~2.2V` unacc. / `~10.5V` acc. *(plus raw `DA2A.1` for sync/pitch/click)* |
 
 - **Key behavioral insight**:
   - In **Kick / Snare / Hi-Hat**, `ACC` only clamps negative inputs (`VD*` to `GND`); a `> +12V` hot gate on `ACC` relies solely on `1k` + `BC558` base-collector reverse junction. **FM Drum** upgrades `ACC` (and `DECAY CV`) with **dual Schottky/1N4148 rail clamps** (`VD19`/`VD4`, `VD20`/`VD18`) to `+12V` and `GND`.
   - In **Kick / Snare / Hi-Hat**, the unaccented `VT*` base divider (`100k`/`120k` + `22k` shunt) gives `~2.4V` base (`~1.8V` emitter), whereas accented gives `~6.5V` base (`~5.8V` emitter). In **FM Drum**, `R20` (`10k`) + `R22` (`3.3k`) drops base to `~2.9V` unaccented (`12V × 3.3/13.3`, `~2.2V` emitter) and swings all the way to `+11.2V` (`~10.5V` emitter) when `VT4` cuts off—needed to drive the `BC548B` transimpedance VCA (`VT12`) cleanly.
-  - Note that **Snare** taps raw `DA3A.1` (`±12V`) for its Pitch Attack envelope (`VD8`, `C18`), and **FM Drum** taps raw `DA2A.1` (`±12V`) for VCO1/VCO2 hard-sync (`VT3`, `VT8`), Pitch Envelope (`C3`), and Sine Click (`VD16`), so pitch attack and oscillator phase reset remain invariant to Accent!
+  - Note that **Snare** taps accent-scaled `TRIG_PULSE` (`VT3.E`) for its Pitch Attack envelope (`VD8`, `C18`, verified directly on `schematics/snare-drum.pdf`), whereas **FM Drum** taps raw `DA2A.1` (`±12V`) for VCO1/VCO2 hard-sync (`VT3`, `VT8`), Pitch Envelope (`C3`), and Sine Click (`VD16`), so FM pitch attack and oscillator phase reset remain invariant to Accent!
 
 ---
 
@@ -69,12 +69,12 @@ Three distinct VCA strategies appear across the four **Voices**:
 
 | Voice | Filter 1 | Filter 2 |
 | --- | --- | --- |
-| **Kick Drum** | **Passive 1st-Order RC Tone LPF**: `R6` (`B50k` series) + `C12` (`15nF` to `GND`), `f_c ≈ 212 Hz` at CCW (`50k`), rolling off click transient. | **Feedback HF Roll-off (`DA2A`)**: `C13` (`3.3nF`) across `R7` (`A100k`) + `VD7`/`VD8` anti-parallel soft-clippers (`f_c ≈ 482 Hz` at max `100k`). |
-| **Snare Drum** | — *(Raw noise preamp `DA1A` is broadband)* — | **BJT Emitter-Follower Sallen-Key HPF (`VT7`)**: `C17=C19=1nF (Film)`, `R35=22k`, `R37=100k`, `VT7` (`BC548`), `R38=22k` to `-12V`, `C20=10nF (Film)` AC out; `f_c ≈ 3.40 kHz` (`Q ≈ 0.47`). |
+| **Kick Drum** | **Passive 1st-Order RC Tone LPF**: `R6` (`B50k` series) + `C12` (`15nF` to `GND`), `f_c ≈ 212 Hz` at CW (`50k` in `EDUKICK2.sch`), rolling off click transient. | **Feedback HF Roll-off (`DA2A`)**: `C13` (`3.3nF`) across `R7` (`A100k`) + `VD7`/`VD8` anti-parallel soft-clippers (`f_c ≈ 482 Hz` at max `100k`). |
+| **Snare Drum** | — *(Raw noise preamp `DA1A` is broadband)* — | **BJT Emitter-Follower Sallen-Key HPF (`VT7`)**: Equal-capacitor, unequal-resistor (`C17=C19=1nF (Film)`, `R35=22k` feedback, `R37=100k` shunt to `GND`, `VT7` `BC548`, `R38=22k` to `-12V`, `C20=10nF (Film)` AC out); `f_c ≈ 3.40 kHz` (`Q = 0.5·√(100k/22k) ≈ 1.07`, damping ratio `ζ ≈ 0.47`). |
 | **Hi-Hat** | **Inverting Bridged-T / MFB Active BPF (`DA1A`)**: `C7` (`100pF`), `R24` (`100k`), `R26` (`820k`), `C9=C11=330pF`, `R3` (`TONE`, `B10k`) + `R29` (`4.7k`). | **Op-Amp Sallen-Key HPF (`DA2A`)**: `C23=C24=1nF`, `R44=R46=47k` (`f_c ≈ 3.39 kHz`), `R43=R45=100k` (`Gain = 2×`, `Q = 1.0` resonant peak). |
-| **FM Drum** | — *(Sine shaper uses diode clipping `VD14`/`VD15`, no filter)* — | **BJT Emitter-Follower Sallen-Key HPF (`VT11`)**: `C11=C16=470pF (Film)`, `R46=10k`, `R48=200k`, `VT11` (`BC548B`), `R49=10k` to `-12V`, `C18=15nF (Film)` AC out; `f_c ≈ 7.57 kHz` (`Q ≈ 0.22`). |
+| **FM Drum** | — *(Sine shaper uses diode clipping `VD14`/`VD15`, no filter)* — | **BJT Emitter-Follower Sallen-Key HPF (`VT11`)**: Equal-capacitor, unequal-resistor (`C11=C16=470pF (Film)`, `R46=10k` feedback, `R48=200k` shunt to `GND`, `VT11` `BC548B`, `R49=10k` to `-12V`, `C18=15nF (Film)` AC out); `f_c ≈ 7.57 kHz` (`Q = 0.5·√(200k/10k) ≈ 2.24`, damping ratio `ζ ≈ 0.22`). |
 
-- **Design comparison**: Snare and FM Drum use **1-transistor NPN emitter-follower Sallen-Key HPFs** biased to `-12V` (saving an op-amp channel, with `Q < 0.5` non-resonant Butterworth/overdamped roll-off and AC output coupling caps `C20` / `C18`). Hi-Hat uses a dedicated **`TL072` stage (`DA2A`) with `2×` gain** to achieve **`Q = 1.0`** resonant sizzle at `~3.4 kHz` (Hi-Hat manual pp. 22–24).
+- **Design comparison**: Snare and FM Drum use **1-transistor NPN emitter-follower Sallen-Key HPFs** biased to `-12V` (saving an op-amp channel, using unequal-resistor ratios `R_shunt/R_fb` to achieve resonant peaking `Q ≈ 1.07` on Snare and `Q ≈ 2.24` on FM Drum even at unity gain, with AC output coupling caps `C20` / `C18`). Hi-Hat uses a dedicated **`TL072` stage (`DA2A`) with `2×` gain** and equal resistors (`47k`/`47k`) to achieve **`Q = 1.0`** resonant sizzle at `~3.4 kHz` (Hi-Hat manual pp. 22–24).
 
 ---
 
@@ -100,7 +100,7 @@ All envelope generators are **single-diode peak-charged RC decay envelopes** wit
 | Envelope | Voice | Charge Path | Timing Cap | Discharge Path | CV Floor / Buffer |
 | --- | --- | --- | --- | --- | --- |
 | **Pitch Env** | Kick | `TRIG_PULSE` → `VD4` (`1N4148`) | `C8` (`220nF/470nF`) | `R18` (`10k`) + `R5` (`B100k`) | `VT3` (`BC558` PNP clamp via `R3` `B100k`), `VT4` (`BC548` buf) |
-| **Attack Env** | Snare | `TRIG_COMP_OUT` → `VD8` → `R33` (`1k`) + `R2` (`B5k`) | `C18` (`470nF`) | `R32` (`27k`) + `R31` (`47k`) into `DA2B.7` (`TUNE_CV_BUF_OUT`) | `DA2B` (`TL072` unity buffer from `XS2`/`R4`) |
+| **Attack Env** | Snare | `TRIG_PULSE` (`VT3.E`) → `VD8` → `R33` (`1k`) + `R2` (`B5k`) | `C18` (`470nF`) | `R32` (`27k`) + `R31` (`47k`) into `DA2B.7` (`TUNE_CV_BUF_OUT`) | `DA2B` (`TL072` unity buffer from `XS2`/`R4`) |
 | **Snappy Env** | Snare | `TRIG_PULSE` → `VD5` (`1N4148`) | `C14` (`470nF`) | `R29` (`22k` to `VT5.E`) + `R5` (`A100k` to VCA) | `VT5` (`BC558` PNP clamp via `XS3`/`R26`, `VD6` neg clamp) |
 | **Decay Env** | Hi-Hat | `ENV_CHG` → `VD8` (`1N4148`) | `C22` (`470nF`) | `R40` (`470k` to `GND`) \|\| (`R4` `B250k` + `R41` `10k` to `VT5.E`) | `VT5` (`BC558` PNP clamp via `XS3`/`R39`, `VD7` neg clamp), `VT6` (`BC548` buf) |
 | **Pitch Env** | FM Drum | `TRIG_RAW` → `R19` (`470Ω`) → `VD3` | `C3` (`470nF`) | `R4` (`B250k`) + `R25` (`1k` to `GND`) | `VD5` + `R3` (`B1M`) + `R30` (`47k`) to `VCO1_PITCH_SUM` |

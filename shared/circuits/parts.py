@@ -19,13 +19,7 @@ R_0603_CATALOG: dict[str, CatalogSpec] = {
     "47R": CatalogSpec("C23182", "0603WAF470JT5E", "UNI-ROYAL", "Basic"),
     "100R": CatalogSpec("C22775", "0603WAF1000T5E", "UNI-ROYAL", "Basic"),
     "220R": CatalogSpec("C22962", "0603WAF2200T5E", "UNI-ROYAL", "Basic"),
-    "330R": CatalogSpec(
-        "C105881",
-        "RC0603FR-07330RL",
-        "YAGEO",
-        "Extended",
-        "Alt: 0603WAF3300T5E (C23138, Basic)",
-    ),
+    "330R": CatalogSpec("C23138", "0603WAF3300T5E", "UNI-ROYAL", "Basic"),
     "470R": CatalogSpec("C23179", "0603WAF4700T5E", "UNI-ROYAL", "Basic"),
     "560R": CatalogSpec("C23204", "0603WAF5600T5E", "UNI-ROYAL", "Basic"),
     "680R": CatalogSpec("C23228", "0603WAF6800T5E", "UNI-ROYAL", "Basic"),
@@ -525,6 +519,7 @@ def u_cd40106bm(*, ref: str = "DD1", tag: str = "") -> Part:
         footprint="Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
         tag=tag or ref,
     )
+    part.datasheet = "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
     return _apply_catalog(
         part,
         CatalogSpec(
@@ -547,6 +542,8 @@ def u_opa1688(*, ref: str = "U3", tag: str = "") -> Part:
         footprint="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
         tag=tag or ref,
     )
+    part.datasheet = "https://www.ti.com/lit/ds/symlink/opa1688.pdf"
+    part.description = "Dual SoundPlus high-output-current audio operational amplifier, SOIC-8"
     return _apply_catalog(
         part,
         CatalogSpec(
@@ -769,7 +766,7 @@ def led_3mm_bipolar(label: str, *, ref: str, value: str = "Tayda_A-1076", tag: s
     """Instantiate a 3 mm Tayda A-1076 anti-parallel bipolar R/G LED (manual THT on F.Cu)."""
     part = Part(
         "Device",
-        "LED",
+        "LED_Dual_Bidirectional",
         value=value,
         ref=ref,
         footprint="LED_THT:LED_D3.0mm",
@@ -780,7 +777,10 @@ def led_3mm_bipolar(label: str, *, ref: str, value: str = "Tayda_A-1076", tag: s
     part.fields["Manufacturer"] = "Kento / Tayda"
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
-    part.fields["Notes"] = "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED"
+    part.fields["Notes"] = (
+        "Tayda A-1076 (3ARG4HWC) 3mm anti-parallel bipolar Red/Green diffused LED "
+        "(pin 2 AK from R_LED, pin 1 KA to GND; + and - AC half-cycles illuminate opposite dies)"
+    )
     part.exclude_from_pos_files = True
     return part
 

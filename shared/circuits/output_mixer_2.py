@@ -22,7 +22,6 @@ from .parts import (
     pot_9mm,
     power_header_2x5,
     r_0603,
-    r_1206,
     r_1206_05w,
     test_point,
     u_opa1688,
@@ -369,7 +368,7 @@ def output_mixer_2(
         "1uF",
         ref=r("c11", "C11"),
         footprint="Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
-        mpn="MKS2C041001F00",
+        mpn="MKS2C041001F00JSSD",
     )
     r30 = r_0603("100k", ref=r("r30", "R30"))
     r_ins_prot = r_0603("1k", ref=r("r_ins_prot", "R_INS_PROT"))
@@ -399,8 +398,8 @@ def output_mixer_2(
         tp_post[1] += post_ins_buf
 
     r_led[1, 2] += sig_led_drv, sig_led_anode
-    d_sig["A"] += sig_led_anode
-    d_sig["K"] += gnd
+    d_sig[2] += sig_led_anode  # Pin 2 (AK): anti-parallel bipolar R/G signal side
+    d_sig[1] += gnd  # Pin 1 (KA): anti-parallel bipolar R/G ground return
 
     # Dual-mono Line Out (U2C -> R40/R41 -> XS10 TRS)
     r34 = r_0603("100k", ref=r("r34", "R34"))
@@ -423,12 +422,12 @@ def output_mixer_2(
     r32 = r_0603("10k", ref=r("r32", "R32"))
     r35 = r_0603("3.3k", ref=r("r35", "R35"))
     c12 = c_0805_c0g("220pF", ref=r("c12", "C12"))
-    r38 = r_1206("10R", ref=r("r38", "R38"))
+    r38 = r_1206_05w("10R", ref=r("r38", "R38"))
 
     r33 = r_0603("10k", ref=r("r33", "R33"))
     r36 = r_0603("3.3k", ref=r("r36", "R36"))
     c13 = c_0805_c0g("220pF", ref=r("c13", "C13"))
-    r39 = r_1206("10R", ref=r("r39", "R39"))
+    r39 = r_1206_05w("10R", ref=r("r39", "R39"))
     xs5 = jack_trs_non_switching("PHONES", ref=r("xs5", "XS5"))
 
     r32[1, 2] += post_ins_buf, phones_tip_inv

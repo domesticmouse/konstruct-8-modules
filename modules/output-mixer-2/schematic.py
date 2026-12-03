@@ -971,20 +971,27 @@ def _place_zone_5_insert_led(b: SchematicBuilder) -> None:
     )
     b.wire((245.11, 259.08), b.pin("R_LED", "1"))
 
-    # D_SIG (angle=180: 2=A left, 1=K right)
+    # D_SIG (Device:LED_Dual_Bidirectional, angle=0: 2=AK left, 1=KA right)
     b.place(
         "D_SIG",
         269.24,
         259.08,
-        angle=180,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
+        angle=0,
+        ref_offset=(0.0, -6.35),
+        val_offset=(0.0, 6.35),
         ref_justify="center",
         val_justify="center",
     )
     b.wire(b.pin("R_LED", "2"), b.pin("D_SIG", "2"))
     b.power("GND", 279.40, 266.70, angle=0)
     b.wire(b.pin("D_SIG", "1"), (279.40, 259.08), (279.40, 266.70))
+    b.text(
+        "Bipolar R/G (2=AK, 1=KA)",
+        269.24,
+        269.24,
+        justify="center",
+        size=1.0,
+    )
 
 
 def _place_zone_6_outputs(b: SchematicBuilder) -> None:

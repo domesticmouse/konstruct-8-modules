@@ -275,12 +275,12 @@ Assigning fixed column bands across a standard 830-point breadboard keeps signal
    - `R11` (`100k`): `+12V` → `U2.2` (`TRIG_THRESH`)
    - `R8` (`33k`): `U2.2` → `GND`
 3. **Manual `TRIG` Parallel Differentiator & Diode-OR (`SW1`)**:
-   - `SW1` (momentary NO): Pin `1` → `+12V`, Pin `2` → `SW2_OUT`
-   - `R43` (`1k`): `SW2_OUT` → `SW2_LIM`
-   - `R44` (`100k`): `SW2_LIM` → `GND`
-   - `C1B` (`10nF`): `SW2_LIM` → `SW2_DIFF`
-   - `VD10` (`1N4148`): Anode → `GND`, Cathode (band) → `SW2_DIFF`
-   - `VD11` (`1N4148`): Anode → `SW2_DIFF`, Cathode (band) → `U2.3` (`TRIG_DIFF`)
+   - `SW1` (momentary NO): Pin `1` → `+12V`, Pin `2` → `SW1_OUT`
+   - `R43` (`1k`): `SW1_OUT` → `SW1_LIM`
+   - `R44` (`100k`): `SW1_LIM` → `GND`
+   - `C1B` (`10nF`): `SW1_LIM` → `SW1_DIFF`
+   - `VD10` (`1N4148`): Anode → `GND`, Cathode (band) → `SW1_DIFF`
+   - `VD11` (`1N4148`): Anode → `SW1_DIFF`, Cathode (band) → `U2.3` (`TRIG_DIFF`)
 4. **Accent Shunt & Trigger Buffer (`VT1`, `VT3`)**:
    - `R45` (`100k`, `ACC` `+12V` normalling): `+12V` → `ACC_IN` *(on the PCB this sits behind `XS1.TN`; leave a breadboard jumper slot so you can test `ACC_IN` unpatched vs `GND` vs `+5V`)*
    - `R12` (`1k`): `ACC_IN` → `VT1.B` (`BC558B` pin 2)

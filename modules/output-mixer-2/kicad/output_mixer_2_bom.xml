@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/output-mixer-2/circuit.py</source>
-    <date>12/04/2026 06:35 AM</date>
+    <date>12/04/2026 08:54 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -812,7 +812,7 @@
       <value>"1uF"</value>
       <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2</footprint>
       <fields>
-        (field (name "MPN") "MKS2C041001F00")
+        (field (name "MPN") "MKS2C041001F00JSSD")
         (field (name "Manufacturer") "WIMA")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Tayda") "A-933")
@@ -874,9 +874,9 @@
         (field (name "Manufacturer") "Kento / Tayda")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "SIG")
-        (field (name "Notes") "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED")
+        (field (name "Notes") "Tayda A-1076 (3ARG4HWC) 3mm anti-parallel bipolar Red/Green diffused LED (pin 2 AK from R_LED, pin 1 KA to GND; + and - AC half-cycles illuminate opposite dies)")
       </fields>
-      <libsource lib="Device" part=""LED""/>
+      <libsource lib="Device" part=""LED_Dual_Bidirectional""/>
     </comp>
     <comp ref="TP_POST">
       <value>"POST_INS_BUF"</value>
@@ -996,11 +996,11 @@
       <value>"10R"</value>
       <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
       <fields>
-        (field (name "LCSC") "C17903")
-        (field (name "MPN") "1206W4F100JT5E")
-        (field (name "Manufacturer") "UNI-ROYAL")
-        (field (name "JLCPCB_Class") "Basic")
-        (field (name "Notes") "0.25W sacrificial fuse")
+        (field (name "LCSC") "C874067")
+        (field (name "MPN") "SR1206JR-7W10RL")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -1041,11 +1041,11 @@
       <value>"10R"</value>
       <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
       <fields>
-        (field (name "LCSC") "C17903")
-        (field (name "MPN") "1206W4F100JT5E")
-        (field (name "Manufacturer") "UNI-ROYAL")
-        (field (name "JLCPCB_Class") "Basic")
-        (field (name "Notes") "0.25W sacrificial fuse")
+        (field (name "LCSC") "C874067")
+        (field (name "MPN") "SR1206JR-7W10RL")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -1087,8 +1087,8 @@
       <node ref="R12" pin="2"/>
     </net>
     <net code="2" name="+12V_HP">
-      <node ref="R11B" pin="2"/>
       <node ref="C1B" pin="1"/>
+      <node ref="R11B" pin="2"/>
       <node ref="C9" pin="1"/>
       <node ref="U3" pin="8"/>
     </net>
@@ -1101,14 +1101,13 @@
     <net code="4" name="GND">
       <node ref="XS2" pin="S"/>
       <node ref="XS7" pin="S"/>
-      <node ref="C1B" pin="2"/>
-      <node ref="J_PWR" pin="5"/>
       <node ref="R5" pin="MP"/>
+      <node ref="J_PWR" pin="5"/>
+      <node ref="C1B" pin="2"/>
       <node ref="R8" pin="1"/>
       <node ref="XS3" pin="S"/>
       <node ref="C3" pin="2"/>
       <node ref="C5" pin="2"/>
-      <node ref="J_PWR" pin="4"/>
       <node ref="XS8" pin="S"/>
       <node ref="R6" pin="MP"/>
       <node ref="C2B" pin="1"/>
@@ -1124,7 +1123,6 @@
       <node ref="J_PWR" pin="7"/>
       <node ref="U1" pin="10"/>
       <node ref="TP_GND" pin="1"/>
-      <node ref="XS10" pin="S"/>
       <node ref="R2" pin="1"/>
       <node ref="C4" pin="2"/>
       <node ref="C6" pin="2"/>
@@ -1132,6 +1130,7 @@
       <node ref="R9" pin="1"/>
       <node ref="XS6" pin="S"/>
       <node ref="D_SIG" pin="1"/>
+      <node ref="XS10" pin="S"/>
       <node ref="U2" pin="10"/>
       <node ref="C1" pin="2"/>
       <node ref="J_PWR" pin="8"/>
@@ -1149,6 +1148,7 @@
       <node ref="U1" pin="3"/>
       <node ref="R4" pin="1"/>
       <node ref="VD4" pin="2"/>
+      <node ref="J_PWR" pin="4"/>
       <node ref="XS1" pin="TN"/>
       <node ref="U3" pin="3"/>
       <node ref="R2" pin="MP"/>

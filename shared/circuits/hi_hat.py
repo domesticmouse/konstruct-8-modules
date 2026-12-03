@@ -334,7 +334,7 @@ def vca_output_hpf(
         "1uF",
         ref=r("c16", "C16"),
         footprint="Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
-        mpn="MKS2C041001F00",
+        mpn="MKS2C041001F00JSSD",
     )
     r33 = r_0603("1M", ref=r("r33", "R33"))
     vt2 = q_bc848b(ref=r("vt2", "VT2"))

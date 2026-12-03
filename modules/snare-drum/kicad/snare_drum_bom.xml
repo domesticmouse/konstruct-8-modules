@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/snare-drum/circuit.py</source>
-    <date>12/04/2026 06:31 AM</date>
+    <date>12/04/2026 09:14 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -993,11 +993,10 @@
       <value>"330R"</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        (field (name "LCSC") "C105881")
-        (field (name "MPN") "RC0603FR-07330RL")
-        (field (name "Manufacturer") "YAGEO")
-        (field (name "JLCPCB_Class") "Extended")
-        (field (name "Notes") "Alt: 0603WAF3300T5E (C23138, Basic)")
+        (field (name "LCSC") "C23138")
+        (field (name "MPN") "0603WAF3300T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -1297,8 +1296,8 @@
       <node ref="C2" pin="1"/>
       <node ref="U1" pin="4"/>
       <node ref="VD4" pin="2"/>
-      <node ref="TP_P12" pin="1"/>
       <node ref="R11" pin="1"/>
+      <node ref="TP_P12" pin="1"/>
       <node ref="VD6" pin="2"/>
       <node ref="R15" pin="1"/>
       <node ref="R46" pin="2"/>
@@ -1387,8 +1386,8 @@
     </net>
     <net code="3" name="PWR_IN_POS">
       <node ref="J_PWR" pin="10"/>
-      <node ref="J_PWR" pin="9"/>
       <node ref="VD1" pin="2"/>
+      <node ref="J_PWR" pin="9"/>
     </net>
     <net code="4" name="PWR_PROT_POS">
       <node ref="R9" pin="1"/>
@@ -1557,16 +1556,16 @@
       <node ref="R13" pin="2"/>
       <node ref="VT3" pin="1"/>
     </net>
-    <net code="35" name="SW2_OUT">
+    <net code="35" name="SW1_OUT">
       <node ref="R43" pin="1"/>
       <node ref="SW1" pin="2"/>
     </net>
-    <net code="36" name="SW2_LIM">
+    <net code="36" name="SW1_LIM">
       <node ref="C1B" pin="1"/>
       <node ref="R44" pin="1"/>
       <node ref="R43" pin="2"/>
     </net>
-    <net code="37" name="SW2_DIFF">
+    <net code="37" name="SW1_DIFF">
       <node ref="VD11" pin="2"/>
       <node ref="VD10" pin="1"/>
       <node ref="C1B" pin="2"/>

@@ -726,11 +726,9 @@
           (number "2"
             (effects (font (size 1.27 1.27))))))
       (embedded_fonts no))
-    (symbol "Device:LED"
-      (pin_numbers
-        (hide yes))
+    (symbol "Device:LED_Dual_Bidirectional"
       (pin_names
-        (offset 1.016)
+        (offset 0)
         (hide yes))
       (exclude_from_sim no)
       (in_bom yes)
@@ -738,12 +736,12 @@
       (in_pos_files yes)
       (duplicate_pin_numbers_are_jumpers no)
       (property "Reference" "D"
-        (at 0 2.54 0)
+        (at 0 5.715 0)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
-      (property "Value" "LED"
-        (at 0 -2.54 0)
+      (property "Value" "LED_Dual_Bidirectional"
+        (at 0 -6.35 0)
         (show_name no)
         (do_not_autoplace no)
         (effects (font (size 1.27 1.27))))
@@ -759,19 +757,13 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (property "Description" "Light emitting diode"
+      (property "Description" "Dual LED, bidirectional"
         (at 0 0 0)
         (show_name no)
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (property "Sim.Pins" "1=K 2=A"
-        (at 0 0 0)
-        (show_name no)
-        (do_not_autoplace no)
-        (hide yes)
-        (effects (font (size 1.27 1.27))))
-      (property "ki_keywords" "LED diode"
+      (property "ki_keywords" "LED diode bicolor dual"
         (at 0 0 0)
         (show_name no)
         (do_not_autoplace no)
@@ -783,39 +775,82 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (symbol "LED_0_1"
+      (symbol "LED_Dual_Bidirectional_0_1"
         (polyline
-          (pts (xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524))
+          (pts (xy -4.572 0) (xy -2.54 0))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (circle
+          (center -2.032 0)
+          (radius 0.254)
+          (stroke (width 0) (type default))
+          (fill (type outline)))
+        (polyline
+          (pts (xy -2.032 0) (xy -2.54 0))
           (stroke (width 0) (type default))
           (fill (type none)))
         (polyline
-          (pts (xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524))
-          (stroke (width 0) (type default))
-          (fill (type none)))
-        (polyline
-          (pts (xy -1.27 0) (xy 1.27 0))
-          (stroke (width 0) (type default))
-          (fill (type none)))
-        (polyline
-          (pts (xy -1.27 -1.27) (xy -1.27 1.27))
+          (pts (xy -1.016 3.81) (xy -1.016 1.27))
           (stroke (width 0.254) (type default))
           (fill (type none)))
         (polyline
-          (pts (xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27))
+          (pts (xy -1.016 -1.27) (xy -1.016 -3.81) (xy 1.27 -2.54) (xy -1.016 -1.27))
           (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (circle
+          (center 0 0)
+          (radius 4.572)
+          (stroke (width 0.254) (type default))
+          (fill (type background)))
+        (polyline
+          (pts (xy 1.27 3.81) (xy 1.27 1.27) (xy -1.016 2.54) (xy 1.27 3.81))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 1.27 -1.27) (xy 1.27 -3.81))
+          (stroke (width 0.254) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 2.286 2.54) (xy -2.032 2.54) (xy -2.032 -2.54) (xy 2.286 -2.54) (xy 2.286 2.54))
+          (stroke (width 0) (type default))
+          (fill (type none)))
+        (circle
+          (center 2.286 0)
+          (radius 0.254)
+          (stroke (width 0) (type default))
+          (fill (type outline)))
+        (polyline
+          (pts (xy 2.794 4.318) (xy 4.318 5.842) (xy 3.556 5.842))
+          (stroke (width 0.2032) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 4.064 3.048) (xy 5.588 4.572) (xy 4.826 4.572))
+          (stroke (width 0.2032) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 4.064 0) (xy 2.286 0))
+          (stroke (width 0) (type default))
+          (fill (type outline)))
+        (polyline
+          (pts (xy 4.318 5.842) (xy 4.318 5.08))
+          (stroke (width 0.2032) (type default))
+          (fill (type none)))
+        (polyline
+          (pts (xy 5.588 4.572) (xy 5.588 3.81))
+          (stroke (width 0.2032) (type default))
           (fill (type none))))
-      (symbol "LED_1_1"
-        (pin passive line
-          (at -3.81 0 0)
-          (length 2.54)
-          (name "K"
+      (symbol "LED_Dual_Bidirectional_1_1"
+        (pin input line
+          (at 7.62 0 180)
+          (length 3.81)
+          (name "KA"
             (effects (font (size 1.27 1.27))))
           (number "1"
             (effects (font (size 1.27 1.27)))))
-        (pin passive line
-          (at 3.81 0 180)
-          (length 2.54)
-          (name "A"
+        (pin input line
+          (at -7.62 0 0)
+          (length 3.048)
+          (name "AK"
             (effects (font (size 1.27 1.27))))
           (number "2"
             (effects (font (size 1.27 1.27))))))
@@ -2159,13 +2194,13 @@
     (stroke (width 0) (type default))
     (uuid 50a8f70b-779c-5fa7-a6b2-72970262bec5))
   (wire
-    (pts (xy 257.81 259.08) (xy 265.43 259.08))
+    (pts (xy 257.81 259.08) (xy 261.62 259.08))
     (stroke (width 0) (type default))
-    (uuid f1751d4b-66d4-5218-98de-0cf08b4e6663))
+    (uuid 069cfeb2-35f6-5ef1-bc0b-1a4697eca561))
   (wire
-    (pts (xy 273.05 259.08) (xy 279.4 259.08))
+    (pts (xy 276.86 259.08) (xy 279.4 259.08))
     (stroke (width 0) (type default))
-    (uuid 7e26fe4b-b49d-5c18-9942-70466ff02bb3))
+    (uuid 8b27d93d-d83c-5e9c-9ac9-e9766e549aa5))
   (wire
     (pts (xy 279.4 259.08) (xy 279.4 266.7))
     (stroke (width 0) (type default))
@@ -2759,105 +2794,110 @@
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
     (uuid 4261cbef-dd0a-573f-b000-06381c65ac0a))
+  (text "Bipolar R/G (2=AK, 1=KA)"
+    (exclude_from_sim no)
+    (at 269.24 269.24 0)
+    (effects (font (size 1 1)))
+    (uuid f6f96e4a-ee24-5e3f-904e-a7eb37a2fa6f))
   (text "6. DUAL-MONO LINE OUT & OPA1688 HEADPHONE DRIVER"
     (exclude_from_sim no)
     (at 298.45 128.27 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid 5b905c6a-f6f3-538a-bf5f-7cee9bc3d193))
+    (uuid 56427db4-4330-58cf-8c9f-880983d1c25e))
   (label "POST_INS_BUF"
     (at 298.45 154.94 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid d6d61312-b9bc-5790-a9c2-609f6734072b))
+    (uuid 23c245bc-ff19-5f51-b829-396c14f0f639))
   (label "POST_INS_BUF"
     (at 298.45 194.31 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid ff86f805-575d-54a2-b06d-2e7f1a225a95))
+    (uuid c18aaa31-0ca8-5830-8e30-456b4b07b4a0))
   (label "POST_INS_BUF"
     (at 298.45 232.41 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 2cfe955d-ffed-5aab-b6cf-5c5776370a41))
+    (uuid c618a7b2-76fb-59b6-b1da-3d846726d2be))
   (text "4. MIXER IC POWER & DECOUPLING (+-12V_MIX / +-12V_HP)"
     (exclude_from_sim no)
     (at 17.78 172.72 0)
     (effects (font (size 1.6 1.6) (bold yes)) (justify left))
-    (uuid eda2986c-09b7-5336-8490-b6eacc65bcb9))
+    (uuid 761f2d21-08c7-538e-90d1-34225122a063))
   (hierarchical_label "+12V_MIX"
     (shape passive)
     (at 38.1 185.42 180)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 71586808-522f-56ae-a215-133c8d95e8fe))
+    (uuid 6c8125cb-fd36-56fe-bb2c-90967231f77e))
   (label "+12V_MIX"
     (at 55.88 185.42 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid c1b51cd3-d394-5c8c-ab10-eaefe933e01d))
+    (uuid b783e378-bea2-5a77-aa22-ce42f4c1f298))
   (hierarchical_label "-12V_MIX"
     (shape passive)
     (at 38.1 210.82 180)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 7443b696-339e-5cc8-8b9d-78fe9bc93e1d))
+    (uuid cdfdc887-2beb-5100-9131-fa8178a3788a))
   (label "-12V_MIX"
     (at 55.88 210.82 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 9859c0d2-4801-5128-b58f-2cbd59d0d9b6))
+    (uuid a3f52246-24d4-5e69-aecc-58e6b0ec7590))
   (hierarchical_label "+12V_HP"
     (shape passive)
     (at 38.1 240.03 180)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 92834e2b-b972-503c-b02e-0095967d6f13))
+    (uuid 54e88eaa-e069-50ca-9fe6-5df20e972879))
   (label "+12V_HP"
     (at 55.88 240.03 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 59c93a77-5e29-53c8-b0f6-5e1ac5bbeddd))
+    (uuid 23ba5f8f-5c8d-59f4-90b8-1b9d42977133))
   (hierarchical_label "-12V_HP"
     (shape passive)
     (at 38.1 265.43 180)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 268b5ab1-9967-5b34-92a1-79c787642741))
+    (uuid 6b2235ae-1916-54f9-9de8-259507f1cece))
   (label "-12V_HP"
     (at 55.88 265.43 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify right bottom))
-    (uuid 6c142532-9f6b-5376-b592-0e7680aa7ca5))
+    (uuid 0e2d2cfc-95b3-5276-a84c-2a256ae14325))
   (label "+12V_MIX"
     (at 76.2 185.42 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 27fdaa9c-339b-5be6-9e11-b12a67f3bc26))
+    (uuid 7d71e567-4223-51c2-aecf-80f158ff55f1))
   (label "-12V_MIX"
     (at 76.2 210.82 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 4791ff8d-cf19-5170-8f20-f96c9d8488c8))
+    (uuid 66d1cafa-b089-5266-ba09-c2e8daa897d3))
   (label "+12V_MIX"
     (at 119.38 185.42 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid ed97efa1-47de-5d5f-91fa-325412667928))
+    (uuid 11c95d8d-5eba-5c17-b697-5841f6deaf86))
   (label "-12V_MIX"
     (at 119.38 210.82 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 8eb8d785-f65d-5aed-adc9-41ca3367ee51))
+    (uuid ea594e54-a5b0-5a3a-ac44-0b215bfcbb9c))
   (label "+12V_HP"
     (at 119.38 240.03 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 18fab2cb-1136-5c5d-b69f-ddc26f8b252b))
+    (uuid ef39d243-8f9b-5c96-97e9-f80b5e76431f))
   (label "-12V_HP"
     (at 119.38 265.43 0)
     (fields_autoplaced yes)
     (effects (font (size 1.27 1.27)) (justify left bottom))
-    (uuid 2aefdcdd-18bc-5290-ba94-bd3dad3fd3ee))
+    (uuid c0d9513b-4edb-52e2-a31f-07d9ed0be682))
   (symbol
     (lib_id "Connector_Audio:AudioJack2_SwitchT")
     (at 24.13 34.29 0)
@@ -5845,7 +5885,7 @@
     (property "Description" "Unpolarized capacitor"
       (at 200.66 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "MKS2C041001F00"
+    (property "MPN" "MKS2C041001F00JSSD"
       (at 200.66 218.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "WIMA"
@@ -6199,8 +6239,8 @@
       (uuid 3e59a600-5bcc-5268-9a14-f589e236997a))
     (instances (project "combined_unit" (path "/11dffb01-870d-52b3-beb7-19c82546351d/215a72bc-0a55-509a-a811-930c74e13b4a" (reference "M_R_LED") (unit 1)))))
   (symbol
-    (lib_id "Device:LED")
-    (at 269.24 259.08 180)
+    (lib_id "Device:LED_Dual_Bidirectional")
+    (at 269.24 259.08 0)
     (unit 1)
     (exclude_from_sim no)
     (in_bom yes)
@@ -6208,10 +6248,10 @@
     (dnp no)
     (uuid 087586a5-ecdc-5f69-98fd-3c392e34cb9a)
     (property "Reference" "M_D_SIG"
-      (at 269.24 255.27 0)
+      (at 269.24 252.73 0)
       (effects (font (size 1.27 1.27))))
     (property "Value" "Tayda_A-1076"
-      (at 269.24 262.89 0)
+      (at 269.24 265.43 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" "LED_THT:LED_D3.0mm"
       (at 269.24 259.08 0)
@@ -6219,7 +6259,7 @@
     (property "Datasheet" "~"
       (at 269.24 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Light emitting diode"
+    (property "Description" "Dual LED, bidirectional"
       (at 269.24 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "3ARG4HWC"
@@ -6237,7 +6277,7 @@
     (property "Silkscreen" "SIG"
       (at 269.24 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED"
+    (property "Notes" "Tayda A-1076 (3ARG4HWC) 3mm anti-parallel bipolar Red/Green diffused LED (pin 2 AK from R_LED, pin 1 KA to GND; + and - AC half-cycles illuminate opposite dies)"
       (at 269.24 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6687,10 +6727,10 @@
     (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
       (at 336.55 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa1678.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1688.pdf"
       (at 336.55 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8"
+    (property "Description" "Dual SoundPlus high-output-current audio operational amplifier, SOIC-8"
       (at 336.55 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C206212"
@@ -6884,10 +6924,10 @@
     (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
       (at 336.55 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa1678.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1688.pdf"
       (at 336.55 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8"
+    (property "Description" "Dual SoundPlus high-output-current audio operational amplifier, SOIC-8"
       (at 336.55 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C206212"
@@ -7045,19 +7085,19 @@
     (property "Description" "Resistor"
       (at 363.22 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C17903"
+    (property "LCSC" "C874067"
       (at 363.22 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "1206W4F100JT5E"
+    (property "MPN" "SR1206JR-7W10RL"
       (at 363.22 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "UNI-ROYAL"
+    (property "Manufacturer" "YAGEO"
       (at 363.22 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Basic"
+    (property "JLCPCB_Class" "Extended"
       (at 363.22 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "0.25W sacrificial fuse"
+    (property "Notes" "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)"
       (at 363.22 196.85 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7089,19 +7129,19 @@
     (property "Description" "Resistor"
       (at 363.22 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C17903"
+    (property "LCSC" "C874067"
       (at 363.22 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "1206W4F100JT5E"
+    (property "MPN" "SR1206JR-7W10RL"
       (at 363.22 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "UNI-ROYAL"
+    (property "Manufacturer" "YAGEO"
       (at 363.22 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Basic"
+    (property "JLCPCB_Class" "Extended"
       (at 363.22 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "0.25W sacrificial fuse"
+    (property "Notes" "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)"
       (at 363.22 234.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7509,10 +7549,10 @@
     (property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
       (at 137.16 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "http://www.ti.com/lit/ds/symlink/opa1678.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa1688.pdf"
       (at 137.16 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8"
+    (property "Description" "Dual SoundPlus high-output-current audio operational amplifier, SOIC-8"
       (at 137.16 252.73 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "LCSC" "C206212"

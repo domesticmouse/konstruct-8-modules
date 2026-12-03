@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/circuit.py</source>
-    <date>12/04/2026 06:31 AM</date>
+    <date>12/04/2026 09:14 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -1126,8 +1126,6 @@
       <node ref="C7" pin="2"/>
       <node ref="C12" pin="2"/>
       <node ref="XS3" pin="S"/>
-      <node ref="J_PWR" pin="3"/>
-      <node ref="SW1" pin="1"/>
       <node ref="C3" pin="2"/>
       <node ref="C8A" pin="2"/>
       <node ref="J_PWR" pin="6"/>
@@ -1135,7 +1133,6 @@
       <node ref="VD6" pin="1"/>
       <node ref="XS2" pin="S"/>
       <node ref="R5" pin="MP"/>
-      <node ref="R33" pin="2"/>
       <node ref="J_PWR" pin="7"/>
       <node ref="VD10" pin="2"/>
       <node ref="VD13" pin="2"/>
@@ -1153,6 +1150,7 @@
       <node ref="R22" pin="2"/>
       <node ref="C2" pin="1"/>
       <node ref="R37" pin="2"/>
+      <node ref="J_PWR" pin="3"/>
       <node ref="VT1" pin="3"/>
       <node ref="R2" pin="MP"/>
       <node ref="VT3" pin="3"/>
@@ -1161,15 +1159,17 @@
       <node ref="C14" pin="2"/>
       <node ref="VD3" pin="1"/>
       <node ref="R7" pin="MP"/>
+      <node ref="R33" pin="2"/>
       <node ref="R27" pin="2"/>
       <node ref="R4" pin="MP"/>
       <node ref="C6" pin="2"/>
       <node ref="R6" pin="MP"/>
+      <node ref="SW1" pin="1"/>
     </net>
     <net code="3" name="PWR_IN_POS">
-      <node ref="J_PWR" pin="10"/>
       <node ref="VD1" pin="2"/>
       <node ref="J_PWR" pin="9"/>
+      <node ref="J_PWR" pin="10"/>
     </net>
     <net code="4" name="PWR_PROT_POS">
       <node ref="R14" pin="1"/>

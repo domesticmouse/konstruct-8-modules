@@ -157,7 +157,7 @@ Centered `38.30 × 108.00 mm` PCB (`10.25 mm` top/bottom rail overhang, `1.00 mm
 
 1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
 2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
-3. **BOM / CPL & Gerbers**: `C16`, `J_PWR`, `R1–R4`, `XS1–XS5`, `SW1`, `D_TRIG`, and `TP1–TP7`, `TP_P12`, `TP_N12`, `TP_GND` are cleanly marked `DNP` / excluded from the SMD CPL; `DD1` MPN is verified as TI `CD40106BM` (never `74HC14`); `analyze_gerbers.py` clean.
+3. **BOM / CPL & Gerbers**: `C12`, `C13`, `C16`, `J_PWR`, `R1–R4`, `XS1–XS5`, `SW1`, `D_TRIG`, and `TP1–TP7`, `TP_P12`, `TP_N12`, `TP_GND` are cleanly marked `DNP` / excluded from the SMD CPL; `DD1` MPN is verified as TI `CD40106BM` (never `74HC14`); `analyze_gerbers.py` clean.
 4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + red round cap (`A-4819`) checked against the locked `12.0 mm` NPTH cutout (`Ø11.5 mm` upper OD / `Ø12.8 mm` captive retention flange) and `12.1 mm` PCB-to-panel stack height.
 5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
 

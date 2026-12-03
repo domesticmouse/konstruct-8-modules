@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/combined-unit/circuit.py</source>
-    <date>12/04/2026 06:36 AM</date>
+    <date>12/04/2026 08:54 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -2426,11 +2426,10 @@
       <value>"330R"</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        (field (name "LCSC") "C105881")
-        (field (name "MPN") "RC0603FR-07330RL")
-        (field (name "Manufacturer") "YAGEO")
-        (field (name "JLCPCB_Class") "Extended")
-        (field (name "Notes") "Alt: 0603WAF3300T5E (C23138, Basic)")
+        (field (name "LCSC") "C23138")
+        (field (name "MPN") "0603WAF3300T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -3056,11 +3055,10 @@
       <value>"330R"</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        (field (name "LCSC") "C105881")
-        (field (name "MPN") "RC0603FR-07330RL")
-        (field (name "Manufacturer") "YAGEO")
-        (field (name "JLCPCB_Class") "Extended")
-        (field (name "Notes") "Alt: 0603WAF3300T5E (C23138, Basic)")
+        (field (name "LCSC") "C23138")
+        (field (name "MPN") "0603WAF3300T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -3677,7 +3675,7 @@
       <value>"1uF"</value>
       <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2</footprint>
       <fields>
-        (field (name "MPN") "MKS2C041001F00")
+        (field (name "MPN") "MKS2C041001F00JSSD")
         (field (name "Manufacturer") "WIMA")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Tayda") "A-933")
@@ -5107,7 +5105,7 @@
       <value>"1uF"</value>
       <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2</footprint>
       <fields>
-        (field (name "MPN") "MKS2C041001F00")
+        (field (name "MPN") "MKS2C041001F00JSSD")
         (field (name "Manufacturer") "WIMA")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Tayda") "A-933")
@@ -5950,7 +5948,7 @@
       <value>"1uF"</value>
       <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2</footprint>
       <fields>
-        (field (name "MPN") "MKS2C041001F00")
+        (field (name "MPN") "MKS2C041001F00JSSD")
         (field (name "Manufacturer") "WIMA")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Tayda") "A-933")
@@ -6012,9 +6010,9 @@
         (field (name "Manufacturer") "Kento / Tayda")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Silkscreen") "SIG")
-        (field (name "Notes") "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED")
+        (field (name "Notes") "Tayda A-1076 (3ARG4HWC) 3mm anti-parallel bipolar Red/Green diffused LED (pin 2 AK from R_LED, pin 1 KA to GND; + and - AC half-cycles illuminate opposite dies)")
       </fields>
-      <libsource lib="Device" part=""LED""/>
+      <libsource lib="Device" part=""LED_Dual_Bidirectional""/>
     </comp>
     <comp ref="TP_M_POST">
       <value>"POST_INS_BUF"</value>
@@ -6134,11 +6132,11 @@
       <value>"10R"</value>
       <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
       <fields>
-        (field (name "LCSC") "C17903")
-        (field (name "MPN") "1206W4F100JT5E")
-        (field (name "Manufacturer") "UNI-ROYAL")
-        (field (name "JLCPCB_Class") "Basic")
-        (field (name "Notes") "0.25W sacrificial fuse")
+        (field (name "LCSC") "C874067")
+        (field (name "MPN") "SR1206JR-7W10RL")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -6179,11 +6177,11 @@
       <value>"10R"</value>
       <footprint>Resistor_SMD:R_1206_3216Metric</footprint>
       <fields>
-        (field (name "LCSC") "C17903")
-        (field (name "MPN") "1206W4F100JT5E")
-        (field (name "Manufacturer") "UNI-ROYAL")
-        (field (name "JLCPCB_Class") "Basic")
-        (field (name "Notes") "0.25W sacrificial fuse")
+        (field (name "LCSC") "C874067")
+        (field (name "MPN") "SR1206JR-7W10RL")
+        (field (name "Manufacturer") "YAGEO")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -6228,6 +6226,7 @@
       <node ref="H_R_LED_DIS" pin="2"/>
       <node ref="H_VD_TCV" pin="1"/>
       <node ref="H_XS3" pin="TN"/>
+      <node ref="M_XS5" pin="S"/>
       <node ref="S_R5" pin="MP"/>
       <node ref="F_C12" pin="2"/>
       <node ref="S_XS5" pin="S"/>
@@ -6273,12 +6272,12 @@
       <node ref="F_R48" pin="2"/>
       <node ref="F_XS4" pin="S"/>
       <node ref="M_XS1" pin="S"/>
+      <node ref="K_R3" pin="1"/>
       <node ref="J_PWR" pin="3"/>
+      <node ref="C_DEC_M_P" pin="2"/>
+      <node ref="K_XS1" pin="S"/>
       <node ref="C_BULK_N" pin="1"/>
       <node ref="TP_GND_R" pin="1"/>
-      <node ref="K_XS1" pin="S"/>
-      <node ref="K_R3" pin="1"/>
-      <node ref="C_DEC_M_P" pin="2"/>
       <node ref="H_VD5" pin="1"/>
       <node ref="M_XS7" pin="S"/>
       <node ref="J_PWR" pin="4"/>
@@ -6288,7 +6287,6 @@
       <node ref="F_R5" pin="MP"/>
       <node ref="F_R25" pin="2"/>
       <node ref="F_XS4" pin="TN"/>
-      <node ref="F_XS5" pin="S"/>
       <node ref="M_C8" pin="2"/>
       <node ref="M_XS3" pin="S"/>
       <node ref="J_PWR" pin="5"/>
@@ -6310,6 +6308,7 @@
       <node ref="H_R25" pin="2"/>
       <node ref="H_XS5" pin="S"/>
       <node ref="F_XS1" pin="S"/>
+      <node ref="F_XS5" pin="S"/>
       <node ref="M_U1" pin="5"/>
       <node ref="M_R9" pin="1"/>
       <node ref="M_R3" pin="1"/>
@@ -6323,6 +6322,7 @@
       <node ref="H_R29" pin="2"/>
       <node ref="F_VD_ACC" pin="1"/>
       <node ref="F_VD_DCV" pin="1"/>
+      <node ref="M_D_SIG" pin="1"/>
       <node ref="J_PWR" pin="8"/>
       <node ref="C_ENT_P" pin="2"/>
       <node ref="S_U1" pin="10"/>
@@ -6341,6 +6341,7 @@
       <node ref="F_R_LED_E" pin="2"/>
       <node ref="M_R5" pin="1"/>
       <node ref="M_R9" pin="MP"/>
+      <node ref="F_R63" pin="2"/>
       <node ref="M_XS8" pin="S"/>
       <node ref="C_ENT_N" pin="2"/>
       <node ref="S_R6" pin="2"/>
@@ -6351,7 +6352,6 @@
       <node ref="F_R7" pin="2"/>
       <node ref="F_R3" pin="MP"/>
       <node ref="F_R42" pin="1"/>
-      <node ref="M_XS10" pin="S"/>
       <node ref="C_DEC_H_N" pin="2"/>
       <node ref="S_C16" pin="2"/>
       <node ref="C_PWR_K_P" pin="2"/>
@@ -6360,6 +6360,7 @@
       <node ref="F_R24" pin="1"/>
       <node ref="M_U1" pin="10"/>
       <node ref="M_R7" pin="1"/>
+      <node ref="M_R10" pin="MP"/>
       <node ref="K_R9" pin="2"/>
       <node ref="K_C14" pin="2"/>
       <node ref="C_PWR_K_N" pin="1"/>
@@ -6369,6 +6370,7 @@
       <node ref="H_XS2" pin="S"/>
       <node ref="F_VT4" pin="3"/>
       <node ref="M_R5" pin="MP"/>
+      <node ref="M_XS10" pin="S"/>
       <node ref="K_XS2" pin="S"/>
       <node ref="S_R4" pin="MP"/>
       <node ref="C_PWR_HP_P" pin="2"/>
@@ -6376,7 +6378,6 @@
       <node ref="S_C14" pin="2"/>
       <node ref="S_R1" pin="MP"/>
       <node ref="M_XS9" pin="S"/>
-      <node ref="M_R10" pin="MP"/>
       <node ref="K_R36" pin="2"/>
       <node ref="S_R7" pin="2"/>
       <node ref="C_PWR_HP_N" pin="1"/>
@@ -6398,6 +6399,7 @@
       <node ref="H_C6" pin="2"/>
       <node ref="F_C10" pin="2"/>
       <node ref="F_VD1" pin="2"/>
+      <node ref="M_R3" pin="MP"/>
       <node ref="H_C22" pin="2"/>
       <node ref="C_DEC_K_N" pin="2"/>
       <node ref="C_DEC_HP_P" pin="2"/>
@@ -6411,9 +6413,7 @@
       <node ref="H_C2" pin="2"/>
       <node ref="F_R2" pin="MP"/>
       <node ref="M_C5" pin="2"/>
-      <node ref="M_XS5" pin="S"/>
       <node ref="C_PWR_F_P" pin="2"/>
-      <node ref="M_R3" pin="MP"/>
       <node ref="K_R37" pin="2"/>
       <node ref="C_DEC_HP_N" pin="2"/>
       <node ref="S_XS3" pin="S"/>
@@ -6443,7 +6443,10 @@
       <node ref="F_C19" pin="2"/>
       <node ref="M_U3" pin="5"/>
       <node ref="F_R1" pin="MP"/>
+      <node ref="M_R8" pin="1"/>
       <node ref="M_U2" pin="10"/>
+      <node ref="M_VD3" pin="1"/>
+      <node ref="M_R4" pin="1"/>
       <node ref="C_DEC_F_N" pin="2"/>
       <node ref="K_R4" pin="3"/>
       <node ref="C_PWR_S_P" pin="2"/>
@@ -6453,7 +6456,6 @@
       <node ref="S_R44" pin="2"/>
       <node ref="H_VD9" pin="2"/>
       <node ref="F_U2" pin="10"/>
-      <node ref="F_R63" pin="2"/>
       <node ref="M_C7" pin="2"/>
       <node ref="K_VD3" pin="1"/>
       <node ref="K_R4" pin="MP"/>
@@ -6464,11 +6466,7 @@
       <node ref="F_U2" pin="12"/>
       <node ref="F_R53" pin="2"/>
       <node ref="M_R2" pin="MP"/>
-      <node ref="M_R4" pin="1"/>
-      <node ref="M_R8" pin="1"/>
-      <node ref="M_VD3" pin="1"/>
       <node ref="F_XS3" pin="S"/>
-      <node ref="M_D_SIG" pin="1"/>
       <node ref="K_C12" pin="2"/>
       <node ref="S_U2" pin="12"/>
       <node ref="S_C_LED" pin="2"/>
@@ -6694,15 +6692,15 @@
     </net>
     <net code="21" name="SNARE_PRE_OUT">
       <node ref="S_U1" pin="8"/>
-      <node ref="R_NORM2" pin="1"/>
       <node ref="S_R42" pin="1"/>
+      <node ref="R_NORM2" pin="1"/>
       <node ref="S_R41" pin="2"/>
     </net>
     <net code="22" name="HHAT_PRE_OUT">
       <node ref="H_R46" pin="2"/>
       <node ref="H_R47" pin="1"/>
-      <node ref="TP_H_OUT" pin="1"/>
       <node ref="H_R45" pin="2"/>
+      <node ref="TP_H_OUT" pin="1"/>
       <node ref="R_NORM3" pin="1"/>
       <node ref="H_U1" pin="8"/>
     </net>
@@ -7072,16 +7070,16 @@
       <node ref="S_VT3" pin="1"/>
       <node ref="S_R16" pin="1"/>
     </net>
-    <net code="93" name="S_SW2_OUT">
+    <net code="93" name="S_SW1_OUT">
       <node ref="S_R43" pin="1"/>
       <node ref="S_SW1" pin="2"/>
     </net>
-    <net code="94" name="S_SW2_LIM">
+    <net code="94" name="S_SW1_LIM">
       <node ref="S_C1B" pin="1"/>
       <node ref="S_R44" pin="1"/>
       <node ref="S_R43" pin="2"/>
     </net>
-    <net code="95" name="S_SW2_DIFF">
+    <net code="95" name="S_SW1_DIFF">
       <node ref="S_VD10" pin="1"/>
       <node ref="S_VD11" pin="2"/>
       <node ref="S_C1B" pin="2"/>
@@ -7287,16 +7285,16 @@
       <node ref="H_R35" pin="2"/>
       <node ref="H_R37" pin="2"/>
     </net>
-    <net code="135" name="H_SW2_OUT">
+    <net code="135" name="H_SW1_OUT">
       <node ref="H_R48" pin="1"/>
       <node ref="H_SW1" pin="2"/>
     </net>
-    <net code="136" name="H_SW2_LIM">
+    <net code="136" name="H_SW1_LIM">
       <node ref="H_C10B" pin="1"/>
       <node ref="H_R49" pin="1"/>
       <node ref="H_R48" pin="2"/>
     </net>
-    <net code="137" name="H_SW2_DIFF">
+    <net code="137" name="H_SW1_DIFF">
       <node ref="H_VD10" pin="2"/>
       <node ref="H_VD9" pin="1"/>
       <node ref="H_C10B" pin="2"/>
@@ -7989,41 +7987,41 @@
       <node ref="M_R_LED" pin="1"/>
     </net>
     <net code="275" name="M_SIG_LED_ANODE">
-      <node ref="M_D_SIG" pin="2"/>
       <node ref="M_R_LED" pin="2"/>
+      <node ref="M_D_SIG" pin="2"/>
     </net>
     <net code="276" name="M_LINE_INV">
-      <node ref="M_C14" pin="1"/>
       <node ref="M_R37" pin="1"/>
       <node ref="M_R34" pin="2"/>
       <node ref="M_U2" pin="9"/>
+      <node ref="M_C14" pin="1"/>
     </net>
     <net code="277" name="M_LINE_DRV">
-      <node ref="M_R37" pin="2"/>
       <node ref="M_U2" pin="8"/>
       <node ref="M_R41" pin="1"/>
       <node ref="M_R40" pin="1"/>
       <node ref="M_C14" pin="2"/>
+      <node ref="M_R37" pin="2"/>
     </net>
     <net code="278" name="M_LINE_OUT_TIP">
-      <node ref="M_R40" pin="2"/>
       <node ref="M_XS10" pin="T"/>
+      <node ref="M_R40" pin="2"/>
     </net>
     <net code="279" name="M_LINE_OUT_RING">
       <node ref="M_R41" pin="2"/>
       <node ref="M_XS10" pin="R"/>
     </net>
     <net code="280" name="M_PHONES_TIP_INV">
-      <node ref="M_C12" pin="1"/>
       <node ref="M_R35" pin="1"/>
       <node ref="M_R32" pin="2"/>
       <node ref="M_U3" pin="6"/>
+      <node ref="M_C12" pin="1"/>
     </net>
     <net code="281" name="M_PHONES_TIP_DRV">
-      <node ref="M_R35" pin="2"/>
       <node ref="M_U3" pin="7"/>
       <node ref="M_R38" pin="1"/>
       <node ref="M_C12" pin="2"/>
+      <node ref="M_R35" pin="2"/>
     </net>
     <net code="282" name="M_PHONES_OUT_TIP">
       <node ref="M_XS5" pin="T"/>
@@ -8031,23 +8029,23 @@
     </net>
     <net code="283" name="M_PHONES_RING_INV">
       <node ref="M_U3" pin="2"/>
-      <node ref="M_R36" pin="1"/>
       <node ref="M_R33" pin="2"/>
+      <node ref="M_R36" pin="1"/>
       <node ref="M_C13" pin="1"/>
     </net>
     <net code="284" name="M_PHONES_RING_DRV">
       <node ref="M_U3" pin="1"/>
-      <node ref="M_R36" pin="2"/>
       <node ref="M_R39" pin="1"/>
       <node ref="M_C13" pin="2"/>
+      <node ref="M_R36" pin="2"/>
     </net>
     <net code="285" name="M_PHONES_OUT_RING">
       <node ref="M_XS5" pin="R"/>
       <node ref="M_R39" pin="2"/>
     </net>
     <net code="286" name="M_IN1">
-      <node ref="M_R1" pin="3"/>
       <node ref="M_XS1" pin="T"/>
+      <node ref="M_R1" pin="3"/>
       <node ref="M_R5" pin="3"/>
     </net>
     <net code="287" name="M_INPUT1_LVL">

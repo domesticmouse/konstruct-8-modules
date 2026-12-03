@@ -72,8 +72,9 @@ Both `DA3B` (Tip) and `DA3A` (Ring) run as inverting amplifiers (`R32`/`R33 = 10
 2. **Test Points (`TP1`, `TP2`) & Grounded Pads (`X1`, `X2`)**:
    - `EMIXDR1.sch` exposes only two signal test points—`TP1` (silkscreen `A`, `DRIVE_CCW` at `DA1A.1`) and `TP2` (silkscreen `B`, `DRIVE_CW` at `DA1D.14`)—leaving `+12V`, `-12V`, `GND`, `SEND_FX`, `INSERT_FX_OUT`, and `POST_INS_BUF` without dedicated PCB test pads.
    - `X1` and `X2` are single-pin `GND`-connected mechanical/chassis pads on `EMIXDR1.sch` (`GND` net). Manual p. 43/44/50 shows one M3 spacer hole connecting `EMIXDR1C` and `EMIXDR1M` via an `11 mm` spacer.
-3. **AC-Coupling High-Pass Filter (`C11` / `R30`)**:
+3. **AC-Coupling High-Pass Filter (`C11` / `R30`) & `EMIXDR1.sch` PDF Erratum**:
    - `C11` (`1µF`) + `R30` (`100k` to `GND`) sets `f_c = 1 / (2π × 100kΩ × 1µF) ≈ 1.59 Hz` (manual p. 19: *"around 1.6 Hz"*). Sitting directly behind `INSERT FX IN` (`XS9`), `C11` strips DC offset introduced by `DA1A`, `DA1D`, `DA2D`, or external insert pedals/modules before feeding unity buffer `DA2B` → `PHONES OUT` & `LINE OUT`.
+   - **`EMIXDR1.sch` v1.0 PDF Erratum**: Direct inspection of `schematics/output-mixer-2.pdf` (Zones 5A–6A & 6C) reveals a schematic bug in the published PDF: `C11` is wired between `DRIVE` (`XS12.17`) and `DA2D.12` (`+`) with **no DC bias resistor to `GND`** (floating JFET input), while `INSERT_FX_IN` (`XS12.13`) connects DC-coupled directly to `R30` (`100k`) + `DA2B.5`. Placing `C11` on `INSERT_FX_IN` ahead of `R30`/`DA2B.5` (per `OUTPUT_MIXER2_MANUAL_v2.pdf` p. 19, `schematics/output-mixer-2.md`, and the rebuild) fixes the floating-input bug and AC-couples `INSERT FX IN`.
    - *Quirk*: `SEND FX` (`XS6`) and `INSERT FX OUT` (`XS8`) are **DC-coupled**, so any DC offset on `IN1`–`IN4` passes out to external FX. (All four rebuilt **Voices** rest at `0V` DC once FM Drum's `VT12` VCA offset is nulled.)
 4. **Gain Staging, Phase Polarity & Output Impedances**:
    - **Main Summer (`DA1A`)**: 5× `100k` inputs (`R13–R17`) + `100k` feedback (`R22`) → **`-1×`** inverting gain per channel.
@@ -98,6 +99,7 @@ Both `DA3B` (Tip) and `DA3A` (Ring) run as inverting amplifiers (`R32`/`R33 = 10
 | **6. Stereo jack switching description** | p. 4 BOM lists **`Switched stereo (green) x2`**; p. 40 cites only `WQP-PJ301M-12`; p. 49 says *"pinout is identical to mono sockets"*. | p. 43 silkscreen specifies **`WQP-PJ366ST`** for `XS5`, `XS10`; `EMIXDR1.sch` wires `T`, `R`, `S` (no `.SW` pins). | **Clarify**: `WQP-PJ366ST` (`WQP419GR`) is **non-switching TRS**; Pin 2 (`TN` pad pos.) is `Ring`, not `SW`. |
 | **7. Swapped board-to-board header gender** | p. 48 instructs soldering **male** headers on Main PCB; p. 49 instructs soldering **female** headers on Controls PCB. | `EMIXDR1.sch` and pp. 43–44 place `XP2`/`XP3` (`PLS-*_MALE`) on `EMIXDR1C` and `XS11`/`XS12` (`PBS-*_FEMALE`) on `EMIXDR1M`. | **Obsoleted**: Single-PCB consolidation eliminates `XP2`/`XP3`/`XS11`/`XS12`. |
 | **8. Photo mismatch & `DRIVE` vs. `DISTORTION`** | p. 47 photo shows **`EDUMIX1`** (*Grit Mixer v1.0*); Ch. 4 (pp. 15–18) names pot **`DISTORTION`** (`250k` on Labor). | Production panel (p. 51) & `EMIXDR1.sch` label `R10` as **`DRIVE`** (`B100k`). | **Lock `DRIVE` (`B100k`)** per `EMIXDR1.sch` and p. 51 panel. |
+| **9. `C11` (`1µF`) floating-input PDF bug** | p. 19 places the `1µF`/`100k` (`1.6 Hz`) AC-coupling network ahead of the output buffer (`INSERT FX IN`). | `output-mixer-2.pdf` (`EMIXDR1.sch` v1.0) draws `C11` between `DRIVE` (`XS12.17`) and `DA2D.12` with **no DC bias resistor to `GND`**, leaving `INSERT_FX_IN` DC-coupled to `R30`/`DA2B.5`. | **Fix in rebuild**: Place `C11` on `INSERT_FX_IN` ahead of `R30`/`U2B.5` (eliminates floating `DA2D.12` JFET input and AC-couples `INSERT FX IN` at `1.59 Hz`). |
 
 ---
 
@@ -119,18 +121,19 @@ Verified directly against `EMIXDR1.sch` (`schematics/output-mixer-2.md` & `schem
 | **Diodes** | **4** | `2× 1N5819` (`VD1`, `VD2`), `2× 1N4148` (`VD3`, `VD4`) |
 | **Fixed Resistors** | **31** | `16× 100k`, `1× 33k`, `2× 15k`, `2× 10k`, `2× 3.3k`, `4× 470Ω`, `4× 10Ω` |
 | **Capacitors** | **14** | `2× 47µF` elec, `1× 1µF` (`C11`), `8× 100nF` (`C3–C10`), `2× 220pF` (`C12`, `C13`), `1× 22pF` (`C14`) |
+| **Power Header** | **1** | `XP1` (`2×5` Eurorack IDC power header) |
 | **Test Points / Pads** | **4** | `TP1 (A)`, `TP2 (B)`, `X1 (GND)`, `X2 (GND)` |
 | **Board-to-Board Connectors** | **4 (36 pins)** | `XP2`/`XS11` (`1×16`), `XP3`/`XS12` (`1×20`) — **eliminated in single-PCB rebuild** |
-| **Total Electronic BOM (excl. TPs/headers)** | **62** | `20` panel parts + `42` active/passive PCB parts *(46% fewer PCB parts than FM Drum's ~102!)* |
+| **Total Electronic BOM (excl. TPs/pads/B2B headers)** | **73** | `20` panel parts + `53` PCB electronic parts (`3` ICs + `4` diodes + `31` resistors + `14` caps + `1` `XP1`; `81` total schematic RefDes incl. `4` B2B headers + `2` TPs + `2` chassis pads) |
 
 ### 3.2 Single-PCB Consolidation (`EMIXDR1M` + `EMIXDR1C` → 2-Layer Sandwich)
 
 Eliminating the 36-pin `XP2`/`XS11` (`1×16`) and `XP3`/`XS12` (`1×20`) interconnect offers major mechanical and routing wins—at the cost of a single layout constraint:
 
-- **Routing & Reliability Gains**: Removes 72 THT solder joints, eliminates the `11 mm` spacer height stack tolerance and connector-mating stress, removes all `*_C` duplicate net aliases, and cuts `B.Cu` active/passive part count to only **42 SMD/THT components** (`2× SOIC-14`, `1× SOIC-8/DMP-8`, `4× SMD diodes`, `31× resistors`, `14× caps`, `1× J_PWR`, plus `RH-5001` test points).
+- **Routing & Reliability Gains**: Removes 72 THT solder joints, eliminates the `11 mm` spacer height stack tolerance and connector-mating stress, removes all `*_C` duplicate net aliases, and cuts `B.Cu` active/passive part count to only **53 SMD/THT components** (`2× SOIC-14`, `1× SOIC-8/DMP-8`, `4× SMD diodes`, `31× resistors`, `14× caps`, `1× J_PWR`, plus `RH-5001` test points).
 - **Keepout & Clearance Constraint**: Because all **20 panel elements** mount on `F.Cu` of the single `108.0 mm` PCB and their THT pads (`S`/`T`/`TN` on jacks; pins `1–3` + `2× MP` mounting tabs on 9 mm pots) punch through to `B.Cu`, `B.Cu` routing and SMD placement must weave around 20 THT footprints rather than enjoying an uninterrupted `EMIXDR1M` back board. Specifically:
   - Reserve an unobstructed **`B.Cu` zone (`~18 × 28 mm`)** for `J_PWR` (`2×5` shrouded header + `-12V / RED STRIPE` silkscreen keepout) plus `5 × 5 mm` JLCPCB QR square and GitHub URL.
-  - Because `42` `B.Cu` parts are relatively sparse compared to Hi-Hat (`~85`) or FM Drum (`~105`)—provided the board is **wide enough (`>= 12–14 HP`)**—routing all `42` parts cleanly on `B.Cu` between pot/jack rows is straightforward, especially since the `36` interleaved `GND` header pins disappear into a continuous `F.Cu`/`B.Cu` `GND` copper pour.
+  - Because `53` `B.Cu` parts are relatively sparse compared to Hi-Hat (`~85`) or FM Drum (`~105`)—provided the board is **wide enough (`>= 12–14 HP`)**—routing all `53` parts cleanly on `B.Cu` between pot/jack rows is straightforward, especially since the `36` interleaved `GND` header pins disappear into a continuous `F.Cu`/`B.Cu` `GND` copper pour.
 
 ### 3.3 Standalone HP Sizing (`10–12 HP` vs. `14–16 HP`)
 

@@ -58,7 +58,7 @@
         (do_not_autoplace no)
         (hide yes)
         (effects (font (size 1.27 1.27))))
-      (property "ki_fp_filters" "DIP?14*"
+      (property "ki_fp_filters" "DIP?14* SOIC*14*"
         (at 0 0 0)
         (show_name no)
         (do_not_autoplace no)
@@ -4417,7 +4417,7 @@
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 166.37 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/HEF40106B.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
       (at 166.37 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Hex Schmitt trigger inverter"
@@ -4614,7 +4614,7 @@
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 166.37 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/HEF40106B.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
       (at 166.37 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Hex Schmitt trigger inverter"
@@ -4811,7 +4811,7 @@
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 166.37 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/HEF40106B.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
       (at 166.37 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Hex Schmitt trigger inverter"
@@ -5008,7 +5008,7 @@
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 213.36 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/HEF40106B.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
       (at 213.36 38.1 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Hex Schmitt trigger inverter"
@@ -5205,7 +5205,7 @@
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 213.36 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/HEF40106B.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
       (at 213.36 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Hex Schmitt trigger inverter"
@@ -5402,7 +5402,7 @@
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 213.36 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/HEF40106B.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
       (at 213.36 106.68 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Hex Schmitt trigger inverter"
@@ -6027,7 +6027,7 @@
     (property "Description" "Unpolarized capacitor"
       (at 261.62 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "MKS2C041001F00"
+    (property "MPN" "MKS2C041001F00JSSD"
       (at 261.62 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Manufacturer" "WIMA"
@@ -8537,19 +8537,16 @@
     (property "Description" "Resistor"
       (at 133.35 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C105881"
+    (property "LCSC" "C23138"
       (at 133.35 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "RC0603FR-07330RL"
+    (property "MPN" "0603WAF3300T5E"
       (at 133.35 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "YAGEO"
+    (property "Manufacturer" "UNI-ROYAL"
       (at 133.35 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Extended"
-      (at 133.35 259.08 0)
-      (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: 0603WAF3300T5E (C23138, Basic)"
+    (property "JLCPCB_Class" "Basic"
       (at 133.35 259.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9402,7 +9399,7 @@
     (property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
       (at 393.7 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/HEF40106B.pdf"
+    (property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd40106b.pdf"
       (at 393.7 194.31 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Hex Schmitt trigger inverter"

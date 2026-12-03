@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/04/2026 06:35 AM")
+    (date "12/04/2026 08:54 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -141,7 +141,7 @@
         (field
           (name "SKiDL Tag") "C1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:291"))
       (libsource
         (lib "Device")
         (part "C_Polarized"))
@@ -173,7 +173,7 @@
         (field
           (name "SKiDL Tag") "C10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -189,7 +189,7 @@
       (footprint "Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2")
       (fields
         (field
-          (name "MPN") "MKS2C041001F00")
+          (name "MPN") "MKS2C041001F00JSSD")
         (field
           (name "Manufacturer") "WIMA")
         (field
@@ -207,7 +207,7 @@
         (field
           (name "SKiDL Tag") "C11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:347"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:341"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -239,7 +239,7 @@
         (field
           (name "SKiDL Tag") "C12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -271,7 +271,7 @@
         (field
           (name "SKiDL Tag") "C13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -303,7 +303,7 @@
         (field
           (name "SKiDL Tag") "C14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:239"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -337,7 +337,7 @@
         (field
           (name "SKiDL Tag") "C1B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:291"))
       (libsource
         (lib "Device")
         (part "C_Polarized"))
@@ -371,7 +371,7 @@
         (field
           (name "SKiDL Tag") "C2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:291"))
       (libsource
         (lib "Device")
         (part "C_Polarized"))
@@ -405,7 +405,7 @@
         (field
           (name "SKiDL Tag") "C2B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:297"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:291"))
       (libsource
         (lib "Device")
         (part "C_Polarized"))
@@ -437,7 +437,7 @@
         (field
           (name "SKiDL Tag") "C3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -469,7 +469,7 @@
         (field
           (name "SKiDL Tag") "C4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -501,7 +501,7 @@
         (field
           (name "SKiDL Tag") "C5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -533,7 +533,7 @@
         (field
           (name "SKiDL Tag") "C6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -565,7 +565,7 @@
         (field
           (name "SKiDL Tag") "C7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -597,7 +597,7 @@
         (field
           (name "SKiDL Tag") "C8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -629,7 +629,7 @@
         (field
           (name "SKiDL Tag") "C9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:209"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -641,7 +641,7 @@
     (comp
       (ref "D_SIG")
       (value "Tayda_A-1076")
-      (description "Light emitting diode")
+      (description "Dual LED, bidirectional")
       (footprint "LED_THT:LED_D3.0mm")
       (fields
         (field
@@ -655,9 +655,9 @@
         (field
           (name "Silkscreen") "SIG")
         (field
-          (name "Notes") "Tayda A-1076 3mm anti-parallel bipolar Red/Green diffused LED")
+          (name "Notes") "Tayda A-1076 (3ARG4HWC) 3mm anti-parallel bipolar Red/Green diffused LED (pin 2 AK from R_LED, pin 1 KA to GND; + and - AC half-cycles illuminate opposite dies)")
         (field
-          (name "Description") "Light emitting diode")
+          (name "Description") "Dual LED, bidirectional")
         (field
           (name "Footprint") "LED_THT:LED_D3.0mm")
         (field
@@ -665,10 +665,10 @@
         (field
           (name "SKiDL Tag") "D_SIG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:770"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:767"))
       (libsource
         (lib "Device")
-        (part "LED"))
+        (part "LED_Dual_Bidirectional"))
       (sheetpath
         (names "/output_mixer_2/")
         (tstamps "/e85affd8-cd7c-5230-9a38-5988f42a358f/"))
@@ -701,7 +701,7 @@
         (field
           (name "SKiDL Tag") "J_PWR")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:564"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:561"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_02x05_Odd_Even"))
@@ -737,7 +737,7 @@
         (field
           (name "SKiDL Tag") "R1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -773,7 +773,7 @@
         (field
           (name "SKiDL Tag") "R10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -807,7 +807,7 @@
         (field
           (name "SKiDL Tag") "R11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -841,7 +841,7 @@
         (field
           (name "SKiDL Tag") "R11B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -875,7 +875,7 @@
         (field
           (name "SKiDL Tag") "R12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -909,7 +909,7 @@
         (field
           (name "SKiDL Tag") "R12B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -941,7 +941,7 @@
         (field
           (name "SKiDL Tag") "R13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -973,7 +973,7 @@
         (field
           (name "SKiDL Tag") "R14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1005,7 +1005,7 @@
         (field
           (name "SKiDL Tag") "R15")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1037,7 +1037,7 @@
         (field
           (name "SKiDL Tag") "R16")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1069,7 +1069,7 @@
         (field
           (name "SKiDL Tag") "R17")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1101,7 +1101,7 @@
         (field
           (name "SKiDL Tag") "R18")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1133,7 +1133,7 @@
         (field
           (name "SKiDL Tag") "R19")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1169,7 +1169,7 @@
         (field
           (name "SKiDL Tag") "R2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -1201,7 +1201,7 @@
         (field
           (name "SKiDL Tag") "R20")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1233,7 +1233,7 @@
         (field
           (name "SKiDL Tag") "R21")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1265,7 +1265,7 @@
         (field
           (name "SKiDL Tag") "R22")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1297,7 +1297,7 @@
         (field
           (name "SKiDL Tag") "R23")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1329,7 +1329,7 @@
         (field
           (name "SKiDL Tag") "R24")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1361,7 +1361,7 @@
         (field
           (name "SKiDL Tag") "R25")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1393,7 +1393,7 @@
         (field
           (name "SKiDL Tag") "R26")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1425,7 +1425,7 @@
         (field
           (name "SKiDL Tag") "R27")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1457,7 +1457,7 @@
         (field
           (name "SKiDL Tag") "R28")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1489,7 +1489,7 @@
         (field
           (name "SKiDL Tag") "R29")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1525,7 +1525,7 @@
         (field
           (name "SKiDL Tag") "R3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -1557,7 +1557,7 @@
         (field
           (name "SKiDL Tag") "R30")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1589,7 +1589,7 @@
         (field
           (name "SKiDL Tag") "R31")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1621,7 +1621,7 @@
         (field
           (name "SKiDL Tag") "R32")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1653,7 +1653,7 @@
         (field
           (name "SKiDL Tag") "R33")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1685,7 +1685,7 @@
         (field
           (name "SKiDL Tag") "R34")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1717,7 +1717,7 @@
         (field
           (name "SKiDL Tag") "R35")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1749,7 +1749,7 @@
         (field
           (name "SKiDL Tag") "R36")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1781,7 +1781,7 @@
         (field
           (name "SKiDL Tag") "R37")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1797,15 +1797,15 @@
       (footprint "Resistor_SMD:R_1206_3216Metric")
       (fields
         (field
-          (name "LCSC") "C17903")
+          (name "LCSC") "C874067")
         (field
-          (name "MPN") "1206W4F100JT5E")
+          (name "MPN") "SR1206JR-7W10RL")
         (field
-          (name "Manufacturer") "UNI-ROYAL")
+          (name "Manufacturer") "YAGEO")
         (field
-          (name "JLCPCB_Class") "Basic")
+          (name "JLCPCB_Class") "Extended")
         (field
-          (name "Notes") "0.25W sacrificial fuse")
+          (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
         (field
           (name "Description") "Resistor")
         (field
@@ -1815,7 +1815,7 @@
         (field
           (name "SKiDL Tag") "R38")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1831,15 +1831,15 @@
       (footprint "Resistor_SMD:R_1206_3216Metric")
       (fields
         (field
-          (name "LCSC") "C17903")
+          (name "LCSC") "C874067")
         (field
-          (name "MPN") "1206W4F100JT5E")
+          (name "MPN") "SR1206JR-7W10RL")
         (field
-          (name "Manufacturer") "UNI-ROYAL")
+          (name "Manufacturer") "YAGEO")
         (field
-          (name "JLCPCB_Class") "Basic")
+          (name "JLCPCB_Class") "Extended")
         (field
-          (name "Notes") "0.25W sacrificial fuse")
+          (name "Notes") "0.5W surge-rated rail filter; Alt: HP06W2F100JT5E (C2759213)")
         (field
           (name "Description") "Resistor")
         (field
@@ -1849,7 +1849,7 @@
         (field
           (name "SKiDL Tag") "R39")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1885,7 +1885,7 @@
         (field
           (name "SKiDL Tag") "R4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -1917,7 +1917,7 @@
         (field
           (name "SKiDL Tag") "R40")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1949,7 +1949,7 @@
         (field
           (name "SKiDL Tag") "R41")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1985,7 +1985,7 @@
         (field
           (name "SKiDL Tag") "R5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2021,7 +2021,7 @@
         (field
           (name "SKiDL Tag") "R6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2057,7 +2057,7 @@
         (field
           (name "SKiDL Tag") "R7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2093,7 +2093,7 @@
         (field
           (name "SKiDL Tag") "R8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2129,7 +2129,7 @@
         (field
           (name "SKiDL Tag") "R9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:642"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2161,7 +2161,7 @@
         (field
           (name "SKiDL Tag") "R_INS_PROT")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2193,7 +2193,7 @@
         (field
           (name "SKiDL Tag") "R_LED")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:184"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2547,7 +2547,7 @@
         (field
           (name "SKiDL Tag") "U1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:492"))
       (libsource
         (lib "Amplifier_Operational")
         (part "TL074"))
@@ -2581,7 +2581,7 @@
         (field
           (name "SKiDL Tag") "U2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:498"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:492"))
       (libsource
         (lib "Amplifier_Operational")
         (part "TL074"))
@@ -2593,7 +2593,7 @@
     (comp
       (ref "U3")
       (value "OPA1688IDR")
-      (description "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8")
+      (description "Dual SoundPlus high-output-current audio operational amplifier, SOIC-8")
       (footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
       (fields
         (field
@@ -2607,15 +2607,15 @@
         (field
           (name "Notes") "Dual +/-75mA SoundPlus audio op-amp (SOIC-8 JEDEC); replaces NJM4556AM DMP-8")
         (field
-          (name "Description") "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8")
+          (name "Description") "Dual SoundPlus high-output-current audio operational amplifier, SOIC-8")
         (field
           (name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
         (field
-          (name "Datasheet") "http://www.ti.com/lit/ds/symlink/opa1678.pdf")
+          (name "Datasheet") "https://www.ti.com/lit/ds/symlink/opa1688.pdf")
         (field
           (name "SKiDL Tag") "U3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:542"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:537"))
       (libsource
         (lib "Amplifier_Operational")
         (part "OPA1678"))
@@ -2649,7 +2649,7 @@
         (field
           (name "SKiDL Tag") "VD1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:360"))
       (libsource
         (lib "Device")
         (part "D_Schottky"))
@@ -2683,7 +2683,7 @@
         (field
           (name "SKiDL Tag") "VD2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:366"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:360"))
       (libsource
         (lib "Device")
         (part "D_Schottky"))
@@ -2715,7 +2715,7 @@
         (field
           (name "SKiDL Tag") "VD3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -2747,7 +2747,7 @@
         (field
           (name "SKiDL Tag") "VD4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:410"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -2781,7 +2781,7 @@
         (field
           (name "SKiDL Tag") "VD_INS")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:423"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:417"))
       (libsource
         (lib "Diode")
         (part "BAT54S"))
@@ -2817,7 +2817,7 @@
         (field
           (name "SKiDL Tag") "XS1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -2853,7 +2853,7 @@
         (field
           (name "SKiDL Tag") "XS10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:606"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:603"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack3"))
@@ -2889,7 +2889,7 @@
         (field
           (name "SKiDL Tag") "XS2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -2925,7 +2925,7 @@
         (field
           (name "SKiDL Tag") "XS3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -2961,7 +2961,7 @@
         (field
           (name "SKiDL Tag") "XS4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -2997,7 +2997,7 @@
         (field
           (name "SKiDL Tag") "XS5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:606"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:603"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack3"))
@@ -3033,7 +3033,7 @@
         (field
           (name "SKiDL Tag") "XS6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -3069,7 +3069,7 @@
         (field
           (name "SKiDL Tag") "XS7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -3105,7 +3105,7 @@
         (field
           (name "SKiDL Tag") "XS8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -3141,7 +3141,7 @@
         (field
           (name "SKiDL Tag") "XS9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:584"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -3418,7 +3418,7 @@
       (node
         (ref "D_SIG")
         (pin "1")
-        (pintype "PASSIVE"))
+        (pintype "INPUT"))
       (node
         (ref "J_PWR")
         (pin "3")
@@ -4286,7 +4286,7 @@
       (node
         (ref "D_SIG")
         (pin "2")
-        (pintype "PASSIVE"))
+        (pintype "INPUT"))
       (node
         (ref "R_LED")
         (pin "2")

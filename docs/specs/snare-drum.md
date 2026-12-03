@@ -8,7 +8,7 @@
 
 ## Summary & HP Target
 
-The Snare Drum **Standalone module** is an all-analog 3U Eurorack snare drum synthesizer rebuilding Moritz Klein × Erica Synths `EDUSNAR2.sch` (`v2.1`). It preserves the **Reference schematic**'s dual-component synthesis core—a tunable bridged-T drum-body resonator (`U2C`) with external inverting decay feedback loop (`U2D`) and attack pitch-transient/Tune CV modulation (`VT6`/`U1D`), paired with a reverse-breakdown avalanche white-noise generator (`VT2`/`U1A`), Roland 606/808 swing-type BJT noise VCA (`VT4`/`VD7`) with Snappy envelope & CV clamp (`C14`/`VT5`/`R5`), 2nd-order Sallen-Key high-pass filter (`U1B`, `f_c ≈ 3.40 kHz`, `Q ≈ 0.47`), and inverting output mixer (`U1C`)—while modernizing power protection, CV/accent clamping, avalanche-noise trim/fallback, `2× TL074H` op-amp consolidation, and panel ergonomics.
+The Snare Drum **Standalone module** is an all-analog 3U Eurorack snare drum synthesizer rebuilding Moritz Klein × Erica Synths `EDUSNAR2.sch` (`v2.1`). It preserves the **Reference schematic**'s dual-component synthesis core—a tunable bridged-T drum-body resonator (`U2C`) with external inverting decay feedback loop (`U2D`) and attack pitch-transient/Tune CV modulation (`VT6`/`U1D`), paired with a reverse-breakdown avalanche white-noise generator (`VT2`/`U1A`), Roland 606/808 swing-type BJT noise VCA (`VT4`/`VD7`) with Snappy envelope & CV clamp (`C14`/`VT5`/`R5`), equal-capacitor/unequal-resistor 2nd-order Sallen-Key high-pass filter (`U1B`, `f_c ≈ 3.40 kHz`, `Q ≈ 1.07`, damping ratio `ζ ≈ 0.47`), and inverting output mixer (`U1C`)—while modernizing power protection, CV/accent clamping, avalanche-noise trim/fallback, `2× TL074H` op-amp consolidation, and panel ergonomics.
 
 - **Target Width**: **10 HP (`50.50 mm` × `128.50 mm` 3U panel; centered `~48.5 mm` × `108.0 mm` 2-layer sandwich PCB)**
 - **Width Rationale**: Matches [`docs/standards/shared-module-standards.md`](../standards/shared-module-standards.md) (`10 HP`), comfortably housing all 5 full-size potentiometers (`25.0 mm` column pitch, `22.0 mm` row pitch, leaving an `11.66 mm` central spine for `J_PWR`), the manual `TRIG` push-button (`SW1`), buffered Trigger/Accent LED (`D_TRIG`), and a clean `2 + 3` bottom jack bay (`14.5 mm` bottom jack pitch, since 5 jacks in one row would drop below the `12.7 mm` minimum pitch even at `12 HP`).
@@ -52,7 +52,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
    - Consolidate `DA1`–`DA3` (`3× TL072`) into **`2× TL074H` (`SOIC-14`)**—matching Kick Drum's single op-amp BOM line (`TL074` pin-compatible fallback)—while isolating clean audio/CV (`U1`) from trigger/LED/body (`U2`):
      - **`U1` (Clean Audio & CV)**:
        - `U1A` (`pins 1–3`): Avalanche white-noise preamp (stock `DA1A`)
-       - `U1B` (`pins 5–7`): **Sallen-Key HPF unity-gain buffer** — replaces `VT7` (`BC548`) and `R38` (`22k` to `-12V`) while keeping `C17 = C19 = 1nF`, `R35 = 22k`, `R37 = 100k`, and `C20 = 10nF` (`f_c ≈ 3.40 kHz`, `Q ≈ 0.47`), eliminating `V_BE` offset and `-12V` static emitter bias current
+       - `U1B` (`pins 5–7`): **Sallen-Key HPF unity-gain buffer** — replaces `VT7` (`BC548`) and `R38` (`22k` to `-12V`) while keeping `C17 = C19 = 1nF`, `R35 = 22k`, `R37 = 100k`, and `C20 = 10nF` (equal-capacitor, unequal-resistor 2nd-order HPF; `f_c ≈ 3.40 kHz`, `Q = 0.5·√(100k/22k) ≈ 1.07`, damping ratio `ζ ≈ 0.47`), eliminating `V_BE` offset and `-12V` static emitter bias current
        - `U1C` (`pins 8–10`): Inverting output mixer (stock `DA1B`)
        - `U1D` (`pins 12–14`): `TUNE CV` unity-gain buffer (stock `DA2B`)
      - **`U2` (Trigger, LED & Body)**:
@@ -163,7 +163,7 @@ Centered `108.0 mm` PCB (`10.25 mm` top/bottom rail clearance) with `25.0 mm` po
 
 1. **SKiDL & Schematic**: `ERC()` returns `0` errors; `.kicad_sch` generated with `flatness=0.0, auto_stub=True` (`.stub = True` on `-12V`) passes `kicad-cli sch erc` with `0` errors and contains zero `PWR_FLAG` leaks in `.net` or BOM XML.
 2. **Mainboard PCB & Silkscreen**: `kicad-cli pcb drc --severity-all --refill-zones` returns `0` errors and `0` unconnected items; `analyze_pcb.py` clean; `silk_annotator.py --inspect` reports `0` overlaps/tether drift; `-12V / RED STRIPE` callout, `5.0 × 5.0 mm` QR square, and GitHub URL verified on 3D mm-ruler renders.
-3. **BOM / CPL & Gerbers**: `C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, `D_TRIG`, and `TP1–TP7`, `TP_P12`, `TP_N12`, `TP_GND` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
+3. **BOM / CPL & Gerbers**: `C6`, `C7`, `C10`, `VT2_THT`, `J_PWR`, `R1–R5`, `XS1–XS5`, `SW1`, `D_TRIG`, and `TP1–TP7`, `TP_P12`, `TP_N12`, `TP_GND` are cleanly marked `DNP` / excluded from the SMD CPL; `analyze_gerbers.py` clean.
 4. **Front Panel**: Panel DRC returns `0` errors; front/back 3D renders confirm SVG artwork clearance around all cutouts, `M3` slots, and `B.SilkS` QR/URL/metadata; physical fit of Tayda `A-4812` + red round cap (`A-4819`) checked against the locked `12.0 mm` NPTH cutout (`Ø11.5 mm` upper OD / `Ø12.8 mm` captive retention flange) and `12.1 mm` PCB-to-panel stack height.
 5. **Code Quality**: `ruff check` and `ruff format --check` pass on all project Python files.
 

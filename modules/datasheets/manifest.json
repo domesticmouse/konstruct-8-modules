@@ -501,6 +501,23 @@
         ]
       }
     },
+    "0603WAF3300T5E": {
+      "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
+      "manufacturer": "UNI-ROYAL",
+      "description": "330Ω ±1% 100mW 0603 Thick Film Resistor",
+      "value": "330R",
+      "lcsc": "C23138",
+      "status": "ok",
+      "modules": {
+        "combined-unit": [],
+        "hi-hat": [
+          "R_LED_C"
+        ],
+        "snare-drum": [
+          "R24"
+        ]
+      }
+    },
     "0603WAF3301T5E": {
       "file": "UniOhm_0603WAF_1206W4F_Thick_Film_Resistors.pdf",
       "manufacturer": "UNI-ROYAL",
@@ -964,8 +981,6 @@
       "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/6 keywords)",
       "modules": {
         "combined-unit": [
-          "M_R38",
-          "M_R39",
           "R_PWR_F_N",
           "R_PWR_F_P",
           "R_PWR_H_N",
@@ -986,10 +1001,6 @@
         "kick-drum": [
           "R14",
           "R15"
-        ],
-        "output-mixer-2": [
-          "R38",
-          "R39"
         ],
         "snare-drum": [
           "R10",
@@ -1849,7 +1860,7 @@
         ]
       }
     },
-    "MKS2C041001F00": {
+    "MKS2C041001F00JSSD": {
       "manufacturer": "WIMA",
       "description": "Unpolarized capacitor",
       "value": "1uF",
@@ -1861,6 +1872,12 @@
       ],
       "file": "",
       "modules": {
+        "combined-unit": [
+          "F_C19",
+          "H_C16",
+          "M_C11",
+          "S_C10"
+        ],
         "fm-drum": [
           "C19"
         ],
@@ -1880,7 +1897,7 @@
       "manufacturer": "Texas Instruments",
       "description": "Low-Distortion Audio Operational Amplifiers, SOIC-8/VSSOP-8",
       "value": "OPA1688IDR",
-      "datasheet_url": "http://www.ti.com/lit/ds/symlink/opa1678.pdf",
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/opa1688.pdf",
       "downloaded_date": "2026-11-28T11:43:51.170377+00:00",
       "source": "schematic",
       "status": "ok",
@@ -1892,27 +1909,6 @@
         ],
         "output-mixer-2": [
           "U3"
-        ]
-      }
-    },
-    "RC0603FR-07330RL": {
-      "manufacturer": "",
-      "description": "",
-      "value": "",
-      "status": "ok",
-      "error": "No LCSC results for 'RC0603FR-07330RL'",
-      "last_attempt": "2026-11-28T11:55:22.874521+00:00",
-      "failed_providers": [
-        "lcsc"
-      ],
-      "file": "Yageo_RC0603_Thick_Film_Resistors.pdf",
-      "modules": {
-        "combined-unit": [],
-        "hi-hat": [
-          "R_LED_C"
-        ],
-        "snare-drum": [
-          "R24"
         ]
       }
     },
@@ -2267,6 +2263,8 @@
       "verification_details": "No MPN, manufacturer, or description keywords found in PDF (0/14 keywords)",
       "modules": {
         "combined-unit": [
+          "M_R38",
+          "M_R39",
           "R_PWR_HP_N",
           "R_PWR_HP_P",
           "R_PWR_M_N",
@@ -2276,7 +2274,9 @@
           "R11",
           "R11B",
           "R12",
-          "R12B"
+          "R12B",
+          "R38",
+          "R39"
         ]
       }
     },

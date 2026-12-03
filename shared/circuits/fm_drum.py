@@ -633,7 +633,7 @@ def decay_vca_output(
         "1uF",
         ref=r("c19", "C19"),
         footprint="Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
-        mpn="MKS2C041001F00",
+        mpn="MKS2C041001F00JSSD",
     )
     r6 = pot_9mm("A500k", "DECAY", ref=r("r6", "R6"), gnd=gnd)
     r55 = r_0603("470k", ref=r("r55", "R55"))

@@ -107,7 +107,7 @@ def compute_statistics(components: list[dict], nets: dict, bom: list[dict],
         seen_refs.add(c["reference"])
         non_power.append(dict(c, **package.get(c["reference"], {})))
     bom_items = [b for b in bom if not b["dnp"]]
-    dnp_items = [b for b in bom if b["dnp"]]
+    dnp_count = sum(1 for c in non_power if c.get("dnp"))
 
     type_counts = {}
     for comp in non_power:
@@ -150,7 +150,7 @@ def compute_statistics(components: list[dict], nets: dict, bom: list[dict],
     return {
         "total_components": len(non_power),
         "unique_parts": len(bom_items),
-        "dnp_parts": sum(b["quantity"] for b in dnp_items),
+        "dnp_parts": dnp_count,
         "total_nets": len(nets),
         "total_wires": len(wires),
         "total_no_connects": len(no_connects),

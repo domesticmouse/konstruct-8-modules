@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/hi-hat/circuit.py</source>
-    <date>12/04/2026 06:31 AM</date>
+    <date>12/04/2026 08:54 AM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -534,11 +534,10 @@
       <value>"330R"</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
       <fields>
-        (field (name "LCSC") "C105881")
-        (field (name "MPN") "RC0603FR-07330RL")
-        (field (name "Manufacturer") "YAGEO")
-        (field (name "JLCPCB_Class") "Extended")
-        (field (name "Notes") "Alt: 0603WAF3300T5E (C23138, Basic)")
+        (field (name "LCSC") "C23138")
+        (field (name "MPN") "0603WAF3300T5E")
+        (field (name "Manufacturer") "UNI-ROYAL")
+        (field (name "JLCPCB_Class") "Basic")
       </fields>
       <libsource lib="Device" part=""R""/>
     </comp>
@@ -1181,7 +1180,7 @@
       <value>"1uF"</value>
       <footprint>Capacitor_THT:C_Rect_L7.2mm_W5.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2</footprint>
       <fields>
-        (field (name "MPN") "MKS2C041001F00")
+        (field (name "MPN") "MKS2C041001F00JSSD")
         (field (name "Manufacturer") "WIMA")
         (field (name "JLCPCB_Class") "Manual THT")
         (field (name "Tayda") "A-933")
@@ -1364,13 +1363,12 @@
   </components>
   <nets>
     <net code="0" name="+12V">
-      <node ref="TP_P12" pin="1"/>
       <node ref="R27" pin="2"/>
       <node ref="VT6" pin="3"/>
       <node ref="R50" pin="2"/>
-      <node ref="VD_TCV" pin="2"/>
       <node ref="C12" pin="1"/>
       <node ref="R_LED_C" pin="2"/>
+      <node ref="VD_TCV" pin="2"/>
       <node ref="SW1" pin="1"/>
       <node ref="VT1" pin="3"/>
       <node ref="R33" pin="1"/>
@@ -1383,51 +1381,41 @@
       <node ref="VT4" pin="3"/>
       <node ref="C14" pin="1"/>
       <node ref="VD5" pin="2"/>
+      <node ref="TP_P12" pin="1"/>
     </net>
     <net code="1" name="-12V">
-      <node ref="C13" pin="2"/>
-      <node ref="R28" pin="2"/>
       <node ref="U1" pin="11"/>
       <node ref="C15" pin="1"/>
       <node ref="TP_N12" pin="1"/>
       <node ref="C18" pin="1"/>
+      <node ref="C13" pin="2"/>
+      <node ref="R28" pin="2"/>
     </net>
     <net code="2" name="GND">
-      <node ref="C14" pin="2"/>
-      <node ref="DD1" pin="7"/>
-      <node ref="R1" pin="MP"/>
-      <node ref="R31" pin="2"/>
-      <node ref="R11" pin="2"/>
-      <node ref="R20" pin="2"/>
-      <node ref="R3" pin="MP"/>
-      <node ref="VD_TCV" pin="1"/>
-      <node ref="J_PWR" pin="6"/>
-      <node ref="C18" pin="2"/>
       <node ref="C_LED" pin="2"/>
       <node ref="R36" pin="2"/>
       <node ref="XS3" pin="TN"/>
       <node ref="J_PWR" pin="7"/>
-      <node ref="R2" pin="1"/>
       <node ref="XS4" pin="TN"/>
-      <node ref="XS4" pin="S"/>
+      <node ref="R2" pin="1"/>
       <node ref="C15" pin="2"/>
       <node ref="R29" pin="2"/>
       <node ref="XS1" pin="S"/>
       <node ref="R4" pin="MP"/>
       <node ref="J_PWR" pin="8"/>
       <node ref="C12" pin="2"/>
-      <node ref="TP_GND" pin="1"/>
       <node ref="U1" pin="3"/>
       <node ref="VD9" pin="2"/>
       <node ref="C6" pin="2"/>
+      <node ref="TP_GND" pin="1"/>
       <node ref="VD4" pin="2"/>
       <node ref="XS2" pin="S"/>
       <node ref="R_LED_DIS" pin="2"/>
       <node ref="C5" pin="2"/>
       <node ref="C21" pin="2"/>
       <node ref="C4" pin="2"/>
-      <node ref="R25" pin="2"/>
       <node ref="C13" pin="1"/>
+      <node ref="R25" pin="2"/>
       <node ref="R21" pin="2"/>
       <node ref="C3" pin="2"/>
       <node ref="XS5" pin="S"/>
@@ -1453,32 +1441,43 @@
       <node ref="R43" pin="2"/>
       <node ref="XS3" pin="S"/>
       <node ref="J_PWR" pin="5"/>
+      <node ref="XS4" pin="S"/>
       <node ref="R_LED_E" pin="2"/>
+      <node ref="R11" pin="2"/>
+      <node ref="C14" pin="2"/>
+      <node ref="R1" pin="MP"/>
+      <node ref="R31" pin="2"/>
+      <node ref="DD1" pin="7"/>
+      <node ref="R20" pin="2"/>
+      <node ref="R3" pin="MP"/>
+      <node ref="VD_TCV" pin="1"/>
+      <node ref="J_PWR" pin="6"/>
+      <node ref="C18" pin="2"/>
     </net>
     <net code="3" name="PWR_IN_POS">
+      <node ref="J_PWR" pin="9"/>
       <node ref="J_PWR" pin="10"/>
       <node ref="VD2" pin="2"/>
-      <node ref="J_PWR" pin="9"/>
     </net>
     <net code="4" name="PWR_PROT_POS">
-      <node ref="R27" pin="1"/>
       <node ref="VD2" pin="1"/>
+      <node ref="R27" pin="1"/>
     </net>
     <net code="5" name="PWR_IN_NEG">
+      <node ref="J_PWR" pin="1"/>
       <node ref="VD3" pin="1"/>
       <node ref="J_PWR" pin="2"/>
-      <node ref="J_PWR" pin="1"/>
     </net>
     <net code="6" name="PWR_PROT_NEG">
       <node ref="VD3" pin="2"/>
       <node ref="R28" pin="1"/>
     </net>
     <net code="7" name="TRIG_DIFF">
-      <node ref="VD4" pin="1"/>
-      <node ref="R30" pin="1"/>
       <node ref="U1" pin="12"/>
       <node ref="C10" pin="2"/>
       <node ref="VD10" pin="1"/>
+      <node ref="VD4" pin="1"/>
+      <node ref="R30" pin="1"/>
     </net>
     <net code="8" name="TRIG_THRESH">
       <node ref="U1" pin="13"/>
@@ -1486,41 +1485,41 @@
       <node ref="R32" pin="2"/>
     </net>
     <net code="9" name="TRIG_COMP_OUT">
+      <node ref="R35" pin="1"/>
       <node ref="U1" pin="14"/>
       <node ref="TP1" pin="1"/>
-      <node ref="R35" pin="1"/>
     </net>
     <net code="10" name="TRIG_PULSE">
       <node ref="VT4" pin="2"/>
-      <node ref="TP4" pin="1"/>
       <node ref="VD8" pin="2"/>
       <node ref="R_LED_CHG" pin="1"/>
+      <node ref="TP4" pin="1"/>
     </net>
     <net code="11" name="TUNE_DIFF_POS">
+      <node ref="R21" pin="1"/>
       <node ref="R19" pin="2"/>
       <node ref="U1" pin="5"/>
-      <node ref="R21" pin="1"/>
     </net>
     <net code="12" name="TUNE_DIFF_NEG">
+      <node ref="VD_TCV" pin="3"/>
       <node ref="U1" pin="6"/>
       <node ref="R22" pin="1"/>
       <node ref="R18" pin="2"/>
-      <node ref="VD_TCV" pin="3"/>
     </net>
     <net code="13" name="TUNE_DIFF_OUT">
+      <node ref="U1" pin="7"/>
       <node ref="R22" pin="2"/>
       <node ref="VD1" pin="2"/>
-      <node ref="U1" pin="7"/>
     </net>
     <net code="14" name="OSC_MIX">
+      <node ref="R15" pin="2"/>
+      <node ref="R20" pin="1"/>
+      <node ref="R14" pin="2"/>
       <node ref="C7" pin="1"/>
       <node ref="R13" pin="2"/>
       <node ref="R17" pin="2"/>
       <node ref="R12" pin="2"/>
       <node ref="R16" pin="2"/>
-      <node ref="R15" pin="2"/>
-      <node ref="R20" pin="1"/>
-      <node ref="R14" pin="2"/>
     </net>
     <net code="15" name="BP_INV_IN">
       <node ref="R26" pin="1"/>
@@ -1529,22 +1528,22 @@
       <node ref="R24" pin="2"/>
     </net>
     <net code="16" name="BP_OUT">
+      <node ref="TP2" pin="1"/>
+      <node ref="C16" pin="1"/>
       <node ref="R26" pin="2"/>
       <node ref="C11" pin="2"/>
       <node ref="U1" pin="1"/>
-      <node ref="TP2" pin="1"/>
-      <node ref="C16" pin="1"/>
     </net>
     <net code="17" name="VCA_OUT">
+      <node ref="VD6" pin="2"/>
       <node ref="R42" pin="2"/>
       <node ref="C23" pin="1"/>
       <node ref="TP3" pin="1"/>
-      <node ref="VD6" pin="2"/>
     </net>
     <net code="18" name="HP_POS_IN">
+      <node ref="R44" pin="1"/>
       <node ref="C24" pin="2"/>
       <node ref="U1" pin="10"/>
-      <node ref="R44" pin="1"/>
     </net>
     <net code="19" name="HP_INV_IN">
       <node ref="U1" pin="9"/>
@@ -1552,11 +1551,11 @@
       <node ref="R43" pin="1"/>
     </net>
     <net code="20" name="HP_OUT">
+      <node ref="R45" pin="2"/>
+      <node ref="R46" pin="2"/>
       <node ref="R47" pin="1"/>
       <node ref="U1" pin="8"/>
       <node ref="TP7" pin="1"/>
-      <node ref="R45" pin="2"/>
-      <node ref="R46" pin="2"/>
     </net>
     <net code="21" name="TRIG_IN">
       <node ref="R25" pin="1"/>
@@ -1564,13 +1563,13 @@
       <node ref="C10" pin="1"/>
     </net>
     <net code="22" name="ACC_IN">
-      <node ref="XS1" pin="T"/>
       <node ref="R34" pin="1"/>
+      <node ref="XS1" pin="T"/>
     </net>
     <net code="23" name="ACC_BASE">
+      <node ref="VT3" pin="1"/>
       <node ref="VD5" pin="3"/>
       <node ref="R34" pin="2"/>
-      <node ref="VT3" pin="1"/>
     </net>
     <net code="24" name="ACC_EMIT">
       <node ref="R37" pin="1"/>
@@ -1582,16 +1581,16 @@
       <node ref="R38" pin="1"/>
       <node ref="R35" pin="2"/>
     </net>
-    <net code="26" name="SW2_OUT">
+    <net code="26" name="SW1_OUT">
       <node ref="R48" pin="1"/>
       <node ref="SW1" pin="2"/>
     </net>
-    <net code="27" name="SW2_LIM">
+    <net code="27" name="SW1_LIM">
+      <node ref="R49" pin="1"/>
       <node ref="R48" pin="2"/>
       <node ref="C10B" pin="1"/>
-      <node ref="R49" pin="1"/>
     </net>
-    <net code="28" name="SW2_DIFF">
+    <net code="28" name="SW1_DIFF">
       <node ref="VD10" pin="2"/>
       <node ref="VD9" pin="1"/>
       <node ref="C10B" pin="2"/>
@@ -1601,8 +1600,8 @@
       <node ref="R50" pin="1"/>
     </net>
     <net code="30" name="LED_CHG">
-      <node ref="VD11" pin="2"/>
       <node ref="R_LED_CHG" pin="2"/>
+      <node ref="VD11" pin="2"/>
     </net>
     <net code="31" name="LED_ENV">
       <node ref="VT7" pin="1"/>
@@ -1611,12 +1610,12 @@
       <node ref="VD11" pin="1"/>
     </net>
     <net code="32" name="LED_CATH">
-      <node ref="VT7" pin="3"/>
       <node ref="D_TRIG" pin="1"/>
+      <node ref="VT7" pin="3"/>
     </net>
     <net code="33" name="LED_EMIT">
-      <node ref="R_LED_E" pin="1"/>
       <node ref="VT7" pin="2"/>
+      <node ref="R_LED_E" pin="1"/>
     </net>
     <net code="34" name="LED_ANODE">
       <node ref="R_LED_C" pin="1"/>
@@ -1641,15 +1640,15 @@
       <node ref="VD1" pin="1"/>
     </net>
     <net code="39" name="DD1_VDD">
+      <node ref="TP5" pin="1"/>
       <node ref="C8" pin="1"/>
       <node ref="DD1" pin="14"/>
       <node ref="VT1" pin="2"/>
-      <node ref="TP5" pin="1"/>
     </net>
     <net code="40" name="OSC1_IN">
-      <node ref="R5" pin="1"/>
       <node ref="DD1" pin="1"/>
       <node ref="C1" pin="1"/>
+      <node ref="R5" pin="1"/>
     </net>
     <net code="41" name="OSC1_OUT">
       <node ref="R12" pin="1"/>
@@ -1657,9 +1656,9 @@
       <node ref="DD1" pin="2"/>
     </net>
     <net code="42" name="OSC2_IN">
+      <node ref="C2" pin="1"/>
       <node ref="DD1" pin="3"/>
       <node ref="R6" pin="1"/>
-      <node ref="C2" pin="1"/>
     </net>
     <net code="43" name="OSC2_OUT">
       <node ref="DD1" pin="4"/>
@@ -1667,9 +1666,9 @@
       <node ref="R6" pin="2"/>
     </net>
     <net code="44" name="OSC3_IN">
+      <node ref="C3" pin="1"/>
       <node ref="DD1" pin="5"/>
       <node ref="R7" pin="1"/>
-      <node ref="C3" pin="1"/>
     </net>
     <net code="45" name="OSC3_OUT">
       <node ref="DD1" pin="6"/>
@@ -1677,9 +1676,9 @@
       <node ref="R7" pin="2"/>
     </net>
     <net code="46" name="OSC4_IN">
+      <node ref="C4" pin="1"/>
       <node ref="DD1" pin="9"/>
       <node ref="R8" pin="1"/>
-      <node ref="C4" pin="1"/>
     </net>
     <net code="47" name="OSC4_OUT">
       <node ref="DD1" pin="8"/>
@@ -1692,8 +1691,8 @@
       <node ref="DD1" pin="11"/>
     </net>
     <net code="49" name="OSC5_OUT">
-      <node ref="R9" pin="2"/>
       <node ref="DD1" pin="10"/>
+      <node ref="R9" pin="2"/>
       <node ref="R16" pin="1"/>
     </net>
     <net code="50" name="OSC6_IN">
@@ -1702,13 +1701,13 @@
       <node ref="DD1" pin="13"/>
     </net>
     <net code="51" name="OSC6_OUT">
+      <node ref="R17" pin="1"/>
       <node ref="R10" pin="2"/>
       <node ref="DD1" pin="12"/>
-      <node ref="R17" pin="1"/>
     </net>
     <net code="52" name="BP_IN_R">
-      <node ref="R24" pin="1"/>
       <node ref="C7" pin="2"/>
+      <node ref="R24" pin="1"/>
     </net>
     <net code="53" name="BP_MID">
       <node ref="C11" pin="1"/>
@@ -1728,17 +1727,17 @@
       <node ref="VD8" pin="1"/>
     </net>
     <net code="56" name="DECAY_POT_BOT">
+      <node ref="R41" pin="1"/>
       <node ref="R4" pin="3"/>
       <node ref="R4" pin="2"/>
-      <node ref="R41" pin="1"/>
     </net>
     <net code="57" name="DECAY_EMIT">
       <node ref="VT5" pin="2"/>
       <node ref="R41" pin="2"/>
     </net>
     <net code="58" name="DECAY_CV_IN">
-      <node ref="XS3" pin="T"/>
       <node ref="R39" pin="1"/>
+      <node ref="XS3" pin="T"/>
     </net>
     <net code="59" name="DECAY_CV_BASE">
       <node ref="VD7" pin="3"/>
@@ -1746,14 +1745,14 @@
       <node ref="R39" pin="2"/>
     </net>
     <net code="60" name="ENV_BUF_OUT">
+      <node ref="VT6" pin="2"/>
       <node ref="TP6" pin="1"/>
       <node ref="R42" pin="1"/>
-      <node ref="VT6" pin="2"/>
     </net>
     <net code="61" name="VCA_BASE">
+      <node ref="VT2" pin="1"/>
       <node ref="R33" pin="2"/>
       <node ref="C16" pin="2"/>
-      <node ref="VT2" pin="1"/>
     </net>
     <net code="62" name="VCA_EMIT">
       <node ref="R36" pin="1"/>

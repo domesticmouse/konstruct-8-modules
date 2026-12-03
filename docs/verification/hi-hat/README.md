@@ -290,12 +290,12 @@ In Stage 1 you build both the metallic six-oscillator cluster (`Stage 1A`) and t
    - `R32` (`100k`): `+12V` → `U1.13` (`TRIG_THRESH`)
    - `R31` (`33k`): `U1.13` → `GND`
 3. **Manual `TRIG` Parallel Differentiator & Diode-OR (`SW1`)**:
-   - `SW1` (momentary NO): Pin `1` → `+12V`, Pin `2` → `SW2_OUT`
-   - `R48` (`1k`): `SW2_OUT` → `SW2_LIM`
-   - `R49` (`100k`): `SW2_LIM` → `GND`
-   - `C10B` (`10nF`): `SW2_LIM` → `SW2_DIFF`
-   - `VD9` (`1N4148`): Anode → `GND`, Cathode (band) → `SW2_DIFF`
-   - `VD10` (`1N4148`): Anode → `SW2_DIFF`, Cathode (band) → `U1.12` (`TRIG_DIFF`)
+   - `SW1` (momentary NO): Pin `1` → `+12V`, Pin `2` → `SW1_OUT`
+   - `R48` (`1k`): `SW1_OUT` → `SW1_LIM`
+   - `R49` (`100k`): `SW1_LIM` → `GND`
+   - `C10B` (`10nF`): `SW1_LIM` → `SW1_DIFF`
+   - `VD9` (`1N4148`): Anode → `GND`, Cathode (band) → `SW1_DIFF`
+   - `VD10` (`1N4148`): Anode → `SW1_DIFF`, Cathode (band) → `U1.12` (`TRIG_DIFF`)
 4. **Accent Shunt & Trigger Buffer (`VT3`, `VT4`)**:
    - `R50` (`100k`, `ACC` `+12V` normalling): `+12V` → `ACC_IN` *(leave a breadboard jumper slot so you can test `ACC_IN` unpatched vs `GND` vs `+5V`)*
    - `R34` (`1k`): `ACC_IN` → `VT3.B` (`BC558B` pin 2)
