@@ -143,19 +143,19 @@ def _place_zone_1_trigger_accent(
     b.wire(b.pin("VD11", "1"), (91.44, 40.64), (91.44, 73.66))
 
     # Comparator threshold divider R11 (+12V) / R9 (GND), offset right of U1D text
-    b.place("R11", 111.76, 101.60, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.place("R11", 111.76, 97.79, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
     b.power("+12V", 111.76, 91.44, angle=0)
     b.wire((111.76, 91.44), b.pin("R11", "1"))
 
-    b.place("R9", 111.76, 115.57, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    b.power("GND", 111.76, 123.19, angle=0)
-    b.wire(b.pin("R11", "2"), (111.76, 109.22), b.pin("R9", "1"))
-    b.wire(b.pin("R9", "2"), (111.76, 123.19))
-    b.wire((111.76, 109.22), (91.44, 109.22), (91.44, 78.74), b.pin("U1", "13", unit=4))
+    b.place("R9", 111.76, 110.49, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 111.76, 116.84, angle=0)
+    b.wire(b.pin("R11", "2"), (111.76, 104.14), b.pin("R9", "1"))
+    b.wire(b.pin("R9", "2"), (111.76, 116.84))
+    b.wire((111.76, 104.14), (91.44, 104.14), (91.44, 78.74), b.pin("U1", "13", unit=4))
 
     b.wire(b.pin("U1", "14", unit=4), (111.76, 76.20))
     if getattr(b, "has_part", lambda _r: True)("TP1"):
-        b.place("TP1", 111.76, 68.58, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.place("TP1", 111.76, 66.04, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
         b.wire(b.pin("TP1", "1"), (111.76, 76.20))
 
     b.place(
@@ -202,8 +202,8 @@ def _place_zone_1_trigger_accent(
         130.81,
         76.20,
         angle=0,
-        ref_offset=(-1.27, -6.35),
-        val_offset=(-1.27, -3.81),
+        ref_offset=(-1.27, -7.62),
+        val_offset=(-1.27, -5.08),
         ref_justify="right",
         val_justify="right",
     )
@@ -282,7 +282,7 @@ def _place_zone_1_trigger_accent(
         b.pin("VD3", "3"),
     )
 
-    b.place("VT1", 81.28, 134.62, mirror="x", ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.place("VT1", 81.28, 134.62, mirror="x", ref_offset=(3.81, 1.27), val_offset=(3.81, 3.81))
     b.power("GND", 83.82, 143.51, angle=0)
     b.wire(b.pin("VD3", "3"), b.pin("VT1", "1"))
     b.wire(b.pin("VT1", "3"), (83.82, 143.51))
@@ -290,7 +290,7 @@ def _place_zone_1_trigger_accent(
     if getattr(b, "has_part", lambda _r: True)("VD14"):
         b.place(
             "VD14",
-            95.25,
+            96.52,
             129.54,
             angle=0,
             ref_offset=(0.0, -3.81),
@@ -510,8 +510,8 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
 
     b.wire(b.pin("VT4", "2"), (228.60, 58.42), (237.49, 58.42))
     if getattr(b, "has_part", lambda _r: True)("TP4"):
-        b.place("TP4", 232.41, 50.80, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
-        b.wire(b.pin("TP4", "1"), (232.41, 58.42))
+        b.place("TP4", 237.49, 33.02, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
+        b.wire(b.pin("TP4", "1"), (237.49, 40.64))
 
     # Click transient C9 -> VD6 -> R23 -> T_MID
     b.place(
@@ -585,7 +585,7 @@ def _place_zone_2_pitch_envelope(b: SchematicBuilder) -> None:
         ref_justify="left",
         val_justify="left",
     )
-    b.text("TUNE DEPTH", 266.70, 105.41, size=1.27, bold=True, justify="left")
+    b.text("TUNE DEPTH", 259.08, 116.84, size=1.27, bold=True, justify="center")
     b.power("GND", 261.62, 109.22, angle=0)
     b.wire(b.pin("R24", "2"), (261.62, 93.98), b.pin("R4", "1"))
     b.wire(b.pin("R4", "2"), (265.43, 93.98), (261.62, 93.98))
@@ -803,12 +803,12 @@ def _place_zone_4_tone_distortion(
         288.29,
         213.36,
         angle=90,
-        ref_offset=(-3.81, -6.35),
-        val_offset=(-3.81, -3.81),
-        ref_justify="right",
-        val_justify="right",
+        ref_offset=(0.0, -8.89),
+        val_offset=(0.0, -6.35),
+        ref_justify="center",
+        val_justify="center",
     )
-    b.text("TONE", 288.29, 203.20, size=1.27, bold=True, justify="center")
+    b.text("TONE", 288.29, 200.66, size=1.27, bold=True, justify="center")
     b.wire((270.51, 213.36), b.pin("R6", "1"))
     b.label("RES_OUT", 270.51, 213.36, justify="left bottom")
     r6_mp = b.pin("R6", "MP")
@@ -849,9 +849,9 @@ def _place_zone_4_tone_distortion(
     b.wire(b.pin("R31", "2"), (309.88, 233.68))
 
     # Feedback network above U1C
-    b.place("VD7", 327.66, 198.12, angle=180, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
-    b.place("VD8", 327.66, 190.50, angle=0, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
-    b.place("C13", 327.66, 182.88, angle=90, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
+    b.place("VD7", 327.66, 199.39, angle=180, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
+    b.place("VD8", 327.66, 193.04, angle=0, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
+    b.place("C13", 327.66, 186.69, angle=90, ref_offset=(6.35, -1.27), val_offset=(6.35, 1.27))
     b.place(
         "R7",
         327.66,
@@ -864,22 +864,22 @@ def _place_zone_4_tone_distortion(
     )
     b.text("DISTORTION", 327.66, 167.64, size=1.27, bold=True, justify="center")
     r7_mp = b.pin("R7", "MP")
-    b.power("GND", 321.31, 179.07, angle=0)
-    b.wire(r7_mp, (321.31, 179.07))
+    b.power("GND", 320.04, 179.07, angle=0)
+    b.wire(r7_mp, (320.04, 179.07))
 
     b.wire((313.69, 208.28), (313.69, 173.99), b.pin("R7", "1"))
-    b.wire((313.69, 182.88), b.pin("C13", "1"))
-    b.wire((313.69, 190.50), b.pin("VD8", "1"))
-    b.wire((313.69, 198.12), b.pin("VD7", "2"))
+    b.wire((313.69, 186.69), b.pin("C13", "1"))
+    b.wire((313.69, 193.04), b.pin("VD8", "1"))
+    b.wire((313.69, 199.39), b.pin("VD7", "2"))
 
-    b.wire(b.pin("U1", "8", unit=3), (344.17, 210.82), (344.17, 173.99), b.pin("R7", "3"))
+    b.wire(b.pin("U1", "8", unit=3), (346.71, 210.82), (346.71, 173.99), b.pin("R7", "3"))
     b.wire(b.pin("R7", "2"), (335.28, 170.18), (335.28, 173.99))
-    b.wire(b.pin("C13", "2"), (344.17, 182.88))
-    b.wire(b.pin("VD8", "2"), (344.17, 190.50))
-    b.wire(b.pin("VD7", "1"), (344.17, 198.12))
+    b.wire(b.pin("C13", "2"), (346.71, 186.69))
+    b.wire(b.pin("VD8", "2"), (346.71, 193.04))
+    b.wire(b.pin("VD7", "1"), (346.71, 199.39))
 
     # Output TP6 -> R26 -> XS4
-    b.wire((344.17, 210.82), (351.79, 210.82))
+    b.wire((346.71, 210.82), (351.79, 210.82))
     if getattr(b, "has_part", lambda _r: True)("TP6"):
         b.place("TP6", 351.79, 203.20, angle=0, ref_offset=(2.54, -3.81), val_offset=(2.54, -1.27))
         b.wire(b.pin("TP6", "1"), (351.79, 210.82))
@@ -1151,6 +1151,7 @@ def build_kick_drum_schematic(out_dir: Path, base_name: str = "kick_drum") -> Pa
         parts_meta=parts_meta,
         paper="A3",
         title="Konstruct-8 Kick Drum",
+        date="2026-12-03",
         rev="v1.0",
         company="Konstruct-8 Rebuild",
         comments={

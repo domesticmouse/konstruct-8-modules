@@ -57,9 +57,9 @@ ANALYSIS_FILES := \
 	$(ROUTED_TOP_PNG) \
 	$(ROUTED_BOTTOM_PNG)
 
-.PHONY: all circuit schematic pcb production analysis place silk check clean clean-analysis clean-production help
+.PHONY: all circuit schematic pcb production analysis verification place silk check clean clean-analysis clean-production help
 
-all: circuit schematic pcb production analysis
+all: circuit schematic pcb production analysis verification
 
 circuit: $(NET_FILE) $(BOM_XML) $(KICAD_BOM_CSV)
 
@@ -71,13 +71,42 @@ production: $(GERBERS_ZIP) $(PROD_BOM_CSV) $(PROD_CPL_CSV)
 
 analysis: $(ANALYSIS_FILES)
 
+BOARD_DIR := $(notdir $(CURDIR))
+VERIF_DIR := $(REPO_ROOT)/docs/verification/$(BOARD_DIR)
+VERIF_SCH_DIR := $(VERIF_DIR)/schematics
+VERIF_IMG_DIR := $(VERIF_DIR)/images
+VERIF_EXPORT_SCRIPT := $(REPO_ROOT)/.agents/skills/breadboard-verification/scripts/export_stage_svgs.py
+VERIF_STAGES_JSON := $(wildcard $(VERIF_DIR)/stages.json)
+VERIF_CUSTOM_EXPORT := $(wildcard $(VERIF_DIR)/export_kicad_schematics.py)
+VERIF_GEN_DIAGRAMS := $(wildcard $(VERIF_DIR)/generate_diagrams.py)
+VERIF_FULL_SVG := $(VERIF_SCH_DIR)/$(STEM)_full.svg
+VERIF_DIAGRAM_MARKER := $(VERIF_IMG_DIR)/01_verification_roadmap_and_signal_flow.png
+
+VERIF_TARGETS :=
+ifneq ($(VERIF_STAGES_JSON),)
+VERIF_TARGETS += $(VERIF_FULL_SVG)
+else ifneq ($(VERIF_CUSTOM_EXPORT),)
+VERIF_TARGETS += $(VERIF_FULL_SVG)
+endif
+ifneq ($(VERIF_GEN_DIAGRAMS),)
+VERIF_TARGETS += $(VERIF_DIAGRAM_MARKER)
+endif
+
+verification: $(VERIF_TARGETS)
+
 # --- Stage 0: SKiDL netlist, BOMs, and .kicad_sch generation ---
 
-$(NET_FILE): circuit.py schematic.py $(SHARED_CIRCUIT_COMMON) $(CIRCUIT_DEPS) $(SHARED_FOOTPRINTS)
+$(NET_FILE): circuit.py $(SHARED_CIRCUIT_COMMON) $(CIRCUIT_DEPS) $(SHARED_FOOTPRINTS)
 	$(VENV_PYTHON) circuit.py
 
-$(BOM_XML) $(KICAD_BOM_CSV) $(SCH_FILE) $(EXTRA_SCH_FILES): $(NET_FILE)
+$(BOM_XML) $(KICAD_BOM_CSV): $(NET_FILE)
 	@if [ ! -f "$@" ]; then rm -f "$(NET_FILE)" && $(MAKE) "$(NET_FILE)"; fi
+
+$(SCH_FILE): schematic.py $(SCH_DEPS) $(NET_FILE) $(REPO_ROOT)/shared/circuits/sch_builder.py
+	$(VENV_PYTHON) schematic.py
+
+$(EXTRA_SCH_FILES): $(SCH_FILE)
+	@if [ ! -f "$@" ]; then rm -f "$(SCH_FILE)" && $(MAKE) "$(SCH_FILE)"; fi
 
 $(SCH_PDF): $(SCH_FILE) $(EXTRA_SCH_FILES)
 	$(KICAD_CLI) sch export pdf --output "$@" "$(SCH_FILE)"
@@ -137,6 +166,21 @@ $(THERMAL_JSON): $(SCHEMATIC_JSON) $(PCB_JSON)
 	@mkdir -p analysis
 	$(VENV_PYTHON) $(KICAD_SCRIPTS)/analyze_thermal.py --schematic "$(SCHEMATIC_JSON)" --pcb "$(PCB_JSON)" --output "$@"
 
+# --- Verification docs (KiCad stage SVGs & Matplotlib workbench diagrams) ---
+
+ifneq ($(VERIF_STAGES_JSON),)
+$(VERIF_FULL_SVG): $(SCH_FILE) $(EXTRA_SCH_FILES) $(VERIF_STAGES_JSON) $(VERIF_EXPORT_SCRIPT)
+	$(VENV_PYTHON) "$(VERIF_EXPORT_SCRIPT)" --sch "$(SCH_FILE)" --config "$(VERIF_STAGES_JSON)" --out "$(VERIF_SCH_DIR)" --kicad-cli "$(KICAD_CLI)"
+else ifneq ($(VERIF_CUSTOM_EXPORT),)
+$(VERIF_FULL_SVG): $(SCH_FILE) $(EXTRA_SCH_FILES) $(VERIF_CUSTOM_EXPORT)
+	$(VENV_PYTHON) "$(VERIF_CUSTOM_EXPORT)"
+endif
+
+ifneq ($(VERIF_GEN_DIAGRAMS),)
+$(VERIF_DIAGRAM_MARKER): $(VERIF_GEN_DIAGRAMS)
+	MPLCONFIGDIR=/tmp/matplotlib $(VENV_PYTHON) "$(VERIF_GEN_DIAGRAMS)"
+endif
+
 # --- Interactive / verification targets ---
 
 place:
@@ -164,12 +208,13 @@ clean: clean-analysis clean-production
 
 help:
 	@echo "Module targets ($(STEM)):"
-	@echo "  all              Build circuit, schematic, pcb, production, and analysis (default)"
+	@echo "  all              Build circuit, schematic, pcb, production, analysis, and verification (default)"
 	@echo "  circuit          Generate .net netlist, XML BOM, and JLCPCB BOM from circuit.py"
 	@echo "  schematic        Generate .kicad_sch and schematic PDF"
 	@echo "  pcb              Run Stage 1/2 PCB placement, routing, zones, and silkscreen"
 	@echo "  production       Export JLCPCB Gerbers, drills, zip, BOM, and CPL"
 	@echo "  analysis         Run ERC, DRC, CPL check, analyzers, and silk previews"
+	@echo "  verification     Export docs/verification SVGs and workbench diagrams (when present)"
 	@echo "  place            Run Stage 1 --place-only placement and preview"
 	@echo "  silk             Restamp silk_layout.json in place (--silk-only)"
 	@echo "  check            Run strict DRC (--exit-code-violations) and --check-silk"

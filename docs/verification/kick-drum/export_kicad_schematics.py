@@ -180,7 +180,7 @@ STAGE_SPECS: tuple[StageCropSpec, ...] = (
                 fill_opacity=0.14,
             ),
             HighlightBox(
-                x=88.5,
+                x=89.5,
                 y=122.5,
                 w=14.5,
                 h=13.0,
@@ -260,8 +260,8 @@ STAGE_SPECS: tuple[StageCropSpec, ...] = (
         ),
         pills=(
             CalloutPill(
-                x=229.0,
-                y=20.0,
+                x=162.0,
+                y=26.5,
                 w=45.5,
                 h=9.0,
                 lines=(
@@ -287,7 +287,7 @@ STAGE_SPECS: tuple[StageCropSpec, ...] = (
             ),
             CalloutPill(
                 x=233.5,
-                y=121.0,
+                y=122.5,
                 w=43.0,
                 h=11.8,
                 lines=(

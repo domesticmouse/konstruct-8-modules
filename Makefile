@@ -7,6 +7,7 @@ RECURSIVE_TARGETS := \
 	pcb \
 	production \
 	analysis \
+	verification \
 	check \
 	clean \
 	clean-analysis \
@@ -36,12 +37,13 @@ help:
 	@echo "  make [target] [BOARDS=\"...\"]"
 	@echo ""
 	@echo "Recursive targets (runs across all BOARDS):"
-	@echo "  all              Rebuild stale circuit, schematic, PCB, production, and analysis outputs (default)"
+	@echo "  all              Rebuild stale circuit, schematic, PCB, production, analysis, and verification outputs (default)"
 	@echo "  circuit          Regenerate .net netlists and BOM CSVs from circuit.py"
 	@echo "  schematic        Regenerate .kicad_sch and .pdf schematics"
 	@echo "  pcb              Run Stage 1/2 PCB placement, routing, zone fill, and silkscreen"
 	@echo "  production       Export JLCPCB Gerbers, drills, zip, BOM, and CPL"
 	@echo "  analysis         Run ERC, DRC, CPL check, schematic/PCB/gerber/cross/thermal analyzers, and PNGs"
+	@echo "  verification     Regenerate docs/verification KiCad SVGs and workbench PNG diagrams"
 	@echo "  check            Run strict DRC (--exit-code-violations) and silkscreen inspection"
 	@echo "  clean-analysis   Remove generated analysis outputs"
 	@echo "  clean-production Remove generated Gerber/BOM/CPL outputs"
