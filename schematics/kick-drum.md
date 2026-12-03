@@ -5,7 +5,7 @@
 | Field | Value |
 | --- | --- |
 | **Module Title** | DIY EDU KICK DRUM |
-| **Source PDF** | [kick-drum.pdf](kick-drum.pdf) |
+| **Source PDF** | `kick-drum.pdf` (local reference PDF, gitignored) |
 | **Schematic File** | `EDUKICK2.sch` |
 | **Revision** | `v2.0` |
 | **Date** | `2023-06-09` |

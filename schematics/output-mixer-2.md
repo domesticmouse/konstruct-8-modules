@@ -5,7 +5,7 @@
 | Field | Value |
 | --- | --- |
 | **Module Title** | DIY EDU DRUM MIXER *(EDU DIY Output Mixer 2)* |
-| **Source PDF** | [output-mixer-2.pdf](output-mixer-2.pdf) |
+| **Source PDF** | `output-mixer-2.pdf` (local reference PDF, gitignored) |
 | **Schematic File** | `EMIXDR1.sch` |
 | **Boards / Project** | `EMIXDR1M & EMIXDR1C` (Main PCB `EMIXDR1M` + Control PCB `EMIXDR1C`) |
 | **Revision** | `v1.0` |

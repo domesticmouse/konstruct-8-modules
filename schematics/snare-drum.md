@@ -5,7 +5,7 @@
 | Field | Value |
 | --- | --- |
 | **Module Title** | DIY EDU SNARE DRUM |
-| **Source PDF** | [snare-drum.pdf](snare-drum.pdf) |
+| **Source PDF** | `snare-drum.pdf` (local reference PDF, gitignored) |
 | **Schematic File** | `EDUSNAR2.sch` |
 | **Revision** | `v2.1` |
 | **Date** | `2024-04-08` |

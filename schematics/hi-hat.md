@@ -5,7 +5,7 @@
 | Field | Value |
 | --- | --- |
 | **Module Title** | HI-HAT |
-| **Source PDF** | [hi-hat.pdf](hi-hat.pdf) |
+| **Source PDF** | `hi-hat.pdf` (local reference PDF, gitignored) |
 | **Schematic File** | `EDUHHAT2.sch` |
 | **Revision** | `v2.1` |
 | **Date** | `2023-12-04` |

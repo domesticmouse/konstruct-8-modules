@@ -5,7 +5,7 @@
 | Field | Value |
 | --- | --- |
 | **Module Title** | DIY EDU FM DRUM |
-| **Source PDF** | [fm-drum.pdf](fm-drum.pdf) |
+| **Source PDF** | `fm-drum.pdf` (local reference PDF, gitignored) |
 | **Schematic File** | `EDUFMD2.sch` |
 | **Revision** | `v2.0` |
 | **Date** | `2025-02-24` |
