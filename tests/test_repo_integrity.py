@@ -91,6 +91,29 @@ class TestRepoIntegrity(unittest.TestCase):
         actual_pdfs = {p.name for p in ds_dir.glob("*.pdf")}
         self.assertEqual(actual_pdfs, referenced_pdfs, "Orphaned PDFs in modules/datasheets/")
 
+    def test_vendored_skill_scripts_exist(self) -> None:
+        skills_dir = REPO_ROOT / ".agents" / "skills"
+        expected_scripts = (
+            skills_dir / "kicad" / "scripts" / "analyze_schematic.py",
+            skills_dir / "kicad" / "scripts" / "analyze_pcb.py",
+            skills_dir / "kicad" / "scripts" / "analyze_gerbers.py",
+            skills_dir / "kicad" / "scripts" / "cross_analysis.py",
+            skills_dir / "kicad" / "scripts" / "analyze_thermal.py",
+            skills_dir / "kicad-schematic-layout" / "scripts" / "sch_builder.py",
+            skills_dir / "kicad-silkscreen-markup" / "scripts" / "render_silk_preview.py",
+            skills_dir / "kicad-silkscreen-markup" / "scripts" / "silk_annotator.py",
+            skills_dir / "kicad-silkscreen-markup" / "scripts" / "silk_layout.py",
+            skills_dir / "bom" / "scripts" / "translate_bom_pnp.py",
+            skills_dir / "breadboard-verification" / "scripts" / "export_stage_svgs.py",
+        )
+        for script in expected_scripts:
+            self.assertTrue(script.is_file(), f"Missing vendored skill script: {script}")
+
+        self.assertFalse(
+            (REPO_ROOT / "shared" / "circuits" / "sch_builder.py").exists(),
+            "Stale duplicate shared/circuits/sch_builder.py should stay removed",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

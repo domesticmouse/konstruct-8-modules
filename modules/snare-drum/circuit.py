@@ -14,7 +14,6 @@ from shared.circuits.env import configure_skidl_env, register_footprint_paths  #
 
 configure_skidl_env(MODULE_DIR)
 
-from schematic import build_snare_drum_schematic  # noqa: E402
 from skidl import Net  # noqa: E402
 
 from shared.circuits.blocks import power_input  # noqa: E402
@@ -23,7 +22,7 @@ from shared.circuits.snare_drum import SNARE_POWER_REFS, snare_drum_voice  # noq
 
 
 def main() -> None:
-    """Build the Snare Drum circuit, run ERC, export netlist/BOMs, and generate .kicad_sch."""
+    """Build the Snare Drum circuit, run ERC, and export netlist/BOMs."""
     register_footprint_paths()
 
     vp = Net("+12V")
@@ -37,7 +36,6 @@ def main() -> None:
         MODULE_DIR / "kicad",
         "snare_drum",
         [vp, vm, gnd],
-        schematic_builder=build_snare_drum_schematic,
     )
 
 

@@ -1,4 +1,4 @@
-"""SKiDL export pipeline: ERC, netlist, BOMs, and post-netlist KiCad 10 .kicad_sch."""
+"""SKiDL export pipeline: ERC, netlist, BOMs, and optional KiCad 10 `.kicad_sch` emission."""
 
 import builtins
 import csv
@@ -66,13 +66,14 @@ def _ensure_kicad_project_files(out_dir: Path, base_name: str) -> None:
 def export_module(
     kicad_dir: str | Path,
     base_name: str,
-    power_rails: Sequence[Net],
+    power_rails: Sequence[Net] = (),
     *,
     top_name: str | None = None,
     sch_mode: str = "labels",
     schematic_builder: Callable[[Path, str], Path | None] | None = None,
+    emit_schematic: bool = False,
 ) -> None:
-    """Run ERC, export netlist/BOMs cleanly, then emit KiCad 10 `.kicad_sch`."""
+    """Run ERC, export netlist/BOMs cleanly, and optionally emit KiCad 10 `.kicad_sch`."""
     out_dir = Path(kicad_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
     _ensure_kicad_project_files(out_dir, base_name)
@@ -93,6 +94,9 @@ def export_module(
         raise RuntimeError(f'Found (lib "NO_LIB") in {net_path}; symbol library read failed.')
     if "PWR_FLAG" in net_text or "PWR_FLAG" in xml_text:
         raise RuntimeError("PWR_FLAG leaked into .net or _bom.xml output.")
+
+    if schematic_builder is None and not emit_schematic:
+        return
 
     for stale_sch in out_dir.glob("*.kicad_sch"):
         stale_sch.unlink()

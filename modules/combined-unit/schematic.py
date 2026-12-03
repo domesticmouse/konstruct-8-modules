@@ -970,6 +970,11 @@ def build_combined_unit_schematic(out_dir: Path, base_name: str = "combined_unit
 
 
 if __name__ == "__main__":
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from shared.circuits.env import configure_kicad_env
+
+    configure_kicad_env()
     kicad_dir = Path(__file__).resolve().parent / "kicad"
     sch = build_combined_unit_schematic(kicad_dir, "combined_unit")
     verify_schematic(sch, kicad_dir / "combined_unit.net")

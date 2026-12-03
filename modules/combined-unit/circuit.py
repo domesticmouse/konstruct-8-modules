@@ -135,7 +135,7 @@ def combined_power_input(
 
 
 def main() -> None:
-    """Build the Combined unit circuit, run ERC, export netlist/BOMs, and generate .kicad_sch."""
+    """Build the Combined unit circuit, run ERC, and export netlist/BOMs."""
     register_footprint_paths()
 
     gnd = Net("GND")
@@ -273,8 +273,6 @@ def main() -> None:
         tag="output_mixer_2",
     )
 
-    from schematic import build_combined_unit_schematic
-
     export_module(
         MODULE_DIR / "kicad",
         "combined_unit",
@@ -293,7 +291,6 @@ def main() -> None:
             vm_hp,
             gnd,
         ],
-        schematic_builder=build_combined_unit_schematic,
     )
 
 

@@ -8,18 +8,25 @@
 REPO_ROOT := $(abspath ../..)
 
 VENV_PYTHON ?= $(REPO_ROOT)/.venv/bin/python
+ifeq ($(wildcard /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli),)
+KICAD_PYTHON ?= python3
+KICAD_CLI ?= kicad-cli
+else
 KICAD_PYTHON ?= /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3
 KICAD_CLI ?= /Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli
+endif
 
-KICAD_SCRIPTS := $(REPO_ROOT)/.agents/skills/kicad/scripts
-SILK_PREVIEW := $(REPO_ROOT)/.agents/skills/kicad-silkscreen-markup/scripts/render_silk_preview.py
+# Vendored skill toolchains pinned in skills-lock.json (override via make vars if needed).
+KICAD_SCRIPTS ?= $(REPO_ROOT)/.agents/skills/kicad/scripts
+SCH_BUILDER ?= $(REPO_ROOT)/.agents/skills/kicad-schematic-layout/scripts/sch_builder.py
+SILK_PREVIEW ?= $(REPO_ROOT)/.agents/skills/kicad-silkscreen-markup/scripts/render_silk_preview.py
+VERIF_EXPORT_SCRIPT ?= $(REPO_ROOT)/.agents/skills/breadboard-verification/scripts/export_stage_svgs.py
 
 SHARED_CIRCUIT_COMMON := \
 	$(REPO_ROOT)/shared/circuits/blocks.py \
 	$(REPO_ROOT)/shared/circuits/env.py \
 	$(REPO_ROOT)/shared/circuits/export.py \
-	$(REPO_ROOT)/shared/circuits/parts.py \
-	$(REPO_ROOT)/shared/circuits/sch_builder.py
+	$(REPO_ROOT)/shared/circuits/parts.py
 
 SHARED_LAYOUT_FILES := $(wildcard $(REPO_ROOT)/shared/layout/*.py)
 SHARED_FOOTPRINTS := $(wildcard $(REPO_ROOT)/shared/footprints/Eurorack_Custom.pretty/*.kicad_mod)
@@ -76,7 +83,6 @@ BOARD_DIR := $(notdir $(CURDIR))
 VERIF_DIR := $(REPO_ROOT)/docs/verification/$(BOARD_DIR)
 VERIF_SCH_DIR := $(VERIF_DIR)/schematics
 VERIF_IMG_DIR := $(VERIF_DIR)/images
-VERIF_EXPORT_SCRIPT := $(REPO_ROOT)/.agents/skills/breadboard-verification/scripts/export_stage_svgs.py
 VERIF_STAGES_JSON := $(wildcard $(VERIF_DIR)/stages.json)
 VERIF_GEN_DIAGRAMS := $(wildcard $(VERIF_DIR)/generate_diagrams.py)
 VERIF_FULL_SVG := $(VERIF_SCH_DIR)/$(STEM)_full.svg
@@ -92,7 +98,7 @@ endif
 
 verification: $(VERIF_TARGETS)
 
-# --- Stage 0: SKiDL netlist, BOMs, and .kicad_sch generation ---
+# --- Stage 0: SKiDL netlist/BOMs (circuit.py) and .kicad_sch generation (schematic.py) ---
 
 $(NET_FILE): circuit.py $(SHARED_CIRCUIT_COMMON) $(CIRCUIT_DEPS) $(SHARED_FOOTPRINTS)
 	$(VENV_PYTHON) circuit.py
@@ -100,7 +106,7 @@ $(NET_FILE): circuit.py $(SHARED_CIRCUIT_COMMON) $(CIRCUIT_DEPS) $(SHARED_FOOTPR
 $(BOM_XML) $(KICAD_BOM_CSV): $(NET_FILE)
 	@if [ ! -f "$@" ]; then rm -f "$(NET_FILE)" && $(MAKE) "$(NET_FILE)"; fi
 
-$(SCH_FILE): schematic.py $(SCH_DEPS) $(NET_FILE) $(REPO_ROOT)/shared/circuits/sch_builder.py
+$(SCH_FILE): schematic.py $(SCH_DEPS) $(NET_FILE) $(SCH_BUILDER) $(REPO_ROOT)/shared/circuits/env.py
 	$(VENV_PYTHON) schematic.py
 
 $(EXTRA_SCH_FILES): $(SCH_FILE)
@@ -184,8 +190,9 @@ place:
 silk:
 	$(KICAD_PYTHON) layout.py --silk-only
 
-check: $(PCB_FILE)
+check: $(SCH_FILE) $(EXTRA_SCH_FILES) $(PCB_FILE)
 	@mkdir -p analysis
+	$(KICAD_CLI) sch erc --severity-all --exit-code-violations --format json --output "$(ERC_JSON)" "$(SCH_FILE)"
 	$(KICAD_CLI) pcb drc --severity-all --refill-zones --exit-code-violations --format json --output "$(DRC_JSON)" "$(PCB_FILE)"
 	$(KICAD_PYTHON) layout.py --check-silk
 
@@ -212,7 +219,7 @@ help:
 	@echo "  verification     Export docs/verification SVGs and workbench diagrams (when present)"
 	@echo "  place            Run Stage 1 --place-only placement and preview"
 	@echo "  silk             Restamp silk_layout.json in place (--silk-only)"
-	@echo "  check            Run strict DRC (--exit-code-violations) and --check-silk"
+	@echo "  check            Run strict ERC/DRC (--exit-code-violations) and --check-silk"
 	@echo "  clean-analysis   Remove generated analysis/*.json, CSV, and PNG artifacts"
 	@echo "  clean-production Remove generated production/gerbers and JLCPCB zip/BOM/CPL"
 	@echo "  clean            Remove all generated circuit, schematic, PCB, production, and analysis files"

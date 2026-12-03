@@ -1539,6 +1539,11 @@ def build_snare_drum_schematic(out_dir: Path, base_name: str = "snare_drum") -> 
 
 
 if __name__ == "__main__":
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from shared.circuits.env import configure_kicad_env
+
+    configure_kicad_env()
     kicad_dir = Path(__file__).resolve().parent / "kicad"
     sch = build_snare_drum_schematic(kicad_dir, "snare_drum")
     verify_schematic(sch, kicad_dir / "snare_drum.net")

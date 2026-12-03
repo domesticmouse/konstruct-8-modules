@@ -728,14 +728,9 @@ class SchematicBuilder:
         """Load and cache a KiCad 10 symbol definition."""
         if lib_id not in self._lib_symbols:
             lib_name, sym_name = lib_id.split(":", 1)
-            lib_sym, by_unit = load_kicad10_symbol(
+            self._lib_symbols[lib_id] = load_kicad10_symbol(
                 lib_name, sym_name, self.symbol_dir
             )
-            if lib_id == "4xxx:40106":
-                for pr in _find_children(lib_sym, "property"):
-                    if str(pr[1]) == "ki_fp_filters" and "SOIC" not in str(pr[2]):
-                        pr[2] = Quoted(f"{pr[2]} SOIC*14*".strip())
-            self._lib_symbols[lib_id] = (lib_sym, by_unit)
         return self._lib_symbols[lib_id]
 
     def _unit_pins(self, lib_id: str, unit: int) -> list[PinDef]:

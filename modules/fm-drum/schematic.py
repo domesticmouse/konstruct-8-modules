@@ -2116,6 +2116,11 @@ def build_fm_drum_schematic(out_dir: Path, base_name: str = "fm_drum") -> Path:
 
 
 if __name__ == "__main__":
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from shared.circuits.env import configure_kicad_env
+
+    configure_kicad_env()
     kicad_dir = Path(__file__).resolve().parent / "kicad"
     sch = build_fm_drum_schematic(kicad_dir, "fm_drum")
     verify_schematic(sch, kicad_dir / "fm_drum.net")

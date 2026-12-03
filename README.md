@@ -132,8 +132,9 @@ For full engineering rules and circuit-level diffs, see [Shared Module Standards
 
 ### Prerequisites
 
-- **KiCad 10** (`KICAD_CLI` and `KICAD_PYTHON` default to `/Applications/KiCad/KiCad.app/...` on macOS and can be overridden on the `make` command line).
+- **KiCad 10** (`KICAD_CLI` and `KICAD_PYTHON` auto-detect macOS `/Applications/KiCad/KiCad.app/...` or fall back to `kicad-cli`/`python3` on `PATH` and standard Linux/Windows locations, and can be overridden via environment variables or `make` arguments alongside `KICAD10_SYMBOL_DIR`/`KICAD10_FOOTPRINT_DIR`).
 - **Python 3.14+ virtualenv** at `.venv/` (with `skidl`, analyzer, and Pillow dependencies; overridable via `VENV_PYTHON`).
+- **Vendored skill toolchains** under `.agents/skills/` (pinned in [`skills-lock.json`](skills-lock.json)) provide the schematic builder (`kicad-schematic-layout`), schematic/PCB/Gerber/thermal analyzers (`kicad`), silkscreen renderer/inspector (`kicad-silkscreen-markup`), JLCPCB BOM/CPL translator (`bom`), and verification SVG exporter (`breadboard-verification`), overridable via [`shared/module.mk`](shared/module.mk).
 
 ### Common Commands
 
@@ -146,7 +147,7 @@ Run from the repository root ([`Makefile`](Makefile) recurses across all modules
 - `make production`: Export JLCPCB Gerbers, Excellon drills, zip archives, BOMs, and BOM-filtered CPLs into each module's `production/` directory.
 - `make analysis`: Run ERC, DRC, CPL export check, schematic/PCB/Gerber/cross/thermal analyzers, and full-board PNG previews into each module's `analysis/` directory.
 - `make verification`: Regenerate targeted KiCad stage SVGs and Matplotlib workbench diagrams under [`docs/verification/`](docs/verification/README.md).
-- `make check`: Run strict KiCad DRC (`--exit-code-violations`) and `layout.py --check-silk` across all boards.
+- `make check`: Run strict KiCad ERC and DRC (`--exit-code-violations`) plus `layout.py --check-silk` across all boards.
 - `make clean-analysis` / `make clean-production` / `make clean`: Remove generated analysis, production, or all build artifacts while preserving curated source files (`*.py`, `placement.json`, `silk_layout.json`, `kicad/*.kicad_pro`, `modules/datasheets/`, `production/tayda_tht_bom.md`, `analysis/manifest.json`, and `analysis/*_review.md`).
 - `make help`: Print all root targets and variables.
 
@@ -162,7 +163,7 @@ Run from the repository root ([`Makefile`](Makefile) recurses across all modules
 ## Repository Layout
 
 - [`modules/`](modules/): Per-board SKiDL/pcbnew sources (`circuit.py`, `schematic.py`, `layout.py`), placement/silkscreen configs, KiCad projects/PDFs, JLCPCB + Tayda production outputs, analyzer reports/renders, and deduplicated shared component datasheets ([`modules/datasheets/`](modules/datasheets/)).
-- [`shared/`](shared/): Reusable SKiDL `@subcircuit` blocks (`circuits/`), PCB placement/routing/silkscreen/production helpers (`layout/`), custom footprints (`footprints/`), and shared build rules ([`module.mk`](shared/module.mk)).
+- [`shared/`](shared/): Reusable SKiDL `@subcircuit` blocks (`circuits/`), PCB placement/routing/silkscreen/production helpers (`layout/`), custom footprints (`footprints/`), and shared build rules ([`module.mk`](shared/module.mk) invoking lockfile-pinned `.agents/skills/` scripts).
 - [`schematics/`](schematics/): Extracted Markdown circuit descriptions for the **Reference schematics** (original PDFs in `manuals/` and `schematics/*.pdf` are gitignored and not tracked).
 - [`docs/`](docs/): Locked module **Design specs** ([`docs/specs/`](docs/specs/)), cross-module standards ([`docs/standards/`](docs/standards/shared-module-standards.md)), comparison audits ([`docs/research/`](docs/research/)), and Erica Synths Labor breadboard verification guides + GitHub Pages builder ([`docs/verification/`](docs/verification/README.md)).
 - [`tests/`](tests/): Automated unit and repository-integrity tests (`python -m unittest discover -s tests`).

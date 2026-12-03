@@ -22,7 +22,7 @@ from shared.circuits.parts import pot_9mm_trimmer  # noqa: E402
 
 
 def main() -> None:
-    """Build the Output Mixer 2 circuit, run ERC, export netlist/BOMs, and generate .kicad_sch."""
+    """Build the Output Mixer 2 circuit, run ERC, and export netlist/BOMs."""
     register_footprint_paths()
 
     vp_mix = Net("+12V_MIX")
@@ -42,13 +42,10 @@ def main() -> None:
         pot_factory=pot_9mm_trimmer,
     )
 
-    from schematic import build_output_mixer_2_schematic
-
     export_module(
         MODULE_DIR / "kicad",
         "output_mixer_2",
         [vp_mix, vm_mix, vp_hp, vm_hp, gnd],
-        schematic_builder=build_output_mixer_2_schematic,
     )
 
 

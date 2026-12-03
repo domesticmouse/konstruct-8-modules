@@ -44,7 +44,7 @@ help:
 	@echo "  production       Export JLCPCB Gerbers, drills, zip, BOM, and CPL"
 	@echo "  analysis         Run ERC, DRC, CPL check, schematic/PCB/gerber/cross/thermal analyzers, and PNGs"
 	@echo "  verification     Regenerate docs/verification KiCad SVGs and workbench PNG diagrams"
-	@echo "  check            Run strict DRC (--exit-code-violations) and silkscreen inspection"
+	@echo "  check            Run strict ERC/DRC (--exit-code-violations) and silkscreen inspection"
 	@echo "  clean-analysis   Remove generated analysis outputs"
 	@echo "  clean-production Remove generated Gerber/BOM/CPL outputs"
 	@echo "  clean            Remove all generated intermediary, production, and analysis files"
