@@ -24,7 +24,7 @@ Because the rebuilt PCBs consolidate op-amps (`2× TL072 → 1× TL074H`), upgra
 | Module | Type | Design Spec | Breadboard Guide | Status |
 | --- | --- | --- | --- | --- |
 | **Kick Drum** | **Voice** (10 HP) | [`docs/specs/kick-drum.md`](../specs/kick-drum.md) | [`kick-drum/README.md`](kick-drum/README.md) | **Ready (Start Here)** |
-| **Snare Drum** | **Voice** (10 HP) | [`docs/specs/snare-drum.md`](../specs/snare-drum.md) | *(planned)* | Pending Kick Drum sign-off |
+| **Snare Drum** | **Voice** (10 HP) | [`docs/specs/snare-drum.md`](../specs/snare-drum.md) | [`snare-drum/README.md`](snare-drum/README.md) | **Ready** |
 | **Hi-Hat** | **Voice** (8 HP) | [`docs/specs/hi-hat.md`](../specs/hi-hat.md) | *(planned)* | Pending |
 | **FM Drum** | **Voice** (16 HP) | [`docs/specs/fm-drum.md`](../specs/fm-drum.md) | *(planned)* | Pending |
 | **Output Mixer 2** | **Mixer** (12 HP) | [`docs/specs/output-mixer-2.md`](../specs/output-mixer-2.md) | *(planned)* | Pending |
