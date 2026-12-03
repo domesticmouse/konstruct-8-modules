@@ -1,7 +1,8 @@
 # Kick Drum — Breadboard Verification Guide (Erica Synths EDU Labor)
 
 > **Goal**: Verify the rebuilt Konstruct-8 **Kick Drum** **Voice** (`modules/kick-drum/`) on a solderless breadboard using your **Erica Synths mki x es.EDU DIY Labor (Assembled)**, loose potentiometers, and standard through-hole parts — confirming the core synthesis topology, `1× TL074` op-amp consolidation, `SW1` (`SWEEP`), `SW2` (manual `TRIG` OR), `+12V` `ACC` normalling, and all 7 potentiometer wirings (including the flipped CW-bright `TONE` pot) before ordering prototype PCBs.  
-> **Primary Sources**: [`shared/circuits/kick_drum.py`](../../../shared/circuits/kick_drum.py), [`shared/circuits/blocks.py`](../../../shared/circuits/blocks.py), [`modules/kick-drum/kicad/kick_drum.net`](../../../modules/kick-drum/kicad/kick_drum.net), [`docs/specs/kick-drum.md`](../../specs/kick-drum.md), and [`docs/research/standalone-modules-vs-reference-schematics.md`](../../research/standalone-modules-vs-reference-schematics.md).
+> **Primary Sources**: [`shared/circuits/kick_drum.py`](../../../shared/circuits/kick_drum.py), [`shared/circuits/blocks.py`](../../../shared/circuits/blocks.py), [`modules/kick-drum/kicad/kick_drum.net`](../../../modules/kick-drum/kicad/kick_drum.net), [`docs/specs/kick-drum.md`](../../specs/kick-drum.md), and [`docs/research/standalone-modules-vs-reference-schematics.md`](../../research/standalone-modules-vs-reference-schematics.md).  
+> **Full KiCad Schematic (A3 Vector SVG)**: [`schematics/kick_drum_full.svg`](schematics/kick_drum_full.svg) *(plus stage-by-stage annotated KiCad crops embedded inside Stages 0–5A below)*.
 
 ---
 
@@ -172,11 +173,16 @@ Assigning fixed column bands across a standard 830-point breadboard keeps signal
 
 ## 5. Incremental Build & Test Steps
 
-![Stage-by-Stage Kick Drum Breadboard Schematics](images/05_stage_by_stage_schematics.png)
+![Compact One-Page Stage-by-Stage Breadboard Cheat Sheet](images/05_stage_by_stage_schematics.png)
 
 ![Expected Scope Waveforms and Stage 5A Audit Verification Curves](images/06_expected_waveforms_and_audit_ab.png)
 
+> [!TIP]
+> **Reading the Embedded KiCad Schematics Below**: Each build stage embeds a cropped, 1:1 vector export from `kick_drum.kicad_sch`. **Gray dashed boxes** mark PCB protection/power-entry parts you can omit on the breadboard (`J_PWR`, `BAT54S`), **rose dashed boxes** mark optional Stage 5B `V_EBO` diodes (`VD13`–`VD15`), and **green/amber/crimson pills** show exact Erica Synths Labor hookups.
+
 ### Stage 0: Labor Setup & Power Rail Check
+
+![KiCad Schematic — Stage 0 Power Rails and U1E Decoupling](schematics/stage0_power_decoupling.svg)
 
 1. Power **OFF** the Erica Synths Labor.
 2. Bridge any split middle gaps on your breadboard's top and bottom power buses, then tie the top `-` bus and bottom `-` bus together with a black jumper (`GND`).
@@ -195,6 +201,8 @@ Assigning fixed column bands across a standard 830-point breadboard keeps signal
 ---
 
 ### Stage 1: Bridged-T Resonator & Decay Loop (`U1A`, `U1B`, `R2`, `R1`) — First Sound!
+
+![KiCad Schematic — Stage 1 Bridged-T Resonator and Decay Feedback Loop](schematics/stage1_resonator_decay.svg)
 
 1. **Park unused op-amps safely**: Temporarily wire `U1C` and `U1D` as unity buffers so they cannot oscillate:
    - `U1` Pin 10 (`+`) → `GND`, `U1` Pin 9 (`-`) → `U1` Pin 8 (`OUT`)
@@ -224,6 +232,8 @@ Assigning fixed column bands across a standard 830-point breadboard keeps signal
 ---
 
 ### Stage 2: Trigger Comparator, Manual `TRIG` OR (`SW2`) & Accent (`U1D`, `VT1`, `VT2`)
+
+![KiCad Schematic — Stage 2 Trigger Comparator, Manual TRIG, and Accent Shunt](schematics/stage2_trigger_accent.svg)
 
 1. **Power OFF**. Remove the temporary `U1D` unity-follower jumpers (`12→GND`, `13→14`) and remove the temporary `OSC → 10nF → R21` connection.
 2. **External Trigger Differentiator & Comparator (`U1D`)**:
@@ -263,6 +273,8 @@ Assigning fixed column bands across a standard 830-point breadboard keeps signal
 
 ### Stage 3: Pitch-Sweep Envelope, `SWEEP` (`SW1`), Click & `PITCH CV` (`VT3`–`VT5`)
 
+![KiCad Schematic — Stage 3 Pitch-Sweep Envelope, SWEEP Range, and Beater Click](schematics/stage3_pitch_envelope_click.svg)
+
 1. **Power OFF**.
 2. **Envelope Charging & `SW1` (`SWEEP`)**:
    - `VD4` (`1N4148`): Anode → `TRIG_PULSE` (`VT2.E` / `TP5`), Cathode (band) → `PITCH_ENV_CAP`
@@ -294,6 +306,8 @@ Assigning fixed column bands across a standard 830-point breadboard keeps signal
 
 ### Stage 4: Tone LPF (Flipped CW-Bright `R6`), Soft-Clip Distortion (`U1C`, `R7`) & Output
 
+![KiCad Schematic — Stage 4 Tone Low-Pass Filter, Soft-Clip Overdrive, and 1k Output](schematics/stage4_tone_distortion_output.svg)
+
 1. **Power OFF**. Remove the temporary `U1C` unity-follower jumpers (`10→GND`, `9→8`) and move the temporary `1k` monitor wire off `TP2` (`U1.1`).
 2. **Passive RC Tone Filter (`R6`, `C12`)**:
    - **`R6` (`TONE`, `B50k`, Flipped CW-Bright)**: Tie Pins `1 + 2` → `U1.1` (`RES_OUT`), Pin `3` → `U1.10` (`TONE_OUT`)
@@ -317,6 +331,8 @@ Assigning fixed column bands across a standard 830-point breadboard keeps signal
 Before freezing the PCB revision, use this working breadboard to empirically validate two open Category 2 findings from [`docs/research/standalone-modules-vs-reference-schematics.md`](../../research/standalone-modules-vs-reference-schematics.md):
 
 #### 5A. `D_TRIG` LED Stretcher Loading A/B Test (CRITICAL Audit Finding)
+
+![KiCad Schematic — Stage 5A Buffered Trigger LED Stretcher Audit Experiment](schematics/stage5a_led_indicator.svg)
 
 1. **Record Unloaded Baseline**: Measure peak voltage at `TP5` (`TRIG_PULSE`) and `TP4` (`PITCH_ENV`) with `OSC` set to `+5V` (and `+3.3V` via a `10k`/`18k` divider if testing 3.3V triggers), `ACC_IN` unpatched (`+12V` via `R34`), and `SW1` in both `SHORT` and `LONG`.
 2. **Add Current `blocks.py` LED Circuit**:

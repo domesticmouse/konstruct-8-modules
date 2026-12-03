@@ -504,7 +504,7 @@ def _render_page(src_md: Path, rel_out_html: Path, nav_items: list[tuple[str, st
         f'<a href="{GITHUB_REPO}" target="_blank" rel="noopener">GitHub Repo &#8599;</a>'
     )
 
-    page_title = _extract_title(raw, "Konstruct-8 Hardware Verification")
+    page_title = _extract_title(raw, "Konstruct-8 Modules · Verification")
     brand_href = "./" if depth == 0 else root_prefix
 
     return f"""<!DOCTYPE html>
@@ -512,7 +512,7 @@ def _render_page(src_md: Path, rel_out_html: Path, nav_items: list[tuple[str, st
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(page_title)} · Konstruct-8</title>
+  <title>{html.escape(page_title)} · Konstruct-8 Modules · Verification</title>
   <style>
 {CSS}  </style>
 </head>
@@ -520,7 +520,7 @@ def _render_page(src_md: Path, rel_out_html: Path, nav_items: list[tuple[str, st
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="{html.escape(brand_href, quote=True)}">
-        Konstruct-8 <span>· Verification</span>
+        Konstruct-8 Modules <span>· Verification</span>
       </a>
       <nav class="nav" aria-label="Verification sections">
         {"".join(nav_links)}
