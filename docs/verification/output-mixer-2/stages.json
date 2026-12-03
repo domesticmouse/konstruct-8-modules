@@ -1,0 +1,319 @@
+{
+  "full_filename": "output_mixer_2_full.svg",
+  "stages": [
+    {
+      "filename": "stage0_power_decoupling.svg",
+      "x0": 15.24,
+      "y0": 168.91,
+      "x1": 168.50,
+      "y1": 293.00,
+      "pad": 2.5,
+      "boxes": [
+        {
+          "x": 18.0,
+          "y": 179.0,
+          "w": 92.5,
+          "h": 99.0,
+          "stroke": "#64748B",
+          "fill": "#94A3B8",
+          "fill_opacity": 0.14
+        },
+        {
+          "x": 54.0,
+          "y": 203.0,
+          "w": 51.0,
+          "h": 49.5,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.11
+        },
+        {
+          "x": 111.0,
+          "y": 182.0,
+          "w": 56.5,
+          "h": 96.5,
+          "stroke": "#15803D",
+          "fill": "#22C55E",
+          "fill_opacity": 0.12
+        }
+      ],
+      "pills": [
+        {
+          "x": 18.0,
+          "y": 283.5,
+          "w": 75.0,
+          "h": 8.5,
+          "lines": [
+            "OMIT IN STAGES 0-4 (J_PWR, VD1/2, R11/12, C1-C4)",
+            "Feed +-12V & GND from Erica Synths Labor rails directly"
+          ],
+          "stroke": "#64748B",
+          "fill": "#F1F5F9",
+          "text_color": "#334155"
+        },
+        {
+          "x": 96.0,
+          "y": 283.5,
+          "w": 71.5,
+          "h": 8.5,
+          "lines": [
+            "STAGE 5B SPLIT RAIL AUDIT (rose box):",
+            "R11B/R12B (10R) + C1B/C2B (47uF) on +-12V_HP"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        },
+        {
+          "x": 112.5,
+          "y": 220.5,
+          "w": 53.5,
+          "h": 11.2,
+          "lines": [
+            "WIRE ON BREADBOARD:",
+            "U1/U2: 4 (+12V), 11 (-12V) + C5-C8",
+            "U3: 8 (+12V), 4 (-12V) + C9/C10"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage1a_inputs_pots.svg",
+      "x0": 15.24,
+      "y0": 15.24,
+      "x1": 142.24,
+      "y1": 165.10,
+      "pad": 2.5,
+      "boxes": [
+        {
+          "x": 85.0,
+          "y": 133.5,
+          "w": 55.0,
+          "h": 29.0,
+          "stroke": "#15803D",
+          "fill": "#22C55E",
+          "fill_opacity": 0.08
+        }
+      ],
+      "pills": [
+        {
+          "x": 86.5,
+          "y": 135.0,
+          "w": 52.0,
+          "h": 11.5,
+          "lines": [
+            "POT WIRING (R1-R9 = A100k DIVIDER):",
+            "Pin 1=GND, Pin 2=Wiper, Pin 3=IN",
+            "R5-R8 tap IN1-4 pre-fader (before R1-R4)"
+          ],
+          "stroke": "#1D4ED8",
+          "fill": "#EFF6FF",
+          "text_color": "#1E3A8A"
+        },
+        {
+          "x": 86.5,
+          "y": 148.5,
+          "w": 52.0,
+          "h": 12.0,
+          "lines": [
+            "STAGE 1 LABOR HOOKUPS:",
+            "OSC (audio sine/sq) -> IN 1 / IN 2 / RETURN",
+            "Start with Ch 1-2 + R9 (Ch 3-4 optional)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage1b_summers_aux.svg",
+      "x0": 147.32,
+      "y0": 15.24,
+      "x1": 281.94,
+      "y1": 165.10,
+      "pad": 2.5,
+      "boxes": [],
+      "pills": [
+        {
+          "x": 227.0,
+          "y": 28.0,
+          "w": 52.5,
+          "h": 14.0,
+          "lines": [
+            "STAGE 1 FIRST SOUND (U1A):",
+            "5-ch inverting summer (-1x gain)",
+            "Park U1D/U2/U3 unused sections first",
+            "TP1 (U1.1) -> 1k -> Labor AMP (LOW!)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        },
+        {
+          "x": 227.0,
+          "y": 46.0,
+          "w": 52.5,
+          "h": 11.2,
+          "lines": [
+            "PRE-FADER AUX SEND (U1B + U1C):",
+            "U1B (-1x) + U1C (-1x) = +1x non-inv",
+            "Probe TP_SEND (U1.8) -> R29 (470R)"
+          ],
+          "stroke": "#1D4ED8",
+          "fill": "#EFF6FF",
+          "text_color": "#1E3A8A"
+        }
+      ]
+    },
+    {
+      "filename": "stage2_overdrive_drive.svg",
+      "x0": 287.02,
+      "y0": 15.24,
+      "x1": 406.40,
+      "y1": 120.65,
+      "pad": 2.5,
+      "boxes": [],
+      "pills": [
+        {
+          "x": 360.5,
+          "y": 48.0,
+          "w": 44.5,
+          "h": 14.0,
+          "lines": [
+            "SOFT-CLIP MAKEUP (U1D):",
+            "VD3/VD4 anti-parallel -> GND",
+            "Gain = 1 + 100k/15k = 7.67x",
+            "Matches -1x phase at TP1/TP2"
+          ],
+          "stroke": "#7C3AED",
+          "fill": "#FAF5FF",
+          "text_color": "#4C1D95"
+        },
+        {
+          "x": 296.0,
+          "y": 102.0,
+          "w": 46.0,
+          "h": 14.0,
+          "lines": [
+            "DRIVE POT (R10 = B100k):",
+            "1=DRIVE_CCW (TP1, dry)",
+            "2=Wiper -> U2D.12 buffer",
+            "3=DRIVE_CW (TP2, 7.67x clip)"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    },
+    {
+      "filename": "stage3_insert_led.svg",
+      "x0": 168.00,
+      "y0": 168.91,
+      "x1": 292.10,
+      "y1": 294.50,
+      "pad": 1.5,
+      "boxes": [
+        {
+          "x": 225.5,
+          "y": 203.0,
+          "w": 17.5,
+          "h": 31.0,
+          "stroke": "#BE123C",
+          "fill": "#FB7185",
+          "fill_opacity": 0.12
+        }
+      ],
+      "pills": [
+        {
+          "x": 223.0,
+          "y": 176.0,
+          "w": 66.5,
+          "h": 14.0,
+          "lines": [
+            "INSERT FX & C11 ERRATUM FIX:",
+            "Jumper U2D.14 (TP_INS) -> C11 (1uF film)",
+            "C11 + R30 (100k) = 1.59 Hz HPF (fixes",
+            "EMIXDR1.sch PDF floating-input bug)"
+          ],
+          "stroke": "#0F766E",
+          "fill": "#F0FDFA",
+          "text_color": "#134E4A"
+        },
+        {
+          "x": 169.5,
+          "y": 261.0,
+          "w": 52.0,
+          "h": 11.2,
+          "lines": [
+            "D_SIG BIPOLAR R/G LED (U2A):",
+            "Breadboard: 2x anti-parallel Red+Green LEDs",
+            "Dark <+-2V, glows ~2.9mA @ +-5V mix"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        },
+        {
+          "x": 169.5,
+          "y": 283.0,
+          "w": 118.0,
+          "h": 11.2,
+          "lines": [
+            "STAGE 5A VD_INS (BAT54S) AUDIT (rose box):",
+            "Omit VD_INS in Stage 3; in Stage 5A wire Pin 2=+12V_MIX, Pin 1=-12V_MIX (NEVER GND!)",
+            "Verify +-10V bipolar pass-through and check warm I_R DC offset at TP_POST"
+          ],
+          "stroke": "#BE123C",
+          "fill": "#FFF1F2",
+          "text_color": "#881337"
+        }
+      ]
+    },
+    {
+      "filename": "stage4_line_phones_outputs.svg",
+      "x0": 295.91,
+      "y0": 124.46,
+      "x1": 406.40,
+      "y1": 246.38,
+      "pad": 2.5,
+      "boxes": [],
+      "pills": [
+        {
+          "x": 357.5,
+          "y": 130.0,
+          "w": 47.0,
+          "h": 14.0,
+          "lines": [
+            "DUAL-MONO LINE OUT (U2C):",
+            "Gain = -0.33x (+0.33x net), fc=219kHz",
+            "R40/R41 (470R) -> XS10 TRS Tip+Ring",
+            "Probe XS10 -> Labor AMP (start LOW)"
+          ],
+          "stroke": "#C2410C",
+          "fill": "#FFF7ED",
+          "text_color": "#7C2D12"
+        },
+        {
+          "x": 357.5,
+          "y": 173.5,
+          "w": 47.0,
+          "h": 14.0,
+          "lines": [
+            "HEADPHONE OUT (U3 OPA1688IDR):",
+            "Breadboard: SOIC-8 breakout or TL072",
+            "(high-Z only; no mono-TS plug in XS5!)",
+            "R38/R39 = 10R on Tip & Ring"
+          ],
+          "stroke": "#15803D",
+          "fill": "#F0FDF4",
+          "text_color": "#14532D"
+        }
+      ]
+    }
+  ]
+}
