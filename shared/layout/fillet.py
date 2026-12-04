@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 import pcbnew
 
 if TYPE_CHECKING:
-    from .router import GridRouter
+    from .astar import GridRouter
 
 _SAFETY_MM = 0.01
 _CELL_SIZE_MM = 5.0

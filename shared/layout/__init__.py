@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from .astar import GridRouter
 from .bootstrap import FP_DIR, KICAD_CLI, KICAD_PYTHON, custom_fp_dirs, ensure_kicad_python
+from .grid import OccupancyGrid, extract_keepout_circles, extract_pad_geometry
 from .netlist import parse_netlist, parse_schematic_unit1_uuids, parse_sexpr
 from .preview import render_board_previews, render_zoomed_silk_previews
 from .production import export_mainboard_production
@@ -13,12 +15,16 @@ try:
 except ModuleNotFoundError:
     __all__ = [
         "FP_DIR",
+        "GridRouter",
         "KICAD_CLI",
         "KICAD_PYTHON",
+        "OccupancyGrid",
         "StandaloneBoardConfig",
         "custom_fp_dirs",
         "ensure_kicad_python",
         "export_mainboard_production",
+        "extract_keepout_circles",
+        "extract_pad_geometry",
         "parse_netlist",
         "parse_schematic_unit1_uuids",
         "parse_sexpr",
@@ -45,15 +51,7 @@ else:
         sync_placement_from_pcb,
         validate_placement,
     )
-    from .router import (
-        GridRouter,
-        add_track,
-        add_via,
-        extract_keepout_circles,
-        extract_pad_geometry,
-        pour_gnd_zones,
-        route_and_pour_board,
-    )
+    from .router import route_and_pour_board
     from .silk import (
         apply_silk_layout_file,
         apply_value_silkscreen,
@@ -63,12 +61,14 @@ else:
         sync_silk_layout_from_pcb,
     )
     from .standalone import build_standalone_board, run_standalone_cli
+    from .zones import add_track, add_via, pour_gnd_zones
 
     __all__ = [
         "FP_DIR",
         "GridRouter",
         "KICAD_CLI",
         "KICAD_PYTHON",
+        "OccupancyGrid",
         "StandaloneBoardConfig",
         "add_fiducials",
         "add_keepout_guides",

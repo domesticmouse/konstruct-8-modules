@@ -46,6 +46,7 @@ class TestBuildSite(unittest.TestCase):
                 if p.is_file() and p.suffix in {".py", ".pyc", ".json"}
             ]
             self.assertEqual(leaked, [], f"Build leaked non-web files into _site: {leaked}")
+            self.assertFalse((out_dir / "_diagram_lib.py").exists())
 
 
 if __name__ == "__main__":

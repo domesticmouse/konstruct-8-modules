@@ -2,155 +2,47 @@
 
 from __future__ import annotations
 
+import sys
+from functools import partial
 from pathlib import Path
 
 import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch
+
+_VERIF_ROOT = Path(__file__).resolve().parents[1]
+if str(_VERIF_ROOT) not in sys.path:
+    sys.path.insert(0, str(_VERIF_ROOT))
+
+from _diagram_lib import (  # noqa: E402
+    BG,
+    BORDER,
+    C_GND,
+    C_LABOR,
+    C_OMIT,
+    C_PWR_NEG,
+    C_PWR_POS,
+    C_S1,
+    C_S2,
+    C_S3,
+    C_S4,
+    C_S5,
+    DPI,
+    MUTED,
+    TEXT,
+    arrow,
+    card,
+    draw_opamp,
+    draw_tp_circle,
+    setup_fig,
+)
 
 OUT_DIR = Path(__file__).resolve().parent / "images"
-DPI = 200
 
-# Color palette (matches Kick Drum verification docs)
-BG = "#FAFBFD"
-CARD_BG = "#FFFFFF"
-BORDER = "#CBD5E1"
-TEXT = "#0F172A"
-MUTED = "#475569"
-
-C_PWR_POS = "#DC2626"  # +12V red
-C_PWR_NEG = "#0284C7"  # -12V blue
-C_GND = "#334155"  # GND dark slate
-C_S1 = "#1D4ED8"  # Stage 1 Body Resonator & Decay (blue)
-C_S2 = "#7C3AED"  # Stage 2 Trigger & Accent (purple)
-C_S3 = "#0F766E"  # Stage 3 Attack Env & Tune CV (teal)
-C_S4 = "#C2410C"  # Stage 4 Noise, VCA, HPF & Mixer (amber/orange)
-C_S5 = "#BE123C"  # Stage 5 Audit / Warnings (crimson)
-C_OMIT = "#94A3B8"  # Omitted for breadboard (slate gray)
-C_LABOR = "#15803D"  # Erica Synths Labor utilities (green)
-
-
-def _setup_fig(
-    width: float, height: float, title: str, subtitle: str
-) -> tuple[plt.Figure, plt.Axes]:
-    """Create a borderless full-canvas figure with consistent header styling."""
-    fig = plt.figure(figsize=(width, height), dpi=DPI, facecolor=BG)
-    ax = fig.add_axes((0.0, 0.0, 1.0, 1.0), facecolor=BG)
-    ax.set_xlim(0.0, width)
-    ax.set_ylim(0.0, height)
-    ax.axis("off")
-
-    ax.add_patch(patches.Rectangle((0.0, height - 0.85), width, 0.85, facecolor="#0F172A", lw=0))
-    ax.text(
-        0.35,
-        height - 0.34,
-        title,
-        color="#FFFFFF",
-        fontsize=15.0,
-        fontweight="bold",
-        va="center",
-        family="DejaVu Sans",
-    )
-    ax.text(
-        0.35,
-        height - 0.64,
-        subtitle,
-        color="#CBD5E1",
-        fontsize=9.6,
-        va="center",
-        family="DejaVu Sans",
-    )
-    ax.text(
-        width - 0.35,
-        height - 0.48,
-        "Konstruct-8 Rebuild · Snare Drum",
-        color="#94A3B8",
-        fontsize=9.3,
-        ha="right",
-        va="center",
-        family="DejaVu Sans",
-    )
-    return fig, ax
-
-
-def _card(
-    ax: plt.Axes,
-    x: float,
-    y: float,
-    w: float,
-    h: float,
-    *,
-    title: str = "",
-    accent: str = BORDER,
-    fill: str = CARD_BG,
-    lw: float = 1.4,
-    dashed: bool = False,
-    title_fontsize: float = 9.3,
-) -> None:
-    """Draw a rounded card with an optional colored header strip."""
-    ls = "--" if dashed else "-"
-    box = FancyBboxPatch(
-        (x, y),
-        w,
-        h,
-        boxstyle="round,pad=0.0,rounding_size=0.10",
-        facecolor=fill,
-        edgecolor=accent,
-        linewidth=lw,
-        linestyle=ls,
-    )
-    ax.add_patch(box)
-    if title:
-        hdr_h = 0.34
-        ax.add_patch(
-            FancyBboxPatch(
-                (x, y + h - hdr_h),
-                w,
-                hdr_h,
-                boxstyle="round,pad=0.0,rounding_size=0.08",
-                facecolor=accent,
-                edgecolor=accent,
-                linewidth=0.5,
-            )
-        )
-        ax.add_patch(patches.Rectangle((x, y + h - hdr_h), w, hdr_h * 0.4, facecolor=accent, lw=0))
-        ax.text(
-            x + 0.14,
-            y + h - hdr_h / 2.0,
-            title,
-            color="#FFFFFF",
-            fontsize=title_fontsize,
-            fontweight="bold",
-            va="center",
-            family="DejaVu Sans",
-        )
-
-
-def _arrow(
-    ax: plt.Axes,
-    x1: float,
-    y1: float,
-    x2: float,
-    y2: float,
-    color: str = TEXT,
-    lw: float = 1.6,
-    ls: str = "-",
-    rad: float = 0.0,
-) -> None:
-    """Draw a clean directional arrow between two canvas points."""
-    arr = FancyArrowPatch(
-        (x1, y1),
-        (x2, y2),
-        arrowstyle="-|>,head_length=5.5,head_width=3.2",
-        color=color,
-        linewidth=lw,
-        linestyle=ls,
-        connectionstyle=f"arc3,rad={rad}",
-        shrinkA=2,
-        shrinkB=2,
-    )
-    ax.add_patch(arr)
+_setup_fig = partial(setup_fig, module_name="Snare Drum")
+_card = card
+_arrow = arrow
 
 
 def build_01_roadmap() -> None:
@@ -1129,46 +1021,33 @@ def _draw_opamp(
     ax: plt.Axes, cx: float, cy: float, label: str, col: str, *, flip_inputs: bool = False
 ) -> None:
     """Draw a right-facing op-amp triangle centered at (cx, cy)."""
-    pts = np.array([[cx - 0.30, cy + 0.28], [cx - 0.30, cy - 0.28], [cx + 0.30, cy]])
-    ax.add_patch(patches.Polygon(pts, closed=True, facecolor="#FFFFFF", edgecolor=col, lw=1.8))
-    top_sym, bot_sym = ("-", "+") if flip_inputs else ("+", "-")
-    ax.text(
-        cx - 0.22,
-        cy + 0.12,
-        top_sym,
-        color=col,
-        fontsize=9.0 if flip_inputs else 8.5,
-        fontweight="bold",
-        va="center",
-    )
-    ax.text(
-        cx - 0.22,
-        cy - 0.12,
-        bot_sym,
-        color=col,
-        fontsize=8.5 if flip_inputs else 9.5,
-        fontweight="bold",
-        va="center",
-    )
-    ax.text(
-        cx - 0.03, cy, label, color=TEXT, fontsize=7.1, fontweight="bold", ha="center", va="center"
-    )
-
-
-def _draw_tp(ax: plt.Axes, x: float, y: float, label: str, col: str) -> None:
-    """Draw a test-point loop callout."""
-    ax.add_patch(patches.Circle((x, y), 0.07, facecolor="#FEF08A", edgecolor=col, lw=1.4, zorder=8))
-    ax.text(
-        x,
-        y + 0.13,
+    draw_opamp(
+        ax,
+        cx,
+        cy,
         label,
-        color=col,
-        fontsize=6.9,
-        fontweight="bold",
-        ha="center",
-        va="bottom",
-        zorder=9,
+        col,
+        flip_inputs=flip_inputs,
+        half_w=0.30,
+        half_h=0.28,
+        lw=1.8,
+        sign_dx=0.22,
+        sign_dy=0.12,
+        top_sign_fs=9.0 if flip_inputs else 8.5,
+        bot_sign_fs=8.5 if flip_inputs else 9.5,
+        label_dx=0.03,
+        label_fs=7.1,
     )
+
+
+_draw_tp = partial(
+    draw_tp_circle,
+    radius=0.07,
+    lw=1.4,
+    label_dy=0.13,
+    fontsize=6.9,
+    text_zorder=9,
+)
 
 
 def build_05_schematics() -> None:
