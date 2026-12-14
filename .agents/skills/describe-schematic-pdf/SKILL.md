@@ -10,9 +10,29 @@ description: >-
 
 # Describe Schematic PDF
 
-Extract a complete, rebuild-ready Markdown circuit specification from a vector schematic PDF using [render_schematic_tiles.py](./scripts/render_schematic_tiles.py) for high-resolution visual inspection and [verify_circuit_md.py](./scripts/verify_circuit_md.py) for BOM/netlist verification. Follow the exact output schema in [references/markdown-spec-format.md](./references/markdown-spec-format.md).
+Extract a complete, rebuild-ready Markdown circuit specification from a vector schematic PDF using [render_schematic_tiles.py](./scripts/render_schematic_tiles.py) for high-resolution visual inspection and [verify_circuit_md.baml](./scripts/verify_circuit_md/baml_src/verify_circuit_md.baml) for BOM/netlist verification. Follow the exact output schema in [references/markdown-spec-format.md](./references/markdown-spec-format.md).
 
-**Platform & Prerequisites:** `render_schematic_tiles.py` requires macOS with Xcode Command Line Tools (`swift` / `PDFKit` / `CoreGraphics`); `verify_circuit_md.py` is cross-platform Python 3.9+ with zero external packages.
+## Prerequisites & Tool Audit
+
+Before running any step, audit that `python3`, `swift` (macOS Xcode Command Line Tools), and `baml` are installed and on `PATH`:
+
+```bash
+python3 --version
+xcode-select -p && swift --version
+baml --version
+```
+
+If `baml --version` fails with a sandbox or `~/.baml` permission error (or `command not found` due to a sandboxed `$HOME` path), retry with `BypassSandbox: true` before concluding `baml` is missing.
+
+- **Python 3 (`python3`)**: `brew install python` (macOS). Ensure Homebrew is initialized in `~/.zshrc` (`eval "$(/opt/homebrew/bin/brew shellenv)"`) and reload with `source ~/.zshrc`.
+- **Tile & crop renderer (`render_schematic_tiles.py` — macOS only)**: Requires Xcode Command Line Tools (`swift` / `PDFKit` / `CoreGraphics`). If missing, guide the user to run `xcode-select --install` and confirm `swift --version`.
+- **BOM/netlist validator (`scripts/verify_circuit_md` — BAML CLI, tested with `baml-cli 0.27.0`)**:
+  - **macOS / Linux (Homebrew)**: `brew install baml`
+  - **macOS / Linux (install script)**: `curl -fsSL https://pkg.boundaryml.com/install.sh | sh -s`
+  - **Arch Linux**: `yay -S baml-bin`
+  - **Windows (PowerShell)**: `irm https://pkg.boundaryml.com/install.ps1 | iex`
+  - **Shell configuration**: If installed via the shell script and not found on `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc` (or `~/.bashrc`), reload with `source ~/.zshrc`, and re-run `baml --version`.
+  - **Sandbox & first-run note**: The first `baml` invocation downloads the toolchain into `~/.baml/` (requiring network access), and every run reads `~/.baml/state.toml`. Run with `BypassSandbox: true` if `~/.baml` is sandbox-restricted.
 
 ## Steps
 
@@ -45,7 +65,7 @@ Extract a complete, rebuild-ready Markdown circuit specification from a vector s
 6. **Verify BOM/netlist parity and clean up**
    Run the automated validator and fix every reported error until it exits `0` with `Errors=0`:
    ```bash
-   python3 .agents/skills/describe-schematic-pdf/scripts/verify_circuit_md.py <out.md> [--readme README.md]
+   baml run --project-dir .agents/skills/describe-schematic-pdf/scripts/verify_circuit_md -- <out.md> [--readme README.md]
    ```
    Remove temporary tiles once verified:
    ```bash

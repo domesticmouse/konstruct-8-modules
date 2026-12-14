@@ -13,6 +13,32 @@ description: >-
 
 Use this workflow when turning a KiCad `.net` netlist into a fully placed, routed, copper-poured, and DRC-clean `.kicad_pcb` via Python (`pcbnew`).
 
+## Prerequisites & Tool Audit
+
+Before generating or verifying a PCB, audit that `python3`, KiCad 10 (`kicad-cli` and `pcbnew`), and `ruff` are installed and on `PATH` (plus `baml` if verifying a paired `.kicad_sch`):
+
+```bash
+python3 --version
+kicad-cli --version
+ruff --version
+# Optional (only when verifying a paired .kicad_sch via skidl's verify_schematic):
+baml --version
+```
+
+Retry with `BypassSandbox: true` on macOS if a sandbox blocks `/Applications/KiCad` or `~/.baml` before concluding a tool is missing.
+
+- **KiCad 10 (`kicad-cli` & bundled `pcbnew`)**:
+  - **macOS (Homebrew)**: `brew install --cask kicad`
+  - **Linux**: `sudo apt install kicad` / `sudo dnf install kicad`
+  - **Shell configuration (macOS)**: KiCad installs `kicad-cli` inside its app bundle rather than on default `PATH`. Guide the user to add:
+    ```bash
+    export PATH="/Applications/KiCad/KiCad.app/Contents/MacOS:$PATH"
+    ```
+    to `~/.zshrc` (or `~/.bashrc`), reload with `source ~/.zshrc`, and verify `kicad-cli --version`.
+- **`python3` & `ruff`**:
+  - **macOS / Linux (Homebrew)**: `brew install python ruff` (ensure `eval "$(/opt/homebrew/bin/brew shellenv)"` is in `~/.zshrc` / `~/.bashrc` on Apple Silicon macOS).
+- **Optional `baml`**: `brew install baml` (or `curl -fsSL https://pkg.boundaryml.com/install.sh | sh -s` with `$HOME/.local/bin` on `PATH`).
+
 ## Workflow Steps
 
 1. **Self-bootstrap to KiCad's Python runtime**:
@@ -32,16 +58,18 @@ Use this workflow when turning a KiCad `.net` netlist into a fully placed, route
    Place panel-mounted controls on `F.Cu` aligned to panel bushing coordinates (applying footprint-origin-to-bushing mechanical offsets), and place headers, test points, and SMDs on `B.Cu`. Leave `>= 1.5–2.0 mm` silkscreen label corridors between SMD passive rows and adjacent IC/THT keepouts so local labels stay within `3.5 mm` tether bounds. See [routing_and_dfm_patterns.md](./references/routing_and_dfm_patterns.md).
 
 5. **Route with DFM-safe rules and pour `GND` zones**:
-   - Call `route_and_pour_board()` (or use `GridRouter` + `pour_gnd_zones()` directly) to handle IC decoupling/escapes, immediate `B.Cu` SMD `GND` vias, automatic retry promotion of blocked nets, `9 mm` board-wide `GND` stitching vias, and `F.Cu`/`B.Cu` zone fills (`Edge.Cuts` pullback, `QR_BOX` keepouts).
-   - Pre-place immediate `GND` stitching vias for every `B.Cu` SMD `GND` pad before signal routing so signal traces never box in ground pads, verifying straight stubs with `line_passable()`.
+   - Call `route_and_pour_board()` (or use `GridRouter` + `pour_gnd_zones()` / `stitch_gnd_voids()` directly) to handle IC decoupling/escapes, immediate primary-side SMD `GND` vias, automatic retry promotion of blocked nets, board-wide `GND` stitching vias, and `F.Cu`/`B.Cu` zone fills (`Edge.Cuts` pullback, `QR_BOX` and thermal heatsink keepouts).
+   - Pre-place local `GND` stitching vias before general signal routing for **any** primary-side SMD `GND` pad sitting inside dense routing channels (on `F.Cu` or `B.Cu`, especially crystal load caps and IC decoupling caps), verifying straight stubs with `line_passable()`.
    - Reserve outward IC escape stubs `0.05–0.55 mm` beyond actual outer pad edges (`x0 - 0.55` / `x1 + 0.55`, never `cx ± 0.55` inside the pad) and pre-route decoupling cap power connections before general routing.
    - Block via centers inside exact SMD pad extents expanded by via radius (`margin=0.32` -> `0.50 mm` `can_place_via()` check radius), and use exact Euclidean pad-box clearance in `mark_pad_box()` to avoid blocking adjacent `0603` channels (`0` `VP-001` via-in-pad warnings).
-   - Allow free `F.Cu <-> B.Cu` layer transitions at current-net THT barrels without emitting a duplicate `PCB_VIA` (`0` `holes_co_located`).
-   - Preserve multi-branch T-junction vertices when merging collinear path steps (`0` `track_dangling`).
-   - Call `board.BuildConnectivity()` **both before and after** `pcbnew.ZONE_FILLER(board).Fill(board.Zones())` with `ISLAND_REMOVAL_MODE_ALWAYS`.
+   - For mixed trace widths and per-net via sizes (e.g. `0.62 mm` power trunks with `0.70/0.35 mm` power vias alongside `0.55/0.25 mm` signal vias), configure `GridRouter(..., via_diam=...)` and pass optional `track_width` / `via_diam` to `is_passable()`, `line_passable()`, `can_place_via()`, `mark_via_obstacle()`, `mark_via_block_circle()`, and `route()`. Verify `trunk_width + clearance` fits cleanly on the routing grid pitch (e.g., `0.62 + 0.14 = 0.76 mm` on a `0.25 mm` grid) and keep wide-trunk anchor exemptions tight (`anchor_r = 4` for `>= 0.60 mm` trunks vs `5` for `0.35 mm` rails).
+   - Allow free `F.Cu <-> B.Cu` layer transitions at current-net THT barrels without emitting a duplicate `PCB_VIA` (`0` `holes_co_located`). Emit off-grid THT anchor snap stubs on **both** `F.Cu` and `B.Cu` when `hypot(x0 - sx, y0 - sy) > 0.01`, and include any PTH test point (`TP*`) on a power trunk net in `tht_points` for trunk graph verification.
+   - Preserve multi-branch T-junction vertices when merging collinear path steps (`0` `track_dangling`). After PathFinder convergence (`total_ov == 0`), run **Pass A** (zero-history strict-clean polish minimizing `path_score() = (vias, bends, steps)`) and **Pass B** (`smooth_polylines_45()` cascading 3-pass exact-geometry 45° staircase collapse & corner diagonalization) before committing tracks to `pcbnew.BOARD`.
+   - For dual-sided thermal heatsink pours (e.g., SOT-223 LDO tab), size the heatsink rectangle to the unobstructed `F.Cu` pocket around the regulator tab, reserve `B.Cu` + vias via `router.mark_static_rect(1, hx0, hy0, hx1, hy1, margin=0.35, block_via=True)` before routing, place a `1.40 mm` thermal via grid inside the overlap, and verify both layers with `verify_thermal_pour()` (single unbroken polygon, `>= 95%` fill ratio, zero bisecting traces).
+   - Call `board.BuildConnectivity()` **both before and after** `pcbnew.ZONE_FILLER(board).Fill(board.Zones())` with `ISLAND_REMOVAL_MODE_ALWAYS`, and use `stitch_gnd_voids()` (BFS connected-component `live_polys`, up to 3 `NEVER -> ALWAYS` passes with `BuildConnectivity()` before each `Fill()`) so `B.Cu` pockets on segmented `F.Cu` boards stitch cleanly into a single connected GND component with `0` `unconnected_items`.
 
 6. **Apply silkscreen & fab notes**:
-   Pair layout generation with the [`kicad-silkscreen-markup`](../kicad-silkscreen-markup/SKILL.md) workflow using density-adaptive labeling (concise value-only tokens for `R*`/`C*` passives on dense sides, `<REF> + <VAL>` for active, polarized, and interface parts), body-axis label orientation matching for passives and diodes, regularised uniform silk-centered rows for front-panel pots and jacks, polarity markings, QR placeholders, and `B.Fab` notes with strict local tethering (never use board-wide fallback scans). For fine-tuning individual labels without regenerating copper, use `silk_layout.py` and `render_silk_preview.py`.
+   Pair layout generation with the [`kicad-silkscreen-markup`](../kicad-silkscreen-markup/SKILL.md) workflow using density-adaptive labeling (concise value-only tokens for `R*`/`C*` passives on dense sides, `<REF> + <VAL>` for active, polarized, and interface parts), polarity markings, QR placeholders, and `B.Fab` notes with strict local tethering (never use board-wide fallback scans). Before re-running a PCB generator on a board with manual KiCad GUI silkscreen edits, sync those edits first via `silk_layout.py --diff-git` / `--extract`, and optionally apply `silk_layout.json` via `silk_layout.apply_silk_layout_file(board, SILK_LAYOUT_PATH)` (see [silk_layout_workflow.md](../kicad-silkscreen-markup/references/silk_layout_workflow.md)) so rebuilds preserve synced silkscreen content and positioning.
 
 ## Mandatory Verification Sequence
 
@@ -73,14 +101,15 @@ fi
 # 6. Verify DNP / fiducial exclusion in exported SMT placement CSV (substitute --side front if top-populated)
 kicad-cli pcb export pos --format csv --units mm --side back --smd-only --exclude-dnp --output /tmp/cpl_check.csv Board.kicad_pcb
 
-# 7. Visual inspection of top and bottom 3D renders (render into workspace-local paths, not /tmp/)
+# 7. Visual inspection of top and bottom 3D renders (render into workspace-local paths, not /tmp/;
+#    omit --preset follow_pcb_editor so hidden KiCad GUI layers in *.kicad_prl never blank silk/copper)
 mkdir -p analysis
 kicad-cli pcb render --side top -o analysis/top.png --width 1200 --height 1600 --background transparent Board.kicad_pcb
 kicad-cli pcb render --side bottom -o analysis/bottom.png --width 1200 --height 1600 --background transparent Board.kicad_pcb
 ```
 
 Confirm:
-- DRC (`--severity-all`) reports `0` violations/warnings, `0` unconnected items, and `0` schematic parity issues (if a `.kicad_sch` accompanies `Board.kicad_pcb`, verify it with `verify_schematic.py` for `kicad-cli sch export netlist` parity and post-netlist `PWR_FLAG` ERC checks first).
+- DRC (`--severity-all`) reports `0` violations/warnings, `0` unconnected items, and `0` schematic parity issues (if a `.kicad_sch` accompanies `Board.kicad_pcb`, verify it with `baml run --project-dir .agents/skills/skidl/scripts/verify_schematic` for `kicad-cli sch export netlist` parity and post-netlist `PWR_FLAG` ERC checks first).
 - `silk_annotator.py --inspect` exits `0` with `RESULT: PASS` (`0` tether drift, `0` split pairs, `0` overlaps, `0` keepout hits, `0` QR via/track hits).
 - (When optional `aklofas/kicad-happy` is installed) PCB analyzer reports `routing_complete: true`, `unrouted_net_count: 0`, `0` errors, and `0` `VP-001` via-in-pad warnings.
 - Exported CPL CSV contains `0` `DNP` / `TP*` / `FID*` rows.
