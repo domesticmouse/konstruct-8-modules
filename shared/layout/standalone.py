@@ -23,18 +23,23 @@ class StandaloneBoardConfig:
     company: str = "Konstruct-8 Rebuild"
     dnp_prefixes: tuple[str, ...] = ("TP",)
     power_nets: tuple[str, ...] | None = None
+    kicad_subdir: str = "kicad"
+    analysis_subdir: str = "analysis"
+    production_subdir: str = "production"
+    placement_name: str = "placement.json"
+    silk_layout_name: str = "silk_layout.json"
 
     @property
     def kicad_dir(self) -> pathlib.Path:
-        return self.module_dir / "kicad"
+        return self.module_dir / self.kicad_subdir
 
     @property
     def analysis_dir(self) -> pathlib.Path:
-        return self.module_dir / "analysis"
+        return self.module_dir / self.analysis_subdir
 
     @property
     def production_dir(self) -> pathlib.Path:
-        return self.module_dir / "production"
+        return self.module_dir / self.production_subdir
 
     @property
     def net_path(self) -> pathlib.Path:
@@ -54,11 +59,11 @@ class StandaloneBoardConfig:
 
     @property
     def placement_path(self) -> pathlib.Path:
-        return self.module_dir / "placement.json"
+        return self.module_dir / self.placement_name
 
     @property
     def silk_layout_path(self) -> pathlib.Path:
-        return self.module_dir / "silk_layout.json"
+        return self.module_dir / self.silk_layout_name
 
     @property
     def resolved_board_title(self) -> str:
@@ -76,13 +81,19 @@ def build_standalone_board(
     from .board import (
         add_fiducials,
         add_keepout_guides,
+        add_mounting_holes,
         assign_nets,
         create_base_board,
         populate_footprints,
     )
     from .bootstrap import custom_fp_dirs
     from .netlist import parse_netlist, parse_schematic_unit1_uuids
-    from .placement import load_placement, placement_to_board_coords, validate_placement
+    from .placement import (
+        load_placement,
+        mounting_holes_to_board_coords,
+        placement_to_board_coords,
+        validate_placement,
+    )
     from .router import route_and_pour_board
     from .silk import apply_silk_layout_file, apply_value_silkscreen
 
@@ -94,6 +105,7 @@ def build_standalone_board(
     components, nets = parse_netlist(cfg.net_path, dnp_prefixes=cfg.dnp_prefixes)
     sch_uuids = parse_schematic_unit1_uuids(cfg.sch_path) if cfg.sch_path.exists() else None
     part_coords, fid_coords = placement_to_board_coords(placement_data)
+    hole_coords = mounting_holes_to_board_coords(placement_data)
 
     board = create_base_board(
         cfg.pcb_path,
@@ -113,7 +125,10 @@ def build_standalone_board(
         custom_fp_dirs=custom_fp_dirs(),
         sch_uuids=sch_uuids,
     )
-    add_fiducials(board, fid_coords, is_back=True)
+    if fid_coords:
+        add_fiducials(board, fid_coords, is_back=True)
+    if hole_coords:
+        add_mounting_holes(board, hole_coords)
     net_items, _ = assign_nets(board, footprints, nets)
 
     keepouts = placement_data.get("keepouts", {})

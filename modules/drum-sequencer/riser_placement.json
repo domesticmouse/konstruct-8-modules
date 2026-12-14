@@ -1,0 +1,88 @@
+{
+  "module": "drum-sequencer-riser",
+  "panel_hp": 34,
+  "board_origin_mm": [
+    100.0,
+    50.0
+  ],
+  "board_size_mm": [
+    97.8,
+    27.6
+  ],
+  "riser_offset_in_main_mm": [
+    69.5,
+    80.15
+  ],
+  "keepouts": {},
+  "fiducials": {},
+  "mounting_holes": {
+    "H1": {
+      "x": 3.6,
+      "y": 3.55,
+      "side": "F.Cu",
+      "note": "Top-left M3 4.0mm spacer hole (Main PCB 73.10, 83.70)"
+    },
+    "H2": {
+      "x": 94.2,
+      "y": 3.55,
+      "side": "F.Cu",
+      "note": "Top-right M3 4.0mm spacer hole (Main PCB 163.70, 83.70)"
+    },
+    "H3": {
+      "x": 3.6,
+      "y": 24.05,
+      "side": "F.Cu",
+      "note": "Bottom-left M3 4.0mm spacer hole (Main PCB 73.10, 104.20)"
+    },
+    "H4": {
+      "x": 94.2,
+      "y": 24.05,
+      "side": "F.Cu",
+      "note": "Bottom-right M3 4.0mm spacer hole (Main PCB 163.70, 104.20)"
+    }
+  },
+  "parts": {
+    "J_MX": {
+      "x": 35.0,
+      "y": 3.55,
+      "rot": 270.0,
+      "side": "B.Cu",
+      "note": "1x12 direct-soldered riser interconnect (Pin 1 at Main PCB 104.50, 83.70)"
+    },
+    "SW9": {
+      "x": 7.96,
+      "y": 18.88,
+      "rot": 180.0,
+      "side": "F.Cu",
+      "note": "MODE / CLEAR (center 10.50, 13.80; panel 81.00, 104.20)"
+    },
+    "SW10": {
+      "x": 27.16,
+      "y": 18.88,
+      "rot": 180.0,
+      "side": "F.Cu",
+      "note": "T1 TRIG + north LED (center 29.70, 13.80; panel 100.20, 104.20)"
+    },
+    "SW11": {
+      "x": 46.36,
+      "y": 18.88,
+      "rot": 180.0,
+      "side": "F.Cu",
+      "note": "T2 TRIG + north LED (center 48.90, 13.80; panel 119.40, 104.20)"
+    },
+    "SW12": {
+      "x": 65.56,
+      "y": 18.88,
+      "rot": 180.0,
+      "side": "F.Cu",
+      "note": "T3 TRIG + north LED (center 68.10, 13.80; panel 138.60, 104.20)"
+    },
+    "SW13": {
+      "x": 84.76,
+      "y": 18.88,
+      "rot": 180.0,
+      "side": "F.Cu",
+      "note": "T4 TRIG + north LED (center 87.30, 13.80; panel 157.80, 104.20)"
+    }
+  }
+}

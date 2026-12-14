@@ -1,0 +1,1886 @@
+{
+  "module": "drum-sequencer",
+  "panel_hp": 34,
+  "panel_size_mm": [
+    172.38,
+    128.5
+  ],
+  "board_origin_mm": [
+    100.0,
+    50.0
+  ],
+  "board_size_mm": [
+    170.38,
+    108.0
+  ],
+  "keepouts": {
+    "pwr_neg12v_strip": {
+      "x0": 70.5,
+      "y0": 30.2,
+      "x1": 85.0,
+      "y1": 34.4,
+      "side": "B.Cu",
+      "note": "-12V / RED STRIPE B.SilkS clearance below J_PWR pins 1-2"
+    },
+    "qr_front": {
+      "x0": 75.5,
+      "y0": 50.0,
+      "x1": 80.5,
+      "y1": 55.0,
+      "side": "F.Cu",
+      "note": "5.0 x 5.0 mm solid white JLCPCB QR placeholder on F.SilkS"
+    },
+    "github_url_front": {
+      "x0": 55.0,
+      "y0": 2.0,
+      "x1": 115.0,
+      "y1": 4.2,
+      "side": "F.Cu",
+      "note": "github.com/domesticmouse/konstruct-8-modules + Sequencer v1.0 on F.SilkS"
+    }
+  },
+  "fiducials": {
+    "FID1": {
+      "x": 4.0,
+      "y": 4.0,
+      "side": "B.Cu"
+    },
+    "FID2": {
+      "x": 166.0,
+      "y": 4.0,
+      "side": "B.Cu"
+    },
+    "FID3": {
+      "x": 4.0,
+      "y": 106.5,
+      "side": "B.Cu"
+    }
+  },
+  "mounting_holes": {
+    "H1": {
+      "x": 73.1,
+      "y": 83.7,
+      "side": "F.Cu",
+      "note": "Riser top-left M3 spacer"
+    },
+    "H2": {
+      "x": 163.7,
+      "y": 83.7,
+      "side": "F.Cu",
+      "note": "Riser top-right M3 spacer"
+    },
+    "H3": {
+      "x": 73.1,
+      "y": 104.2,
+      "side": "F.Cu",
+      "note": "Riser bottom-left M3 spacer"
+    },
+    "H4": {
+      "x": 163.7,
+      "y": 104.2,
+      "side": "F.Cu",
+      "note": "Riser bottom-right M3 spacer"
+    }
+  },
+  "parts": {
+    "XS1": {
+      "x": 11.0,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "CLK IN"
+    },
+    "XS15": {
+      "x": 25.5,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "RST IN"
+    },
+    "XS9": {
+      "x": 40.0,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "CLK"
+    },
+    "XS2": {
+      "x": 11.0,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "1/8"
+    },
+    "XS10": {
+      "x": 25.5,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "1/4"
+    },
+    "XS16": {
+      "x": 40.0,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "BAR"
+    },
+    "XS7": {
+      "x": 60.2,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LFO 1"
+    },
+    "XS8": {
+      "x": 60.2,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LFO 2"
+    },
+    "XS3": {
+      "x": 99.2,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "GATE 1"
+    },
+    "XS11": {
+      "x": 99.2,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "CV 1"
+    },
+    "XS4": {
+      "x": 118.4,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "GATE 2"
+    },
+    "XS12": {
+      "x": 118.4,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "CV 2"
+    },
+    "XS5": {
+      "x": 137.6,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "GATE 3"
+    },
+    "XS13": {
+      "x": 137.6,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "CV 3"
+    },
+    "XS6": {
+      "x": 156.8,
+      "y": 8.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "GATE 4"
+    },
+    "XS14": {
+      "x": 156.8,
+      "y": 23.27,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "CV 4"
+    },
+    "R3": {
+      "x": 23.0,
+      "y": 60.25,
+      "rot": 90.0,
+      "side": "F.Cu",
+      "note": "TEMPO (panel 26.5, 63.0)"
+    },
+    "VD3": {
+      "x": 42.73,
+      "y": 52.75,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "CLK LED (panel 45.0, 63.0)"
+    },
+    "R1": {
+      "x": 11.0,
+      "y": 85.75,
+      "rot": 90.0,
+      "side": "F.Cu",
+      "note": "LFO1 FREQ (panel 14.5, 88.5)"
+    },
+    "R4": {
+      "x": 31.0,
+      "y": 85.75,
+      "rot": 90.0,
+      "side": "F.Cu",
+      "note": "LFO1 DEPTH (panel 34.5, 88.5)"
+    },
+    "SW14": {
+      "x": 51.0,
+      "y": 78.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LFO1 SYNC (panel 52.0, 88.5)"
+    },
+    "VD1": {
+      "x": 60.73,
+      "y": 78.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LFO1 LED (panel 63.0, 88.5)"
+    },
+    "R2": {
+      "x": 11.0,
+      "y": 105.75,
+      "rot": 90.0,
+      "side": "F.Cu",
+      "note": "LFO2 FREQ (panel 14.5, 108.5)"
+    },
+    "R5": {
+      "x": 31.0,
+      "y": 105.75,
+      "rot": 90.0,
+      "side": "F.Cu",
+      "note": "LFO2 DEPTH (panel 34.5, 108.5)"
+    },
+    "SW15": {
+      "x": 51.0,
+      "y": 98.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LFO2 SYNC (panel 52.0, 108.5)"
+    },
+    "VD2": {
+      "x": 60.73,
+      "y": 98.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LFO2 LED (panel 63.0, 108.5)"
+    },
+    "SW5": {
+      "x": 99.2,
+      "y": 51.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LENGTH 1"
+    },
+    "SW1": {
+      "x": 99.2,
+      "y": 68.75,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "HALF 1"
+    },
+    "SW6": {
+      "x": 118.4,
+      "y": 51.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LENGTH 2"
+    },
+    "SW2": {
+      "x": 118.4,
+      "y": 68.75,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "HALF 2"
+    },
+    "SW7": {
+      "x": 137.6,
+      "y": 51.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LENGTH 3"
+    },
+    "SW3": {
+      "x": 137.6,
+      "y": 68.75,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "HALF 3"
+    },
+    "SW8": {
+      "x": 156.8,
+      "y": 51.25,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "LENGTH 4"
+    },
+    "SW4": {
+      "x": 156.8,
+      "y": 68.75,
+      "rot": 0.0,
+      "side": "F.Cu",
+      "note": "HALF 4"
+    },
+    "J_MX": {
+      "x": 104.5,
+      "y": 83.7,
+      "rot": 90.0,
+      "side": "F.Cu",
+      "note": "1x12 Riser Interconnect (Pin 1 at 104.50, 83.70)"
+    },
+    "J_PWR": {
+      "x": 76.5,
+      "y": 24.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "2x5 Eurorack Power (-12V pins 1-2 at y=24.0)"
+    },
+    "C4": {
+      "x": 87.0,
+      "y": 13.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "+12V 47uF/35V bulk"
+    },
+    "C5": {
+      "x": 87.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "-12V 47uF/35V bulk"
+    },
+    "VD4": {
+      "x": 78.5,
+      "y": 5.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "+12V B5819W"
+    },
+    "R19": {
+      "x": 84.5,
+      "y": 5.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "+12V 10R 1206"
+    },
+    "C8": {
+      "x": 90.0,
+      "y": 5.5,
+      "rot": 90.0,
+      "side": "B.Cu",
+      "note": "+12V 100nF entry"
+    },
+    "VD5": {
+      "x": 69.5,
+      "y": 25.0,
+      "rot": 90.0,
+      "side": "B.Cu",
+      "note": "-12V B5819W"
+    },
+    "R20": {
+      "x": 69.5,
+      "y": 18.0,
+      "rot": 90.0,
+      "side": "B.Cu",
+      "note": "-12V 10R 1206"
+    },
+    "C9": {
+      "x": 90.0,
+      "y": 28.0,
+      "rot": 90.0,
+      "side": "B.Cu",
+      "note": "-12V 100nF entry"
+    },
+    "TP_P12": {
+      "x": 73.0,
+      "y": 38.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "+12V rail TP"
+    },
+    "TP_N12": {
+      "x": 79.0,
+      "y": 38.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "-12V rail TP"
+    },
+    "TP_GND_L": {
+      "x": 85.0,
+      "y": 38.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "GND left TP"
+    },
+    "TP_CLEAR": {
+      "x": 86.0,
+      "y": 60.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLEAR_MODE TP"
+    },
+    "TP_GND_R": {
+      "x": 86.0,
+      "y": 70.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "GND right TP"
+    },
+    "TP1": {
+      "x": 9.0,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK_OSC TP"
+    },
+    "TP_CLK16": {
+      "x": 17.0,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "SIXTEENTH TP"
+    },
+    "TP_RESET": {
+      "x": 25.5,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DIV_RESET TP"
+    },
+    "TP_HALF": {
+      "x": 34.0,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "HALF (/8) TP"
+    },
+    "TP_DIV32": {
+      "x": 42.0,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DIV32 (/32) TP"
+    },
+    "TP_DIV64": {
+      "x": 50.0,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DIV64 (/64) TP"
+    },
+    "TP2": {
+      "x": 52.0,
+      "y": 64.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1_TRI TP"
+    },
+    "TP3": {
+      "x": 60.0,
+      "y": 64.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2_TRI TP"
+    },
+    "VD22": {
+      "x": 5.5,
+      "y": 11.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK IN BAT54S"
+    },
+    "R114": {
+      "x": 5.5,
+      "y": 16.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK IN 100k"
+    },
+    "R22": {
+      "x": 5.5,
+      "y": 20.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK IN 10k"
+    },
+    "R18": {
+      "x": 5.5,
+      "y": 24.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK IN norm 1k"
+    },
+    "R107": {
+      "x": 18.0,
+      "y": 8.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 100k pd"
+    },
+    "C32": {
+      "x": 18.0,
+      "y": 12.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 10nF diff"
+    },
+    "R108": {
+      "x": 18.0,
+      "y": 16.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 100k diff"
+    },
+    "VD21": {
+      "x": 18.0,
+      "y": 20.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST BAT54S"
+    },
+    "R109": {
+      "x": 18.0,
+      "y": 25.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 100k Q1B"
+    },
+    "R110": {
+      "x": 18.0,
+      "y": 29.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 47k Q1B"
+    },
+    "VT30": {
+      "x": 18.0,
+      "y": 34.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST NPN"
+    },
+    "R111": {
+      "x": 32.5,
+      "y": 29.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 22k Q2B"
+    },
+    "R112": {
+      "x": 32.5,
+      "y": 33.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 10k Q2B"
+    },
+    "VT31": {
+      "x": 32.5,
+      "y": 37.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST PNP"
+    },
+    "R113": {
+      "x": 32.5,
+      "y": 25.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "RST 10k pd"
+    },
+    "DA5": {
+      "x": 50.0,
+      "y": 18.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "Clock/Divider Quad Buffer"
+    },
+    "C33": {
+      "x": 50.0,
+      "y": 10.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA5 +12V 100nF"
+    },
+    "C34": {
+      "x": 50.0,
+      "y": 25.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA5 -12V 100nF"
+    },
+    "R59": {
+      "x": 32.5,
+      "y": 9.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK OUT 1k"
+    },
+    "R60": {
+      "x": 32.5,
+      "y": 13.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "1/8 OUT 1k"
+    },
+    "R61": {
+      "x": 32.5,
+      "y": 17.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "1/4 OUT 1k"
+    },
+    "R115": {
+      "x": 32.5,
+      "y": 21.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "BAR OUT 1k"
+    },
+    "DA4": {
+      "x": 50.0,
+      "y": 34.0,
+      "rot": 90.0,
+      "side": "B.Cu",
+      "note": "CD4520BM Clock Divider"
+    },
+    "C18": {
+      "x": 50.0,
+      "y": 29.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA4 100nF"
+    },
+    "DA2": {
+      "x": 11.0,
+      "y": 55.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "Clock Osc/Cmp + LFO1/2 Buf"
+    },
+    "C16": {
+      "x": 11.0,
+      "y": 47.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA2 +12V 100nF"
+    },
+    "C17": {
+      "x": 11.0,
+      "y": 62.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA2 -12V 100nF"
+    },
+    "C1": {
+      "x": 5.0,
+      "y": 50.0,
+      "rot": 90.0,
+      "side": "B.Cu",
+      "note": "CLK osc 1uF"
+    },
+    "R15": {
+      "x": 5.0,
+      "y": 56.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK osc 15k"
+    },
+    "R6": {
+      "x": 5.0,
+      "y": 60.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK osc 100k"
+    },
+    "R8": {
+      "x": 5.0,
+      "y": 64.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK osc 100k"
+    },
+    "R21": {
+      "x": 17.5,
+      "y": 47.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK ref 100k"
+    },
+    "R26": {
+      "x": 17.5,
+      "y": 51.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK ref 27k"
+    },
+    "R30": {
+      "x": 17.5,
+      "y": 56.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "VT8 base 2k"
+    },
+    "R31": {
+      "x": 17.5,
+      "y": 60.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "VT9 base 2k"
+    },
+    "VD11": {
+      "x": 17.5,
+      "y": 64.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "VT8 clamp"
+    },
+    "VT8": {
+      "x": 25.5,
+      "y": 48.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK push NPN"
+    },
+    "VT9": {
+      "x": 35.5,
+      "y": 48.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK pull PNP"
+    },
+    "R54": {
+      "x": 36.5,
+      "y": 53.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK LED 10k"
+    },
+    "VT16": {
+      "x": 36.5,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK LED NPN"
+    },
+    "R58": {
+      "x": 43.0,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLK LED 4.7k"
+    },
+    "DA1": {
+      "x": 23.5,
+      "y": 88.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "Dual LFO Core TL074H"
+    },
+    "C14": {
+      "x": 23.5,
+      "y": 80.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA1 +12V 100nF"
+    },
+    "C15": {
+      "x": 23.5,
+      "y": 95.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA1 -12V 100nF"
+    },
+    "C6": {
+      "x": 13.5,
+      "y": 71.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 int 1uF"
+    },
+    "R13": {
+      "x": 5.0,
+      "y": 71.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 39k"
+    },
+    "R14": {
+      "x": 5.0,
+      "y": 75.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 51k"
+    },
+    "R7": {
+      "x": 5.0,
+      "y": 79.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 100k"
+    },
+    "R27": {
+      "x": 5.0,
+      "y": 83.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 rst 2k"
+    },
+    "VT7": {
+      "x": 23.5,
+      "y": 71.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 sync NPN"
+    },
+    "VD23": {
+      "x": 23.5,
+      "y": 75.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 V_EBO clamp"
+    },
+    "R25": {
+      "x": 33.5,
+      "y": 71.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 sync 200k"
+    },
+    "R100": {
+      "x": 42.5,
+      "y": 71.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 sync 1M"
+    },
+    "C7": {
+      "x": 42.5,
+      "y": 75.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 sync 100nF"
+    },
+    "C11": {
+      "x": 33.5,
+      "y": 66.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 DC-rest 1uF"
+    },
+    "VD10": {
+      "x": 42.5,
+      "y": 66.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 clamp"
+    },
+    "VT10": {
+      "x": 42.5,
+      "y": 80.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 clamp NPN"
+    },
+    "R34": {
+      "x": 59.5,
+      "y": 71.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 LED 4.7k"
+    },
+    "R35": {
+      "x": 59.5,
+      "y": 56.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO1 OUT 1k"
+    },
+    "C24": {
+      "x": 13.5,
+      "y": 91.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 int 1uF"
+    },
+    "R62": {
+      "x": 5.0,
+      "y": 91.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 39k"
+    },
+    "R63": {
+      "x": 5.0,
+      "y": 95.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 51k"
+    },
+    "R57": {
+      "x": 5.0,
+      "y": 99.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 100k"
+    },
+    "R69": {
+      "x": 5.0,
+      "y": 103.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 rst 2k"
+    },
+    "VT17": {
+      "x": 23.5,
+      "y": 102.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 sync NPN"
+    },
+    "VD24": {
+      "x": 33.5,
+      "y": 91.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 V_EBO clamp"
+    },
+    "R64": {
+      "x": 42.5,
+      "y": 91.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 sync 200k"
+    },
+    "R101": {
+      "x": 42.5,
+      "y": 95.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 sync 1M"
+    },
+    "C25": {
+      "x": 42.5,
+      "y": 99.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 sync 100nF"
+    },
+    "C26": {
+      "x": 51.5,
+      "y": 87.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 DC-rest 1uF"
+    },
+    "VD16": {
+      "x": 60.5,
+      "y": 87.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 clamp"
+    },
+    "VT24": {
+      "x": 42.5,
+      "y": 104.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 clamp NPN"
+    },
+    "R76": {
+      "x": 59.5,
+      "y": 104.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 LED 4.7k"
+    },
+    "R77": {
+      "x": 59.5,
+      "y": 48.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "LFO2 OUT 1k"
+    },
+    "DA3": {
+      "x": 128.0,
+      "y": 5.5,
+      "rot": 90.0,
+      "side": "B.Cu",
+      "note": "Tracks 1-4 Quad GATE Buffer"
+    },
+    "C20": {
+      "x": 120.5,
+      "y": 4.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA3 +12V 100nF"
+    },
+    "C21": {
+      "x": 135.5,
+      "y": 4.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "DA3 -12V 100nF"
+    },
+    "R106": {
+      "x": 94.0,
+      "y": 84.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLEAR 100R surge"
+    },
+    "C31": {
+      "x": 94.0,
+      "y": 88.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLEAR 100nF deb"
+    },
+    "R116": {
+      "x": 94.0,
+      "y": 92.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "CLEAR 100k pd"
+    },
+    "R46": {
+      "x": 94.6,
+      "y": 10.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 GATE 1k"
+    },
+    "R32": {
+      "x": 94.6,
+      "y": 14.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 GATE 100k"
+    },
+    "VD12": {
+      "x": 94.6,
+      "y": 17.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 GATE AND"
+    },
+    "R52": {
+      "x": 94.6,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 CV 1k"
+    },
+    "R50": {
+      "x": 94.6,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 CV 100k"
+    },
+    "VT12": {
+      "x": 94.6,
+      "y": 31.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 CV NPN"
+    },
+    "R44": {
+      "x": 103.8,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DAC 15k"
+    },
+    "R39": {
+      "x": 103.8,
+      "y": 29.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DAC 10k"
+    },
+    "R38": {
+      "x": 103.8,
+      "y": 33.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DAC 20k"
+    },
+    "R37": {
+      "x": 103.8,
+      "y": 13.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DAC 39k"
+    },
+    "R36": {
+      "x": 103.8,
+      "y": 17.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DAC 82k"
+    },
+    "DD1": {
+      "x": 94.8,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 SR 1-8"
+    },
+    "DD2": {
+      "x": 103.6,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 SR 9-16"
+    },
+    "C2": {
+      "x": 94.8,
+      "y": 34.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DD_A 100nF"
+    },
+    "C3": {
+      "x": 103.8,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DD_B 100nF"
+    },
+    "VD8": {
+      "x": 93.7,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 FB diode"
+    },
+    "VT5": {
+      "x": 99.2,
+      "y": 59.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 FB PNP"
+    },
+    "R23": {
+      "x": 104.7,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 FB 1M"
+    },
+    "R28": {
+      "x": 93.7,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 DATA 100k"
+    },
+    "VD6": {
+      "x": 104.7,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 ENT diode"
+    },
+    "VT1": {
+      "x": 93.7,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 ENT PNP"
+    },
+    "R9": {
+      "x": 93.7,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 ENT 10k"
+    },
+    "R16": {
+      "x": 93.7,
+      "y": 77.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 ENT 1M"
+    },
+    "VT2": {
+      "x": 104.7,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 CLR NPN"
+    },
+    "R11": {
+      "x": 104.7,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 CLR 100k"
+    },
+    "R102": {
+      "x": 94.7,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 TRIG 100R"
+    },
+    "C27": {
+      "x": 94.7,
+      "y": 94.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 TRIG 100nF"
+    },
+    "R47": {
+      "x": 103.7,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 LED 10k"
+    },
+    "VT14": {
+      "x": 103.7,
+      "y": 95.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 LED NPN"
+    },
+    "R55": {
+      "x": 103.7,
+      "y": 100.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T1 LED 4.7k"
+    },
+    "R90": {
+      "x": 113.8,
+      "y": 10.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 GATE 1k"
+    },
+    "R78": {
+      "x": 113.8,
+      "y": 14.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 GATE 100k"
+    },
+    "VD14": {
+      "x": 113.8,
+      "y": 17.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 GATE AND"
+    },
+    "R96": {
+      "x": 113.8,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 CV 1k"
+    },
+    "R94": {
+      "x": 113.8,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 CV 100k"
+    },
+    "VT26": {
+      "x": 113.8,
+      "y": 31.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 CV NPN"
+    },
+    "R88": {
+      "x": 123.0,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DAC 15k"
+    },
+    "R83": {
+      "x": 123.0,
+      "y": 29.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DAC 10k"
+    },
+    "R82": {
+      "x": 123.0,
+      "y": 33.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DAC 20k"
+    },
+    "R81": {
+      "x": 123.0,
+      "y": 13.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DAC 39k"
+    },
+    "R80": {
+      "x": 123.0,
+      "y": 17.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DAC 82k"
+    },
+    "DD3": {
+      "x": 114.0,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 SR 1-8"
+    },
+    "DD4": {
+      "x": 122.8,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 SR 9-16"
+    },
+    "C10": {
+      "x": 114.0,
+      "y": 34.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DD_A 100nF"
+    },
+    "C12": {
+      "x": 123.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DD_B 100nF"
+    },
+    "VD19": {
+      "x": 112.9,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 FB diode"
+    },
+    "VT22": {
+      "x": 118.4,
+      "y": 59.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 FB PNP"
+    },
+    "R72": {
+      "x": 123.9,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 FB 1M"
+    },
+    "R74": {
+      "x": 112.9,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 DATA 100k"
+    },
+    "VD17": {
+      "x": 123.9,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 ENT diode"
+    },
+    "VT18": {
+      "x": 112.9,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 ENT PNP"
+    },
+    "R65": {
+      "x": 112.9,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 ENT 10k"
+    },
+    "R70": {
+      "x": 112.9,
+      "y": 77.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 ENT 1M"
+    },
+    "VT19": {
+      "x": 123.9,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 CLR NPN"
+    },
+    "R67": {
+      "x": 123.9,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 CLR 100k"
+    },
+    "R103": {
+      "x": 113.9,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 TRIG 100R"
+    },
+    "C29": {
+      "x": 113.9,
+      "y": 94.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 TRIG 100nF"
+    },
+    "R91": {
+      "x": 122.9,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 LED 10k"
+    },
+    "VT28": {
+      "x": 122.9,
+      "y": 95.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 LED NPN"
+    },
+    "R98": {
+      "x": 122.9,
+      "y": 100.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T2 LED 4.7k"
+    },
+    "R48": {
+      "x": 133.0,
+      "y": 10.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 GATE 1k"
+    },
+    "R33": {
+      "x": 133.0,
+      "y": 14.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 GATE 100k"
+    },
+    "VD13": {
+      "x": 133.0,
+      "y": 17.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 GATE AND"
+    },
+    "R53": {
+      "x": 133.0,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 CV 1k"
+    },
+    "R51": {
+      "x": 133.0,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 CV 100k"
+    },
+    "VT13": {
+      "x": 133.0,
+      "y": 31.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 CV NPN"
+    },
+    "R45": {
+      "x": 142.2,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DAC 15k"
+    },
+    "R43": {
+      "x": 142.2,
+      "y": 29.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DAC 10k"
+    },
+    "R42": {
+      "x": 142.2,
+      "y": 33.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DAC 20k"
+    },
+    "R41": {
+      "x": 142.2,
+      "y": 13.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DAC 39k"
+    },
+    "R40": {
+      "x": 142.2,
+      "y": 17.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DAC 82k"
+    },
+    "DD5": {
+      "x": 133.2,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 SR 1-8"
+    },
+    "DD6": {
+      "x": 142.0,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 SR 9-16"
+    },
+    "C13": {
+      "x": 133.2,
+      "y": 34.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DD_A 100nF"
+    },
+    "C19": {
+      "x": 142.2,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DD_B 100nF"
+    },
+    "VD9": {
+      "x": 132.1,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 FB diode"
+    },
+    "VT6": {
+      "x": 137.6,
+      "y": 59.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 FB PNP"
+    },
+    "R24": {
+      "x": 143.1,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 FB 1M"
+    },
+    "R29": {
+      "x": 132.1,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 DATA 100k"
+    },
+    "VD7": {
+      "x": 143.1,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 ENT diode"
+    },
+    "VT3": {
+      "x": 132.1,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 ENT PNP"
+    },
+    "R10": {
+      "x": 132.1,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 ENT 10k"
+    },
+    "R17": {
+      "x": 132.1,
+      "y": 77.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 ENT 1M"
+    },
+    "VT4": {
+      "x": 143.1,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 CLR NPN"
+    },
+    "R12": {
+      "x": 143.1,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 CLR 100k"
+    },
+    "R104": {
+      "x": 133.1,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 TRIG 100R"
+    },
+    "C28": {
+      "x": 133.1,
+      "y": 94.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 TRIG 100nF"
+    },
+    "R49": {
+      "x": 142.1,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 LED 10k"
+    },
+    "VT15": {
+      "x": 142.1,
+      "y": 95.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 LED NPN"
+    },
+    "R56": {
+      "x": 142.1,
+      "y": 100.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T3 LED 4.7k"
+    },
+    "R92": {
+      "x": 152.2,
+      "y": 10.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 GATE 1k"
+    },
+    "R79": {
+      "x": 152.2,
+      "y": 14.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 GATE 100k"
+    },
+    "VD15": {
+      "x": 152.2,
+      "y": 17.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 GATE AND"
+    },
+    "R97": {
+      "x": 152.2,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 CV 1k"
+    },
+    "R95": {
+      "x": 152.2,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 CV 100k"
+    },
+    "VT27": {
+      "x": 152.2,
+      "y": 31.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 CV NPN"
+    },
+    "R89": {
+      "x": 161.4,
+      "y": 26.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DAC 15k"
+    },
+    "R87": {
+      "x": 161.4,
+      "y": 29.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DAC 10k"
+    },
+    "R86": {
+      "x": 161.4,
+      "y": 33.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DAC 20k"
+    },
+    "R85": {
+      "x": 161.4,
+      "y": 13.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DAC 39k"
+    },
+    "R84": {
+      "x": 161.4,
+      "y": 17.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DAC 82k"
+    },
+    "DD7": {
+      "x": 152.4,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 SR 1-8"
+    },
+    "DD8": {
+      "x": 161.2,
+      "y": 41.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 SR 9-16"
+    },
+    "C22": {
+      "x": 152.4,
+      "y": 34.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DD_A 100nF"
+    },
+    "C23": {
+      "x": 161.4,
+      "y": 22.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DD_B 100nF"
+    },
+    "VD20": {
+      "x": 151.3,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 FB diode"
+    },
+    "VT23": {
+      "x": 156.8,
+      "y": 59.5,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 FB PNP"
+    },
+    "R73": {
+      "x": 162.3,
+      "y": 58.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 FB 1M"
+    },
+    "R75": {
+      "x": 151.3,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 DATA 100k"
+    },
+    "VD18": {
+      "x": 162.3,
+      "y": 62.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 ENT diode"
+    },
+    "VT20": {
+      "x": 151.3,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 ENT PNP"
+    },
+    "R66": {
+      "x": 151.3,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 ENT 10k"
+    },
+    "R71": {
+      "x": 151.3,
+      "y": 77.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 ENT 1M"
+    },
+    "VT21": {
+      "x": 162.3,
+      "y": 68.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 CLR NPN"
+    },
+    "R68": {
+      "x": 162.3,
+      "y": 73.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 CLR 100k"
+    },
+    "R105": {
+      "x": 152.3,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 TRIG 100R"
+    },
+    "C30": {
+      "x": 152.3,
+      "y": 94.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 TRIG 100nF"
+    },
+    "R93": {
+      "x": 161.3,
+      "y": 90.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 LED 10k"
+    },
+    "VT29": {
+      "x": 161.3,
+      "y": 95.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 LED NPN"
+    },
+    "R99": {
+      "x": 161.3,
+      "y": 100.0,
+      "rot": 0.0,
+      "side": "B.Cu",
+      "note": "T4 LED 4.7k"
+    }
+  }
+}
