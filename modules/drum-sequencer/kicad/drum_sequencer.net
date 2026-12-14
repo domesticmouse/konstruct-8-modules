@@ -2,47 +2,10 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/14/2026 07:02 PM")
+    (date "12/14/2026 08:31 PM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
-      (name "/drum_sequencer/lfo_2/")
-      (tstamps "/280cac1a-293f-5eb9-adfc-b7b3b5822bf2/2eaa41dc-6bdd-5dea-87ca-6c8fbec7adf0/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 2)
       (name "/sequencer_power_input/")
       (tstamps "/a51f7b3f-8859-55f2-a450-9d5e61097789/")
       (title_block
@@ -79,7 +42,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 3)
+      (number 2)
       (name "/drum_sequencer/track_3/")
       (tstamps "/280cac1a-293f-5eb9-adfc-b7b3b5822bf2/b2ad528f-3cec-5bbc-b7c3-6f73f6d068b8/")
       (title_block
@@ -116,7 +79,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 4)
+      (number 3)
       (name "/drum_sequencer/lfo_1/")
       (tstamps "/280cac1a-293f-5eb9-adfc-b7b3b5822bf2/d309b6dc-c252-5dab-a0dd-e857d70a993a/")
       (title_block
@@ -153,7 +116,7 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 5)
+      (number 4)
       (name "/drum_sequencer/track_2/")
       (tstamps "/280cac1a-293f-5eb9-adfc-b7b3b5822bf2/0f092ce0-8697-5a92-89b6-e1e75c5d6e58/")
       (title_block
@@ -190,9 +153,46 @@
           (number "9")
           (value ""))))
     (sheet
-      (number 6)
+      (number 5)
       (name "/drum_sequencer/track_4/")
       (tstamps "/280cac1a-293f-5eb9-adfc-b7b3b5822bf2/93407d0b-5d67-5acd-b567-5d134e629edc/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 6)
+      (name "/drum_sequencer/lfo_2/")
+      (tstamps "/280cac1a-293f-5eb9-adfc-b7b3b5822bf2/2eaa41dc-6bdd-5dea-87ca-6c8fbec7adf0/")
       (title_block
         (title)
         (company)

@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/drum-sequencer/circuit.py</source>
-    <date>12/14/2026 07:02 PM</date>
+    <date>12/14/2026 08:31 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -2982,9 +2982,8 @@
       <node ref="VT10" pin="3"/>
       <node ref="VT24" pin="3"/>
       <node ref="DA4" pin="2"/>
-      <node ref="J_MX" pin="1"/>
       <node ref="C20" pin="1"/>
-      <node ref="DA1" pin="4"/>
+      <node ref="C2" pin="1"/>
       <node ref="C14" pin="1"/>
       <node ref="VT26" pin="3"/>
       <node ref="C8" pin="1"/>
@@ -3008,7 +3007,8 @@
       <node ref="DA5" pin="4"/>
       <node ref="C4" pin="1"/>
       <node ref="DD5" pin="16"/>
-      <node ref="C2" pin="1"/>
+      <node ref="J_MX" pin="1"/>
+      <node ref="DA1" pin="4"/>
       <node ref="C16" pin="1"/>
       <node ref="VT14" pin="3"/>
       <node ref="C12" pin="1"/>
@@ -3049,8 +3049,8 @@
       <node ref="XS1" pin="S"/>
       <node ref="DD1" pin="14"/>
       <node ref="DD4" pin="8"/>
-      <node ref="VD16" pin="2"/>
       <node ref="VD10" pin="2"/>
+      <node ref="VD16" pin="2"/>
       <node ref="DD8" pin="6"/>
       <node ref="R72" pin="2"/>
       <node ref="XS9" pin="S"/>
@@ -3100,9 +3100,9 @@
       <node ref="DD6" pin="14"/>
       <node ref="R26" pin="2"/>
       <node ref="R44" pin="2"/>
-      <node ref="VD24" pin="2"/>
       <node ref="C22" pin="2"/>
       <node ref="VD23" pin="2"/>
+      <node ref="VD24" pin="2"/>
       <node ref="DA1" pin="9"/>
       <node ref="R51" pin="2"/>
       <node ref="DD7" pin="8"/>
@@ -3123,6 +3123,7 @@
       <node ref="C31" pin="2"/>
       <node ref="DD2" pin="14"/>
       <node ref="DD5" pin="8"/>
+      <node ref="XS8" pin="S"/>
       <node ref="C15" pin="2"/>
       <node ref="XS13" pin="S"/>
       <node ref="C9" pin="2"/>
@@ -3150,7 +3151,6 @@
       <node ref="DD5" pin="6"/>
       <node ref="XS16" pin="S"/>
       <node ref="XS6" pin="S"/>
-      <node ref="XS8" pin="S"/>
       <node ref="C20" pin="2"/>
       <node ref="DD3" pin="6"/>
       <node ref="VD21" pin="1"/>
@@ -3413,9 +3413,9 @@
     </net>
     <net code="52" name="T1_TRIG">
       <node ref="C27" pin="1"/>
-      <node ref="R102" pin="2"/>
       <node ref="VT1" pin="2"/>
       <node ref="VT2" pin="3"/>
+      <node ref="R102" pin="2"/>
     </net>
     <net code="53" name="T1_ENTRY_B">
       <node ref="VT1" pin="1"/>
@@ -3537,10 +3537,10 @@
       <node ref="XS11" pin="T"/>
     </net>
     <net code="78" name="T2_TRIG">
-      <node ref="R103" pin="2"/>
+      <node ref="VT19" pin="3"/>
       <node ref="C29" pin="1"/>
       <node ref="VT18" pin="2"/>
-      <node ref="VT19" pin="3"/>
+      <node ref="R103" pin="2"/>
     </net>
     <net code="79" name="T2_ENTRY_B">
       <node ref="R70" pin="1"/>
@@ -3747,8 +3747,8 @@
       <node ref="DD6" pin="2"/>
     </net>
     <net code="122" name="T3_GATE_IN">
-      <node ref="R33" pin="1"/>
       <node ref="VD13" pin="2"/>
+      <node ref="R33" pin="1"/>
       <node ref="DA3" pin="10"/>
     </net>
     <net code="123" name="T3_GATE_BUF">

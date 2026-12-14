@@ -35,8 +35,6 @@ def main() -> None:
         MODULE_DIR / "kicad",
         "drum_sequencer",
         [vp, vm, gnd],
-        emit_schematic=True,
-        sch_mode="labels",
     )
 
 

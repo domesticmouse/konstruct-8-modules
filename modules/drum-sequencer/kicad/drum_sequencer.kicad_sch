@@ -1,940 +1,580 @@
 (kicad_sch
-  (version 20250114)
-  (generator "schematizer")
-  (generator_version "0.2.0")
-  (uuid c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d)
-  (paper "A4")
+  (version 20251024)
+  (generator "eeschema")
+  (generator_version "10.0")
+  (uuid 5c3b10cf-d7a8-54e1-a062-dea391e10b61)
+  (paper "A3")
   (title_block
-    (title "SKiDL-Generated Schematic")
+    (title "Drum Sequencer — 34 HP Module (Root Architecture)")
     (date "2026-12-14")
-    (company "")
-    (comment 1 "Generated with SKiDL")
-    (comment 2 "")
-    (comment 3 "")
-    (comment 4 ""))
-  (lib_symbols
-    (symbol "power:PWR_FLAG"
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0))
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "#FLG"
-        (at 2.032 0 90)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Value" "PWR_FLAG"
-        (at 0 0 90)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Datasheet" "~"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Description" "Special symbol for telling ERC where power comes from"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (symbol "PWR_FLAG_0_1"
-        (polyline
-          (pts
-            (xy 0 0)
-            (xy 0 1.27)
-            (xy -1.016 1.905)
-            (xy 0 2.54)
-            (xy 1.016 1.905)
-            (xy 0 1.27))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none))))
-      (symbol "PWR_FLAG_1_1"
-        (polyline
-          (pts
-            (xy 0 0)
-            (xy 0 1.27)
-            (xy -1.016 1.905)
-            (xy 0 2.54)
-            (xy 1.016 1.905)
-            (xy 0 1.27))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (pin power_out line
-          (at 0 0 90)
-          (length 0)
-          (name ""
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27))))))
-      (embedded_fonts no))
-    (symbol "power:+12V"
-      (power)
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0)
-        (hide yes))
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "#PWR"
-        (at 0 -3.81 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Value" "+12V"
-        (at 0 3.556 0)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Datasheet" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Description" "Power symbol creates a global label with name \"+12V\""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "ki_keywords" "global power"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (symbol "+12V_0_1"
-        (polyline
-          (pts
-            (xy -0.762 1.27)
-            (xy 0 2.54))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy 0 2.54)
-            (xy 0.762 1.27))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none)))
-        (polyline
-          (pts
-            (xy 0 0)
-            (xy 0 2.54))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none))))
-      (symbol "+12V_1_1"
-        (pin power_in line
-          (at 0 0 90)
-          (length 0)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27))))))
-      (embedded_fonts no))
-    (symbol "power:-12V"
-      (power)
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0)
-        (hide yes))
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "#PWR"
-        (at 0 -3.81 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Value" "-12V"
-        (at 0 3.556 0)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Datasheet" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Description" "Power symbol creates a global label with name \"-12V\""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "ki_keywords" "global power"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (symbol "-12V_0_0"
-        (pin power_in line
-          (at 0 0 90)
-          (length 0)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27))))))
-      (symbol "-12V_0_1"
-        (polyline
-          (pts
-            (xy 0 0)
-            (xy 0 1.27)
-            (xy 0.762 1.27)
-            (xy 0 2.54)
-            (xy -0.762 1.27)
-            (xy 0 1.27))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type outline))))
-      (embedded_fonts no))
-    (symbol "power:GND"
-      (power)
-      (pin_numbers
-        (hide yes))
-      (pin_names
-        (offset 0)
-        (hide yes))
-      (exclude_from_sim no)
-      (in_bom yes)
-      (on_board yes)
-      (property "Reference" "#PWR"
-        (at 0 -6.35 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Value" "GND"
-        (at 0 -3.81 0)
-        (effects
-          (font
-            (size 1.27 1.27))))
-      (property "Footprint" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Datasheet" ""
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (property "ki_keywords" "global power"
-        (at 0 0 0)
-        (effects
-          (font
-            (size 1.27 1.27))
-          (hide yes)))
-      (symbol "GND_0_1"
-        (polyline
-          (pts
-            (xy 0 0)
-            (xy 0 -1.27)
-            (xy 1.27 -1.27)
-            (xy 0 -2.54)
-            (xy -1.27 -1.27)
-            (xy 0 -1.27))
-          (stroke
-            (width 0)
-            (type default))
-          (fill
-            (type none))))
-      (symbol "GND_1_1"
-        (pin power_in line
-          (at 0 0 270)
-          (length 0)
-          (name "~"
-            (effects
-              (font
-                (size 1.27 1.27))))
-          (number "1"
-            (effects
-              (font
-                (size 1.27 1.27))))))
-      (embedded_fonts no)))
-  (symbol
-    (lib_id "power:PWR_FLAG")
-    (at 24.13 33.02 0)
-    (unit 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (uuid 01a9a55c-85ef-5e7b-8465-4a4140c13f07)
-    (property "Reference" "#FLG1"
-      (at 24.13 30.480000000000004 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "PWR_FLAG"
-      (at 24.13 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" ""
-      (at 24.13 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" "~"
-      (at 24.13 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Description" "Special symbol for telling ERC where power comes from"
-      (at 24.13 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid b160414b-8eb4-5c6b-a3f9-66696b978f2d))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (reference "#FLG1")
-          (unit 1)))))
+    (rev "v1.0")
+    (company "Konstruct-8 Rebuild")
+    (comment 1 "34 HP Drum Sequencer (EDUDRSQ3 + Option 3 | 8x CD4015BM + CD4520BM + 4x TL074H)")
+    (comment 2 "Single-sided B.Cu JLCPCB Economic PCBA (3 Extended ICs) + Bare THT Cherry MX Riser"))
+  (lib_symbols)
   (wire
-    (pts
-      (xy 24.13 33.02)
-      (xy 24.13 35.56))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 09f19646-fe3c-5090-9b1e-68dd33f54520))
-  (symbol
-    (lib_id "power:+12V")
-    (at 24.13 35.56 180.0)
-    (unit 1)
-    (exclude_from_sim yes)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (uuid 9c4ae968-b493-5644-b3e4-513ff4254698)
-    (property "Reference" "#PWR211"
-      (at 24.13 34.29 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Value" "+12V"
-      (at 24.13 31.750000000000004 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 24.13 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" ""
-      (at 24.13 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid 7eb5d141-0793-5d22-a929-2d372351d5b0))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (reference "#PWR211")
-          (unit 1)))))
-  (symbol
-    (lib_id "power:PWR_FLAG")
-    (at 30.48 33.02 0)
-    (unit 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (uuid f2ef9c47-cd68-560e-8d31-5c5d22b0ccce)
-    (property "Reference" "#FLG2"
-      (at 30.48 30.480000000000004 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "PWR_FLAG"
-      (at 30.48 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" ""
-      (at 30.48 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" "~"
-      (at 30.48 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Description" "Special symbol for telling ERC where power comes from"
-      (at 30.48 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid 4ece45cd-9029-5b16-ab55-6a058b45c7d0))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (reference "#FLG2")
-          (unit 1)))))
+    (pts (xy 127 40.64) (xy 142.24 40.64))
+    (stroke (width 0) (type default))
+    (uuid 8df095f9-c405-5bd6-a7b3-ae7c9d2a822f))
   (wire
-    (pts
-      (xy 30.48 33.02)
-      (xy 30.48 35.56))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid 6b1717ad-6823-5c4b-affc-8d434a02be30))
-  (symbol
-    (lib_id "power:-12V")
-    (at 30.48 35.56 180.0)
-    (unit 1)
-    (exclude_from_sim yes)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (uuid 31533a00-7bd3-51ca-b916-193aeb62b860)
-    (property "Reference" "#PWR212"
-      (at 30.48 34.29 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Value" "-12V"
-      (at 30.48 31.750000000000004 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 30.48 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" ""
-      (at 30.48 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid 77f201e8-288f-551c-a9e1-3a1628e65a47))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (reference "#PWR212")
-          (unit 1)))))
-  (symbol
-    (lib_id "power:PWR_FLAG")
-    (at 38.1 33.02 0)
-    (unit 1)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (uuid 7a73de23-bee1-5f95-b4ea-7461c58137e6)
-    (property "Reference" "#FLG3"
-      (at 38.1 30.480000000000004 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Value" "PWR_FLAG"
-      (at 38.1 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left)))
-    (property "Footprint" ""
-      (at 38.1 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" "~"
-      (at 38.1 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Description" "Special symbol for telling ERC where power comes from"
-      (at 38.1 33.02 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid 1cba711a-7719-5ae4-aba2-ba6d9d6fa482))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (reference "#FLG3")
-          (unit 1)))))
+    (pts (xy 127 50.8) (xy 142.24 50.8))
+    (stroke (width 0) (type default))
+    (uuid 271c0eaf-c83b-5702-a475-36fd6ed094d7))
   (wire
-    (pts
-      (xy 38.1 33.02)
-      (xy 38.1 35.56))
-    (stroke
-      (width 0)
-      (type default))
-    (uuid cf594359-07be-5c13-af83-56776af2420d))
-  (symbol
-    (lib_id "power:GND")
-    (at 38.1 35.56 0.0)
-    (unit 1)
-    (exclude_from_sim yes)
-    (in_bom no)
-    (on_board yes)
-    (dnp no)
+    (pts (xy 127 60.96) (xy 142.24 60.96))
+    (stroke (width 0) (type default))
+    (uuid 61b68f17-2043-5c07-898c-f87f38b168ba))
+  (wire
+    (pts (xy 127 71.12) (xy 142.24 71.12))
+    (stroke (width 0) (type default))
+    (uuid a831b151-3c9a-5aaf-a4db-b3365a944ad1))
+  (wire
+    (pts (xy 127 81.28) (xy 142.24 81.28))
+    (stroke (width 0) (type default))
+    (uuid 3a774e03-841e-5301-9732-69502d31d2eb))
+  (wire
+    (pts (xy 127 96.52) (xy 142.24 96.52))
+    (stroke (width 0) (type default))
+    (uuid 31350a8a-b18f-5846-90e1-88fa4c4ea291))
+  (wire
+    (pts (xy 127 106.68) (xy 142.24 106.68))
+    (stroke (width 0) (type default))
+    (uuid 089f657a-f92e-5d31-ae5b-df5bb95ed692))
+  (wire
+    (pts (xy 127 116.84) (xy 142.24 116.84))
+    (stroke (width 0) (type default))
+    (uuid 279793eb-79b1-5d4b-a080-f3a06d04cffd))
+  (wire
+    (pts (xy 127 127) (xy 142.24 127))
+    (stroke (width 0) (type default))
+    (uuid 8a9f23f5-a113-53e7-aa2a-bef923b00bc5))
+  (wire
+    (pts (xy 127 137.16) (xy 142.24 137.16))
+    (stroke (width 0) (type default))
+    (uuid 9a07290a-a078-5496-b419-97ceb7778f06))
+  (wire
+    (pts (xy 127 147.32) (xy 142.24 147.32))
+    (stroke (width 0) (type default))
+    (uuid 68d89950-c1a3-52d8-b72d-895052da99e3))
+  (wire
+    (pts (xy 127 157.48) (xy 142.24 157.48))
+    (stroke (width 0) (type default))
+    (uuid cbc6a06e-85e4-5cce-b374-356e18496829))
+  (wire
+    (pts (xy 127 167.64) (xy 142.24 167.64))
+    (stroke (width 0) (type default))
+    (uuid 4384f33b-6787-568e-b18a-23a8a1d5a2fb))
+  (wire
+    (pts (xy 127 210.82) (xy 142.24 210.82))
+    (stroke (width 0) (type default))
+    (uuid 9293993f-5aa5-5005-b3e4-22fe25fe2558))
+  (wire
+    (pts (xy 127 226.06) (xy 142.24 226.06))
+    (stroke (width 0) (type default))
+    (uuid e83a5a86-7c58-5f42-a6b2-2cad1348dc69))
+  (wire
+    (pts (xy 187.96 27.94) (xy 203.2 27.94))
+    (stroke (width 0) (type default))
+    (uuid 3298503c-3d64-5619-8d25-34cc474fa684))
+  (wire
+    (pts (xy 187.96 35.56) (xy 203.2 35.56))
+    (stroke (width 0) (type default))
+    (uuid ddf2f50e-843f-5a5d-8682-291af80e3188))
+  (wire
+    (pts (xy 187.96 43.18) (xy 203.2 43.18))
+    (stroke (width 0) (type default))
+    (uuid 2b33ada7-ec8c-5fc4-9ad3-363bdaf501f0))
+  (wire
+    (pts (xy 187.96 50.8) (xy 203.2 50.8))
+    (stroke (width 0) (type default))
+    (uuid 1f2a488e-2279-571d-a574-98244d775fe9))
+  (wire
+    (pts (xy 187.96 58.42) (xy 203.2 58.42))
+    (stroke (width 0) (type default))
+    (uuid 028d167e-c7e9-572b-98f9-0112b28a73c7))
+  (wire
+    (pts (xy 187.96 86.36) (xy 203.2 86.36))
+    (stroke (width 0) (type default))
+    (uuid 9d5657a4-25b7-56ed-b636-bd388bda4fce))
+  (wire
+    (pts (xy 187.96 93.98) (xy 203.2 93.98))
+    (stroke (width 0) (type default))
+    (uuid 55f88c5d-3f95-5a1d-9e9a-ecf8cb54d923))
+  (wire
+    (pts (xy 187.96 101.6) (xy 203.2 101.6))
+    (stroke (width 0) (type default))
+    (uuid f68f1d9f-7484-5720-953c-7377c744c0a3))
+  (wire
+    (pts (xy 187.96 109.22) (xy 203.2 109.22))
+    (stroke (width 0) (type default))
+    (uuid 4d0539c6-2583-58f5-bac7-9f6e884bf50c))
+  (wire
+    (pts (xy 187.96 116.84) (xy 203.2 116.84))
+    (stroke (width 0) (type default))
+    (uuid 2bf24b3b-6496-5651-9858-18e01a4beed3))
+  (wire
+    (pts (xy 187.96 144.78) (xy 203.2 144.78))
+    (stroke (width 0) (type default))
+    (uuid 00205dc9-aca8-52a8-82dc-bae7f52aeb1a))
+  (wire
+    (pts (xy 187.96 152.4) (xy 203.2 152.4))
+    (stroke (width 0) (type default))
+    (uuid d63923eb-9233-59a7-ac5a-ea160825caa6))
+  (wire
+    (pts (xy 187.96 160.02) (xy 203.2 160.02))
+    (stroke (width 0) (type default))
+    (uuid 3b65e284-90d4-59fc-b519-7a7fe52323b5))
+  (wire
+    (pts (xy 187.96 167.64) (xy 203.2 167.64))
+    (stroke (width 0) (type default))
+    (uuid bafbc451-3d61-566f-ba26-d71538a367d8))
+  (wire
+    (pts (xy 187.96 175.26) (xy 203.2 175.26))
+    (stroke (width 0) (type default))
+    (uuid bc08c350-1b53-5c2e-af48-c19b6211a86d))
+  (wire
+    (pts (xy 187.96 203.2) (xy 203.2 203.2))
+    (stroke (width 0) (type default))
+    (uuid 2e260006-7ecb-551f-94e2-92c204791b90))
+  (wire
+    (pts (xy 187.96 210.82) (xy 203.2 210.82))
+    (stroke (width 0) (type default))
+    (uuid e1d3df09-744f-58dd-998c-55a557418070))
+  (wire
+    (pts (xy 187.96 218.44) (xy 203.2 218.44))
+    (stroke (width 0) (type default))
+    (uuid f0ecca74-e988-5e21-8152-fa3d88f10483))
+  (wire
+    (pts (xy 187.96 226.06) (xy 203.2 226.06))
+    (stroke (width 0) (type default))
+    (uuid f2cc369d-1479-5614-9af1-1f7fc81ef90d))
+  (wire
+    (pts (xy 187.96 233.68) (xy 203.2 233.68))
+    (stroke (width 0) (type default))
+    (uuid cb27ce09-9bd3-502b-b297-5a4fb508b2cd))
+  (label "SIXTEENTH"
+    (at 142.24 40.64 0)
     (fields_autoplaced yes)
-    (uuid fb6eb03a-33d1-585c-8ad6-38f9cfc56a22)
-    (property "Reference" "#PWR213"
-      (at 38.1 34.29 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Value" "GND"
-      (at 38.1 31.750000000000004 0)
-      (effects
-        (font
-          (size 1.27 1.27))))
-    (property "Footprint" ""
-      (at 38.1 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (property "Datasheet" ""
-      (at 38.1 35.56 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (hide yes)))
-    (pin "1"
-      (uuid 0ae629f4-07b1-5f99-92ec-6d6358c69ba1))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (reference "#PWR213")
-          (unit 1)))))
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 45a2a4fb-360f-5903-90d7-1c1239681852))
+  (label "EIGHTH"
+    (at 142.24 50.8 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid c062f24c-b52a-5768-8e74-2dbe632f24a9))
+  (label "QUARTER"
+    (at 142.24 60.96 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid e05ea507-2155-588c-8d75-dc9d28b8a48b))
+  (label "HALF"
+    (at 142.24 71.12 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 93b470c5-8f89-52fc-87d6-512b467abaaa))
+  (label "CLEAR_MODE"
+    (at 142.24 81.28 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid fdc9c2d7-52c2-5899-a1c5-a8d01bfac1e6))
+  (label "T1_TRIG_RAW"
+    (at 142.24 96.52 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 867d1981-fede-5305-a605-bfc01298761d))
+  (label "T1_LED_A"
+    (at 142.24 106.68 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 003c6287-328f-5b0e-a098-2cf072bcfe44))
+  (label "T2_TRIG_RAW"
+    (at 142.24 116.84 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 1d5ef486-e3ad-590c-8dd2-34d3c3b4e0b0))
+  (label "T2_LED_A"
+    (at 142.24 127 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid fa6e5c4b-2728-5314-be40-b748d17235f7))
+  (label "T3_TRIG_RAW"
+    (at 142.24 137.16 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid b21fc893-c163-5b50-9303-d58c8f59a988))
+  (label "T3_LED_A"
+    (at 142.24 147.32 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid d950be3f-83d9-51fa-aed0-d9bd0d34a224))
+  (label "T4_TRIG_RAW"
+    (at 142.24 157.48 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 88021667-8f32-54d0-8b4a-bf268aef6551))
+  (label "T4_LED_A"
+    (at 142.24 167.64 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid e076e203-7486-5c6b-9c04-a0c7c0824143))
+  (label "QUARTER"
+    (at 142.24 210.82 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid be66f0a2-db5d-59b1-96b5-a79bacac7f64))
+  (label "HALF"
+    (at 142.24 226.06 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify right bottom))
+    (uuid 6853d6e9-ed21-560b-aeca-0430d05d69f8))
+  (label "SIXTEENTH"
+    (at 187.96 27.94 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 26fc9c9f-28a5-5ffb-b7ac-02ed904930f5))
+  (label "EIGHTH"
+    (at 187.96 35.56 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 226be569-2a14-5105-9289-18eba6418682))
+  (label "CLEAR_MODE"
+    (at 187.96 43.18 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 257b863e-9344-5923-a7d9-0c1634805893))
+  (label "T1_TRIG_RAW"
+    (at 187.96 50.8 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 4e92d6c0-b4bf-5ba9-b1a9-ac25a66981fe))
+  (label "T1_LED_A"
+    (at 187.96 58.42 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 86c6f7e8-2f3c-52cc-93c4-d4b7f2c3f409))
+  (label "SIXTEENTH"
+    (at 187.96 86.36 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 26034041-e2cd-5b4e-a0e7-e68f8f9daaed))
+  (label "EIGHTH"
+    (at 187.96 93.98 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 528c70f0-b735-5b5c-9e97-84fabbf373ca))
+  (label "CLEAR_MODE"
+    (at 187.96 101.6 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid d5e04a4d-ffdb-5c2a-8ae6-7a1894bbc082))
+  (label "T2_TRIG_RAW"
+    (at 187.96 109.22 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 2e4243d8-81d3-5eff-a071-44ed13bd8241))
+  (label "T2_LED_A"
+    (at 187.96 116.84 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid f5220d3d-b873-5898-93bc-920a73597a58))
+  (label "SIXTEENTH"
+    (at 187.96 144.78 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 7950f513-52ac-578a-9757-0ef5d2d4b3f9))
+  (label "EIGHTH"
+    (at 187.96 152.4 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid d8d44143-7db8-5167-b432-e753711d09cf))
+  (label "CLEAR_MODE"
+    (at 187.96 160.02 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 051dd094-c099-5222-954e-ccaae927d3de))
+  (label "T3_TRIG_RAW"
+    (at 187.96 167.64 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid b340f9b2-27ed-5c30-8cb8-cd7c5ec12574))
+  (label "T3_LED_A"
+    (at 187.96 175.26 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid c4096796-f24e-560c-9dd7-d52ac62a15c6))
+  (label "SIXTEENTH"
+    (at 187.96 203.2 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid f062f7a7-d4a5-57e7-8d01-de9dba3c0dab))
+  (label "EIGHTH"
+    (at 187.96 210.82 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid e3d01eb4-791f-5333-bbc2-c750a2276405))
+  (label "CLEAR_MODE"
+    (at 187.96 218.44 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid fef32574-b440-50b0-abf5-72ef7e0ce85e))
+  (label "T4_TRIG_RAW"
+    (at 187.96 226.06 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 60946784-93b6-52d5-8c0f-9574c1c31381))
+  (label "T4_LED_A"
+    (at 187.96 233.68 0)
+    (fields_autoplaced yes)
+    (effects (font (size 1.27 1.27)) (justify left bottom))
+    (uuid 57e6517b-21db-52b6-be5c-b1755f0011f4))
   (sheet
-    (at 25.4 38.1)
-    (size 50.8 25.4)
+    (at 30.48 25.4)
+    (size 96.52 149.86)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid 1ab246a0-c9ae-5283-8968-268aa9b278a9)
-    (property "Sheetname" "clock_divider"
-      (at 25.4 36.83 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
-    (property "Sheetfile" "drum_sequencer_clock_divider.kicad_sch"
-      (at 25.4 64.77 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "2")))))
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 00bd6dfd-ddeb-5005-b0eb-f32de678ab44)
+    (property "Sheetname" "Power, Riser & Clock/Divider"
+      (at 30.48 24.13 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "drum_sequencer_power_clock.kicad_sch"
+      (at 30.48 176.53 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "SIXTEENTH" output
+      (at 127 40.64 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 59f1fc94-2f55-5c6f-aa7d-f8dce01ed4ef))
+    (pin "EIGHTH" output
+      (at 127 50.8 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 775c12d4-5c9d-5e3c-a2b0-4762d26d0d85))
+    (pin "QUARTER" output
+      (at 127 60.96 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid bc761db6-cb9e-5aeb-9436-3e137081d770))
+    (pin "HALF" output
+      (at 127 71.12 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid ad2c7322-8f1d-544f-9249-ba0adb9fe108))
+    (pin "CLEAR_MODE" output
+      (at 127 81.28 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 3b2cccf4-dc37-5b4f-9ad2-a7de6281ffa8))
+    (pin "T1_TRIG_RAW" output
+      (at 127 96.52 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid c0b94fac-cb0e-5f7f-ae67-402f3a84db7f))
+    (pin "T1_LED_A" input
+      (at 127 106.68 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 2a7be67a-dcb3-5ecb-ae30-72f62254d40c))
+    (pin "T2_TRIG_RAW" output
+      (at 127 116.84 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 6f9d90e0-f827-50c3-b396-66dcf308ca26))
+    (pin "T2_LED_A" input
+      (at 127 127 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid dc1471da-a14b-5297-ad21-8714034f2b61))
+    (pin "T3_TRIG_RAW" output
+      (at 127 137.16 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 5f18f123-fde7-5348-a5cb-e1db9fa74c1a))
+    (pin "T3_LED_A" input
+      (at 127 147.32 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 851d3351-d9a7-598d-9239-12edb1e29094))
+    (pin "T4_TRIG_RAW" output
+      (at 127 157.48 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 3884a625-2a14-5bc0-bf28-2c24924c1ea2))
+    (pin "T4_LED_A" input
+      (at 127 167.64 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 1041dae2-7471-597b-9645-1961444a7f53))
+    (instances (project "drum_sequencer" (path "/5c3b10cf-d7a8-54e1-a062-dea391e10b61" (page "2")))))
   (sheet
-    (at 88.9 38.1)
-    (size 50.8 25.4)
+    (at 30.48 195.58)
+    (size 96.52 45.72)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid b5a51eb4-1346-5755-be47-e11be96f5705)
-    (property "Sheetname" "drum_sequencer"
-      (at 88.9 36.83 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
-    (property "Sheetfile" "drum_sequencer_drum_sequencer.kicad_sch"
-      (at 88.9 64.77 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "3")))))
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 4c72883c-0889-52d6-ab72-9007552c2abe)
+    (property "Sheetname" "Dual Syncable LFOs"
+      (at 30.48 194.31 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
+    (property "Sheetfile" "drum_sequencer_lfos.kicad_sch"
+      (at 30.48 242.57 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "QUARTER" input
+      (at 127 210.82 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid a6a5640d-0b76-5f48-b8e9-1cc571d8cb7b))
+    (pin "HALF" input
+      (at 127 226.06 0)
+      (effects (font (size 1.27 1.27)) (justify right))
+      (uuid 8d7c0cb2-40e4-5b5f-9cb1-28a953ad48e4))
+    (instances (project "drum_sequencer" (path "/5c3b10cf-d7a8-54e1-a062-dea391e10b61" (page "3")))))
   (sheet
-    (at 152.4 38.1)
-    (size 50.8 25.4)
+    (at 203.2 20.32)
+    (size 88.9 45.72)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid 08fb1617-2508-5912-95e2-21a71b1e9a1f)
-    (property "Sheetname" "lfo_1"
-      (at 152.4 36.83 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
-    (property "Sheetfile" "drum_sequencer_lfo_1.kicad_sch"
-      (at 152.4 64.77 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "4")))))
-  (sheet
-    (at 215.9 38.1)
-    (size 50.8 25.4)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid fb744596-ca28-5aae-b3e7-c6992ac9643b)
-    (property "Sheetname" "lfo_2"
-      (at 215.9 36.83 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
-    (property "Sheetfile" "drum_sequencer_lfo_2.kicad_sch"
-      (at 215.9 64.77 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "5")))))
-  (sheet
-    (at 25.4 76.2)
-    (size 50.8 25.4)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid dd14c7de-e614-5eaf-b87a-1ca5857e40d2)
-    (property "Sheetname" "power_entry"
-      (at 25.4 74.93 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
-    (property "Sheetfile" "drum_sequencer_power_entry.kicad_sch"
-      (at 25.4 102.87 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "6")))))
-  (sheet
-    (at 88.9 76.2)
-    (size 50.8 25.4)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid c986be7e-e08f-569b-8403-56ffe3bf87e9)
-    (property "Sheetname" "reset_in"
-      (at 88.9 74.93 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
-    (property "Sheetfile" "drum_sequencer_reset_in.kicad_sch"
-      (at 88.9 102.87 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "7")))))
-  (sheet
-    (at 152.4 76.2)
-    (size 50.8 25.4)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid 60050b83-6d82-59c9-86e5-097500495b6d)
-    (property "Sheetname" "sequencer_power_input"
-      (at 152.4 74.93 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
-    (property "Sheetfile" "drum_sequencer_sequencer_power_input.kicad_sch"
-      (at 152.4 102.87 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "8")))))
-  (sheet
-    (at 215.9 76.2)
-    (size 50.8 25.4)
-    (exclude_from_sim no)
-    (in_bom yes)
-    (on_board yes)
-    (dnp no)
-    (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid 706c27a8-c35f-5c5f-8766-dfc3f52e3581)
-    (property "Sheetname" "track_1"
-      (at 215.9 74.93 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 9b46765a-b8ac-59a3-9ecf-d726d57904e3)
+    (property "Sheetname" "Track 1"
+      (at 203.2 19.05 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
     (property "Sheetfile" "drum_sequencer_track_1.kicad_sch"
-      (at 215.9 102.87 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "9")))))
+      (at 203.2 67.31 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "SIXTEENTH" input
+      (at 203.2 27.94 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 2cee847d-c75b-5733-ac75-cd11d9fdf07e))
+    (pin "EIGHTH" input
+      (at 203.2 35.56 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 47cd15cb-15ba-57f5-ba3d-8cdfeac0a672))
+    (pin "CLEAR_MODE" input
+      (at 203.2 43.18 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 67d2578a-2d3c-5b23-8dd5-a8f8f4e54092))
+    (pin "T1_TRIG_RAW" input
+      (at 203.2 50.8 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid a4160092-118c-53dc-9b6e-176cf2dae6dc))
+    (pin "T1_LED_A" output
+      (at 203.2 58.42 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 6b7795a9-f060-53a8-a703-b775cfb14dee))
+    (instances (project "drum_sequencer" (path "/5c3b10cf-d7a8-54e1-a062-dea391e10b61" (page "4")))))
   (sheet
-    (at 25.4 114.3)
-    (size 50.8 25.4)
+    (at 203.2 78.74)
+    (size 88.9 45.72)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid 583cefe4-fda5-5364-96df-2ba617ae0bce)
-    (property "Sheetname" "track_2"
-      (at 25.4 113.03 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 5b5c991b-df17-5fd7-8c7b-d86ae541e98c)
+    (property "Sheetname" "Track 2"
+      (at 203.2 77.47 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
     (property "Sheetfile" "drum_sequencer_track_2.kicad_sch"
-      (at 25.4 140.97 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "10")))))
+      (at 203.2 125.73 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "SIXTEENTH" input
+      (at 203.2 86.36 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 552747f8-9008-5df8-9609-e06a325682d7))
+    (pin "EIGHTH" input
+      (at 203.2 93.98 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 8b3e87ea-442a-51cc-9c3b-ea482ee5ee17))
+    (pin "CLEAR_MODE" input
+      (at 203.2 101.6 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid e2cb68f2-4a79-5bcd-bac4-45663970e4c6))
+    (pin "T2_TRIG_RAW" input
+      (at 203.2 109.22 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid a57627c6-6138-52eb-a415-ec0485bbfda6))
+    (pin "T2_LED_A" output
+      (at 203.2 116.84 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid e29c4f4f-c5d0-55dd-adb0-3b898e88748c))
+    (instances (project "drum_sequencer" (path "/5c3b10cf-d7a8-54e1-a062-dea391e10b61" (page "5")))))
   (sheet
-    (at 88.9 114.3)
-    (size 50.8 25.4)
+    (at 203.2 137.16)
+    (size 88.9 45.72)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid 3842db0d-1baf-5eec-b3d3-89a974661f3d)
-    (property "Sheetname" "track_3"
-      (at 88.9 113.03 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid 0e4b3361-5e16-5ecf-865c-2a9cfeacb73b)
+    (property "Sheetname" "Track 3"
+      (at 203.2 135.89 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
     (property "Sheetfile" "drum_sequencer_track_3.kicad_sch"
-      (at 88.9 140.97 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "11")))))
+      (at 203.2 184.15 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "SIXTEENTH" input
+      (at 203.2 144.78 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid f68c218b-a4c2-5703-b1af-d5406638b6fa))
+    (pin "EIGHTH" input
+      (at 203.2 152.4 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 4ad24f62-3960-5e2c-9055-4e774939edfc))
+    (pin "CLEAR_MODE" input
+      (at 203.2 160.02 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid bca4006a-7dcb-513d-91e2-e67e0914aebc))
+    (pin "T3_TRIG_RAW" input
+      (at 203.2 167.64 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 2cd57b2e-59a4-56b0-917d-3ea51087921b))
+    (pin "T3_LED_A" output
+      (at 203.2 175.26 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid a2e938e3-7244-50cd-b2bf-9d917dfc4b0b))
+    (instances (project "drum_sequencer" (path "/5c3b10cf-d7a8-54e1-a062-dea391e10b61" (page "6")))))
   (sheet
-    (at 152.4 114.3)
-    (size 50.8 25.4)
+    (at 203.2 195.58)
+    (size 88.9 45.72)
     (exclude_from_sim no)
     (in_bom yes)
     (on_board yes)
     (dnp no)
     (fields_autoplaced yes)
-    (stroke
-      (width 0.1524)
-      (type solid))
-    (fill
-      (color 0 0 0 0.0))
-    (uuid 8513c2a0-d418-5313-9945-f87f87d82eef)
-    (property "Sheetname" "track_4"
-      (at 152.4 113.03 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left bottom)))
+    (stroke (width 0.1524) (type solid))
+    (fill (color 255 255 255 0))
+    (uuid f3f49db7-f590-5c1c-a2b9-b4cbde38d1ef)
+    (property "Sheetname" "Track 4"
+      (at 203.2 194.31 0)
+      (effects (font (size 1.524 1.524) (bold yes)) (justify left bottom)))
     (property "Sheetfile" "drum_sequencer_track_4.kicad_sch"
-      (at 152.4 140.97 0)
-      (effects
-        (font
-          (size 1.27 1.27))
-        (justify left top)))
-    (instances
-      (project "drum_sequencer"
-        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d"
-          (page "12")))))
+      (at 203.2 242.57 0)
+      (effects (font (size 1.27 1.27)) (justify left top)))
+    (pin "SIXTEENTH" input
+      (at 203.2 203.2 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid ccc8e770-d067-5068-b08c-b90bcabae668))
+    (pin "EIGHTH" input
+      (at 203.2 210.82 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid abf283d3-215a-586e-8533-6f10c07b0e1a))
+    (pin "CLEAR_MODE" input
+      (at 203.2 218.44 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 7304b35d-53b4-5880-8745-7a1ac3b00856))
+    (pin "T4_TRIG_RAW" input
+      (at 203.2 226.06 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 4d266742-2a97-53f1-adb9-ba7e6292a2f0))
+    (pin "T4_LED_A" output
+      (at 203.2 233.68 180)
+      (effects (font (size 1.27 1.27)) (justify left))
+      (uuid 9459f3bf-2b29-5430-82ec-e2f6acf73ad7))
+    (instances (project "drum_sequencer" (path "/5c3b10cf-d7a8-54e1-a062-dea391e10b61" (page "7")))))
   (sheet_instances
-    (path "/"
-      (page "1")))
+    (path "/" (page "1")))
   (embedded_fonts no))
