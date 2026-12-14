@@ -2,7 +2,7 @@
 <export version="D">
   <design>
     <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/drum-sequencer/riser_circuit.py</source>
-    <date>12/14/2026 07:44 PM</date>
+    <date>12/14/2026 08:45 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -86,20 +86,20 @@
   </components>
   <nets>
     <net code="0" name="+12V">
+      <node ref="SW13" pin="1"/>
+      <node ref="SW10" pin="1"/>
+      <node ref="SW12" pin="1"/>
       <node ref="SW11" pin="1"/>
       <node ref="J_MX" pin="1"/>
-      <node ref="SW10" pin="1"/>
       <node ref="SW9" pin="1"/>
-      <node ref="SW13" pin="1"/>
-      <node ref="SW12" pin="1"/>
     </net>
     <net code="1" name="GND">
-      <node ref="SW11" pin="3"/>
-      <node ref="SW10" pin="3"/>
-      <node ref="J_MX" pin="12"/>
       <node ref="SW13" pin="3"/>
       <node ref="SW12" pin="3"/>
       <node ref="J_MX" pin="11"/>
+      <node ref="SW11" pin="3"/>
+      <node ref="SW10" pin="3"/>
+      <node ref="J_MX" pin="12"/>
     </net>
     <net code="2" name="CLEAR_MODE">
       <node ref="SW9" pin="2"/>
@@ -118,8 +118,8 @@
       <node ref="SW12" pin="2"/>
     </net>
     <net code="6" name="T4_TRIG">
-      <node ref="J_MX" pin="9"/>
       <node ref="SW13" pin="2"/>
+      <node ref="J_MX" pin="9"/>
     </net>
     <net code="7" name="T1_LED_A">
       <node ref="J_MX" pin="4"/>

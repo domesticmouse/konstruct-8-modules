@@ -28,8 +28,6 @@ def main() -> None:
         MODULE_DIR / "kicad_riser",
         "drum_sequencer_riser",
         [vp, gnd],
-        emit_schematic=True,
-        sch_mode="auto",
     )
 
 

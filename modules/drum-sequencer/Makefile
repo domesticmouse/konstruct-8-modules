@@ -21,8 +21,8 @@ schematic: $(RISER_SCH) $(RISER_PDF)
 $(RISER_NET): riser_circuit.py $(SHARED_CIRCUIT_COMMON) $(CIRCUIT_DEPS) $(SHARED_FOOTPRINTS)
 	$(VENV_PYTHON) riser_circuit.py
 
-$(RISER_SCH): $(RISER_NET)
-	@if [ ! -f "$@" ]; then rm -f "$(RISER_NET)" && $(MAKE) "$(RISER_NET)"; fi
+$(RISER_SCH): riser_schematic.py $(RISER_NET) $(SCH_BUILDER) $(REPO_ROOT)/shared/circuits/env.py
+	$(VENV_PYTHON) riser_schematic.py
 
 $(RISER_PDF): $(RISER_SCH)
 	$(KICAD_CLI) sch export pdf --output "$@" "$(RISER_SCH)"
