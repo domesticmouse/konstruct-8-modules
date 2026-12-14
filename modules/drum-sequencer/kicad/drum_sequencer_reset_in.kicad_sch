@@ -1,0 +1,3115 @@
+(kicad_sch
+  (version 20250114)
+  (generator "schematizer")
+  (generator_version "0.2.0")
+  (uuid c986be7e-e08f-569b-8403-56ffe3bf87e9)
+  (paper "A4")
+  (title_block
+    (title "SKiDL-Generated Schematic - reset_in")
+    (date "2026-12-14")
+    (company "")
+    (comment 1 "Generated with SKiDL")
+    (comment 2 "")
+    (comment 3 "")
+    (comment 4 ""))
+  (lib_symbols
+    (symbol "Connector:TestPoint"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "TP"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TestPoint"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "test point"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "TestPoint_0_1"
+        (circle
+          (center 0 3.302)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "TestPoint_1_1"
+        (circle
+          (center 0 3.302)
+          (radius 0.762)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 0 0 90)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Connector_Audio:AudioJack2_SwitchT"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "J"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "AudioJack2_SwitchT"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "AudioJack2_SwitchT_0_1"
+        (rectangle
+          (start -2.54 0)
+          (end -3.81 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0.635 -0.635)
+            (xy 1.27 0)
+            (xy 2.54 0))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.778 -0.254)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start 2.54 3.81)
+          (end -2.54 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy 2.54 2.54)
+            (xy -0.635 2.54)
+            (xy -0.635 0)
+            (xy -1.27 -0.635)
+            (xy -1.905 0))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -2.54)
+            (xy 1.778 -2.54)
+            (xy 1.778 -0.254)
+            (xy 1.524 -0.762))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "AudioJack2_SwitchT_1_1"
+        (rectangle
+          (start -2.54 0)
+          (end -3.81 -2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0.635 -0.635)
+            (xy 1.27 0)
+            (xy 2.54 0))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.778 -0.254)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (rectangle
+          (start 2.54 3.81)
+          (end -2.54 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background)))
+        (polyline
+          (pts
+            (xy 2.54 2.54)
+            (xy -0.635 2.54)
+            (xy -0.635 0)
+            (xy -1.27 -0.635)
+            (xy -1.905 0))
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 -2.54)
+            (xy 1.778 -2.54)
+            (xy 1.778 -0.254)
+            (xy 1.524 -0.762))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 5.08 2.54 180)
+          (length 2.54)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "S"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 0 180)
+          (length 2.54)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "T"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 -2.54 180)
+          (length 2.54)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "TN"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:C"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "C"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "C_1_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762)
+            (xy 2.032 0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.032 -0.762)
+            (xy 2.032 -0.762))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Device:R"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Diode:BAT54S"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "D"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "BAT54S"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "BAT54S_0_1"
+        (polyline
+          (pts
+            (xy -4.445 1.27)
+            (xy -4.445 -1.27)
+            (xy -2.54 0)
+            (xy -4.445 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.81 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.175 -1.27)
+            (xy -3.175 -1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 1.27)
+            (xy -1.905 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -1.27)
+            (xy -3.175 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -1.27)
+            (xy -2.54 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.905 1.27)
+            (xy -1.905 1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.905 0)
+            (xy 1.905 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy 3.81 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.905 1.27)
+            (xy 1.905 -1.27)
+            (xy 3.81 0)
+            (xy 1.905 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.175 -1.27)
+            (xy 3.175 -1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.81 1.27)
+            (xy 4.445 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.81 -1.27)
+            (xy 3.175 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.81 -1.27)
+            (xy 3.81 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 4.445 1.27)
+            (xy 4.445 1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "BAT54S_1_1"
+        (polyline
+          (pts
+            (xy -4.445 1.27)
+            (xy -4.445 -1.27)
+            (xy -2.54 0)
+            (xy -4.445 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.81 0)
+            (xy -1.27 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -3.175 -1.27)
+            (xy -3.175 -1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 1.27)
+            (xy -1.905 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -1.27)
+            (xy -3.175 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -2.54 -1.27)
+            (xy -2.54 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.905 1.27)
+            (xy -1.905 1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.905 0)
+            (xy 1.905 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 0 0)
+          (radius 0.254)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy 1.27 0)
+            (xy 3.81 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.905 1.27)
+            (xy 1.905 -1.27)
+            (xy 3.81 0)
+            (xy 1.905 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.175 -1.27)
+            (xy 3.175 -1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.81 1.27)
+            (xy 4.445 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.81 -1.27)
+            (xy 3.175 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 3.81 -1.27)
+            (xy 3.81 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 4.445 1.27)
+            (xy 4.445 1.016))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -7.62 0 0)
+          (length 3.81)
+          (name "A"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 7.62 0 180)
+          (length 3.81)
+          (name "K"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -5.08 90)
+          (length 5.08)
+          (name "COM"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Transistor_BJT:MMBT3904"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MMBT3904"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "MMBT3904_0_1"
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "MMBT3904_1_1"
+        (polyline
+          (pts
+            (xy 0.635 0.635)
+            (xy 2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 -0.635)
+            (xy 2.54 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 1.27 -1.778)
+            (xy 1.778 -1.27)
+            (xy 2.286 -2.286)
+            (xy 1.27 -1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (pin input line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "B"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "E"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "C"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "Transistor_BJT:MMBT3906"
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "Q"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MMBT3906"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "MMBT3906_0_1"
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 0.635)
+            (xy 2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 -0.635)
+            (xy 2.54 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.286 -1.778)
+            (xy 1.778 -2.286)
+            (xy 1.27 -1.27)
+            (xy 2.286 -1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline))))
+      (symbol "MMBT3906_1_1"
+        (polyline
+          (pts
+            (xy -2.54 0)
+            (xy 0.635 0))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 1.905)
+            (xy 0.635 -1.905))
+          (stroke
+            (width 0.508)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 0.635)
+            (xy 2.54 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0.635 -0.635)
+            (xy 2.54 -2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 1.27 0)
+          (radius 2.8194)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.286 -1.778)
+            (xy 1.778 -2.286)
+            (xy 1.27 -1.27)
+            (xy 2.286 -1.778))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type outline)))
+        (pin input line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "B"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 -5.08 90)
+          (length 2.54)
+          (name "E"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 2.54 5.08 270)
+          (length 2.54)
+          (name "C"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "power:+12V"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "+12V"
+        (at 0 3.556 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Power symbol creates a global label with name \"+12V\""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "+12V_0_1"
+        (polyline
+          (pts
+            (xy -0.762 1.27)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 2.54)
+            (xy 0.762 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 2.54))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "+12V_1_1"
+        (pin power_in line
+          (at 0 0 90)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no))
+    (symbol "power:GND"
+      (power)
+      (pin_numbers
+        (hide yes))
+      (pin_names
+        (offset 0)
+        (hide yes))
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Value" "GND"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (hide yes)))
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "GND_1_1"
+        (pin power_in line
+          (at 0 0 270)
+          (length 0)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27))))))
+      (embedded_fonts no)))
+  (symbol
+    (lib_id "Diode:BAT54S")
+    (at 35.56 31.75 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid ccd46355-59a4-5fe1-9bae-f1531cf0cd17)
+    (property "Reference" "VD21"
+      (at 35.56 29.21 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "BAT54S"
+      (at 35.56 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 35.56 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds11005.pdf"
+      (at 35.56 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Vr 30V, If 200mA, Dual schottky barrier diode, in series, SOT-323"
+      (at 35.56 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C7420333"
+      (at 35.56 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "BAT54S"
+      (at 35.56 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "RO"
+      (at 35.56 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Preferred Extended"
+      (at 35.56 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Zero feeder fee; Alt: BAT54SLT1G (C19726)"
+      (at 35.56 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 2a4e997c-7bd1-512f-9991-2045fded032e))
+    (pin "2"
+      (uuid b4c718e0-d6b3-5805-ac39-78e879203f28))
+    (pin "3"
+      (uuid bad1783d-b702-58bf-9b6d-96776f1a2ecd))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "VD21")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 27.94 31.75)
+      (xy 25.4 31.75))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 9e884f80-b1b8-58ae-965b-dd53be2718ff))
+  (symbol
+    (lib_id "power:GND")
+    (at 25.4 31.75 270.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid b5e7b4b5-5bfb-5709-ae60-08ef31bc46a8)
+    (property "Reference" "#PWR095"
+      (at 25.4 30.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 25.4 27.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 25.4 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 25.4 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 3ecc3805-7f08-5570-9f85-d931545ca1c0))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR095")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 43.18 31.75)
+      (xy 45.72 31.75))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 3e1dfe37-e672-519e-b831-b931611973e5))
+  (symbol
+    (lib_id "power:+12V")
+    (at 45.72 31.75 270.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d8448e55-dbb2-5e70-a743-ce7e2953ba78)
+    (property "Reference" "#PWR096"
+      (at 45.72 30.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+12V"
+      (at 45.72 27.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 45.72 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 45.72 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 4d230793-748a-5cf9-b19a-a47f95109ca5))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR096")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 35.56 36.83)
+      (xy 35.56 39.37))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 50a6e091-4529-56da-98b8-38e93d680f9a))
+  (label "RESET_DIFF"
+    (at 35.56 39.37 270)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 693cd408-7e12-5f87-94bd-98b242a29bb6))
+  (symbol
+    (lib_id "Transistor_BJT:MMBT3904")
+    (at 68.58 40.64 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid f12fbdda-c980-5e55-b547-a15d4d19bf06)
+    (property "Reference" "VT30"
+      (at 68.58 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "MMBT3904"
+      (at 68.58 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 68.58 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3904-d.pdf"
+      (at 68.58 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "0.2A Ic, 40V Vce, Small Signal NPN Transistor, SOT-23"
+      (at 68.58 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C20526"
+      (at 68.58 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "MMBT3904"
+      (at 68.58 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "JSCJ"
+      (at 68.58 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 68.58 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid adde4f6a-a557-583c-965e-7bd89b767b50))
+    (pin "2"
+      (uuid 3b7e9177-604b-5257-a95b-31e83e93d55a))
+    (pin "3"
+      (uuid 066d793b-534c-5938-b5e0-a3e4d9723396))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "VT30")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 63.5 40.64)
+      (xy 60.96 40.64))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid fb0b1bd0-562c-5311-bead-9b3b952770a7))
+  (label "RST_Q1_B"
+    (at 60.96 40.64 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid c04962cb-1b65-5a1c-acec-904187919d51))
+  (wire
+    (pts
+      (xy 71.12 45.72)
+      (xy 71.12 48.26))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 93b3375a-64e8-5da0-b156-1e45d27b7d4b))
+  (symbol
+    (lib_id "power:GND")
+    (at 71.12 48.26 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 141f06cc-5307-5a6d-9f89-9d8ecc736203)
+    (property "Reference" "#PWR097"
+      (at 71.12 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 71.12 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 71.12 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 71.12 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid dc5337cc-b919-5fe7-a828-c48f1f8d6964))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR097")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 71.12 35.56)
+      (xy 71.12 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1befe9f3-d0ce-5541-87b3-9be89510c0d1))
+  (label "N$1"
+    (at 71.12 33.02 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 026b6004-8355-58c9-ba0c-28b1c32f6126))
+  (symbol
+    (lib_id "Transistor_BJT:MMBT3906")
+    (at 91.44 45.72 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 9de1bda9-72c7-5261-875b-9cbce9150b7b)
+    (property "Reference" "VT31"
+      (at 91.44 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "MMBT3906"
+      (at 91.44 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 91.44 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "https://www.onsemi.com/pdf/datasheet/pzt3906-d.pdf"
+      (at 91.44 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "-0.2A Ic, -40V Vce, Small Signal PNP Transistor, SOT-23"
+      (at 91.44 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C7420354"
+      (at 91.44 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "MMBT3906"
+      (at 91.44 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "RO"
+      (at 91.44 53.339999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Preferred Extended"
+      (at 91.44 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Zero feeder fee"
+      (at 91.44 55.879999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid e7dbad78-f7d1-5e57-9394-51b9544b01af))
+    (pin "2"
+      (uuid 97559a15-39ff-5ce0-b014-af798977fc04))
+    (pin "3"
+      (uuid 0845c5d4-98e7-53dc-a0f7-ee719429ae6e))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "VT31")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 86.36 45.72)
+      (xy 83.82 45.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 2c39a4d0-8b7e-5e4c-8be1-5c330784dd7e))
+  (label "RST_Q2_B"
+    (at 83.82 45.72 180)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid aaf8f3ca-c573-5f0d-9552-82b00af63cad))
+  (wire
+    (pts
+      (xy 93.98 50.8)
+      (xy 93.98 53.34))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 90bf8035-10f7-5113-bd62-9471223eadf0))
+  (symbol
+    (lib_id "power:+12V")
+    (at 93.98 53.34 180.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 305da4ed-18ce-527e-9978-a6eb06d9a51a)
+    (property "Reference" "#PWR098"
+      (at 93.98 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+12V"
+      (at 93.98 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 93.98 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 93.98 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid db1cea0d-a868-54df-ab95-ea605098d270))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR098")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 93.98 40.64)
+      (xy 93.98 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 1c187d36-3df3-5d51-b6a3-72f3893916f6))
+  (global_label "DIV_RESET"
+    (shape bidirectional)
+    (at 93.98 38.1 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid ff02b9f7-5756-5a4d-afc6-ed646c73a984))
+  (symbol
+    (lib_id "Connector_Audio:AudioJack2_SwitchT")
+    (at 102.87 34.29 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 1d564203-b6b5-5d9b-ae74-80a5db77ed17)
+    (property "Reference" "XS15"
+      (at 102.87 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "RST IN"
+      (at 102.87 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Connector_Audio:Jack_3.5mm_QingPu_WQP-PJ398SM_Vertical_CircularHoles"
+      (at 102.87 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 102.87 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Audio Jack, 2 Poles (Mono / TS), Switched T Pole (Normalling)"
+      (at 102.87 34.29 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "WQP-WQP518MA"
+      (at 102.87 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Tayda" "A-7896"
+      (at 102.87 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "QingPu"
+      (at 102.87 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Manual THT"
+      (at 102.87 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Silkscreen" "RST IN"
+      (at 102.87 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "WQP-PJ398SM; sold without nut — pair with Tayda A-7899 (hex) or A-7900 (knurled)"
+      (at 102.87 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "S"
+      (uuid bd749b9d-b94e-54a6-b105-f22483cd93eb))
+    (pin "T"
+      (uuid a17a7ad8-1094-5fb9-8cfb-0bcbfb2a62ea))
+    (pin "TN"
+      (uuid 96efa22b-2676-54f5-9c7e-86e0a2c62e24))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "XS15")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 107.95 31.75)
+      (xy 110.49 31.75))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 5290ad2a-3265-592c-96fa-cbc9ae16e59b))
+  (symbol
+    (lib_id "power:GND")
+    (at 110.49 31.75 90.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid e56fe01c-0cca-5445-81cf-fef88ad45327)
+    (property "Reference" "#PWR099"
+      (at 110.49 30.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 110.49 27.94 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 110.49 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 110.49 31.75 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid b28a689f-66c5-553f-872e-115b42ac09af))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR099")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 107.95 34.29)
+      (xy 110.49 34.29))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 8e5d57df-6ff2-56a7-b712-9d8ffe0b49ac))
+  (label "RESET_IN"
+    (at 110.49 34.29 0)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 381dbbdf-c467-58dc-a51a-99742a430ce3))
+  (wire
+    (pts
+      (xy 107.95 36.83)
+      (xy 110.49 36.83))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid bed0fc2c-0953-5893-a4cb-304468bafbda))
+  (symbol
+    (lib_id "power:GND")
+    (at 110.49 36.83 90.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid a455d1a7-dee2-53f3-91f9-94aae8ce3bd9)
+    (property "Reference" "#PWR100"
+      (at 110.49 35.559999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 110.49 33.019999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 110.49 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 110.49 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid e808b251-165a-5ea8-a692-2377b44116b8))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR100")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:C")
+    (at 125.73 44.45 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid f38d8f34-6eca-5e7d-b760-548009f3310a)
+    (property "Reference" "C32"
+      (at 125.73 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10nF"
+      (at 125.73 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 125.73 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 125.73 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Unpolarized capacitor"
+      (at 125.73 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C57112"
+      (at 125.73 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603B103K500NT"
+      (at 125.73 50.800000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "FH(Guangdong Fenghua)"
+      (at 125.73 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 125.73 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid edcacb7e-bd75-5569-807c-5cba07d75fdd))
+    (pin "2"
+      (uuid 567a5a9f-143a-5a44-9ff7-1eb6a408f686))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "C32")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 125.73 40.64)
+      (xy 125.73 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 71ade09f-150d-5887-a48e-9f5e83aafe7c))
+  (label "RESET_IN"
+    (at 125.73 38.1 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 382b0326-18a6-55d0-aef5-143674cbaf93))
+  (wire
+    (pts
+      (xy 125.73 48.26)
+      (xy 125.73 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid bd5b954d-7afd-56df-bd0e-060aaf83b5a1))
+  (label "RESET_DIFF"
+    (at 125.73 50.8 270)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid ad1c7179-27b3-52b2-891b-78de4e2ab78a))
+  (symbol
+    (lib_id "Device:R")
+    (at 133.35 44.45 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid e1a0974d-1dc0-5094-9e74-1bb7a672181f)
+    (property "Reference" "R107"
+      (at 133.35 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100k"
+      (at 133.35 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 133.35 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 133.35 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 133.35 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C25803"
+      (at 133.35 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603WAF1003T5E"
+      (at 133.35 50.800000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 133.35 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 133.35 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 9d135d91-951a-5e17-a06e-51763f006afc))
+    (pin "2"
+      (uuid 4e84f435-9e0b-5a2c-bf1d-34ee1cd4ef24))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "R107")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 133.35 40.64)
+      (xy 133.35 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid bfd3f115-d454-5fc9-9272-41e24143ed57))
+  (label "RESET_IN"
+    (at 133.35 38.1 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 357c8da7-a830-5f89-8428-4462ad79f7d6))
+  (wire
+    (pts
+      (xy 133.35 48.26)
+      (xy 133.35 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 557003e1-6f1b-5077-b4d3-97e4d71bd6db))
+  (symbol
+    (lib_id "power:GND")
+    (at 133.35 50.8 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 5fd187dd-c022-5b25-a702-17c8b64a5b87)
+    (property "Reference" "#PWR101"
+      (at 133.35 49.529999999999994 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 133.35 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 133.35 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 133.35 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid c6964308-502b-568d-b346-903ba6f1c09b))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR101")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 140.97 45.72 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid c6b1335e-d267-5322-a098-5464daccc62e)
+    (property "Reference" "R108"
+      (at 140.97 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100k"
+      (at 140.97 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 140.97 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 140.97 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 140.97 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C25803"
+      (at 140.97 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603WAF1003T5E"
+      (at 140.97 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 140.97 53.339999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 140.97 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 340ba640-642a-5a1d-8f35-deb498e79c88))
+    (pin "2"
+      (uuid a117e0be-8d86-5f20-b040-a288874830db))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "R108")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 140.97 41.91)
+      (xy 140.97 39.37))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid ed228208-5281-53fd-8005-3564deecbdb0))
+  (label "RESET_DIFF"
+    (at 140.97 39.37 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid de3eb92c-3097-5cd3-8773-1bf74b098f52))
+  (wire
+    (pts
+      (xy 140.97 49.53)
+      (xy 140.97 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 6523a0c9-51b6-50eb-813c-47e3115c9207))
+  (symbol
+    (lib_id "power:GND")
+    (at 140.97 52.07 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 26a5d35c-2f23-56c5-844b-2750fa497c6c)
+    (property "Reference" "#PWR102"
+      (at 140.97 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 140.97 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 140.97 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 140.97 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 3e622ccc-2580-5c5e-bc23-043b73061a30))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR102")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 148.59 45.72 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 39677c28-64b1-5189-8e45-129941f27124)
+    (property "Reference" "R109"
+      (at 148.59 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "100k"
+      (at 148.59 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 148.59 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 148.59 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 148.59 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C25803"
+      (at 148.59 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603WAF1003T5E"
+      (at 148.59 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 148.59 53.339999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 148.59 54.61 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 9c8fc18e-ebf7-5f27-8abe-944f91fe9afd))
+    (pin "2"
+      (uuid eef6c4eb-40f0-513d-bcc3-6010094d612c))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "R109")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 148.59 41.91)
+      (xy 148.59 39.37))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 21781593-4a65-52cd-8739-11331865a416))
+  (label "RESET_DIFF"
+    (at 148.59 39.37 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid cee37ed5-0f69-5fb9-b995-131e14eb0d38))
+  (wire
+    (pts
+      (xy 148.59 49.53)
+      (xy 148.59 52.07))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 11882dca-43bd-5dac-a341-4e4198ce180d))
+  (label "RST_Q1_B"
+    (at 148.59 52.07 270)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 48369373-f84d-5754-b447-03e841742f54))
+  (symbol
+    (lib_id "Device:R")
+    (at 154.94 44.45 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid f97924ff-fe20-5f30-acb2-1f987cf0e61d)
+    (property "Reference" "R110"
+      (at 154.94 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "47k"
+      (at 154.94 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 154.94 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 154.94 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 154.94 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C25819"
+      (at 154.94 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603WAF4702T5E"
+      (at 154.94 50.800000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 154.94 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 154.94 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid a0fa9a5e-7f3a-536e-83e8-203ca8b402b1))
+    (pin "2"
+      (uuid 1f99c223-c84a-5a8c-ade3-733cdcad9881))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "R110")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 154.94 40.64)
+      (xy 154.94 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 33f73780-1da8-53bf-b195-f1e68dcc0a35))
+  (label "RST_Q1_B"
+    (at 154.94 38.1 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid ec7d1c61-e94e-5d44-b56d-a52b1b809e5c))
+  (wire
+    (pts
+      (xy 154.94 48.26)
+      (xy 154.94 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 5374fd6e-0c4d-5084-ac9b-01de8874de90))
+  (symbol
+    (lib_id "power:GND")
+    (at 154.94 50.8 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 001e35cc-62c2-52bc-b0f0-5cedf21eaf10)
+    (property "Reference" "#PWR103"
+      (at 154.94 49.529999999999994 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 154.94 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 154.94 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 154.94 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 512ecfee-ac2a-5efc-9c8e-b7db5a82e0a8))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR103")
+          (unit 1)))))
+  (symbol
+    (lib_id "Device:R")
+    (at 162.56 39.37 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 73e4347b-c647-566c-ade6-0aa9a841fde6)
+    (property "Reference" "R111"
+      (at 162.56 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "22k"
+      (at 162.56 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 162.56 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 162.56 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 162.56 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C31850"
+      (at 162.56 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603WAF2202T5E"
+      (at 162.56 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 162.56 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 162.56 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid ed42a1a8-1964-57e6-b58a-4e10176716f3))
+    (pin "2"
+      (uuid 75150ae9-9d3d-5611-9f90-933372f2ebf2))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "R111")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 162.56 35.56)
+      (xy 162.56 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid ddc6b7a4-837b-5d79-a98c-928af36a70b2))
+  (label "N$1"
+    (at 162.56 33.02 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left bottom))
+    (uuid 274d165d-545b-5134-8fa2-a9d164ce0548))
+  (wire
+    (pts
+      (xy 162.56 43.18)
+      (xy 162.56 45.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid d58bade7-91cc-523b-84d0-c91cadc4a8bf))
+  (label "RST_Q2_B"
+    (at 162.56 45.72 270)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid f36b874e-d4c2-52aa-9be5-e4e596f57ca9))
+  (symbol
+    (lib_id "Device:R")
+    (at 168.91 39.37 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 091c6d2d-5d27-53c7-bba1-da7e38e0c913)
+    (property "Reference" "R112"
+      (at 168.91 36.83 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 168.91 41.91 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 168.91 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 168.91 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 168.91 39.37 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C25804"
+      (at 168.91 44.449999999999996 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603WAF1002T5E"
+      (at 168.91 45.72 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 168.91 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 168.91 48.26 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 20ccae3a-d212-5e43-937f-dd373e6bb030))
+    (pin "2"
+      (uuid 3e82d971-3a47-5acd-8506-9486bd1cfa3d))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "R112")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 168.91 35.56)
+      (xy 168.91 33.02))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid b2a0ec36-e11a-5e1f-81f1-4ccb6c1a0d9a))
+  (symbol
+    (lib_id "power:+12V")
+    (at 168.91 33.02 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid d5e806ce-d036-513c-a98f-ac4473e78b66)
+    (property "Reference" "#PWR104"
+      (at 168.91 31.750000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "+12V"
+      (at 168.91 29.210000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 168.91 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 168.91 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid e3624637-84df-5e3f-8fa3-09cbae93448a))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR104")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 168.91 43.18)
+      (xy 168.91 45.72))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid b8fc4f09-885f-5990-b9d5-f1911e309932))
+  (label "RST_Q2_B"
+    (at 168.91 45.72 270)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid 70ab4461-8818-5078-b1aa-c12a8d52bfc6))
+  (symbol
+    (lib_id "Device:R")
+    (at 176.53 44.45 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 62275bc4-9392-561e-94e3-e757f540b58f)
+    (property "Reference" "R113"
+      (at 176.53 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 176.53 46.99 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 176.53 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 176.53 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "Resistor"
+      (at 176.53 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C25804"
+      (at 176.53 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "0603WAF1002T5E"
+      (at 176.53 50.800000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "UNI-ROYAL"
+      (at 176.53 52.07 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "Basic"
+      (at 176.53 53.34 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid c7d0b748-3164-5255-aab5-bbed91de2f12))
+    (pin "2"
+      (uuid 965321f0-f706-5846-8df9-ce73abebc431))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "R113")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 176.53 40.64)
+      (xy 176.53 38.1))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid b4d456d6-191e-5ea7-a255-79f826fe528d))
+  (global_label "DIV_RESET"
+    (shape bidirectional)
+    (at 176.53 38.1 90)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid 89b6a04a-3197-5e38-8ffe-7f762726c29d))
+  (wire
+    (pts
+      (xy 176.53 48.26)
+      (xy 176.53 50.8))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 4ef9e2a7-f458-5b96-974f-82aadb5e48c0))
+  (symbol
+    (lib_id "power:GND")
+    (at 176.53 50.8 0.0)
+    (unit 1)
+    (exclude_from_sim yes)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 0f0a6767-170e-533c-98ee-50c4eb8b2c4d)
+    (property "Reference" "#PWR105"
+      (at 176.53 49.529999999999994 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Value" "GND"
+      (at 176.53 46.989999999999995 0)
+      (effects
+        (font
+          (size 1.27 1.27))))
+    (property "Footprint" ""
+      (at 176.53 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" ""
+      (at 176.53 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid e1fea9ad-851e-51a6-8c9c-5dfa50e5b4a5))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "#PWR105")
+          (unit 1)))))
+  (symbol
+    (lib_id "Connector:TestPoint")
+    (at 182.88 33.02 0)
+    (unit 1)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (uuid 0ce56122-1272-535d-8b5e-9db53f1a3beb)
+    (property "Reference" "TP_RESET"
+      (at 182.88 30.480000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "DIV_RST"
+      (at 182.88 35.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
+      (at 182.88 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Datasheet" "~"
+      (at 182.88 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Description" "test point"
+      (at 182.88 33.02 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "LCSC" "C5199801"
+      (at 182.88 38.1 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "MPN" "RH-5001"
+      (at 182.88 39.370000000000005 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Manufacturer" "Ronghe"
+      (at 182.88 40.64 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "JLCPCB_Class" "DNP THT"
+      (at 182.88 41.910000000000004 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Silkscreen" "DIV_RST"
+      (at 182.88 43.18 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (property "Notes" "Optional DNP (not stocked at Tayda; unstuffed 1.0mm PTH or wire loop usable)"
+      (at 182.88 44.45 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (hide yes)))
+    (pin "1"
+      (uuid 0a6f2c7f-d33f-54ce-bb27-23b65977a141))
+    (instances
+      (project "drum_sequencer"
+        (path "/c6f3d4d0-65fe-5c43-83ed-6b99a17dbf1d/c986be7e-e08f-569b-8403-56ffe3bf87e9"
+          (reference "TP_RESET")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 182.88 33.02)
+      (xy 182.88 35.56))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid 73a71751-292d-5f1c-bb8d-9eb1dd3d58bb))
+  (global_label "DIV_RESET"
+    (shape bidirectional)
+    (at 182.88 35.56 270)
+    (fields_autoplaced yes)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid d36d6263-6641-553e-a702-4fd1e337b981))
+  (embedded_fonts no))

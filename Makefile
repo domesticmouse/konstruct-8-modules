@@ -1,4 +1,4 @@
-BOARDS ?= fm-drum kick-drum snare-drum hi-hat output-mixer-2 combined-unit
+BOARDS ?= fm-drum kick-drum snare-drum hi-hat output-mixer-2 combined-unit drum-sequencer
 
 RECURSIVE_TARGETS := \
 	all \

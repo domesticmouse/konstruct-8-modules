@@ -1,0 +1,26 @@
+STEM := drum_sequencer
+CIRCUIT_DEPS := ../../shared/circuits/drum_sequencer.py
+
+RISER_NET := kicad_riser/drum_sequencer_riser.net
+RISER_SCH := kicad_riser/drum_sequencer_riser.kicad_sch
+RISER_PDF := kicad_riser/drum_sequencer_riser.pdf
+
+include ../../shared/module.mk
+
+circuit: $(RISER_NET)
+schematic: $(RISER_SCH) $(RISER_PDF)
+
+$(RISER_NET): riser_circuit.py $(SHARED_CIRCUIT_COMMON) $(CIRCUIT_DEPS) $(SHARED_FOOTPRINTS)
+	$(VENV_PYTHON) riser_circuit.py
+
+$(RISER_SCH): $(RISER_NET)
+	@if [ ! -f "$@" ]; then rm -f "$(RISER_NET)" && $(MAKE) "$(RISER_NET)"; fi
+
+$(RISER_PDF): $(RISER_SCH)
+	$(KICAD_CLI) sch export pdf --output "$@" "$(RISER_SCH)"
+
+clean: clean-riser
+
+.PHONY: clean-riser
+clean-riser:
+	rm -f $(RISER_NET) kicad_riser/drum_sequencer_riser_bom.xml kicad_riser/drum_sequencer_riser_jlcpcb_bom.csv $(RISER_SCH) $(RISER_PDF) kicad_riser/fp-lib-table riser_circuit_sklib.py riser_circuit.erc riser_circuit.log

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="D">
+  <design>
+    <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/drum-sequencer/riser_circuit.py</source>
+    <date>12/14/2026 07:44 PM</date>
+    <tool>SKiDL (3.0.0)</tool>
+  </design>
+  <components>
+    <comp ref="J_MX">
+      <value>"MX_RISER"</value>
+      <footprint>Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical</footprint>
+      <fields>
+        (field (name "MPN") "PinHeader_1x12_2.54mm")
+        (field (name "Manufacturer") "Generic")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "MX_RISER")
+        (field (name "Notes") "Direct-soldered 1x12 2.54mm header across 3.90mm Main-to-Riser gap")
+      </fields>
+      <libsource lib="Connector_Generic" part=""Conn_01x12""/>
+    </comp>
+    <comp ref="SW9">
+      <value>"MODE"</value>
+      <footprint>Button_Switch_Keyboard:SW_Cherry_MX_1.00u_PCB</footprint>
+      <fields>
+        (field (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 5011 Red Opaque DSA cap")
+        (field (name "MPN") "KS-3Y10B050NW-D11")
+        (field (name "Tayda") "A-8765")
+        (field (name "Manufacturer") "Gateron")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "MODE")
+      </fields>
+      <libsource lib="Switch" part=""SW_Push""/>
+    </comp>
+    <comp ref="SW10">
+      <value>"T1 TRIG"</value>
+      <footprint>Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED</footprint>
+      <fields>
+        (field (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field (name "MPN") "KS-3Y10B050NW-D11")
+        (field (name "Tayda") "A-8765")
+        (field (name "Manufacturer") "Gateron")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "T1 TRIG")
+      </fields>
+      <libsource lib="Switch" part=""SW_Push_LED""/>
+    </comp>
+    <comp ref="SW11">
+      <value>"T2 TRIG"</value>
+      <footprint>Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED</footprint>
+      <fields>
+        (field (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field (name "MPN") "KS-3Y10B050NW-D11")
+        (field (name "Tayda") "A-8765")
+        (field (name "Manufacturer") "Gateron")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "T2 TRIG")
+      </fields>
+      <libsource lib="Switch" part=""SW_Push_LED""/>
+    </comp>
+    <comp ref="SW12">
+      <value>"T3 TRIG"</value>
+      <footprint>Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED</footprint>
+      <fields>
+        (field (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field (name "MPN") "KS-3Y10B050NW-D11")
+        (field (name "Tayda") "A-8765")
+        (field (name "Manufacturer") "Gateron")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "T3 TRIG")
+      </fields>
+      <libsource lib="Switch" part=""SW_Push_LED""/>
+    </comp>
+    <comp ref="SW13">
+      <value>"T4 TRIG"</value>
+      <footprint>Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED</footprint>
+      <fields>
+        (field (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field (name "MPN") "KS-3Y10B050NW-D11")
+        (field (name "Tayda") "A-8765")
+        (field (name "Manufacturer") "Gateron")
+        (field (name "JLCPCB_Class") "Manual THT")
+        (field (name "Silkscreen") "T4 TRIG")
+      </fields>
+      <libsource lib="Switch" part=""SW_Push_LED""/>
+    </comp>
+  </components>
+  <nets>
+    <net code="0" name="+12V">
+      <node ref="SW11" pin="1"/>
+      <node ref="J_MX" pin="1"/>
+      <node ref="SW10" pin="1"/>
+      <node ref="SW9" pin="1"/>
+      <node ref="SW13" pin="1"/>
+      <node ref="SW12" pin="1"/>
+    </net>
+    <net code="1" name="GND">
+      <node ref="SW11" pin="3"/>
+      <node ref="SW10" pin="3"/>
+      <node ref="J_MX" pin="12"/>
+      <node ref="SW13" pin="3"/>
+      <node ref="SW12" pin="3"/>
+      <node ref="J_MX" pin="11"/>
+    </net>
+    <net code="2" name="CLEAR_MODE">
+      <node ref="SW9" pin="2"/>
+      <node ref="J_MX" pin="2"/>
+    </net>
+    <net code="3" name="T1_TRIG">
+      <node ref="J_MX" pin="3"/>
+      <node ref="SW10" pin="2"/>
+    </net>
+    <net code="4" name="T2_TRIG">
+      <node ref="SW11" pin="2"/>
+      <node ref="J_MX" pin="5"/>
+    </net>
+    <net code="5" name="T3_TRIG">
+      <node ref="J_MX" pin="7"/>
+      <node ref="SW12" pin="2"/>
+    </net>
+    <net code="6" name="T4_TRIG">
+      <node ref="J_MX" pin="9"/>
+      <node ref="SW13" pin="2"/>
+    </net>
+    <net code="7" name="T1_LED_A">
+      <node ref="J_MX" pin="4"/>
+      <node ref="SW10" pin="4"/>
+    </net>
+    <net code="8" name="T2_LED_A">
+      <node ref="SW11" pin="4"/>
+      <node ref="J_MX" pin="6"/>
+    </net>
+    <net code="9" name="T3_LED_A">
+      <node ref="J_MX" pin="8"/>
+      <node ref="SW12" pin="4"/>
+    </net>
+    <net code="10" name="T4_LED_A">
+      <node ref="J_MX" pin="10"/>
+      <node ref="SW13" pin="4"/>
+    </net>
+  </nets>
+</export>

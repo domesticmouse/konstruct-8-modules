@@ -67,7 +67,13 @@ ANALYSIS_FILES := \
 
 .PHONY: all circuit schematic pcb production analysis verification place silk check clean clean-analysis clean-production help
 
-all: circuit schematic pcb production analysis verification
+ALL_TARGETS := circuit schematic
+ifneq ($(wildcard layout.py),)
+ALL_TARGETS += pcb production analysis
+endif
+ALL_TARGETS += verification
+
+all: $(ALL_TARGETS)
 
 circuit: $(NET_FILE) $(BOM_XML) $(KICAD_BOM_CSV)
 
@@ -106,8 +112,13 @@ $(NET_FILE): circuit.py $(SHARED_CIRCUIT_COMMON) $(CIRCUIT_DEPS) $(SHARED_FOOTPR
 $(BOM_XML) $(KICAD_BOM_CSV): $(NET_FILE)
 	@if [ ! -f "$@" ]; then rm -f "$(NET_FILE)" && $(MAKE) "$(NET_FILE)"; fi
 
+ifneq ($(wildcard schematic.py),)
 $(SCH_FILE): schematic.py $(SCH_DEPS) $(NET_FILE) $(SCH_BUILDER) $(REPO_ROOT)/shared/circuits/env.py
 	$(VENV_PYTHON) schematic.py
+else
+$(SCH_FILE): $(NET_FILE)
+	@if [ ! -f "$@" ]; then rm -f "$(NET_FILE)" && $(MAKE) "$(NET_FILE)"; fi
+endif
 
 $(EXTRA_SCH_FILES): $(SCH_FILE)
 	@if [ ! -f "$@" ]; then rm -f "$(SCH_FILE)" && $(MAKE) "$(SCH_FILE)"; fi

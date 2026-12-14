@@ -1,0 +1,460 @@
+(export 
+  (version "D")
+  (design
+    (source "riser_circuit.py")
+    (date "12/14/2026 07:44 PM")
+    (tool "SKiDL (3.0.0)")
+    (sheet
+      (number 1)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "riser_circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 2)
+      (name "/cherry_mx_riser/")
+      (tstamps "/d6bd1101-f793-5e50-9ef1-169f4a96ae72/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "riser_circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value "")))))
+  (components
+    (comp
+      (ref "J_MX")
+      (value "MX_RISER")
+      (description "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "MPN") "PinHeader_1x12_2.54mm")
+        (field
+          (name "Manufacturer") "Generic")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "MX_RISER")
+        (field
+          (name "Notes") "Direct-soldered 1x12 2.54mm header across 3.90mm Main-to-Riser gap")
+        (field
+          (name "Description") "Generic connector, single row, 01x12, script generated (kicad-library-utils/schlib/autogen/connector/)")
+        (field
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "J_MX")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:880"))
+      (libsource
+        (lib "Connector_Generic")
+        (part "Conn_01x12"))
+      (sheetpath
+        (names "/cherry_mx_riser/")
+        (tstamps "/d6bd1101-f793-5e50-9ef1-169f4a96ae72/"))
+      (component_classes)
+      (tstamps "398971e5-a52d-5aa6-8111-2f96e4ec245d"))
+    (comp
+      (ref "SW10")
+      (value "T1 TRIG")
+      (description "Push button switch with LED, generic")
+      (footprint "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+      (fields
+        (field
+          (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field
+          (name "MPN") "KS-3Y10B050NW-D11")
+        (field
+          (name "Tayda") "A-8765")
+        (field
+          (name "Manufacturer") "Gateron")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "T1 TRIG")
+        (field
+          (name "Description") "Push button switch with LED, generic")
+        (field
+          (name "Footprint") "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SW10")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:844"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push_LED"))
+      (sheetpath
+        (names "/cherry_mx_riser/")
+        (tstamps "/d6bd1101-f793-5e50-9ef1-169f4a96ae72/"))
+      (component_classes)
+      (tstamps "35f75a7f-8c6f-5c4a-8f22-7d6e6ab390b6"))
+    (comp
+      (ref "SW11")
+      (value "T2 TRIG")
+      (description "Push button switch with LED, generic")
+      (footprint "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+      (fields
+        (field
+          (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field
+          (name "MPN") "KS-3Y10B050NW-D11")
+        (field
+          (name "Tayda") "A-8765")
+        (field
+          (name "Manufacturer") "Gateron")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "T2 TRIG")
+        (field
+          (name "Description") "Push button switch with LED, generic")
+        (field
+          (name "Footprint") "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SW11")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:844"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push_LED"))
+      (sheetpath
+        (names "/cherry_mx_riser/")
+        (tstamps "/d6bd1101-f793-5e50-9ef1-169f4a96ae72/"))
+      (component_classes)
+      (tstamps "909d30f1-ca28-5921-b0c6-7c6fbbba3c83"))
+    (comp
+      (ref "SW12")
+      (value "T3 TRIG")
+      (description "Push button switch with LED, generic")
+      (footprint "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+      (fields
+        (field
+          (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field
+          (name "MPN") "KS-3Y10B050NW-D11")
+        (field
+          (name "Tayda") "A-8765")
+        (field
+          (name "Manufacturer") "Gateron")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "T3 TRIG")
+        (field
+          (name "Description") "Push button switch with LED, generic")
+        (field
+          (name "Footprint") "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SW12")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:844"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push_LED"))
+      (sheetpath
+        (names "/cherry_mx_riser/")
+        (tstamps "/d6bd1101-f793-5e50-9ef1-169f4a96ae72/"))
+      (component_classes)
+      (tstamps "7d70ddad-2615-53a0-a88f-0923ba1ec919"))
+    (comp
+      (ref "SW13")
+      (value "T4 TRIG")
+      (description "Push button switch with LED, generic")
+      (footprint "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+      (fields
+        (field
+          (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)")
+        (field
+          (name "MPN") "KS-3Y10B050NW-D11")
+        (field
+          (name "Tayda") "A-8765")
+        (field
+          (name "Manufacturer") "Gateron")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "T4 TRIG")
+        (field
+          (name "Description") "Push button switch with LED, generic")
+        (field
+          (name "Footprint") "Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SW13")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:844"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push_LED"))
+      (sheetpath
+        (names "/cherry_mx_riser/")
+        (tstamps "/d6bd1101-f793-5e50-9ef1-169f4a96ae72/"))
+      (component_classes)
+      (tstamps "ff8621d8-185f-5d60-975d-11ef0872a44b"))
+    (comp
+      (ref "SW9")
+      (value "MODE")
+      (description "Push button switch, generic, two pins")
+      (footprint "Button_Switch_Keyboard:SW_Cherry_MX_1.00u_PCB")
+      (fields
+        (field
+          (name "Notes") "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + Adafruit 5011 Red Opaque DSA cap")
+        (field
+          (name "MPN") "KS-3Y10B050NW-D11")
+        (field
+          (name "Tayda") "A-8765")
+        (field
+          (name "Manufacturer") "Gateron")
+        (field
+          (name "JLCPCB_Class") "Manual THT")
+        (field
+          (name "Silkscreen") "MODE")
+        (field
+          (name "Description") "Push button switch, generic, two pins")
+        (field
+          (name "Footprint") "Button_Switch_Keyboard:SW_Cherry_MX_1.00u_PCB")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "SW9")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:857"))
+      (libsource
+        (lib "Switch")
+        (part "SW_Push"))
+      (sheetpath
+        (names "/cherry_mx_riser/")
+        (tstamps "/d6bd1101-f793-5e50-9ef1-169f4a96ae72/"))
+      (component_classes)
+      (tstamps "ba331cb1-86fb-5bb0-bc37-622b3e29e342")))
+  (nets
+    (net
+      (code 1)
+      (name "+12V")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW10")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW11")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW12")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW13")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW9")
+        (pin "1")
+        (pintype "PASSIVE")))
+    (net
+      (code 2)
+      (name "CLEAR_MODE")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW9")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 3)
+      (name "GND")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "11")
+        (pintype "PASSIVE"))
+      (node
+        (ref "J_MX")
+        (pin "12")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW10")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW11")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW12")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW13")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 4)
+      (name "T1_LED_A")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "4")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW10")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 5)
+      (name "T1_TRIG")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "3")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW10")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 6)
+      (name "T2_LED_A")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "6")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW11")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 7)
+      (name "T2_TRIG")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "5")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW11")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 8)
+      (name "T3_LED_A")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "8")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW12")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 9)
+      (name "T3_TRIG")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "7")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW12")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 10)
+      (name "T4_LED_A")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "10")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW13")
+        (pin "4")
+        (pintype "PASSIVE")))
+    (net
+      (code 11)
+      (name "T4_TRIG")
+      (class "Default")
+      (node
+        (ref "J_MX")
+        (pin "9")
+        (pintype "PASSIVE"))
+      (node
+        (ref "SW13")
+        (pin "2")
+        (pintype "PASSIVE")))))

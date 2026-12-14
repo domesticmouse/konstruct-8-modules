@@ -32,6 +32,7 @@ R_0603_CATALOG: dict[str, CatalogSpec] = {
     "14k": CatalogSpec("C22803", "0603WAF1402T5E", "UNI-ROYAL", "Extended"),
     "15k": CatalogSpec("C22809", "0603WAF1502T5E", "UNI-ROYAL", "Basic"),
     "18k": CatalogSpec("C25810", "0603WAF1802T5E", "UNI-ROYAL", "Basic"),
+    "20k": CatalogSpec("C4184", "0603WAF2002T5E", "UNI-ROYAL", "Basic"),
     "22k": CatalogSpec("C31850", "0603WAF2202T5E", "UNI-ROYAL", "Basic"),
     "27k": CatalogSpec("C22967", "0603WAF2702T5E", "UNI-ROYAL", "Basic"),
     "33k": CatalogSpec("C4216", "0603WAF3302T5E", "UNI-ROYAL", "Basic"),
@@ -72,6 +73,7 @@ R_1206_05W_CATALOG: dict[str, CatalogSpec] = {
 }
 
 C_0603_X7R_CATALOG: dict[str, CatalogSpec] = {
+    "10nF": CatalogSpec("C57112", "0603B103K500NT", "FH(Guangdong Fenghua)", "Basic"),
     "100nF": CatalogSpec("C14663", "CC0603KRX7R9BB104", "YAGEO", "Basic"),
 }
 
@@ -113,6 +115,13 @@ C_1206_X7R_CATALOG: dict[str, CatalogSpec] = {
         "muRata",
         "Extended",
         "Alt: 1206B474K500NT (C1871)",
+    ),
+    "1uF": CatalogSpec(
+        "C1848",
+        "CL31B105KBHNNNE",
+        "Samsung Electro-Mechanics",
+        "Basic",
+        "50V 10% X7R; ~1-3% DC-bias drop at +/-5.6V",
     ),
 }
 
@@ -412,7 +421,7 @@ def d_1n4148w(*, ref: str, tag: str = "") -> Part:
     return _apply_catalog(part, CatalogSpec("C2128", "1N4148WS", "Jiangsu Changjing", "Basic"))
 
 
-def d_bat54s(*, ref: str, tag: str = "") -> Part:
+def d_bat54s(*, ref: str, preferred: bool = False, tag: str = "") -> Part:
     """Instantiate a SOT-23 BAT54S dual series Schottky clamp."""
     part = Part(
         "Diode",
@@ -422,6 +431,17 @@ def d_bat54s(*, ref: str, tag: str = "") -> Part:
         footprint="Package_TO_SOT_SMD:SOT-23",
         tag=tag or ref,
     )
+    if preferred:
+        return _apply_catalog(
+            part,
+            CatalogSpec(
+                "C7420333",
+                "BAT54S",
+                "RO",
+                "Preferred Extended",
+                "Zero feeder fee; Alt: BAT54SLT1G (C19726)",
+            ),
+        )
     return _apply_catalog(
         part,
         CatalogSpec(
@@ -487,6 +507,38 @@ def q_bc858b(*, ref: str, tag: str = "") -> Part:
     )
 
 
+def q_mmbt3904(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOT-23 MMBT3904 NPN BJT (JLCPCB Basic, $0 feeder fee)."""
+    part = Part(
+        "Transistor_BJT",
+        "MMBT3904",
+        value="MMBT3904",
+        ref=ref,
+        footprint="Package_TO_SOT_SMD:SOT-23",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec("C20526", "MMBT3904", "JSCJ", "Basic"),
+    )
+
+
+def q_mmbt3906(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOT-23 MMBT3906 PNP BJT (JLCPCB Preferred Extended, $0 feeder fee)."""
+    part = Part(
+        "Transistor_BJT",
+        "MMBT3906",
+        value="MMBT3906",
+        ref=ref,
+        footprint="Package_TO_SOT_SMD:SOT-23",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec("C7420354", "MMBT3906", "RO", "Preferred Extended", "Zero feeder fee"),
+    )
+
+
 def u_tl074h(*, ref: str = "U1", tag: str = "") -> Part:
     """Instantiate a SOIC-14 TL074HIDR quad FET-input op-amp."""
     part = Part(
@@ -528,6 +580,52 @@ def u_cd40106bm(*, ref: str = "DD1", tag: str = "") -> Part:
             "Texas Instruments",
             "Extended",
             "TI 4000B 3V-18V Schmitt inverter; Alt: CD40106BM (C28847); 74HC14 strictly prohibited",
+        ),
+    )
+
+
+def u_cd4015bm(*, ref: str = "DD1", tag: str = "") -> Part:
+    """Instantiate a SOIC-16 TI CD4015BM96 dual 4-bit static shift register."""
+    part = Part(
+        "4xxx_IEEE",
+        "4015",
+        value="CD4015BM",
+        ref=ref,
+        footprint="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+        tag=tag or ref,
+    )
+    part.datasheet = "https://www.ti.com/lit/ds/symlink/cd4015b.pdf"
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C2870719",
+            "CD4015BM96",
+            "Texas Instruments",
+            "Extended",
+            "TI 4000B 3V-18V dual 4-bit shift register; Alt: HEF4015BT,653 (C79999)",
+        ),
+    )
+
+
+def u_cd4520bm(*, ref: str = "DA4", tag: str = "") -> Part:
+    """Instantiate a SOIC-16 TI CD4520BM96 dual 4-bit binary up-counter."""
+    part = Part(
+        "4xxx",
+        "4520",
+        value="CD4520BM",
+        ref=ref,
+        footprint="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+        tag=tag or ref,
+    )
+    part.datasheet = "https://www.ti.com/lit/ds/symlink/cd4520b.pdf"
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C2653014",
+            "CD4520BM96",
+            "Texas Instruments",
+            "Extended",
+            "TI 4000B 3V-18V dual 4-bit synchronous binary counter",
         ),
     )
 
@@ -716,6 +814,82 @@ def sw_toggle_spdt(label: str, *, ref: str, tag: str = "") -> Part:
     part.fields["JLCPCB_Class"] = "Manual THT"
     part.fields["Silkscreen"] = label
     part.fields["Notes"] = "Tayda A-6087; 5.2 mm panel drill"
+    part.exclude_from_pos_files = True
+    return part
+
+
+def sw_toggle_dpdt_on_on_on(label: str, *, ref: str, tag: str = "") -> Part:
+    """Instantiate a 10-48 sub-miniature DPDT ON-ON-ON Type 1 vertical toggle (manual THT)."""
+    part = Part(
+        "Switch",
+        "SW_DPDT_x2",
+        value=label,
+        ref=ref,
+        footprint="Eurorack_Custom:SW_Toggle_DPDT_Dailywell_2MD6",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "2MD6-T1-B1-M2-Q-E-S"
+    part.fields["Tayda"] = "A-7695"
+    part.fields["Manufacturer"] = "Dailywell"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.fields["Notes"] = "Tayda A-7695; Type 1 ON-ON-ON (Center=2-3,5-4); use .3<->.5 jumper"
+    part.exclude_from_pos_files = True
+    return part
+
+
+def sw_cherry_mx(label: str, *, ref: str, with_led: bool = False, tag: str = "") -> Part:
+    """Instantiate a 5-pin Cherry MX / Gateron switch (optionally with integrated 1.8 mm LED)."""
+    if with_led:
+        part = Part(
+            "Switch",
+            "SW_Push_LED",
+            value=label,
+            ref=ref,
+            footprint="Eurorack_Custom:SW_Cherry_MX_1.00u_PCB_LED",
+            tag=tag or ref,
+        )
+        part.fields["Notes"] = (
+            "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + "
+            "Adafruit 4956 Frosted DSA cap + SunLED XLMDK61D 1.8mm red LED (alt Bivar 1.8RD)"
+        )
+    else:
+        part = Part(
+            "Switch",
+            "SW_Push",
+            value=label,
+            ref=ref,
+            footprint="Button_Switch_Keyboard:SW_Cherry_MX_1.00u_PCB",
+            tag=tag or ref,
+        )
+        part.fields["Notes"] = (
+            "Tayda A-8765 Gateron Milky Yellow Pro (alt Cherry MX2A-L1NW) + "
+            "Adafruit 5011 Red Opaque DSA cap"
+        )
+    part.fields["MPN"] = "KS-3Y10B050NW-D11"
+    part.fields["Tayda"] = "A-8765"
+    part.fields["Manufacturer"] = "Gateron"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.exclude_from_pos_files = True
+    return part
+
+
+def pin_header_1x12(label: str = "MX_RISER", *, ref: str = "J_MX", tag: str = "") -> Part:
+    """Instantiate a 1x12 straight 2.54 mm male pin header (manual THT board-to-board)."""
+    part = Part(
+        "Connector_Generic",
+        "Conn_01x12",
+        value=label,
+        ref=ref,
+        footprint="Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical",
+        tag=tag or ref,
+    )
+    part.fields["MPN"] = "PinHeader_1x12_2.54mm"
+    part.fields["Manufacturer"] = "Generic"
+    part.fields["JLCPCB_Class"] = "Manual THT"
+    part.fields["Silkscreen"] = label
+    part.fields["Notes"] = "Direct-soldered 1x12 2.54mm header across 3.90mm Main-to-Riser gap"
     part.exclude_from_pos_files = True
     return part
 

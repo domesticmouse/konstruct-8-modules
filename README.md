@@ -1,6 +1,6 @@
 # Konstruct-8 Modules
 
-An open-source, code-generated Eurorack hardware rebuild of the four [Moritz Klein](https://www.youtube.com/@MoritzKlein0) × [Erica Synths](https://www.ericasynths.lv/edu-diy-drum-system-konstrukt-8/) **EDU DIY Konstruct-8** analog drum **Voices** (Kick Drum, Snare Drum, Hi-Hat, FM Drum) and **Output Mixer 2**. Built programmatically in Python (SKiDL + KiCad 10 `pcbnew`) for single-sided JLCPCB SMT assembly (`B.Cu`) paired with off-the-shelf Tayda Electronics THT panel hardware (`F.Cu`), available both as **five Standalone modules (`56 HP` total)** and as a **single 54 HP semi-modular Combined unit**.
+An open-source, code-generated Eurorack hardware rebuild of the [Moritz Klein](https://www.youtube.com/@MoritzKlein0) × [Erica Synths](https://www.ericasynths.lv/edu-diy-drum-system-konstrukt-8/) **EDU DIY Konstruct-8** analog drum **Voices** (Kick Drum, Snare Drum, Hi-Hat, FM Drum), **Output Mixer 2**, and **Drum Sequencer**. Built programmatically in Python (SKiDL + KiCad 10 `pcbnew`) for single-sided JLCPCB SMT assembly (`B.Cu`) paired with off-the-shelf Tayda Electronics THT panel hardware (`F.Cu`), available both as **six Standalone modules (`90 HP` total: `56 HP` Voices + Mixer and `34 HP` Sequencer)** and as a **single 54 HP semi-modular Combined unit** (Voices + Mixer).
 
 [Status](#project-status) · [Modules](#modules) · [What Changed](#what-changed-vs-the-original-kits) · [Ordering & Building](#ordering--building-overview) · [Verification](docs/verification/README.md) · [Rebuilding from Source](#rebuilding-from-source) · [Repository Layout](#repository-layout) · [Credits & License](#credits--license)
 
@@ -36,9 +36,9 @@ An open-source, code-generated Eurorack hardware rebuild of the four [Moritz Kle
 > [!WARNING]
 > **Pre-fabrication work in progress — do not order PCBs yet.** The boards have not been fabricated or bench-tested, and open electrical audit findings must be resolved before ordering prototypes.
 
-- **Done**: All 6 boards compile from Python sources to KiCad 10 schematics and PDFs, routed PCBs (`0` KiCad DRC violations across all 6 boards), JLCPCB Gerber/BOM/CPL production archives, live-verified Tayda Electronics THT BOMs, and stage-by-stage Erica Synths Labor [breadboard verification guides](docs/verification/README.md) (published via GitHub Pages).
+- **Done**: All 6 Voice/Mixer boards compile from Python sources to KiCad 10 schematics and PDFs, routed PCBs (`0` KiCad DRC violations across all 6 boards), JLCPCB Gerber/BOM/CPL production archives, live-verified Tayda Electronics THT BOMs, and stage-by-stage Erica Synths Labor [breadboard verification guides](docs/verification/README.md) (published via GitHub Pages). The **34 HP Drum Sequencer** has a locked [Design spec](docs/specs/drum-sequencer.md) and compiles from SKiDL to Main Board + Cherry MX Riser netlists, KiCad 10 schematics, PDFs, and a 3-Extended-IC JLCPCB SMT BOM (`0` ERC errors).
 - **Open before fabrication**: Exhaustive schematic audits ([Standalone audit](docs/research/standalone-modules-vs-reference-schematics.md) and [Combined unit audit](docs/research/combined-unit-vs-reference-schematics.md)) identified open analog/electrical issues — including missing BJT reverse-`V_EBO` protection across Voices and the shared `ACC` cascade, as well as `TRIG_PULSE` capacitive loading from LED pulse stretchers — that are being resolved before prototype fabrication.
-- **Not yet done**: Physical PCB fabrication, hardware bench bring-up/verification, and finalized production front-panel Gerbers (currently only 54 HP concept sketches exist in [`modules/combined-unit/prototype_sketches/`](modules/combined-unit/prototype_sketches/)).
+- **Not yet done**: Drum Sequencer PCB layout (`layout.py`) and production exports, physical PCB fabrication, hardware bench bring-up/verification, and finalized production front-panel Gerbers (currently only 54 HP concept sketches exist in [`modules/combined-unit/prototype_sketches/`](modules/combined-unit/prototype_sketches/)).
 
 Follow ongoing design fixes and bring-up progress in [GitHub Issues](https://github.com/domesticmouse/konstruct-8-modules/issues).
 
@@ -48,7 +48,7 @@ Follow ongoing design fixes and bring-up progress in [GitHub Issues](https://git
 
 This repository supports two ways to build the system:
 
-- **Five Standalone modules** (`10 + 10 + 8 + 16 + 12 = 56 HP` total, 2-layer sandwich PCBs) — build only the individual **Voices** or **Mixer** you want.
+- **Six Standalone modules** (`10 + 10 + 8 + 16 + 12 = 56 HP` Voices + Mixer, plus **`34 HP` Drum Sequencer** = `90 HP` total, 2-layer sandwich PCBs) — build only the individual **Voices**, **Mixer**, or **Sequencer** you want.
 - **Combined unit** (`54 HP`, 4-layer monolithic `270 × 108 mm` PCB) — integrates all four **Voices** and **Output Mixer 2** with all 73 panel controls preserved, non-breaking `Voice OUT` jacks normalled into `Mixer IN 1–4`, and a left-to-right cascaded `ACC` bus.
 
 <table>
@@ -98,6 +98,7 @@ This repository supports two ways to build the system:
 | [EDU DIY Hi-Hat](https://www.ericasynths.lv/edu-diy-hi-hat-2845/) | 8&nbsp;HP<br>2&nbsp;Layer | 6-oscillator `CD40106BM` metallic cluster, variable-`VDD` pitch/CV, resonant BPF + HPF | [Spec](docs/specs/hi-hat.md) · [Ref Notes](schematics/hi-hat.md) · [PDF](modules/hi-hat/kicad/hi_hat.pdf) | [Module](modules/hi-hat/) · [JLCPCB](modules/hi-hat/production/) · [Tayda BOM](modules/hi-hat/production/tayda_tht_bom.md) |
 | [EDU DIY FM Drum](https://www.ericasynths.lv/edu-diy-fm-drum-3458/) | 16&nbsp;HP<br>2&nbsp;Layer | Hard-synced dual triangle VCOs, diode sine shaper, XOR ring mod, bipolar-nulled VCA | [Spec](docs/specs/fm-drum.md) · [Ref Notes](schematics/fm-drum.md) · [PDF](modules/fm-drum/kicad/fm_drum.pdf) | [Module](modules/fm-drum/) · [JLCPCB](modules/fm-drum/production/) · [Tayda BOM](modules/fm-drum/production/tayda_tht_bom.md) |
 | [EDU DIY Output Mixer 2](https://www.ericasynths.lv/edu-diy-drum-mixer-3695/) | 12&nbsp;HP<br>2&nbsp;Layer | 4-ch summing, pre-fader Aux Send/Return, diode Drive, Insert FX, `OPA1688` phones + Line TRS | [Spec](docs/specs/output-mixer-2.md) · [Ref Notes](schematics/output-mixer-2.md) · [PDF](modules/output-mixer-2/kicad/output_mixer_2.pdf) | [Module](modules/output-mixer-2/) · [JLCPCB](modules/output-mixer-2/production/) · [Tayda BOM](modules/output-mixer-2/production/tayda_tht_bom.md) |
+| **EDU DIY Drum Sequencer** | 34&nbsp;HP<br>2&nbsp;Layer<br>*(+ MX Riser)* | Pure CMOS 4-Track 16-bit shift-register sequencer (`8× CD4015BM`, `CD4520BM`, `4× TL074H`), `BAR OUT`, divider-only `RESET IN`, 2× syncable LFOs, 5× Cherry MX keys | [Spec](docs/specs/drum-sequencer.md) · [Ref Notes](schematics/drum-sequencer.md) · [PDF](modules/drum-sequencer/kicad/drum_sequencer.pdf) · [Riser PDF](modules/drum-sequencer/kicad_riser/drum_sequencer_riser.pdf) | [Module](modules/drum-sequencer/) · *(PCB layout in progress)* |
 | **Combined Unit** | 54&nbsp;HP<br>4&nbsp;Layer | All 4 Voices + Mixer on one `270 × 108 mm` board; normalled `OUT→IN`, cascaded `ACC`, 6-branch star power | [Spec](docs/specs/combined-unit.md) · [PDF](modules/combined-unit/kicad/combined_unit.pdf) · [Panel Concepts](modules/combined-unit/prototype_sketches/) | [Module](modules/combined-unit/) · [JLCPCB](modules/combined-unit/production/) · [Tayda BOM](modules/combined-unit/production/tayda_tht_bom.md) |
 
 > Official Erica Synths manuals and **Reference schematic** PDFs are available on each linked product page (and are intentionally gitignored locally under `manuals/` and `schematics/*.pdf`).
@@ -111,6 +112,7 @@ Every board preserves the core analog synthesis and summing topologies of the **
 - **Single-sided SMT + THT sandwich**: Populates passives and semiconductors on `B.Cu` for JLCPCB PCBA (`0603` 1% resistors, `C0G`/`NP0` audio/filter/timing capacitors, `TL074H` op-amps, and explicit `B`-bin `BC848B`/`BC858B` transistors), leaving only panel controls, `35 V` radial bulk electrolytics, WIMA MKS2 film caps, and the power header for manual THT soldering.
 - **Hardened power & I/O**: Adds keyed, shrouded `2×5` power headers with a prominent `-12V / RED STRIPE` silkscreen callout, Schottky reverse-polarity protection (`B5819W` / `SS34`), `35 V` bulk reservoirs, `BAT54S` dual-rail CV/Accent clamping, and `+12V` normalling on `ACC` inputs.
 - **Playability & bench ergonomics**: Adds manual `TRIG` pushbuttons and `3 mm` `TRIG` LEDs on every **Voice**, a bipolar Red/Green `SIG` LED and `OPA1688IDR` headphone driver on Output Mixer 2, a Kick `SWEEP` toggle and CW-bright `TONE` taper, rear `B.Cu` `RH-5001` test-point footprints (DNP), and a `TO-92` `BC548B` avalanche-noise fallback footprint on Snare (`VT2_THT`).
+- **34 HP Drum Sequencer Option 3 upgrades**: Cascades the unused `CD4520BM` half (`DA4B`) for a buffered `BAR OUT` (`/16`) panel jack plus rear `/32` and `/64` test points, adds a divider-only rising-edge `RESET IN` jack (preserves **Track** patterns), scales op-amps to `4× TL074H` with zero unused sections (`LFO 1/2` and all 4 clock/divider outputs buffered), optimizes the `B.Cu` SMT BOM to strictly 3 Extended ICs (`$9` feeder fees), fixes the Dailywell `2MD6` Type 1 `LENGTH` jumper wiring, and mounts all 5 Cherry MX keys on a bare 2-layer THT riser daughterboard for standard `14.0 × 14.0 mm` panel snap-in cutouts.
 - **Semi-modular 54 HP Combined unit**: Reclaims inter-module margins to fit all 73 panel controls into `54 HP`, adding non-breaking `Voice OUT` jacks normalled into `Mixer IN 1–4`, a left-to-right cascaded `ACC` bus, and 6 star-filtered rail domains (`±12V_KICK`, `±12V_SNARE`, `±12V_HHAT`, `±12V_FM`, `±12V_MIX`, `±12V_HP`).
 - **Reproducible code-first pipeline**: Schematics, PCB placement, routing, silkscreens, Gerbers, and BOMs are generated from Python (`circuit.py`, `schematic.py`, `layout.py`) and verified with KiCad ERC/DRC and automated hardware analyzers.
 
@@ -140,7 +142,7 @@ For full engineering rules and circuit-level diffs, see [Shared Module Standards
 
 Run from the repository root ([`Makefile`](Makefile) recurses across all modules in `BOARDS`):
 
-- `make` (or `make all`): Rebuild any stale circuit netlists/BOMs, schematics/PDFs, routed PCBs, JLCPCB production packages, analysis artifacts, and verification SVGs/diagrams across all 6 boards.
+- `make` (or `make all`): Rebuild any stale circuit netlists/BOMs, schematics/PDFs, routed PCBs, JLCPCB production packages, analysis artifacts, and verification SVGs/diagrams across all 7 boards.
 - `make circuit`: Regenerate `.net` netlists, XML BOMs, and JLCPCB BOM CSVs from each board's `circuit.py`.
 - `make schematic`: Regenerate `.kicad_sch` files and `.pdf` schematic exports.
 - `make pcb`: Run Stage 1/2 PCB placement, routing, zone fills, and silkscreen application.
@@ -153,8 +155,8 @@ Run from the repository root ([`Makefile`](Makefile) recurses across all modules
 
 ### Per-Board Targets
 
-- `make <board>`: Run `all` for a single board (e.g. `make fm-drum`, `make combined-unit`).
-- `make <target>-<board>`: Run a specific stage for one board (e.g. `make analysis-hi-hat`, `make check-kick-drum`).
+- `make <board>`: Run `all` for a single board (e.g. `make fm-drum`, `make drum-sequencer`, `make combined-unit`).
+- `make <target>-<board>`: Run a specific stage for one board (e.g. `make schematic-drum-sequencer`, `make analysis-hi-hat`, `make check-kick-drum`).
 - `make BOARDS="fm-drum hi-hat" <target>`: Restrict a recursive target to a subset of boards.
 - `make -C modules/<board> place` / `make -C modules/<board> silk`: Run `--place-only` or `--silk-only` inside a module directory (`make -C modules/<board> help` lists all module targets).
 
@@ -168,7 +170,7 @@ Run from the repository root ([`Makefile`](Makefile) recurses across all modules
 - [`docs/`](docs/): Locked module **Design specs** ([`docs/specs/`](docs/specs/)), cross-module standards ([`docs/standards/`](docs/standards/shared-module-standards.md)), comparison audits ([`docs/research/`](docs/research/)), and Erica Synths Labor breadboard verification guides + GitHub Pages builder ([`docs/verification/`](docs/verification/README.md)).
 - [`tests/`](tests/): Automated unit and repository-integrity tests (`python -m unittest discover -s tests`).
 - [`assets/`](assets/): Project banners and visual assets.
-- [`GLOSSARY.md`](GLOSSARY.md): Canonical project terminology (**Voice**, **Mixer**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).
+- [`GLOSSARY.md`](GLOSSARY.md): Canonical project terminology (**Voice**, **Mixer**, **Sequencer**, **Track**, **Reference schematic**, **Standalone module**, **Combined unit**, **Design spec**).
 - [`Makefile`](Makefile) & [`pyproject.toml`](pyproject.toml): Root recursive build orchestrator and Python project configuration.
 
 ---
