@@ -37,6 +37,7 @@ CONFIG = StandaloneBoardConfig(
     title="Konstruct-8 Sequencer",
     board_title="Sequencer v1.0",
     power_nets=SEQUENCER_POWER_NETS,
+    initial_promoted_nets=("T2_CLK", "T4_STEP7", "+12V"),
 )
 
 

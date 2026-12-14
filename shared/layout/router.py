@@ -461,8 +461,7 @@ def _prelink_gnd_pads(
             _, px_g, py_g = item
             key = (round(px_g, 2), round(py_g, 2))
             is_near_ic_cap = key in setup.cap_gnd_pad_keys and any(
-                math.hypot(px_g - icx, py_g - icy) <= 5.0
-                for icx, icy in setup.smd_ic_pad_coords
+                math.hypot(px_g - icx, py_g - icy) <= 5.0 for icx, icy in setup.smd_ic_pad_coords
             )
             if key in setup.ic_gnd_pad_keys or is_near_ic_cap or key in forced_keys:
                 prelink_2l.append(item)
@@ -537,9 +536,7 @@ def _prelink_gnd_pads(
             max_visited=2500,
         )
         tot_gnd = (
-            len(setup.cdec_gnd_pads)
-            + len(setup.priority_gnd_pads)
-            + len(setup.deferred_gnd_pads)
+            len(setup.cdec_gnd_pads) + len(setup.priority_gnd_pads) + len(setup.deferred_gnd_pads)
         )
         print(
             f"  Pre-linked {cdec_linked + pre_linked}/{tot_gnd} B.Cu SMD GND pads via local BFS.",
@@ -1326,10 +1323,11 @@ def route_and_pour_board(
     min_island_area_mm2: float = 6.0,
     fillet_radius_mm: float = 1.0,
     enable_teardrops: bool = True,
+    initial_promoted_nets: tuple[str, ...] = (),
 ) -> None:
     """Route all non-GND nets with DFM rules, stitch GND vias, and pour GND zones."""
-    promoted_nets: list[str] = []
-    seen_orders: set[tuple[str, ...]] = {()}
+    promoted_nets: list[str] = list(initial_promoted_nets)
+    seen_orders: set[tuple[str, ...]] = {tuple(promoted_nets)}
     carry_penalty: dict[tuple[int, int], float] = {}
     forced_prelink: list[tuple[int, float, float]] = []
     seen_forced: set[tuple[float, float]] = set()

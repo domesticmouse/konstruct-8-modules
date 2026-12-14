@@ -23,6 +23,7 @@ class StandaloneBoardConfig:
     company: str = "Konstruct-8 Rebuild"
     dnp_prefixes: tuple[str, ...] = ("TP",)
     power_nets: tuple[str, ...] | None = None
+    initial_promoted_nets: tuple[str, ...] = ()
     kicad_subdir: str = "kicad"
     analysis_subdir: str = "analysis"
     production_subdir: str = "production"
@@ -183,6 +184,8 @@ def build_standalone_board(
         route_kwargs: dict[str, Any] = {"qr_rects": qr_rects}
         if cfg.power_nets is not None:
             route_kwargs["power_nets"] = cfg.power_nets
+        if cfg.initial_promoted_nets:
+            route_kwargs["initial_promoted_nets"] = cfg.initial_promoted_nets
         route_and_pour_board(
             board,
             footprints,

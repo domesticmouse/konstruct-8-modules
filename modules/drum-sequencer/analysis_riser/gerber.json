@@ -1,0 +1,769 @@
+{
+  "analyzer_type": "gerber",
+  "schema_version": "1.4.0",
+  "directory": "modules/drum-sequencer/production_riser/gerbers",
+  "generator": "Pcbnew 10.0.1",
+  "layer_count": 2,
+  "board_dimensions": {
+    "width_mm": 97.9,
+    "height_mm": 27.7,
+    "area_mm2": 2711.8,
+    "source": "gbrjob"
+  },
+  "statistics": {
+    "gerber_files": 11,
+    "drill_files": 2,
+    "total_holes": 68,
+    "total_flashes": 294,
+    "total_draws": 14472
+  },
+  "completeness": {
+    "found_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.Paste",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.Paste",
+      "F.SilkS"
+    ],
+    "expected_layers": [
+      "B.Cu",
+      "B.Mask",
+      "B.Paste",
+      "B.SilkS",
+      "Edge.Cuts",
+      "F.Cu",
+      "F.Mask",
+      "F.Paste",
+      "F.SilkS"
+    ],
+    "missing": [],
+    "extra": [],
+    "has_pth_drill": true,
+    "has_npth_drill": true,
+    "complete": true,
+    "source": "gbrjob"
+  },
+  "alignment": {
+    "aligned": true,
+    "issues": [],
+    "layer_extents": {
+      "B.Cu": {
+        "width": 96.999,
+        "height": 26.799
+      },
+      "B.Mask": {
+        "width": 90.6,
+        "height": 20.5
+      },
+      "B.Paste": {
+        "width": 0,
+        "height": 0
+      },
+      "B.SilkS": {
+        "width": 90.6,
+        "height": 23.83
+      },
+      "Edge.Cuts": {
+        "width": 97.8,
+        "height": 27.6
+      },
+      "F.Cu": {
+        "width": 96.999,
+        "height": 26.799
+      },
+      "F.Mask": {
+        "width": 90.6,
+        "height": 20.5
+      },
+      "F.Paste": {
+        "width": 0,
+        "height": 0
+      },
+      "F.SilkS": {
+        "width": 92.366,
+        "height": 20.5
+      },
+      "drill_NPTH": {
+        "width": 90.6,
+        "height": 20.5
+      },
+      "drill_PTH": {
+        "width": 90.0,
+        "height": 18.0
+      }
+    }
+  },
+  "drill_classification": {
+    "vias": {
+      "count": 19,
+      "tools": [
+        {
+          "diameter_mm": 0.3,
+          "count": 19
+        }
+      ]
+    },
+    "component_holes": {
+      "count": 40,
+      "tools": [
+        {
+          "diameter_mm": 1.0,
+          "count": 20
+        },
+        {
+          "diameter_mm": 1.5,
+          "count": 10
+        },
+        {
+          "diameter_mm": 1.7,
+          "count": 10,
+          "type": "NPTH"
+        }
+      ]
+    },
+    "mounting_holes": {
+      "count": 9,
+      "tools": [
+        {
+          "diameter_mm": 3.2,
+          "count": 4,
+          "type": "NPTH"
+        },
+        {
+          "diameter_mm": 4.0,
+          "count": 5,
+          "type": "NPTH"
+        }
+      ]
+    },
+    "classification_method": "x2_attributes"
+  },
+  "pad_summary": {
+    "smd_apertures": 0,
+    "via_apertures": 38,
+    "heatsink_apertures": 0,
+    "tht_holes": 40,
+    "smd_source": "x2_aperture_function",
+    "smd_ratio": 0.0
+  },
+  "trace_widths": {
+    "unique_widths_mm": [
+      0.25,
+      0.5
+    ],
+    "min_trace_mm": 0.25,
+    "max_trace_mm": 0.5,
+    "width_count": 2,
+    "min_feature_mm": 0.25
+  },
+  "component_analysis": {
+    "total_unique": 10,
+    "front_side": 10,
+    "back_side": 0,
+    "component_refs": [
+      "H1",
+      "H2",
+      "H3",
+      "H4",
+      "J_MX",
+      "SW10",
+      "SW11",
+      "SW12",
+      "SW13",
+      "SW9"
+    ],
+    "has_x2_data": true,
+    "pads_per_component": {
+      "H1": 1,
+      "H2": 1,
+      "H3": 1,
+      "H4": 1,
+      "J_MX": 12,
+      "SW10": 7,
+      "SW11": 7,
+      "SW12": 7,
+      "SW13": 7,
+      "SW9": 5
+    },
+    "total_pads": 49
+  },
+  "net_analysis": {
+    "total_unique": 11,
+    "named_nets": 11,
+    "unnamed_nets": 0,
+    "power_nets": [
+      "+12V",
+      "GND"
+    ],
+    "signal_nets": [
+      "CLEAR_MODE",
+      "T1_LED_A",
+      "T1_TRIG",
+      "T2_LED_A",
+      "T2_TRIG",
+      "T3_LED_A",
+      "T3_TRIG",
+      "T4_LED_A",
+      "T4_TRIG"
+    ],
+    "total_pins": 30
+  },
+  "gerbers": [
+    {
+      "filename": "drum_sequencer_riser-B_Cu.gbl",
+      "layer_type": "B.Cu",
+      "units": "mm",
+      "aperture_count": 8,
+      "flash_count": 49,
+      "draw_count": 5045,
+      "region_count": 12,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Copper,L2,Bot",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "by_function": {
+          "ComponentPad": 5,
+          "ViaPad": 1,
+          "Conductor": 2
+        },
+        "by_function_flashes": {
+          "ComponentPad": 30,
+          "ViaPad": 19,
+          "Conductor": 0
+        },
+        "conductor_widths_mm": [
+          0.25,
+          0.5
+        ],
+        "min_feature_mm": 0.25
+      },
+      "x2_component_count": 6,
+      "x2_net_count": 11,
+      "x2_pin_count": 30
+    },
+    {
+      "filename": "drum_sequencer_riser-B_Mask.gbs",
+      "layer_type": "B.Mask",
+      "units": "mm",
+      "aperture_count": 7,
+      "flash_count": 49,
+      "draw_count": 0,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Soldermask,Bot",
+        "FilePolarity": "Negative"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.1
+      },
+      "x2_component_count": 10,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    },
+    {
+      "filename": "drum_sequencer_riser-B_Paste.gbp",
+      "layer_type": "B.Paste",
+      "units": "mm",
+      "aperture_count": 0,
+      "flash_count": 0,
+      "draw_count": 0,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Paste,Bot",
+        "FilePolarity": "Positive"
+      }
+    },
+    {
+      "filename": "drum_sequencer_riser-B_Silkscreen.gbo",
+      "layer_type": "B.SilkS",
+      "units": "mm",
+      "aperture_count": 10,
+      "flash_count": 49,
+      "draw_count": 698,
+      "region_count": 1,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Legend,Bot",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.1
+      },
+      "x2_component_count": 10,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    },
+    {
+      "filename": "drum_sequencer_riser-Edge_Cuts.gm1",
+      "layer_type": "Edge.Cuts",
+      "units": "mm",
+      "aperture_count": 1,
+      "flash_count": 0,
+      "draw_count": 4,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Profile,NP"
+      },
+      "aperture_analysis": {
+        "by_function": {
+          "Profile": 1
+        },
+        "by_function_flashes": {
+          "Profile": 0
+        },
+        "min_feature_mm": 0.1
+      }
+    },
+    {
+      "filename": "drum_sequencer_riser-F_Cu.gtl",
+      "layer_type": "F.Cu",
+      "units": "mm",
+      "aperture_count": 8,
+      "flash_count": 49,
+      "draw_count": 6230,
+      "region_count": 19,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Copper,L1,Top",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "by_function": {
+          "ComponentPad": 5,
+          "ViaPad": 1,
+          "Conductor": 2
+        },
+        "by_function_flashes": {
+          "ComponentPad": 30,
+          "ViaPad": 19,
+          "Conductor": 0
+        },
+        "conductor_widths_mm": [
+          0.25,
+          0.5
+        ],
+        "min_feature_mm": 0.25
+      },
+      "x2_component_count": 6,
+      "x2_net_count": 11,
+      "x2_pin_count": 30
+    },
+    {
+      "filename": "drum_sequencer_riser-F_Mask.gts",
+      "layer_type": "F.Mask",
+      "units": "mm",
+      "aperture_count": 7,
+      "flash_count": 49,
+      "draw_count": 0,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Soldermask,Top",
+        "FilePolarity": "Negative"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.1
+      },
+      "x2_component_count": 10,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    },
+    {
+      "filename": "drum_sequencer_riser-F_Paste.gtp",
+      "layer_type": "F.Paste",
+      "units": "mm",
+      "aperture_count": 0,
+      "flash_count": 0,
+      "draw_count": 0,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Paste,Top",
+        "FilePolarity": "Positive"
+      }
+    },
+    {
+      "filename": "drum_sequencer_riser-F_Silkscreen.gto",
+      "layer_type": "F.SilkS",
+      "units": "mm",
+      "aperture_count": 10,
+      "flash_count": 49,
+      "draw_count": 223,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Legend,Top",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.1
+      },
+      "x2_component_count": 10,
+      "x2_net_count": 0,
+      "x2_pin_count": 0
+    },
+    {
+      "filename": "drum_sequencer_riser-NPTH-drl_map.gbr",
+      "layer_type": "unknown",
+      "units": "mm",
+      "aperture_count": 5,
+      "flash_count": 0,
+      "draw_count": 1235,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Drillmap",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.1
+      }
+    },
+    {
+      "filename": "drum_sequencer_riser-PTH-drl_map.gbr",
+      "layer_type": "unknown",
+      "units": "mm",
+      "aperture_count": 3,
+      "flash_count": 0,
+      "draw_count": 1037,
+      "region_count": 0,
+      "x2_attributes": {
+        "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "ProjectId": "drum_sequencer_riser,6472756d-5f73-4657-9175-656e6365725f,v1.0",
+        "SameCoordinates": "Original",
+        "FileFunction": "Drillmap",
+        "FilePolarity": "Positive"
+      },
+      "aperture_analysis": {
+        "min_feature_mm": 0.1
+      }
+    }
+  ],
+  "drills": [
+    {
+      "filename": "drum_sequencer_riser-NPTH.drl",
+      "type": "NPTH",
+      "units": "mm",
+      "hole_count": 19,
+      "tools": {
+        "T1": {
+          "diameter_mm": 1.7,
+          "hole_count": 10,
+          "aper_function": "NonPlated,NPTH,ComponentDrill"
+        },
+        "T2": {
+          "diameter_mm": 3.2,
+          "hole_count": 4,
+          "aper_function": "NonPlated,NPTH,ComponentDrill"
+        },
+        "T3": {
+          "diameter_mm": 4.0,
+          "hole_count": 5,
+          "aper_function": "NonPlated,NPTH,ComponentDrill"
+        }
+      },
+      "layer_span": [
+        1,
+        2
+      ],
+      "x2_attributes": {
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "GenerationSoftware": "Kicad,Pcbnew,10.0.1",
+        "FileFunction": "NonPlated,1,2,NPTH"
+      }
+    },
+    {
+      "filename": "drum_sequencer_riser-PTH.drl",
+      "type": "PTH",
+      "units": "mm",
+      "hole_count": 49,
+      "tools": {
+        "T1": {
+          "diameter_mm": 0.3,
+          "hole_count": 19,
+          "aper_function": "Plated,PTH,ViaDrill"
+        },
+        "T2": {
+          "diameter_mm": 1.0,
+          "hole_count": 20,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        },
+        "T3": {
+          "diameter_mm": 1.5,
+          "hole_count": 10,
+          "aper_function": "Plated,PTH,ComponentDrill"
+        }
+      },
+      "layer_span": [
+        1,
+        2
+      ],
+      "x2_attributes": {
+        "CreationDate": "2026-12-14T23:32:46+11:00",
+        "GenerationSoftware": "Kicad,Pcbnew,10.0.1",
+        "FileFunction": "Plated,1,2,PTH"
+      }
+    }
+  ],
+  "drill_tools": {
+    "1.7mm": {
+      "diameter_mm": 1.7,
+      "count": 10,
+      "type": "NPTH"
+    },
+    "3.2mm": {
+      "diameter_mm": 3.2,
+      "count": 4,
+      "type": "NPTH"
+    },
+    "4.0mm": {
+      "diameter_mm": 4.0,
+      "count": 5,
+      "type": "NPTH"
+    },
+    "0.3mm": {
+      "diameter_mm": 0.3,
+      "count": 19,
+      "type": "PTH"
+    },
+    "1.0mm": {
+      "diameter_mm": 1.0,
+      "count": 20,
+      "type": "PTH"
+    },
+    "1.5mm": {
+      "diameter_mm": 1.5,
+      "count": 10,
+      "type": "PTH"
+    }
+  },
+  "job_file": {
+    "generator": "Pcbnew 10.0.1",
+    "vendor": "KiCad",
+    "creation_date": "2026-12-14T23:32:46+11:00",
+    "board_width_mm": 97.9,
+    "board_height_mm": 27.7,
+    "layer_count": 2,
+    "board_thickness_mm": 1.6,
+    "finish": "None",
+    "project_name": "drum_sequencer_riser",
+    "design_rules": [
+      {
+        "layers": "Outer",
+        "PadToPad": 0.2,
+        "PadToTrack": 0.2,
+        "TrackToTrack": 0.2,
+        "MinLineWidth": 0.25,
+        "TrackToRegion": 0.2,
+        "RegionToRegion": 0.2
+      }
+    ],
+    "expected_files": [
+      {
+        "path": "drum_sequencer_riser-F_Cu.gtl",
+        "function": "Copper,L1,Top",
+        "polarity": "Positive"
+      },
+      {
+        "path": "drum_sequencer_riser-B_Cu.gbl",
+        "function": "Copper,L2,Bot",
+        "polarity": "Positive"
+      },
+      {
+        "path": "drum_sequencer_riser-F_Paste.gtp",
+        "function": "SolderPaste,Top",
+        "polarity": "Positive"
+      },
+      {
+        "path": "drum_sequencer_riser-B_Paste.gbp",
+        "function": "SolderPaste,Bot",
+        "polarity": "Positive"
+      },
+      {
+        "path": "drum_sequencer_riser-F_Silkscreen.gto",
+        "function": "Legend,Top",
+        "polarity": "Positive"
+      },
+      {
+        "path": "drum_sequencer_riser-B_Silkscreen.gbo",
+        "function": "Legend,Bot",
+        "polarity": "Positive"
+      },
+      {
+        "path": "drum_sequencer_riser-F_Mask.gts",
+        "function": "SolderMask,Top",
+        "polarity": "Negative"
+      },
+      {
+        "path": "drum_sequencer_riser-B_Mask.gbs",
+        "function": "SolderMask,Bot",
+        "polarity": "Negative"
+      },
+      {
+        "path": "drum_sequencer_riser-Edge_Cuts.gm1",
+        "function": "Profile",
+        "polarity": "Positive"
+      }
+    ],
+    "stackup": [
+      {
+        "type": "Legend",
+        "name": "Top Silk Screen"
+      },
+      {
+        "type": "SolderPaste",
+        "name": "Top Solder Paste"
+      },
+      {
+        "type": "SolderMask",
+        "name": "Top Solder Mask",
+        "thickness_mm": 0.01
+      },
+      {
+        "type": "Copper",
+        "name": "F.Cu",
+        "thickness_mm": 0.035
+      },
+      {
+        "type": "Dielectric",
+        "name": "F.Cu/B.Cu",
+        "thickness_mm": 1.51,
+        "material": "FR4"
+      },
+      {
+        "type": "Copper",
+        "name": "B.Cu",
+        "thickness_mm": 0.035
+      },
+      {
+        "type": "SolderMask",
+        "name": "Bottom Solder Mask",
+        "thickness_mm": 0.01
+      },
+      {
+        "type": "SolderPaste",
+        "name": "Bottom Solder Paste"
+      },
+      {
+        "type": "Legend",
+        "name": "Bottom Silk Screen"
+      }
+    ]
+  },
+  "findings": [],
+  "assessments": [],
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 0
+    }
+  },
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "inputs": {
+    "source_files": [
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Cu.gbl",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Mask.gbs",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Paste.gbp",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Silkscreen.gbo",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-Edge_Cuts.gm1",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Cu.gtl",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Mask.gts",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Paste.gtp",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Silkscreen.gto",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-NPTH-drl_map.gbr",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-NPTH.drl",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-PTH-drl_map.gbr",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-PTH.drl",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-job.gbrjob"
+    ],
+    "source_hashes": {
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Cu.gbl": "d150b7e165fc32b819afbe69b9f7cd483525653377262f6d01fdd1221a417bda",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Mask.gbs": "6c20a8e47f0407f0261ca949bf679f354e613c35940af9867c25c166f480c8cf",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Paste.gbp": "2ea535b8dda86ce02a7a0152ffcc980e352e83d0c958ec00f299c2ddcc0b3065",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-B_Silkscreen.gbo": "59ce55369ccaf31ed2a058f6e40986d9813f4be5532dbd48e2f07a7156e90b9c",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-Edge_Cuts.gm1": "762b2f0c0533cc5ec4c5cf20a21d98b297f42e239d24c16a7ee2bbab9eae11f2",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Cu.gtl": "64ea3b903f705e017ed10f1e8ad411029139798aea9ecc0e950f4bcd6cf54afb",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Mask.gts": "6a14ed6bb1ed8cdd95e433caed0142f810bcb344058d4ec569dbdd3290866d6c",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Paste.gtp": "2d7456f6b545478504fab36a0788d2cb43551ac063c4509bfa1945df95ab6059",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-F_Silkscreen.gto": "4cba5824d6f848aac669aeb7f30831aeca07cf2c92f3a8cb53425e2bb049fe87",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-NPTH-drl_map.gbr": "604a7ec8864dc7eceda89d27f9442a67921421770648d6aa9657b6bd58384a23",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-NPTH.drl": "5665c36c39091e859db7d6bcb3afffc054b9d94bef41ceaffbd00057376fba58",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-PTH-drl_map.gbr": "7d45f1ef2fe5ddea7c1ea29e93bd9fd9574f31ffb241fc3c5db2effcdee47bc1",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-PTH.drl": "23accafd8aa643f8faa33016ee16e9a760da2aad4edc6f959ededb5d83081439",
+      "modules/drum-sequencer/production_riser/gerbers/drum_sequencer_riser-job.gbrjob": "114bf3e119ce433a591636ff94bbc2e7ca0b35300ca6eb60ed5cd95c6dacd0ca"
+    },
+    "run_id": "20261214T103937Z-5a8516",
+    "config_hash": null,
+    "upstream_artifacts": {}
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "diagnostics": [],
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261214T103937Z-5a8516"
+  }
+}

@@ -13,7 +13,24 @@
     69.5,
     80.15
   ],
-  "keepouts": {},
+  "keepouts": {
+    "qr_back": {
+      "x0": 16.5,
+      "y0": 21.0,
+      "x1": 21.5,
+      "y1": 26.0,
+      "side": "B.Cu",
+      "note": "5.0 x 5.0 mm solid white JLCPCB QR placeholder on B.SilkS"
+    },
+    "github_url_back": {
+      "x0": 29.0,
+      "y0": 23.2,
+      "x1": 73.0,
+      "y1": 25.4,
+      "side": "B.Cu",
+      "note": "github.com/domesticmouse/konstruct-8-modules on B.SilkS"
+    }
+  },
   "fiducials": {},
   "mounting_holes": {
     "H1": {

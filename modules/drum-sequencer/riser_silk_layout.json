@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "coordinate_system": "board-local mm relative to origin=(100.0, 50.0)",
+  "board_origin_mm": [100.0, 50.0],
+  "board_size_mm": [97.8, 27.6],
+  "qr_rects": [
+    {"layer": "B.SilkS", "x0": 16.5, "y0": 21.0, "x1": 21.5, "y1": 26.0, "filled": true, "width": 0.15}
+  ],
+  "dots": [],
+  "segments": [],
+  "board_texts": [
+    {"layer": "B.SilkS", "text": "Sequencer MX Riser v1.0", "x": 48.9, "y": 21.07, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+    {"layer": "B.SilkS", "text": "github.com/domesticmouse/konstruct-8-modules", "x": 48.9, "y": 24.3, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+  ],
+  "footprints": {
+    "J_MX": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "MX_RISER", "x": 48.9, "y": 6.2, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "SW9": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "MODE", "x": 10.5, "y": 22.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "SW10": {
+      "ref": null,
+      "texts": [
+        {"layer": "F.SilkS", "text": "T1 TRIG", "x": 29.7, "y": 22.8, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+        {"layer": "F.SilkS", "text": "+", "x": 37.9, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18},
+        {"layer": "B.SilkS", "text": "+", "x": 33.1, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18}
+      ]
+    },
+    "SW11": {
+      "ref": null,
+      "texts": [
+        {"layer": "F.SilkS", "text": "T2 TRIG", "x": 48.9, "y": 22.8, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+        {"layer": "F.SilkS", "text": "+", "x": 57.1, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18},
+        {"layer": "B.SilkS", "text": "+", "x": 52.3, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18}
+      ]
+    },
+    "SW12": {
+      "ref": null,
+      "texts": [
+        {"layer": "F.SilkS", "text": "T3 TRIG", "x": 68.1, "y": 22.8, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+        {"layer": "F.SilkS", "text": "+", "x": 76.3, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18},
+        {"layer": "B.SilkS", "text": "+", "x": 71.5, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18}
+      ]
+    },
+    "SW13": {
+      "ref": null,
+      "texts": [
+        {"layer": "F.SilkS", "text": "T4 TRIG", "x": 87.3, "y": 22.8, "deg": 0.0, "height": 0.8, "thickness": 0.15},
+        {"layer": "F.SilkS", "text": "+", "x": 95.5, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18},
+        {"layer": "B.SilkS", "text": "+", "x": 90.7, "y": 8.72, "deg": 0.0, "height": 1.0, "thickness": 0.18}
+      ]
+    }
+  }
+}

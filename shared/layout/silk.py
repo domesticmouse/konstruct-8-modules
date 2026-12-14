@@ -140,23 +140,31 @@ def apply_value_silkscreen(
     grid = sa.SilkGrid(board, block_smd_fab=True, block_tht_fab=True)
 
     ko = keepouts or {}
-    if "qr_back" in ko:
-        qr = ko["qr_back"]
-        qx0, qy0 = x0 + float(qr["x0"]), y0 + float(qr["y0"])
-        qx1, qy1 = x0 + float(qr["x1"]), y0 + float(qr["y1"])
-        sa.add_silk_rect(board, pcbnew.B_SilkS, qx0, qy0, qx1, qy1, filled=True, width=0.15)
-        grid.reserve(1, qx0 - 0.20, qy0 - 0.20, qx1 + 0.20, qy1 + 0.20)
+    for key, layer_id, side_idx in (
+        ("qr_front", pcbnew.F_SilkS, 0),
+        ("qr_back", pcbnew.B_SilkS, 1),
+    ):
+        if key in ko:
+            qr = ko[key]
+            qx0, qy0 = x0 + float(qr["x0"]), y0 + float(qr["y0"])
+            qx1, qy1 = x0 + float(qr["x1"]), y0 + float(qr["y1"])
+            sa.add_silk_rect(board, layer_id, qx0, qy0, qx1, qy1, filled=True, width=0.15)
+            grid.reserve(side_idx, qx0 - 0.20, qy0 - 0.20, qx1 + 0.20, qy1 + 0.20)
 
-    if "github_url_back" in ko:
-        gh = ko["github_url_back"]
-        gx0, gy0 = x0 + float(gh["x0"]), y0 + float(gh["y0"])
-        gx1, gy1 = x0 + float(gh["x1"]), y0 + float(gh["y1"])
-        gh_cx, gh_cy = (gx0 + gx1) * 0.5, (gy0 + gy1) * 0.5
-        url_text = "github.com/domesticmouse/konstruct-8-modules"
-        sa.add_silk_text(
-            board, pcbnew.B_SilkS, url_text, gh_cx, gh_cy, 0.0, 0.80, 0.15, mirrored=True
-        )
-        grid.reserve(1, gx0 - 0.15, gy0 - 0.15, gx1 + 0.15, gy1 + 0.15)
+    for key, layer_id, side_idx, mirrored in (
+        ("github_url_front", pcbnew.F_SilkS, 0, False),
+        ("github_url_back", pcbnew.B_SilkS, 1, True),
+    ):
+        if key in ko:
+            gh = ko[key]
+            gx0, gy0 = x0 + float(gh["x0"]), y0 + float(gh["y0"])
+            gx1, gy1 = x0 + float(gh["x1"]), y0 + float(gh["y1"])
+            gh_cx, gh_cy = (gx0 + gx1) * 0.5, (gy0 + gy1) * 0.5
+            url_text = "github.com/domesticmouse/konstruct-8-modules"
+            sa.add_silk_text(
+                board, layer_id, url_text, gh_cx, gh_cy, 0.0, 0.80, 0.15, mirrored=mirrored
+            )
+            grid.reserve(side_idx, gx0 - 0.15, gy0 - 0.15, gx1 + 0.15, gy1 + 0.15)
 
     def _priority(ref: str) -> tuple[int, float, float, str]:
         fp = footprints[ref]
