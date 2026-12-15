@@ -15,6 +15,70 @@ from .bootstrap import KICAD_CLI, repo_root
 
 _EXPECTED_BOM_HEADER = ["Comment", "Designator", "Footprint", "LCSC Part #"]
 
+# Standard KiCad -> JLCPCB footprint rotation offsets (degrees CCW) from
+# matthewlai/JLCKicadTools & Bouni/kicad-jlcpcb-tools cpl_rotations_db.csv.
+_JLCPCB_FOOTPRINT_ROTATION_OFFSETS: tuple[tuple[re.Pattern[str], float], ...] = (
+    (re.compile(r"^SOIC-"), 270.0),
+    (re.compile(r"^SOT-23"), -90.0),
+)
+
+
+def jlcpcb_cpl_rotation(kicad_rotation: float, layer: str, footprint: str) -> float:
+    """Convert a KiCad footprint rotation into JLCPCB CPL rotation (degrees in [0, 360)).
+
+    Matches Bouni/kicad-jlcpcb-tools:
+    - Bottom-layer components are mirrored on the Y-axis: ``(180 - rot) % 360``.
+    - Package-specific KiCad-to-JLCPCB offsets (e.g. ``^SOIC-`` +270, ``^SOT-23`` -90)
+      are then added modulo 360.
+    """
+    rot = float(kicad_rotation)
+    rot = (180.0 - rot) % 360.0 if layer.strip().upper().startswith("B") else rot % 360.0
+    fp = footprint.strip()
+    for pattern, offset in _JLCPCB_FOOTPRINT_ROTATION_OFFSETS:
+        if pattern.search(fp):
+            rot = (rot + offset) % 360.0
+            break
+    return 0.0 if abs(rot) < 1e-9 or abs(rot - 360.0) < 1e-9 else rot
+
+
+def _read_bom_footprints(bom_path: pathlib.Path) -> dict[str, str]:
+    with bom_path.open("r", newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    ref_to_fp: dict[str, str] = {}
+    for row in rows:
+        fp = (row.get("Footprint") or "").strip()
+        for tok in (row.get("Designator") or "").split(","):
+            ref = tok.strip()
+            if ref:
+                ref_to_fp[ref] = fp
+    return ref_to_fp
+
+
+def _apply_jlcpcb_cpl_rotations(cpl_path: pathlib.Path, bom_path: pathlib.Path) -> int:
+    """Rewrite Rotation column in ``cpl_path`` with JLCPCB bottom-mirror & package offsets."""
+    ref_to_fp = _read_bom_footprints(bom_path)
+    with cpl_path.open("r", newline="", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        fieldnames = list(reader.fieldnames or [])
+        rows = list(reader)
+    if not rows or "Rotation" not in fieldnames:
+        return 0
+    adjusted = 0
+    for row in rows:
+        ref = (row.get("Designator") or "").strip()
+        layer = (row.get("Layer") or "").strip()
+        fp = ref_to_fp.get(ref, "")
+        old_rot = float(row["Rotation"])
+        new_rot = jlcpcb_cpl_rotation(old_rot, layer, fp)
+        if abs((old_rot % 360.0) - new_rot) > 1e-6:
+            adjusted += 1
+        row["Rotation"] = f"{new_rot:.6f}"
+    with cpl_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+    return adjusted
+
 
 def _detect_gerber_layers(pcb_path: pathlib.Path) -> str:
     """Return comma-separated Gerber layers including any inner copper layers (In1.Cu, In2.Cu)."""
@@ -208,6 +272,8 @@ def export_mainboard_production(
         )
     finally:
         tmp_pos_path.unlink(missing_ok=True)
+
+    _apply_jlcpcb_cpl_rotations(cpl_dst, bom_dst)
 
     cpl_rows, cpl_refs = _read_cpl_designators(cpl_dst)
     missing = sorted(bom_refs - cpl_refs)

@@ -9,6 +9,7 @@ from pathlib import Path
 from shared.circuits.env import repo_root as circuit_repo_root
 from shared.layout.bootstrap import custom_fp_dirs
 from shared.layout.bootstrap import repo_root as layout_repo_root
+from shared.layout.production import jlcpcb_cpl_rotation
 from shared.layout.standalone import StandaloneBoardConfig
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -68,6 +69,24 @@ class TestLayoutHelpers(unittest.TestCase):
                             f"{path.relative_to(REPO_ROOT)}:{node.lineno} uses Python 3.10+ "
                             f"union syntax in {node.func.id}()"
                         )
+
+    def test_jlcpcb_cpl_rotation_bottom_and_package_offsets(self) -> None:
+        # Bottom-layer Y-mirror: (180 - rot) % 360 + package offset
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "SOIC-14_3.9x8.7mm_P1.27mm"), 90.0)
+        self.assertEqual(jlcpcb_cpl_rotation(90.0, "B", "SOIC-14_3.9x8.7mm_P1.27mm"), 0.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "SOIC-16_3.9x9.9mm_P1.27mm"), 90.0)
+        self.assertEqual(jlcpcb_cpl_rotation(90.0, "B", "SOIC-16_3.9x9.9mm_P1.27mm"), 0.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "SOT-23"), 90.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "D_SOD-123"), 180.0)
+        self.assertEqual(jlcpcb_cpl_rotation(90.0, "B", "D_SOD-123"), 90.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "D_SOD-323"), 180.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "R_0603_1608Metric"), 180.0)
+        self.assertEqual(jlcpcb_cpl_rotation(90.0, "B", "C_0603_1608Metric"), 90.0)
+        self.assertEqual(jlcpcb_cpl_rotation(180.0, "B", "R_0603_1608Metric"), 0.0)
+        # Top-layer: no Y-mirror, package offset still applies
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "T", "SOIC-14_3.9x8.7mm_P1.27mm"), 270.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "T", "SOT-23"), 270.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "T", "D_SOD-123"), 0.0)
 
 
 if __name__ == "__main__":
