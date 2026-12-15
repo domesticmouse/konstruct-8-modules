@@ -140,6 +140,9 @@ For full engineering rules and circuit-level diffs, see [Shared Module Standards
 
 ### Common Commands
 
+> [!WARNING]
+> **Hand-tuned traces on the Drum Sequencer main board:** [`modules/drum-sequencer/kicad/drum_sequencer.kicad_pcb`](modules/drum-sequencer/kicad/drum_sequencer.kicad_pcb) has hand-tuned traces and teardrops edited directly in KiCad. Re-making the PCB (`make`, `make pcb`, `make drum-sequencer`, `make pcb-drum-sequencer`, `make clean`, or running `layout.py`) will regenerate the board from scratch and **lose all hand-tuned traces**. Silkscreen label edits are preserved in [`modules/drum-sequencer/silk_layout.json`](modules/drum-sequencer/silk_layout.json), and read-only/export targets (`make production-drum-sequencer`, `make analysis-drum-sequencer`, `make check-drum-sequencer`) are safe to run as long as the `.kicad_pcb` is not rebuilt.
+
 Run from the repository root ([`Makefile`](Makefile) recurses across all modules in `BOARDS`):
 
 - `make` (or `make all`): Rebuild any stale circuit netlists/BOMs, schematics/PDFs, routed PCBs, JLCPCB production packages, analysis artifacts, and verification SVGs/diagrams across all 7 boards.
