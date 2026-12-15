@@ -76,7 +76,7 @@ class TestLayoutHelpers(unittest.TestCase):
         self.assertEqual(jlcpcb_cpl_rotation(90.0, "B", "SOIC-14_3.9x8.7mm_P1.27mm"), 0.0)
         self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "SOIC-16_3.9x9.9mm_P1.27mm"), 90.0)
         self.assertEqual(jlcpcb_cpl_rotation(90.0, "B", "SOIC-16_3.9x9.9mm_P1.27mm"), 0.0)
-        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "SOT-23"), 90.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "SOT-23"), 0.0)
         self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "D_SOD-123"), 180.0)
         self.assertEqual(jlcpcb_cpl_rotation(90.0, "B", "D_SOD-123"), 90.0)
         self.assertEqual(jlcpcb_cpl_rotation(0.0, "B", "D_SOD-323"), 180.0)
@@ -85,7 +85,7 @@ class TestLayoutHelpers(unittest.TestCase):
         self.assertEqual(jlcpcb_cpl_rotation(180.0, "B", "R_0603_1608Metric"), 0.0)
         # Top-layer: no Y-mirror, package offset still applies
         self.assertEqual(jlcpcb_cpl_rotation(0.0, "T", "SOIC-14_3.9x8.7mm_P1.27mm"), 270.0)
-        self.assertEqual(jlcpcb_cpl_rotation(0.0, "T", "SOT-23"), 270.0)
+        self.assertEqual(jlcpcb_cpl_rotation(0.0, "T", "SOT-23"), 180.0)
         self.assertEqual(jlcpcb_cpl_rotation(0.0, "T", "D_SOD-123"), 0.0)
 
 

@@ -15,11 +15,13 @@ from .bootstrap import KICAD_CLI, repo_root
 
 _EXPECTED_BOM_HEADER = ["Comment", "Designator", "Footprint", "LCSC Part #"]
 
-# Standard KiCad -> JLCPCB footprint rotation offsets (degrees CCW) from
-# matthewlai/JLCKicadTools & Bouni/kicad-jlcpcb-tools cpl_rotations_db.csv.
+# KiCad -> JLCPCB/EasyEDA footprint rotation offsets (degrees CCW) verified
+# against live EasyEDA footprint pad geometry (easyeda.com/api/products/<Cxxxxx>):
+# - SOIC-*: EasyEDA *-BL (Pin 1 bottom-left, horizontal) vs KiCad vertical -> +270 deg
+# - SOT-23: EasyEDA SOT-23-3_*-BR (Pin 1 bottom-right, Pin 3 left) vs KiCad -> +180 deg
 _JLCPCB_FOOTPRINT_ROTATION_OFFSETS: tuple[tuple[re.Pattern[str], float], ...] = (
     (re.compile(r"^SOIC-"), 270.0),
-    (re.compile(r"^SOT-23"), -90.0),
+    (re.compile(r"^SOT-23"), 180.0),
 )
 
 
