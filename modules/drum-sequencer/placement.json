@@ -399,15 +399,15 @@
       "note": "+12V rail TP"
     },
     "TP_N12": {
-      "x": 79.0,
+      "x": 82.0,
       "y": 38.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "-12V rail TP"
     },
     "TP_GND_L": {
-      "x": 85.0,
-      "y": 38.0,
+      "x": 7.5,
+      "y": 41.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "GND left TP"
@@ -427,42 +427,42 @@
       "note": "GND right TP"
     },
     "TP1": {
-      "x": 9.0,
+      "x": 15.5,
       "y": 41.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "CLK_OSC TP"
     },
     "TP_CLK16": {
-      "x": 17.0,
+      "x": 23.5,
       "y": 41.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "SIXTEENTH TP"
     },
     "TP_RESET": {
-      "x": 25.5,
+      "x": 31.5,
       "y": 41.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "DIV_RESET TP"
     },
     "TP_HALF": {
-      "x": 34.0,
+      "x": 39.5,
       "y": 41.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "HALF (/8) TP"
     },
     "TP_DIV32": {
-      "x": 42.0,
+      "x": 47.5,
       "y": 41.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "DIV32 (/32) TP"
     },
     "TP_DIV64": {
-      "x": 50.0,
+      "x": 55.5,
       "y": 41.5,
       "rot": 0.0,
       "side": "B.Cu",
@@ -1022,22 +1022,22 @@
       "note": "DA3 -12V 100nF"
     },
     "R106": {
-      "x": 94.0,
-      "y": 84.0,
+      "x": 84.0,
+      "y": 85.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "CLEAR 100R surge"
     },
     "C31": {
-      "x": 94.0,
-      "y": 88.0,
+      "x": 84.0,
+      "y": 90.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "CLEAR 100nF deb"
     },
     "R116": {
-      "x": 94.0,
-      "y": 92.0,
+      "x": 84.0,
+      "y": 95.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "CLEAR 100k pd"
@@ -1149,70 +1149,70 @@
     },
     "VD8": {
       "x": 93.7,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 FB diode"
     },
     "VT5": {
       "x": 99.2,
-      "y": 59.5,
+      "y": 59.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 FB PNP"
     },
     "R23": {
       "x": 104.7,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 FB 1M"
     },
     "R28": {
       "x": 93.7,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 DATA 100k"
     },
     "VD6": {
       "x": 104.7,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 ENT diode"
     },
     "VT1": {
       "x": 93.7,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 ENT PNP"
     },
     "R9": {
       "x": 93.7,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 ENT 10k"
     },
     "R16": {
       "x": 93.7,
-      "y": 77.0,
+      "y": 79.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 ENT 1M"
     },
     "VT2": {
       "x": 104.7,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 CLR NPN"
     },
     "R11": {
       "x": 104.7,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 CLR 100k"
@@ -1226,7 +1226,7 @@
     },
     "C27": {
       "x": 94.7,
-      "y": 94.0,
+      "y": 95.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T1 TRIG 100nF"
@@ -1359,70 +1359,70 @@
     },
     "VD19": {
       "x": 112.9,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 FB diode"
     },
     "VT22": {
       "x": 118.4,
-      "y": 59.5,
+      "y": 59.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 FB PNP"
     },
     "R72": {
       "x": 123.9,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 FB 1M"
     },
     "R74": {
       "x": 112.9,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 DATA 100k"
     },
     "VD17": {
       "x": 123.9,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 ENT diode"
     },
     "VT18": {
       "x": 112.9,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 ENT PNP"
     },
     "R65": {
       "x": 112.9,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 ENT 10k"
     },
     "R70": {
       "x": 112.9,
-      "y": 77.0,
+      "y": 79.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 ENT 1M"
     },
     "VT19": {
       "x": 123.9,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 CLR NPN"
     },
     "R67": {
       "x": 123.9,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 CLR 100k"
@@ -1436,7 +1436,7 @@
     },
     "C29": {
       "x": 113.9,
-      "y": 94.0,
+      "y": 95.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T2 TRIG 100nF"
@@ -1569,70 +1569,70 @@
     },
     "VD9": {
       "x": 132.1,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 FB diode"
     },
     "VT6": {
       "x": 137.6,
-      "y": 59.5,
+      "y": 59.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 FB PNP"
     },
     "R24": {
       "x": 143.1,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 FB 1M"
     },
     "R29": {
       "x": 132.1,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 DATA 100k"
     },
     "VD7": {
       "x": 143.1,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 ENT diode"
     },
     "VT3": {
       "x": 132.1,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 ENT PNP"
     },
     "R10": {
       "x": 132.1,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 ENT 10k"
     },
     "R17": {
       "x": 132.1,
-      "y": 77.0,
+      "y": 79.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 ENT 1M"
     },
     "VT4": {
       "x": 143.1,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 CLR NPN"
     },
     "R12": {
       "x": 143.1,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 CLR 100k"
@@ -1646,7 +1646,7 @@
     },
     "C28": {
       "x": 133.1,
-      "y": 94.0,
+      "y": 95.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T3 TRIG 100nF"
@@ -1779,70 +1779,70 @@
     },
     "VD20": {
       "x": 151.3,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 FB diode"
     },
     "VT23": {
       "x": 156.8,
-      "y": 59.5,
+      "y": 59.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 FB PNP"
     },
     "R73": {
       "x": 162.3,
-      "y": 58.0,
+      "y": 57.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 FB 1M"
     },
     "R75": {
       "x": 151.3,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 DATA 100k"
     },
     "VD18": {
       "x": 162.3,
-      "y": 62.0,
+      "y": 62.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 ENT diode"
     },
     "VT20": {
       "x": 151.3,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 ENT PNP"
     },
     "R66": {
       "x": 151.3,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 ENT 10k"
     },
     "R71": {
       "x": 151.3,
-      "y": 77.0,
+      "y": 79.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 ENT 1M"
     },
     "VT21": {
       "x": 162.3,
-      "y": 68.0,
+      "y": 68.5,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 CLR NPN"
     },
     "R68": {
       "x": 162.3,
-      "y": 73.0,
+      "y": 75.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 CLR 100k"
@@ -1856,7 +1856,7 @@
     },
     "C30": {
       "x": 152.3,
-      "y": 94.0,
+      "y": 95.0,
       "rot": 0.0,
       "side": "B.Cu",
       "note": "T4 TRIG 100nF"
