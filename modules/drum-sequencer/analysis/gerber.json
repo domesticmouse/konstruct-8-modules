@@ -1,7 +1,7 @@
 {
   "analyzer_type": "gerber",
   "schema_version": "1.4.0",
-  "directory": "modules/drum-sequencer/production/gerbers",
+  "directory": "production/gerbers",
   "generator": "Pcbnew 10.0.1",
   "layer_count": 2,
   "board_dimensions": {
@@ -13,9 +13,9 @@
   "statistics": {
     "gerber_files": 11,
     "drill_files": 2,
-    "total_holes": 781,
-    "total_flashes": 4711,
-    "total_draws": 195661
+    "total_holes": 820,
+    "total_flashes": 4789,
+    "total_draws": 200027
   },
   "completeness": {
     "found_layers": [
@@ -64,8 +64,8 @@
         "height": 101.925
       },
       "B.SilkS": {
-        "width": 165.986,
-        "height": 103.976
+        "width": 163.886,
+        "height": 105.396
       },
       "Edge.Cuts": {
         "width": 170.38,
@@ -76,7 +76,7 @@
         "height": 107.199
       },
       "F.Mask": {
-        "width": 155.0,
+        "width": 156.2,
         "height": 97.48
       },
       "F.Paste": {
@@ -92,18 +92,18 @@
         "height": 20.5
       },
       "drill_PTH": {
-        "width": 165.5,
+        "width": 165.25,
         "height": 104.25
       }
     }
   },
   "drill_classification": {
     "vias": {
-      "count": 611,
+      "count": 650,
       "tools": [
         {
           "diameter_mm": 0.3,
-          "count": 611
+          "count": 650
         }
       ]
     },
@@ -158,7 +158,7 @@
   },
   "pad_summary": {
     "smd_apertures": 620,
-    "via_apertures": 1222,
+    "via_apertures": 1300,
     "heatsink_apertures": 0,
     "tht_holes": 166,
     "smd_source": "x2_aperture_function",
@@ -919,12 +919,12 @@
       "layer_type": "B.Cu",
       "units": "mm",
       "aperture_count": 32,
-      "flash_count": 1397,
-      "draw_count": 113464,
-      "region_count": 620,
+      "flash_count": 1436,
+      "draw_count": 112561,
+      "region_count": 627,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Copper,L2,Bot",
@@ -940,7 +940,7 @@
         "by_function_flashes": {
           "ComponentPad": 166,
           "SMDPad": 620,
-          "ViaPad": 611,
+          "ViaPad": 650,
           "Conductor": 0
         },
         "conductor_widths_mm": [
@@ -964,7 +964,7 @@
       "region_count": 0,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Soldermask,Bot",
@@ -987,7 +987,7 @@
       "region_count": 0,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Paste,Bot",
@@ -1010,7 +1010,7 @@
       "region_count": 45,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Legend,Bot",
@@ -1033,7 +1033,7 @@
       "region_count": 0,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Profile,NP"
@@ -1053,12 +1053,12 @@
       "layer_type": "F.Cu",
       "units": "mm",
       "aperture_count": 17,
-      "flash_count": 777,
-      "draw_count": 63607,
-      "region_count": 498,
+      "flash_count": 816,
+      "draw_count": 68773,
+      "region_count": 529,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Copper,L1,Top",
@@ -1072,7 +1072,7 @@
         },
         "by_function_flashes": {
           "ComponentPad": 166,
-          "ViaPad": 611,
+          "ViaPad": 650,
           "Conductor": 0
         },
         "conductor_widths_mm": [
@@ -1083,7 +1083,7 @@
         "min_feature_mm": 0.25
       },
       "x2_component_count": 51,
-      "x2_net_count": 162,
+      "x2_net_count": 161,
       "x2_pin_count": 161
     },
     {
@@ -1096,7 +1096,7 @@
       "region_count": 0,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Soldermask,Top",
@@ -1119,7 +1119,7 @@
       "region_count": 0,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Paste,Top",
@@ -1136,7 +1136,7 @@
       "region_count": 1,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:43+11:00",
+        "CreationDate": "2026-12-16T07:51:25+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Legend,Top",
@@ -1159,7 +1159,7 @@
       "region_count": 0,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:44+11:00",
+        "CreationDate": "2026-12-16T07:51:26+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Drillmap",
@@ -1175,11 +1175,11 @@
       "units": "mm",
       "aperture_count": 7,
       "flash_count": 0,
-      "draw_count": 4566,
+      "draw_count": 4669,
       "region_count": 0,
       "x2_attributes": {
         "GenerationSoftware": "KiCad,Pcbnew,10.0.1",
-        "CreationDate": "2026-12-14T23:32:44+11:00",
+        "CreationDate": "2026-12-16T07:51:26+11:00",
         "ProjectId": "drum_sequencer,6472756d-5f73-4657-9175-656e6365722e,v1.0",
         "SameCoordinates": "Original",
         "FileFunction": "Drillmap",
@@ -1208,7 +1208,7 @@
         2
       ],
       "x2_attributes": {
-        "CreationDate": "2026-12-14T23:32:44+11:00",
+        "CreationDate": "2026-12-16T07:51:26+11:00",
         "GenerationSoftware": "Kicad,Pcbnew,10.0.1",
         "FileFunction": "NonPlated,1,2,NPTH"
       }
@@ -1217,11 +1217,11 @@
       "filename": "drum_sequencer-PTH.drl",
       "type": "PTH",
       "units": "mm",
-      "hole_count": 777,
+      "hole_count": 816,
       "tools": {
         "T1": {
           "diameter_mm": 0.3,
-          "hole_count": 611,
+          "hole_count": 650,
           "aper_function": "Plated,PTH,ViaDrill"
         },
         "T2": {
@@ -1270,7 +1270,7 @@
         2
       ],
       "x2_attributes": {
-        "CreationDate": "2026-12-14T23:32:44+11:00",
+        "CreationDate": "2026-12-16T07:51:26+11:00",
         "GenerationSoftware": "Kicad,Pcbnew,10.0.1",
         "FileFunction": "Plated,1,2,PTH"
       }
@@ -1284,7 +1284,7 @@
     },
     "0.3mm": {
       "diameter_mm": 0.3,
-      "count": 611,
+      "count": 650,
       "type": "PTH"
     },
     "0.8mm": {
@@ -1331,7 +1331,7 @@
   "job_file": {
     "generator": "Pcbnew 10.0.1",
     "vendor": "KiCad",
-    "creation_date": "2026-12-14T23:32:43+11:00",
+    "creation_date": "2026-12-16T07:51:25+11:00",
     "board_width_mm": 170.48,
     "board_height_mm": 108.1,
     "layer_count": 2,
@@ -1449,8 +1449,8 @@
       "severity": "warning",
       "confidence": "heuristic",
       "evidence_source": "topology",
-      "summary": "B paste layer: 617 flashes vs 1397 copper (44%)",
-      "description": "B-side paste layer has significantly fewer flashes (617) than copper layer (1397). This may indicate missing solder paste apertures.",
+      "summary": "B paste layer: 617 flashes vs 1436 copper (43%)",
+      "description": "B-side paste layer has significantly fewer flashes (617) than copper layer (1436). This may indicate missing solder paste apertures.",
       "components": [],
       "nets": [],
       "pins": [],
@@ -1463,7 +1463,7 @@
       "stages": [
         "pre_fab"
       ],
-      "finding_id": "gerber:GR-004:b1501f1848ca"
+      "finding_id": "gerber:GR-004:1a78875d5f78"
     }
   ],
   "assessments": [],
@@ -1496,36 +1496,36 @@
   },
   "inputs": {
     "source_files": [
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Cu.gbl",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Mask.gbs",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Paste.gbp",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Silkscreen.gbo",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-Edge_Cuts.gm1",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Cu.gtl",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Mask.gts",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Paste.gtp",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Silkscreen.gto",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-NPTH-drl_map.gbr",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-NPTH.drl",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-PTH-drl_map.gbr",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-PTH.drl",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-job.gbrjob"
+      "production/gerbers/drum_sequencer-B_Cu.gbl",
+      "production/gerbers/drum_sequencer-B_Mask.gbs",
+      "production/gerbers/drum_sequencer-B_Paste.gbp",
+      "production/gerbers/drum_sequencer-B_Silkscreen.gbo",
+      "production/gerbers/drum_sequencer-Edge_Cuts.gm1",
+      "production/gerbers/drum_sequencer-F_Cu.gtl",
+      "production/gerbers/drum_sequencer-F_Mask.gts",
+      "production/gerbers/drum_sequencer-F_Paste.gtp",
+      "production/gerbers/drum_sequencer-F_Silkscreen.gto",
+      "production/gerbers/drum_sequencer-NPTH-drl_map.gbr",
+      "production/gerbers/drum_sequencer-NPTH.drl",
+      "production/gerbers/drum_sequencer-PTH-drl_map.gbr",
+      "production/gerbers/drum_sequencer-PTH.drl",
+      "production/gerbers/drum_sequencer-job.gbrjob"
     ],
     "source_hashes": {
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Cu.gbl": "d12d0290b751fe05a034edf19aaab19eff04968ddd043dcd53a3d6d972fab3b7",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Mask.gbs": "29520acaa3e1ae33a02a635579d6ecb1c2ce3e9b728e1d0e8f2b668c6cf0af16",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Paste.gbp": "8e40623735e8a57fc0547b04a4eaa650469cc989b76e6395c631212215424b79",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-B_Silkscreen.gbo": "5ce803fdbcb34b22fadc2b86ea3a3b2fbaf6540c307d42fc640553d7da813509",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-Edge_Cuts.gm1": "e15aa6a44b8ab7f70cc3050d7475f98b71d612e51173805a399d3d58de4722e3",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Cu.gtl": "407741b375d72e086e3816a06c5bdc289d620b99e5b3d80b204b8495103a007e",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Mask.gts": "159fda1c8db25fd257fdaabeb1d8b896170348563be1ac4493b65fc1dfa24147",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Paste.gtp": "6d85a4c1205632ea7287f54ea75c8382833cc63a87532f4f028cfe13d93147c6",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-F_Silkscreen.gto": "d433d41d7616f71bb82982936c38e8b4fe860037e14b2d06dc46aa27899e3efd",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-NPTH-drl_map.gbr": "4912ca8ac09bacf2bcafcbfa940564d8c94f7147f23845f7ad16d091713bba4e",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-NPTH.drl": "48d784c62602af2397d1b35561def569e08c356db3f04d320a7ea4ebcc5825c5",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-PTH-drl_map.gbr": "b48cccecaac9096903432a10f8de9961e3c32143fa0a65e8c940af6279dba535",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-PTH.drl": "13e56ddd69044b8a0d801f7f29570be3c883d294f58759f75a54f8e6dfc1cd88",
-      "modules/drum-sequencer/production/gerbers/drum_sequencer-job.gbrjob": "57dcf0a6156bbfa2941cb3855ba14a6edcd334fee13ab1e536daa27820afb770"
+      "production/gerbers/drum_sequencer-B_Cu.gbl": "9acdd77e5d5a8eb4c24394cb9ddd57fe905d7d60cb10fa0d371c97f3cf15bdc7",
+      "production/gerbers/drum_sequencer-B_Mask.gbs": "92768f99e54c267e0257e29597cb83f664ad95b5a46277063663efd602f4820f",
+      "production/gerbers/drum_sequencer-B_Paste.gbp": "6e305c64c347ba0ff4523f68c7abcd711b92472677f8e362697d56f10e4e7cfb",
+      "production/gerbers/drum_sequencer-B_Silkscreen.gbo": "bfaf285511c71ba38c79755e84365f8938f997955c0c3d1b48519b993fa1062c",
+      "production/gerbers/drum_sequencer-Edge_Cuts.gm1": "9ce864da6ea5915a44819eec73800c41f144162d0e8d9442316afc5c46459821",
+      "production/gerbers/drum_sequencer-F_Cu.gtl": "7471568ea8a2b62282da1f8cefa15a0183d6cf484ec7e353167c757a0291a537",
+      "production/gerbers/drum_sequencer-F_Mask.gts": "7c9b1b7378478088a7e24a1a7819d9585f6765cdeefc76b9055491e345897c38",
+      "production/gerbers/drum_sequencer-F_Paste.gtp": "9b3d239bf2b5ec89295e9b5ce4007aa94c2c3dcfd4ecd4873fe4dfea98ee3057",
+      "production/gerbers/drum_sequencer-F_Silkscreen.gto": "5d9f7518df3e1445b761992179cb9548bd0fc47b04cf56efbc9065dc197f44e1",
+      "production/gerbers/drum_sequencer-NPTH-drl_map.gbr": "a46b961606ec4da1275b0752c449080041a7fe792af1d3f76b856db70c80d105",
+      "production/gerbers/drum_sequencer-NPTH.drl": "75dab78d1553d7f73ca78f9ca1ea93975d14a832b212637a81d86b0b11efd126",
+      "production/gerbers/drum_sequencer-PTH-drl_map.gbr": "9868747734f5613f3a980db9670515bd15d09f09b46d2bdca7ddaf90c2d763de",
+      "production/gerbers/drum_sequencer-PTH.drl": "976f3ce3a2f20fb3fc299b0c8750848fa3c593502df39eadc8a8cbe4229f832b",
+      "production/gerbers/drum_sequencer-job.gbrjob": "20a63edb83f25053b82d548931b409692ae1efa5ce0b1a004880a00835467abf"
     },
     "run_id": "20261214T105949Z-b57a3d",
     "config_hash": null,
@@ -1556,8 +1556,8 @@
           "severity": "warning",
           "confidence": "heuristic",
           "evidence_source": "topology",
-          "summary": "B paste layer: 617 flashes vs 1397 copper (44%)",
-          "description": "B-side paste layer has significantly fewer flashes (617) than copper layer (1397). This may indicate missing solder paste apertures.",
+          "summary": "B paste layer: 617 flashes vs 1436 copper (43%)",
+          "description": "B-side paste layer has significantly fewer flashes (617) than copper layer (1436). This may indicate missing solder paste apertures.",
           "components": [],
           "nets": [],
           "pins": [],
@@ -1570,7 +1570,7 @@
           "stages": [
             "pre_fab"
           ],
-          "finding_id": "gerber:GR-004:b1501f1848ca"
+          "finding_id": "gerber:GR-004:1a78875d5f78"
         }
       ]
     },
@@ -1583,7 +1583,7 @@
         {
           "rule_id": "GR-004",
           "severity": "warning",
-          "summary": "B paste layer: 617 flashes vs 1397 copper (44%)",
+          "summary": "B paste layer: 617 flashes vs 1436 copper (43%)",
           "recommendation": "Check solder paste aperture generation \u2014 missing apertures cause assembly defects.",
           "category": "gerber_completeness"
         }

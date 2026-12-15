@@ -1,0 +1,585 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "analysis/schematic.json",
+      "analysis/pcb.json"
+    ],
+    "source_hashes": {
+      "analysis/schematic.json": "4a81a84322ade78236b0af7be9c2525ce15e10742b71ae9716544c32208a4191",
+      "analysis/pcb.json": "1b5b5ea786633e0fd9b93882649a3ab4d180bd490ba1556ea4e29048ec64f1a5"
+    },
+    "run_id": "20261214T105949Z-b57a3d",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "analysis/schematic.json",
+        "sha256": "4a81a84322ade78236b0af7be9c2525ce15e10742b71ae9716544c32208a4191",
+        "schema_version": "1.4.0",
+        "run_id": "20261214T105949Z-b57a3d"
+      },
+      "pcb": {
+        "path": "analysis/pcb.json",
+        "sha256": "1b5b5ea786633e0fd9b93882649a3ab4d180bd490ba1556ea4e29048ec64f1a5",
+        "schema_version": "1.4.0",
+        "run_id": "20261214T105949Z-b57a3d"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "diagnostics": [],
+  "elapsed_s": 0.048,
+  "summary": {
+    "total_findings": 7,
+    "by_severity": {
+      "error": 0,
+      "warning": 6,
+      "info": 1
+    }
+  },
+  "findings": [
+    {
+      "detector": "check_cross_validation",
+      "rule_id": "XV-003",
+      "category": "design_sync",
+      "summary": "257 footprint(s) differ from the schematic only in the library name",
+      "description": "Same footprint name, different library: C1 (\"Capacitor_SMD:C_1206_3216Metric\" vs \"C_1206_3216Metric\"), C10 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C11 (\"Capacitor_SMD:C_1206_3216Metric\" vs \"C_1206_3216Metric\"), C12 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C13 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C14 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C15 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C16 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C17 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C18 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C19 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C2 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C20 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C21 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C22 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C23 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C24 (\"Capacitor_SMD:C_1206_3216Metric\" vs \"C_1206_3216Metric\"), C25 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\"), C26 (\"Capacitor_SMD:C_1206_3216Metric\" vs \"C_1206_3216Metric\"), C27 (\"Capacitor_SMD:C_0603_1608Metric\" vs \"C_0603_1608Metric\")....",
+      "components": [
+        "C1",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C2",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27"
+      ],
+      "nets": [],
+      "pins": [],
+      "severity": "info",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "recommendation": "Update PCB from schematic to link these footprints to the schematic's libraries.",
+      "report_context": {
+        "section": "Design Sync",
+        "impact": "",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:XV-003:c1",
+      "stages": [
+        "pre_fab"
+      ]
+    },
+    {
+      "detector": "check_return_path_enhanced",
+      "rule_id": "RP-002",
+      "category": "return_path",
+      "summary": "Net CLK_CMP_OUT: 71% reference plane coverage",
+      "description": "High-speed net CLK_CMP_OUT has only 71% reference plane coverage.",
+      "components": [],
+      "nets": [
+        "CLK_CMP_OUT"
+      ],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "recommendation": "Re-route signal to avoid reference plane gaps.",
+      "report_context": {
+        "section": "Return Path",
+        "impact": "Increased loop area and EMI",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:RP-002:clk_cmp_out",
+      "stages": [
+        "layout"
+      ]
+    },
+    {
+      "detector": "check_return_path_enhanced",
+      "rule_id": "RP-002",
+      "category": "return_path",
+      "summary": "Net CLOCK_IN_NORM: 73% reference plane coverage",
+      "description": "High-speed net CLOCK_IN_NORM has only 73% reference plane coverage.",
+      "components": [],
+      "nets": [
+        "CLOCK_IN_NORM"
+      ],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "recommendation": "Re-route signal to avoid reference plane gaps.",
+      "report_context": {
+        "section": "Return Path",
+        "impact": "Increased loop area and EMI",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:RP-002:clock_in_norm",
+      "stages": [
+        "layout"
+      ]
+    },
+    {
+      "detector": "check_return_path_enhanced",
+      "rule_id": "RP-002",
+      "category": "return_path",
+      "summary": "Net CLK_R15_NODE: 82% reference plane coverage",
+      "description": "High-speed net CLK_R15_NODE has only 82% reference plane coverage.",
+      "components": [],
+      "nets": [
+        "CLK_R15_NODE"
+      ],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "recommendation": "Re-route signal to avoid reference plane gaps.",
+      "report_context": {
+        "section": "Return Path",
+        "impact": "Increased loop area and EMI",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:RP-002:clk_r15_node",
+      "stages": [
+        "layout"
+      ]
+    },
+    {
+      "detector": "check_return_path_enhanced",
+      "rule_id": "RP-002",
+      "category": "return_path",
+      "summary": "Net CLK_VT8_B: 83% reference plane coverage",
+      "description": "High-speed net CLK_VT8_B has only 83% reference plane coverage.",
+      "components": [],
+      "nets": [
+        "CLK_VT8_B"
+      ],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "recommendation": "Re-route signal to avoid reference plane gaps.",
+      "report_context": {
+        "section": "Return Path",
+        "impact": "Increased loop area and EMI",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:RP-002:clk_vt8_b",
+      "stages": [
+        "layout"
+      ]
+    },
+    {
+      "detector": "check_return_path_enhanced",
+      "rule_id": "RP-002",
+      "category": "return_path",
+      "summary": "Net T4_CLK: 85% reference plane coverage",
+      "description": "High-speed net T4_CLK has only 85% reference plane coverage.",
+      "components": [],
+      "nets": [
+        "T4_CLK"
+      ],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "recommendation": "Re-route signal to avoid reference plane gaps.",
+      "report_context": {
+        "section": "Return Path",
+        "impact": "Increased loop area and EMI",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:RP-002:t4_clk",
+      "stages": [
+        "layout"
+      ]
+    },
+    {
+      "detector": "check_return_path_enhanced",
+      "rule_id": "RP-002",
+      "category": "return_path",
+      "summary": "Net CLK_OSC_INV: 88% reference plane coverage",
+      "description": "High-speed net CLK_OSC_INV has only 88% reference plane coverage.",
+      "components": [],
+      "nets": [
+        "CLK_OSC_INV"
+      ],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "heuristic",
+      "evidence_source": "topology",
+      "recommendation": "Re-route signal to avoid reference plane gaps.",
+      "report_context": {
+        "section": "Return Path",
+        "impact": "Increased loop area and EMI",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:RP-002:clk_osc_inv",
+      "stages": [
+        "layout"
+      ]
+    }
+  ],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 18,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 18,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 2,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 264,
+      "findings": 1
+    },
+    {
+      "check": "XV-004",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 257,
+      "findings": 0
+    },
+    {
+      "check": "NR-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 3218,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 3218,
+      "findings": 6
+    },
+    {
+      "check": "TW-001",
+      "ran": false,
+      "reason_skipped": "no power regulator current estimates in schematic analysis",
+      "items_examined": 0,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 188,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 650,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no differential pairs classified in schematic net_classifications",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 7,
+    "trust_level": "low",
+    "by_confidence": {
+      "deterministic": 1,
+      "heuristic": 6,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 7,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 7,
+      "by_severity": {
+        "error": 0,
+        "warning": 6,
+        "info": 1
+      },
+      "by_category": {
+        "design_sync": 1,
+        "return_path": 6
+      },
+      "top_issues": [
+        {
+          "detector": "check_return_path_enhanced",
+          "rule_id": "RP-002",
+          "category": "return_path",
+          "summary": "Net CLK_CMP_OUT: 71% reference plane coverage",
+          "description": "High-speed net CLK_CMP_OUT has only 71% reference plane coverage.",
+          "components": [],
+          "nets": [
+            "CLK_CMP_OUT"
+          ],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "heuristic",
+          "evidence_source": "topology",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "report_context": {
+            "section": "Return Path",
+            "impact": "Increased loop area and EMI",
+            "standard_ref": ""
+          },
+          "schema_era": "v3.0",
+          "finding_id": "cross_analysis:RP-002:clk_cmp_out",
+          "stages": [
+            "layout"
+          ]
+        },
+        {
+          "detector": "check_return_path_enhanced",
+          "rule_id": "RP-002",
+          "category": "return_path",
+          "summary": "Net CLOCK_IN_NORM: 73% reference plane coverage",
+          "description": "High-speed net CLOCK_IN_NORM has only 73% reference plane coverage.",
+          "components": [],
+          "nets": [
+            "CLOCK_IN_NORM"
+          ],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "heuristic",
+          "evidence_source": "topology",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "report_context": {
+            "section": "Return Path",
+            "impact": "Increased loop area and EMI",
+            "standard_ref": ""
+          },
+          "schema_era": "v3.0",
+          "finding_id": "cross_analysis:RP-002:clock_in_norm",
+          "stages": [
+            "layout"
+          ]
+        },
+        {
+          "detector": "check_return_path_enhanced",
+          "rule_id": "RP-002",
+          "category": "return_path",
+          "summary": "Net CLK_R15_NODE: 82% reference plane coverage",
+          "description": "High-speed net CLK_R15_NODE has only 82% reference plane coverage.",
+          "components": [],
+          "nets": [
+            "CLK_R15_NODE"
+          ],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "heuristic",
+          "evidence_source": "topology",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "report_context": {
+            "section": "Return Path",
+            "impact": "Increased loop area and EMI",
+            "standard_ref": ""
+          },
+          "schema_era": "v3.0",
+          "finding_id": "cross_analysis:RP-002:clk_r15_node",
+          "stages": [
+            "layout"
+          ]
+        },
+        {
+          "detector": "check_return_path_enhanced",
+          "rule_id": "RP-002",
+          "category": "return_path",
+          "summary": "Net CLK_VT8_B: 83% reference plane coverage",
+          "description": "High-speed net CLK_VT8_B has only 83% reference plane coverage.",
+          "components": [],
+          "nets": [
+            "CLK_VT8_B"
+          ],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "heuristic",
+          "evidence_source": "topology",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "report_context": {
+            "section": "Return Path",
+            "impact": "Increased loop area and EMI",
+            "standard_ref": ""
+          },
+          "schema_era": "v3.0",
+          "finding_id": "cross_analysis:RP-002:clk_vt8_b",
+          "stages": [
+            "layout"
+          ]
+        },
+        {
+          "detector": "check_return_path_enhanced",
+          "rule_id": "RP-002",
+          "category": "return_path",
+          "summary": "Net T4_CLK: 85% reference plane coverage",
+          "description": "High-speed net T4_CLK has only 85% reference plane coverage.",
+          "components": [],
+          "nets": [
+            "T4_CLK"
+          ],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "heuristic",
+          "evidence_source": "topology",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "report_context": {
+            "section": "Return Path",
+            "impact": "Increased loop area and EMI",
+            "standard_ref": ""
+          },
+          "schema_era": "v3.0",
+          "finding_id": "cross_analysis:RP-002:t4_clk",
+          "stages": [
+            "layout"
+          ]
+        },
+        {
+          "detector": "check_return_path_enhanced",
+          "rule_id": "RP-002",
+          "category": "return_path",
+          "summary": "Net CLK_OSC_INV: 88% reference plane coverage",
+          "description": "High-speed net CLK_OSC_INV has only 88% reference plane coverage.",
+          "components": [],
+          "nets": [
+            "CLK_OSC_INV"
+          ],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "heuristic",
+          "evidence_source": "topology",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "report_context": {
+            "section": "Return Path",
+            "impact": "Increased loop area and EMI",
+            "standard_ref": ""
+          },
+          "schema_era": "v3.0",
+          "finding_id": "cross_analysis:RP-002:clk_osc_inv",
+          "stages": [
+            "layout"
+          ]
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 6,
+      "by_category": {
+        "return_path": 6
+      },
+      "top_issues": [
+        {
+          "rule_id": "RP-002",
+          "severity": "warning",
+          "summary": "Net CLK_CMP_OUT: 71% reference plane coverage",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "category": "return_path"
+        },
+        {
+          "rule_id": "RP-002",
+          "severity": "warning",
+          "summary": "Net CLOCK_IN_NORM: 73% reference plane coverage",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "category": "return_path"
+        },
+        {
+          "rule_id": "RP-002",
+          "severity": "warning",
+          "summary": "Net CLK_R15_NODE: 82% reference plane coverage",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "category": "return_path"
+        },
+        {
+          "rule_id": "RP-002",
+          "severity": "warning",
+          "summary": "Net CLK_VT8_B: 83% reference plane coverage",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "category": "return_path"
+        },
+        {
+          "rule_id": "RP-002",
+          "severity": "warning",
+          "summary": "Net T4_CLK: 85% reference plane coverage",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "category": "return_path"
+        },
+        {
+          "rule_id": "RP-002",
+          "severity": "warning",
+          "summary": "Net CLK_OSC_INV: 88% reference plane coverage",
+          "recommendation": "Re-route signal to avoid reference plane gaps.",
+          "category": "return_path"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "low",
+      "blocker_count": 0,
+      "warning_count": 6,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "needs_review",
+        "pre_fab": "pass",
+        "bring_up": "pass"
+      },
+      "one_liner": "6 warnings across 1 category."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261214T105949Z-b57a3d"
+  }
+}
