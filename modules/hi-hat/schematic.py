@@ -939,98 +939,102 @@ def _place_zone_3_trigger_accent_led(
         (124.46, 198.12),
     )
 
-    # Buffered LED indicator (R_LED_CHG -> VD11 -> C_LED / R_LED_DIS -> VT7 -> D_TRIG)
-    b.wire((19.05, 264.16), (29.21, 264.16))
-    b.label("TRIG_PULSE", 19.05, 264.16, justify="left bottom")
-
+    # Pre-buffered 2-BJT high-side LED indicator (VT8 -> VD11 -> C_LED/R_LED_DIS -> VT7)
     b.place(
         "R_LED_CHG",
-        33.02,
-        264.16,
+        31.75,
+        266.70,
         angle=90,
         ref_offset=(0.0, -3.81),
         val_offset=(0.0, 3.81),
         ref_justify="center",
         val_justify="center",
     )
+    b.wire((19.05, 266.70), b.pin("R_LED_CHG", "1"))
+    b.label("TRIG_PULSE", 19.05, 266.70, justify="left bottom")
+
+    b.place(
+        "VT8",
+        44.45,
+        266.70,
+        angle=0,
+        ref_offset=(3.81, -1.27),
+        val_offset=(3.81, 1.27),
+    )
+    b.wire(b.pin("R_LED_CHG", "2"), b.pin("VT8", "1"))
+
+    b.place("R_LED_BE", 46.99, 274.32, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 46.99, 279.40, angle=0)
+    b.wire(b.pin("VT8", "2"), b.pin("R_LED_BE", "1"))
+    b.wire(b.pin("R_LED_BE", "2"), (46.99, 279.40))
+
+    b.place("R_LED_BC", 46.99, 254.00, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 46.99, 247.65, angle=0)
+    b.wire((46.99, 247.65), b.pin("R_LED_BC", "1"))
+    b.wire(b.pin("R_LED_BC", "2"), b.pin("VT8", "3"))
+
     b.place(
         "VD11",
-        45.72,
-        264.16,
-        angle=180,
+        59.69,
+        260.35,
+        angle=0,
         ref_offset=(0.0, -3.81),
         val_offset=(0.0, 3.81),
         ref_justify="center",
         val_justify="center",
     )
-    b.wire(b.pin("R_LED_CHG", "2"), b.pin("VD11", "2"))
+    b.wire((46.99, 260.35), b.pin("VD11", "1"))
 
-    b.place(
-        "C_LED",
-        55.88,
-        270.51,
-        angle=0,
-        ref_offset=(2.54, -1.27),
-        val_offset=(2.54, 1.27),
-    )
-    b.power("GND", 55.88, 276.86, angle=0)
-    b.wire(b.pin("VD11", "1"), (55.88, 264.16), b.pin("C_LED", "1"))
-    b.wire(b.pin("C_LED", "2"), (55.88, 276.86))
+    b.place("C_LED", 71.12, 252.73, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 71.12, 246.38, angle=0)
+    b.wire((71.12, 246.38), b.pin("C_LED", "1"))
+    b.wire(b.pin("VD11", "2"), (71.12, 260.35), b.pin("C_LED", "2"))
 
-    b.place(
-        "R_LED_DIS",
-        72.39,
-        270.51,
-        angle=0,
-        ref_offset=(2.54, -1.27),
-        val_offset=(2.54, 1.27),
-    )
-    b.power("GND", 72.39, 276.86, angle=0)
-    b.wire((55.88, 264.16), (72.39, 264.16), b.pin("R_LED_DIS", "1"))
-    b.wire(b.pin("R_LED_DIS", "2"), (72.39, 276.86))
+    b.place("R_LED_DIS", 83.82, 252.73, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 83.82, 246.38, angle=0)
+    b.wire((83.82, 246.38), b.pin("R_LED_DIS", "1"))
+    b.wire((71.12, 260.35), (83.82, 260.35), b.pin("R_LED_DIS", "2"))
 
     b.place(
         "VT7",
-        91.44,
-        264.16,
-        angle=0,
-        ref_offset=(-2.54, -6.35),
-        val_offset=(-2.54, -3.81),
-        ref_justify="right",
-        val_justify="right",
+        96.52,
+        260.35,
+        mirror="x",
+        ref_offset=(3.81, -1.27),
+        val_offset=(3.81, 1.27),
     )
-    b.wire((72.39, 264.16), b.pin("VT7", "1"))
+    b.wire((83.82, 260.35), b.pin("VT7", "1"))
 
-    b.place("R_LED_E", 93.98, 271.78, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    b.power("GND", 93.98, 276.86, angle=0)
-    b.wire(b.pin("VT7", "2"), b.pin("R_LED_E", "1"))
-    b.wire(b.pin("R_LED_E", "2"), (93.98, 276.86))
+    b.place("R_LED_E", 99.06, 252.73, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 99.06, 246.38, angle=0)
+    b.wire((99.06, 246.38), b.pin("R_LED_E", "1"))
+    b.wire(b.pin("R_LED_E", "2"), b.pin("VT7", "2"))
+
+    b.place(
+        "R_LED_C",
+        111.76,
+        269.24,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("VT7", "3"), (99.06, 269.24), b.pin("R_LED_C", "1"))
 
     b.place(
         "D_TRIG",
-        119.38,
-        259.08,
-        angle=0,
+        127.00,
+        269.24,
+        angle=180,
         ref_offset=(0.0, -5.08),
         val_offset=(0.0, 3.81),
         ref_justify="center",
         val_justify="center",
     )
-    b.wire(b.pin("VT7", "3"), (93.98, 259.08), b.pin("D_TRIG", "1"))
-
-    b.place(
-        "R_LED_C",
-        133.35,
-        259.08,
-        angle=90,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire(b.pin("D_TRIG", "2"), b.pin("R_LED_C", "1"))
-    b.power("+12V", 143.51, 252.73, angle=0)
-    b.wire(b.pin("R_LED_C", "2"), (143.51, 259.08), (143.51, 252.73))
+    b.power("GND", 137.16, 275.59, angle=0)
+    b.wire(b.pin("R_LED_C", "2"), b.pin("D_TRIG", "2"))
+    b.wire(b.pin("D_TRIG", "1"), (137.16, 269.24), (137.16, 275.59))
 
 
 def _place_zone_4_decay_envelope(b: SchematicBuilder) -> None:

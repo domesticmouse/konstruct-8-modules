@@ -264,45 +264,63 @@ def led_indicator(
     vp: Net,
     gnd: Net,
     *,
-    c_led_val: str = "1uF",
-    r_dis_val: str = "33k",
-    r_col_val: str = "1k",
-    r_emit_val: str = "470R",
-    r_chg_val: str = "100R",
+    r_b1_val: str = "4.7k",
+    r_b2_val: str | None = None,
+    r_buf_e_val: str = "47R",
+    r_buf_c_val: str = "470R",
+    c_led_val: str = "100nF",
+    r_dis_val: str = "1M",
+    r_emit_val: str = "1k",
+    r_col_val: str = "220R",
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
 ) -> None:
-    """Zero-load ~30 ms buffered Trigger/Accent LED indicator (brighter on accented hits)."""
+    """Pre-buffered 2-BJT high-side Trigger/Accent LED stretcher (<2% TRIG_PULSE load)."""
     np = ref_prefix if net_prefix is None else net_prefix
 
     def r(key: str, default_ref: str) -> str:
         return resolve_ref(key, default_ref, ref_prefix=ref_prefix, refs=refs)
 
-    led_chg = scoped_net("LED_CHG", np)
-    led_env = scoped_net("LED_ENV", np)
-    led_cath = scoped_net("LED_CATH", np)
+    led_buf_b = scoped_net("LED_BUF_B", np)
+    led_buf_e = scoped_net("LED_BUF_E", np)
+    led_buf_c = scoped_net("LED_BUF_C", np)
+    led_env_hi = scoped_net("LED_ENV_HI", np)
     led_emit = scoped_net("LED_EMIT", np)
+    led_col = scoped_net("LED_COL", np)
     led_anode = scoped_net("LED_ANODE", np)
 
-    r35 = r_0603(r_chg_val, ref=r("r35", "R35"))
+    r35 = r_0603(r_b1_val, ref=r("r35", "R35"))
+    vt_buf = q_bc848b(ref=r("vt_buf", "VT7"))
+    r_buf_e = r_0603(r_buf_e_val, ref=r("r_buf_e", "R39"))
+    r_buf_c = r_0603(r_buf_c_val, ref=r("r_buf_c", "R40"))
     vd12 = d_1n4148w(ref=r("vd12", "VD12"))
     c14 = c_0805_x7r(c_led_val, ref=r("c14", "C14"))
     r36 = r_0603(r_dis_val, ref=r("r36", "R36"))
-    vt6 = q_bc848b(ref=r("vt6", "VT6"))
+    vt6 = q_bc858b(ref=r("vt6", "VT6"))
     r37 = r_0603(r_emit_val, ref=r("r37", "R37"))
     r38 = r_0603(r_col_val, ref=r("r38", "R38"))
     d_trig = led_3mm("TRIG", ref=r("d_trig", "D_TRIG"))
 
-    r35[1, 2] += trig_pulse, led_chg
-    vd12["A"] += led_chg
-    vd12["K"] += led_env
-    c14[1, 2] += led_env, gnd
-    r36[1, 2] += led_env, gnd
-    vt6["B"] += led_env
+    r35[1, 2] += trig_pulse, led_buf_b
+    if r_b2_val is not None:
+        r_buf_b2 = r_0603(r_b2_val, ref=r("r_buf_b2", "R_LED_BOT"))
+        r_buf_b2[1, 2] += led_buf_b, gnd
+    vt_buf["B"] += led_buf_b
+    vt_buf["E"] += led_buf_e
+    vt_buf["C"] += led_buf_c
+    r_buf_e[1, 2] += led_buf_e, gnd
+    r_buf_c[1, 2] += vp, led_buf_c
+
+    vd12["A"] += led_env_hi
+    vd12["K"] += led_buf_c
+    c14[1, 2] += vp, led_env_hi
+    r36[1, 2] += vp, led_env_hi
+
+    vt6["B"] += led_env_hi
     vt6["E"] += led_emit
-    r37[1, 2] += led_emit, gnd
-    vt6["C"] += led_cath
-    d_trig["K"] += led_cath
+    vt6["C"] += led_col
+    r37[1, 2] += vp, led_emit
+    r38[1, 2] += led_col, led_anode
     d_trig["A"] += led_anode
-    r38[1, 2] += led_anode, vp
+    d_trig["K"] += gnd

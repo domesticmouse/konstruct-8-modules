@@ -46,7 +46,7 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
    - **`ACC` (`XS2`) normalling**: Normal `XS2.TN` to **`+12V` via `100k` (`R34`)** (never `GND`). Because PNP shunt `VT1` (`BC858B`) cuts off when its base is high, unpatched `ACC` holds `VT1` cleanly off (**unpatched = full/accented punch**) without floating noise pickup; patching `0V` turns `VT1` on (soft/unaccented hit), and patching `+5V`–`+12V` cuts `VT1` off again (accented hit).
    - **Dual-rail `BAT54S` clamps & `VT3` `VEBO` protection (`VD15`)**: Replace single negative `1N4148` clamps on `ACC` (`VD3`) and `PITCH CV` (`VD5`) with **`BAT54S` (`SOT-23`) dual-rail Schottky clamps** (`+12V` / `GND`) after `1k` series resistors (`R12`, `R20`). `PITCH CV` (`XS3.TN`) remains normalled to `GND`. Add series Schottky **`VD15`** (`B5819W`, `SOD-123`, `A → TUNE_DECAY_BOT` / `R5`, `K → VT3.E`) to block up to `40 V` reverse `V_BE` on `VT3` (`BC858B`, `VEBO = -5 V`) when positive `PITCH CV` is patched at idle, while its low `~0.18 V` end-of-decay drop keeps `VT4.E <= 0.2 V` so `VT5` stays cut off at rest.
 4. **Buffered Trigger / Accent Panel LED (`D_TRIG`)**:
-   - Tap `TRIG_PULSE` (`VT2.E`) through a dedicated `BC848B` buffer (`VT6`) and `~30 ms` RC pulse stretcher (`10k` / `1µF` or `100k` / `330nF` + current-limit resistor to `D_TRIG` `3 mm` diffused THT LED) so **zero load** touches `C8` or the resonator excitation path. Flashes visibly on every hit and noticeably brighter on accented hits.
+   - Tap `TRIG_PULSE` (`VT2.E`) through a pre-buffered 2-BJT high-side peak detector: `R35` (`4.7k`) → `VT7` (`BC848B` degenerated-CE pre-buffer, `R39 = 47Ω`, `R40 = 470Ω` to `+12V`) → `VD12` (`1N4148WS`) → high-side stretcher (`C14 = 100nF` Basic `0805` X7R `||` `R36 = 1M` to `+12V`) → `VT6` (`BC858B` PNP current source, `R37 = 1k` to `+12V`, `R38 = 220Ω` to `D_TRIG` → `GND`). Keeps `C8` peak attenuation `< 2.2%` across `+3.3 V`/`+5 V`/`+10 V` triggers (`0 mA` idle, zero reverse-`V_EBO` stress) while flashing cleanly unaccented (`~1.2–2.9 mA` at `+3.3 V`) and noticeably brighter accented (`~7.6 mA`, `~30–50 ms` visible decay), including under classic `TL074` fallback.
 5. **`SWEEP` Pitch-Envelope Range Switch (`SW1`)**:
    - `SW1` (`10-48` SPDT `ON-ON` toggle, `Dailywell 2MS1` / Tayda `A-6087`) connects `C8B` (`220nF` film) in parallel with permanent `C8A` (`220nF` film) to `GND` (`SHORT = 220nF`, `LONG = 440nF`).
 6. **Op-Amp Consolidation (`1× TL074H`, `SOIC-14`)**:
@@ -65,14 +65,14 @@ All improvements stay strictly inside the preservation envelope—the bridged-T 
 
 - **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
   - **Op-Amp (`U1`)**: `1× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
-  - **NPN Transistors (`VT2`, `VT4`, `VT5`, `VT6`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
-  - **PNP Transistors (`VT1`, `VT3`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
+  - **NPN Transistors (`VT2`, `VT4`, `VT5`, `VT7`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
+  - **PNP Transistors (`VT1`, `VT3`, `VT6`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
   - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD1`, `VD2`, `VD15`; `BAT54S` (`SOT-23`) for `VD3`, `VD5`; `1N4148WS` (`SOD-323`) for `VD4`, `VD6`–`VD14`.
 - **Capacitors**:
   - **Audio / Tank / Filter / Differentiator (`<= 15 nF`)**: **`0805` C0G/NP0 (`50V`, `5%`)** SMD MLCCs for `C5` (`10nF`), `C5B` (`10nF`), `C9` (`5.6nF`), `C10` (`15nF`), `C11` (`15nF`), `C12` (`15nF`), and `C13` (`3.3nF`) — eliminates DC-bias collapse and piezoelectric microphonics.
   - **Pitch-Envelope Timing (`C8A`, `C8B`)**: **`2× 220nF` THT `5.0 mm` box film (`WIMA MKS2 220nF 63V 5%`, MPN `MKS2-.22/63/5T` / `MKS2C032201B00`, Tayda `A-934`, `7.2 × 3.0 × 7.5 mm`)** mounted on `B.Cu` (fits `7.2 × 4.5 mm` footprint and clears `~9 mm` shrouded `J_PWR` Tayda `A-2939` / ULO `BHD10PHZT` / LCSC `C53207560`; prevents X7R DC-bias drift on the pitch-sweep curve; marked `DNP` in JLCPCB CPL).
   - **Power Reservoirs (`C1`, `C2`)**: `47µF / 35V` THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch).
-  - **Decoupling & Pulse Stretch**: Unified **`0603` `100nF 50V X7R`** (`C3`, `C4`, `C6`, `C7`, LCSC `C14663` Basic) and `0805` `1µF` X7R (`C14`) for the non-critical LED pulse stretcher.
+  - **Decoupling & Pulse Stretch**: Unified **`0603` `100nF 50V X7R`** (`C3`, `C4`, `C6`, `C7`, LCSC `C14663` Basic) and **`0805` `100nF 50V X7R`** (`C14`, LCSC `C49678` Basic) for the high-side LED pulse stretcher.
 - **Resistors**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
   - **Power Series (`R14`, `R15`)**: `1206` `10Ω` `0.25 W` SMD.

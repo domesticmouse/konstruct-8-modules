@@ -61,8 +61,8 @@ All improvements remain strictly inside the preservation envelope—the bridged-
        - `U2C` (`pins 8–10`): Bridged-T drum body resonator (stock `DA3B`)
        - `U2D` (`pins 12–14`): Decay feedback inverter (stock `DA2A`)
 6. **Buffered Trigger / Accent Panel LED (`D_TRIG` via `U2B`)**:
-   - Tap `TRIG_PULSE` (`VT3.E`) through `VD9` (`1N4148W`) into a `~33 ms` RC peak stretcher (`C_LED = 1µF` X7R || `R_LED_DIS = 33k` to `GND`) feeding `U2B` (`+` input, zero loading on `C14` or `C18`).
-   - Configure `U2B` for `2.5×` non-inverting gain (`R_LED_F = 15k`, `R_LED_G = 10k`) driving `D_TRIG` (`3 mm` diffused THT LED) through a `1k` series current-limit resistor (`R_LED`) to `GND`. Delivers `~1.2 mA` visible soft flash on unaccented hits (`~1.8V` pulse) and `~8.5 mA` bright flash on accented hits (`~5.8V` pulse), eliminating an extra discrete transistor while keeping LED current off `U1`.
+   - Tap `TRIG_PULSE` (`VT3.E`) through `R_LED_CHG` (`1k`) and `VD9` (`1N4148WS`) into a low-load RC peak stretcher (`C_LED = 15nF` `0805` C0G `||` `R_LED_DIS = 1M` to `GND`) feeding `U2B` (`+` input, `< 2.1%` attenuation on `C14` across `+3.3 V` and `+5 V` triggers).
+   - Configure `U2B` for `5.7×` non-inverting gain (`R_LED_F = 47k`, `R_LED_G = 10k`) driving `D_TRIG` (`3 mm` diffused THT LED) through `R_LED` (`1k`) to `GND`. Delivers `~1.2–1.9 mA` visible soft flash on `+3.3 V` unaccented hits (including classic `TL074` fallback) and `~9.2 mA` bright flash (`~30 ms` visible decay) on accented hits, eliminating an extra discrete transistor while keeping LED current off `U1`.
 7. **Output Stage (`XS5`)**:
    - Preserve `U1C` inverting summing mixer (`R39 = 10k` noise `-3.3×`, `R40 = 100k` body `-0.33×`, `R41 = 33k` feedback) and `R42 = 1k` series output protection (`XS5` `OUT`, `TN` `NC`). Native audio output is `~10 Vpp` centered at `0V` DC.
 
@@ -82,7 +82,7 @@ All improvements remain strictly inside the preservation envelope—the bridged-
   - **Avalanche Noise Preamp Coupling (`C10`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, `MKS2C041001F00JSSD`, `7.2 × 5.0 × 10.0 mm`, Tayda `A-933`)** mounted on `B.Cu` (fits `7.2 × 5.5 mm` footprint; eliminates microphonics ahead of `U1A`; marked `DNP` in JLCPCB CPL). Legacy alt `A-3290` (`50V 10%`) is OOS on Tayda; verified in-stock `63V 5%` `7.2 × 5.0 × 10.0 mm` Tayda alternates are `A-8409` (Faratronic `C241J105J2SA201`) and `A-4755` (KEMET `R82DC4100DQ60J`).
   - **Envelope Timing (`C14`, `C18`)**: **`1206` `50V` X7R** SMD MLCCs for `C14` (`470nF` Snappy env) and `C18` (`470nF` Attack env) — DC-only paths (`0–5.5V` swing) with negligible bias loss on a `50V` `1206` dielectric.
   - **Power Reservoirs (`C6`, `C7`)**: `47µF / 35V` THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch).
-  - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C2`–`C5`, `C8`, `C9`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
+  - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C2`–`C5`, `C8`, `C9`) and `0805` `15nF 50V C0G` (`C_LED`).
 - **Resistors & Trimmer**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred).
   - **Power Series (`R9`, `R10`)**: `1206` `10Ω` `0.25 W` SMD.

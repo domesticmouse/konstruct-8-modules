@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "circuit.py")
-    (date "12/04/2026 09:51 AM")
+    (date "12/16/2026 11:46 AM")
     (tool "SKiDL (3.0.0)")
     (sheet
       (number 1)
@@ -43,265 +43,6 @@
           (value ""))))
     (sheet
       (number 2)
-      (name "/fm_drum_voice/ring_mod_hpf/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/721d7574-4615-5dca-880f-4062a0c73909/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 3)
-      (name "/fm_drum_voice/decay_vca_output/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/9dbb4f6b-ff5e-544d-b07d-9a7544cfac27/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 4)
-      (name "/power_input/")
-      (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 5)
-      (name "/fm_drum_voice/sine_shaper_click/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/d00e0930-5974-5725-bd66-a6242443371b/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 6)
-      (name "/")
-      (tstamps "/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 7)
-      (name "/fm_drum_voice/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 8)
-      (name "/fm_drum_voice/pitch_control_and_envelope/")
-      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/c531baba-f413-5fa3-bcaa-ccb6c62f8efa/")
-      (title_block
-        (title)
-        (company)
-        (rev)
-        (date)
-        (source "circuit.py")
-        (comment
-          (number "1")
-          (value ""))
-        (comment
-          (number "2")
-          (value ""))
-        (comment
-          (number "3")
-          (value ""))
-        (comment
-          (number "4")
-          (value ""))
-        (comment
-          (number "5")
-          (value ""))
-        (comment
-          (number "6")
-          (value ""))
-        (comment
-          (number "7")
-          (value ""))
-        (comment
-          (number "8")
-          (value ""))
-        (comment
-          (number "9")
-          (value ""))))
-    (sheet
-      (number 9)
       (name "/fm_drum_voice/dual_hard_sync_vcos/")
       (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/01f33d7a-1a4e-52a8-9e71-887010b53faf/")
       (title_block
@@ -338,7 +79,303 @@
           (number "9")
           (value ""))))
     (sheet
+      (number 3)
+      (name "/fm_drum_voice/pitch_control_and_envelope/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/c531baba-f413-5fa3-bcaa-ccb6c62f8efa/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 4)
+      (name "/fm_drum_voice/decay_vca_output/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/9dbb4f6b-ff5e-544d-b07d-9a7544cfac27/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 5)
+      (name "/fm_drum_voice/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 6)
+      (name "/fm_drum_voice/fm_led_driver/led_indicator/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 7)
+      (name "/fm_drum_voice/sine_shaper_click/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/d00e0930-5974-5725-bd66-a6242443371b/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 8)
+      (name "/")
+      (tstamps "/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 9)
+      (name "/power_input/")
+      (tstamps "/d6cebb06-55f7-58be-add8-62c8b480c20a/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
       (number 10)
+      (name "/fm_drum_voice/ring_mod_hpf/")
+      (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/721d7574-4615-5dca-880f-4062a0c73909/")
+      (title_block
+        (title)
+        (company)
+        (rev)
+        (date)
+        (source "circuit.py")
+        (comment
+          (number "1")
+          (value ""))
+        (comment
+          (number "2")
+          (value ""))
+        (comment
+          (number "3")
+          (value ""))
+        (comment
+          (number "4")
+          (value ""))
+        (comment
+          (number "5")
+          (value ""))
+        (comment
+          (number "6")
+          (value ""))
+        (comment
+          (number "7")
+          (value ""))
+        (comment
+          (number "8")
+          (value ""))
+        (comment
+          (number "9")
+          (value ""))))
+    (sheet
+      (number 11)
       (name "/fm_drum_voice/fm_trigger_accent/")
       (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/c6b91ec4-76a8-5f36-8e72-1ba4926ede16/")
       (title_block
@@ -398,7 +435,7 @@
         (field
           (name "SKiDL Tag") "C1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -430,7 +467,7 @@
         (field
           (name "SKiDL Tag") "C10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:212"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -462,7 +499,7 @@
         (field
           (name "SKiDL Tag") "C11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -494,7 +531,7 @@
         (field
           (name "SKiDL Tag") "C12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:212"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -526,7 +563,7 @@
         (field
           (name "SKiDL Tag") "C13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:212"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -558,7 +595,7 @@
         (field
           (name "SKiDL Tag") "C16")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -590,7 +627,7 @@
         (field
           (name "SKiDL Tag") "C17")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -622,7 +659,7 @@
         (field
           (name "SKiDL Tag") "C18")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -656,7 +693,7 @@
         (field
           (name "SKiDL Tag") "C19")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:341"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:350"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -688,7 +725,7 @@
         (field
           (name "SKiDL Tag") "C1B")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -720,7 +757,7 @@
         (field
           (name "SKiDL Tag") "C2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -754,7 +791,7 @@
         (field
           (name "SKiDL Tag") "C3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:263"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:272"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -788,7 +825,7 @@
         (field
           (name "SKiDL Tag") "C4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:291"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:300"))
       (libsource
         (lib "Device")
         (part "C_Polarized"))
@@ -822,7 +859,7 @@
         (field
           (name "SKiDL Tag") "C5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:291"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:300"))
       (libsource
         (lib "Device")
         (part "C_Polarized"))
@@ -854,7 +891,7 @@
         (field
           (name "SKiDL Tag") "C6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:212"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -886,7 +923,7 @@
         (field
           (name "SKiDL Tag") "C7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:212"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -918,7 +955,7 @@
         (field
           (name "SKiDL Tag") "C8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:233"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:242"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -950,7 +987,7 @@
         (field
           (name "SKiDL Tag") "C9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:203"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:212"))
       (libsource
         (lib "Device")
         (part "C"))
@@ -961,18 +998,18 @@
       (tstamps "9e0d7799-5edc-5f24-954d-81f7b36e9fab"))
     (comp
       (ref "C_LED")
-      (value "1uF")
+      (value "100nF")
       (description "Unpolarized capacitor")
       (footprint "Capacitor_SMD:C_0805_2012Metric")
       (fields
         (field
-          (name "LCSC") "C91185")
+          (name "LCSC") "C49678")
         (field
-          (name "MPN") "CC0805KKX7R9BB105")
+          (name "MPN") "CC0805KRX7R9BB104")
         (field
           (name "Manufacturer") "YAGEO")
         (field
-          (name "JLCPCB_Class") "Extended")
+          (name "JLCPCB_Class") "Basic")
         (field
           (name "Description") "Unpolarized capacitor")
         (field
@@ -982,15 +1019,15 @@
         (field
           (name "SKiDL Tag") "C_LED")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:218"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:227"))
       (libsource
         (lib "Device")
         (part "C"))
       (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
       (component_classes)
-      (tstamps "53cbc241-5b42-58c5-b887-1dd32279f494"))
+      (tstamps "3d4300d9-2b33-590a-b7c4-3de7cac026ac"))
     (comp
       (ref "D_TRIG")
       (value "LED_3mm")
@@ -1018,15 +1055,15 @@
         (field
           (name "SKiDL Tag") "D_TRIG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:745"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:919"))
       (libsource
         (lib "Device")
         (part "LED"))
       (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
       (component_classes)
-      (tstamps "5dcf2b18-795c-5437-85b9-3cd53570689e"))
+      (tstamps "f8d5dac1-11df-54f5-b982-37cba721dbf2"))
     (comp
       (ref "J_PWR")
       (value "Eurorack_Power_2x5")
@@ -1054,7 +1091,7 @@
         (field
           (name "SKiDL Tag") "J_PWR")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:561"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:659"))
       (libsource
         (lib "Connector_Generic")
         (part "Conn_02x05_Odd_Even"))
@@ -1088,7 +1125,7 @@
         (field
           (name "SKiDL Tag") "R1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:737"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -1120,7 +1157,7 @@
         (field
           (name "SKiDL Tag") "R10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1152,7 +1189,7 @@
         (field
           (name "SKiDL Tag") "R11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1184,7 +1221,7 @@
         (field
           (name "SKiDL Tag") "R12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1216,7 +1253,7 @@
         (field
           (name "SKiDL Tag") "R13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1248,7 +1285,7 @@
         (field
           (name "SKiDL Tag") "R14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1280,7 +1317,7 @@
         (field
           (name "SKiDL Tag") "R15")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1312,7 +1349,7 @@
         (field
           (name "SKiDL Tag") "R16")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1344,7 +1381,7 @@
         (field
           (name "SKiDL Tag") "R17")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1376,7 +1413,7 @@
         (field
           (name "SKiDL Tag") "R18")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1408,7 +1445,7 @@
         (field
           (name "SKiDL Tag") "R19")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1442,7 +1479,7 @@
         (field
           (name "SKiDL Tag") "R2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:737"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -1474,7 +1511,7 @@
         (field
           (name "SKiDL Tag") "R20")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1506,7 +1543,7 @@
         (field
           (name "SKiDL Tag") "R21")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1538,7 +1575,7 @@
         (field
           (name "SKiDL Tag") "R22")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1570,7 +1607,7 @@
         (field
           (name "SKiDL Tag") "R23")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1602,7 +1639,7 @@
         (field
           (name "SKiDL Tag") "R24")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1634,7 +1671,7 @@
         (field
           (name "SKiDL Tag") "R25")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1666,7 +1703,7 @@
         (field
           (name "SKiDL Tag") "R26")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1698,7 +1735,7 @@
         (field
           (name "SKiDL Tag") "R27")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1730,7 +1767,7 @@
         (field
           (name "SKiDL Tag") "R28")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1762,7 +1799,7 @@
         (field
           (name "SKiDL Tag") "R29")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1796,7 +1833,7 @@
         (field
           (name "SKiDL Tag") "R3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:737"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -1828,7 +1865,7 @@
         (field
           (name "SKiDL Tag") "R30")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1860,7 +1897,7 @@
         (field
           (name "SKiDL Tag") "R31")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1892,7 +1929,7 @@
         (field
           (name "SKiDL Tag") "R32")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1924,7 +1961,7 @@
         (field
           (name "SKiDL Tag") "R33")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1958,7 +1995,7 @@
         (field
           (name "SKiDL Tag") "R34")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -1992,7 +2029,7 @@
         (field
           (name "SKiDL Tag") "R35")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2024,7 +2061,7 @@
         (field
           (name "SKiDL Tag") "R36")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2056,7 +2093,7 @@
         (field
           (name "SKiDL Tag") "R37")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2088,7 +2125,7 @@
         (field
           (name "SKiDL Tag") "R38")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2120,7 +2157,7 @@
         (field
           (name "SKiDL Tag") "R39")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2154,7 +2191,7 @@
         (field
           (name "SKiDL Tag") "R4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:737"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2186,7 +2223,7 @@
         (field
           (name "SKiDL Tag") "R40")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2218,7 +2255,7 @@
         (field
           (name "SKiDL Tag") "R41")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2250,7 +2287,7 @@
         (field
           (name "SKiDL Tag") "R42")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2282,7 +2319,7 @@
         (field
           (name "SKiDL Tag") "R43")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2314,7 +2351,7 @@
         (field
           (name "SKiDL Tag") "R44")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2346,7 +2383,7 @@
         (field
           (name "SKiDL Tag") "R45")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2378,7 +2415,7 @@
         (field
           (name "SKiDL Tag") "R46")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2410,7 +2447,7 @@
         (field
           (name "SKiDL Tag") "R47")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2442,7 +2479,7 @@
         (field
           (name "SKiDL Tag") "R48")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2474,7 +2511,7 @@
         (field
           (name "SKiDL Tag") "R49")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2508,7 +2545,7 @@
         (field
           (name "SKiDL Tag") "R5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:737"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2540,7 +2577,7 @@
         (field
           (name "SKiDL Tag") "R50")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2572,7 +2609,7 @@
         (field
           (name "SKiDL Tag") "R51")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2604,7 +2641,7 @@
         (field
           (name "SKiDL Tag") "R52")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2636,7 +2673,7 @@
         (field
           (name "SKiDL Tag") "R53")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2668,7 +2705,7 @@
         (field
           (name "SKiDL Tag") "R54")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2700,7 +2737,7 @@
         (field
           (name "SKiDL Tag") "R55")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2732,7 +2769,7 @@
         (field
           (name "SKiDL Tag") "R56")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2764,7 +2801,7 @@
         (field
           (name "SKiDL Tag") "R57")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2796,7 +2833,7 @@
         (field
           (name "SKiDL Tag") "R58")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2828,7 +2865,7 @@
         (field
           (name "SKiDL Tag") "R59")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2862,7 +2899,7 @@
         (field
           (name "SKiDL Tag") "R6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:639"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:737"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_MountingPin"))
@@ -2894,7 +2931,7 @@
         (field
           (name "SKiDL Tag") "R60")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2928,7 +2965,7 @@
         (field
           (name "SKiDL Tag") "R61")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:278"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:287"))
       (libsource
         (lib "Device")
         (part "R_Potentiometer_Trim"))
@@ -2960,7 +2997,7 @@
         (field
           (name "SKiDL Tag") "R62")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -2992,7 +3029,7 @@
         (field
           (name "SKiDL Tag") "R63")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3024,7 +3061,7 @@
         (field
           (name "SKiDL Tag") "R64")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3056,7 +3093,7 @@
         (field
           (name "SKiDL Tag") "R65")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3088,7 +3125,7 @@
         (field
           (name "SKiDL Tag") "R66")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3120,7 +3157,7 @@
         (field
           (name "SKiDL Tag") "R67")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3152,7 +3189,7 @@
         (field
           (name "SKiDL Tag") "R7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3184,7 +3221,7 @@
         (field
           (name "SKiDL Tag") "R8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3216,7 +3253,7 @@
         (field
           (name "SKiDL Tag") "R9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
@@ -3225,6 +3262,70 @@
         (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/c6b91ec4-76a8-5f36-8e72-1ba4926ede16/"))
       (component_classes)
       (tstamps "a1a12a34-9a22-5c18-9977-6ba5f47bd06f"))
+    (comp
+      (ref "R_LED_BC")
+      (value "560R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C23204")
+        (field
+          (name "MPN") "0603WAF5600T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_LED_BC")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
+      (component_classes)
+      (tstamps "20cffb71-a11d-5df2-ae59-e2344674a1ea"))
+    (comp
+      (ref "R_LED_BE")
+      (value "100R")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C22775")
+        (field
+          (name "MPN") "0603WAF1000T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_LED_BE")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
+      (component_classes)
+      (tstamps "4ac25567-4544-55df-afc5-3a07b7c99877"))
     (comp
       (ref "R_LED_BOT")
       (value "22k")
@@ -3248,15 +3349,15 @@
         (field
           (name "SKiDL Tag") "R_LED_BOT")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
       (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
       (component_classes)
-      (tstamps "8f96a550-58d3-52a5-b773-8d35c273118a"))
+      (tstamps "a19167c6-4574-52e2-93e3-ce4db03ade5d"))
     (comp
       (ref "R_LED_C")
       (value "220R")
@@ -3280,81 +3381,17 @@
         (field
           (name "SKiDL Tag") "R_LED_C")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
       (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
       (component_classes)
-      (tstamps "04c98f63-b598-57f8-b903-e3c18c1c73d0"))
+      (tstamps "5a26285d-4882-5bbf-8c90-fea3267471cb"))
     (comp
       (ref "R_LED_CHG")
-      (value "100R")
-      (description "Resistor")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field
-          (name "LCSC") "C22775")
-        (field
-          (name "MPN") "0603WAF1000T5E")
-        (field
-          (name "Manufacturer") "UNI-ROYAL")
-        (field
-          (name "JLCPCB_Class") "Basic")
-        (field
-          (name "Description") "Resistor")
-        (field
-          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field
-          (name "Datasheet"))
-        (field
-          (name "SKiDL Tag") "R_LED_CHG")
-        (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
-      (libsource
-        (lib "Device")
-        (part "R"))
-      (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
-      (component_classes)
-      (tstamps "894e7140-540f-51a5-9c48-e8dab087632f"))
-    (comp
-      (ref "R_LED_E")
-      (value "560R")
-      (description "Resistor")
-      (footprint "Resistor_SMD:R_0603_1608Metric")
-      (fields
-        (field
-          (name "LCSC") "C23204")
-        (field
-          (name "MPN") "0603WAF5600T5E")
-        (field
-          (name "Manufacturer") "UNI-ROYAL")
-        (field
-          (name "JLCPCB_Class") "Basic")
-        (field
-          (name "Description") "Resistor")
-        (field
-          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-        (field
-          (name "Datasheet"))
-        (field
-          (name "SKiDL Tag") "R_LED_E")
-        (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
-      (libsource
-        (lib "Device")
-        (part "R"))
-      (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
-      (component_classes)
-      (tstamps "cc530b27-cbb1-5aa6-a82d-5bcadb32e54f"))
-    (comp
-      (ref "R_LED_TOP")
       (value "10k")
       (description "Resistor")
       (footprint "Resistor_SMD:R_0603_1608Metric")
@@ -3374,17 +3411,81 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "R_LED_TOP")
+          (name "SKiDL Tag") "R_LED_CHG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:178"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
       (libsource
         (lib "Device")
         (part "R"))
       (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
       (component_classes)
-      (tstamps "df8d6ada-b330-58ce-beaa-27d2ba96a3af"))
+      (tstamps "bd9a3cc0-5367-5335-ac70-1ef2226dfa8e"))
+    (comp
+      (ref "R_LED_DIS")
+      (value "1M")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C22935")
+        (field
+          (name "MPN") "0603WAF1004T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_LED_DIS")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
+      (component_classes)
+      (tstamps "0f1e8d12-2124-5c7a-bcd9-34ac7f650de3"))
+    (comp
+      (ref "R_LED_E")
+      (value "1k")
+      (description "Resistor")
+      (footprint "Resistor_SMD:R_0603_1608Metric")
+      (fields
+        (field
+          (name "LCSC") "C21190")
+        (field
+          (name "MPN") "0603WAF1001T5E")
+        (field
+          (name "Manufacturer") "UNI-ROYAL")
+        (field
+          (name "JLCPCB_Class") "Basic")
+        (field
+          (name "Description") "Resistor")
+        (field
+          (name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "R_LED_E")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:187"))
+      (libsource
+        (lib "Device")
+        (part "R"))
+      (sheetpath
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
+      (component_classes)
+      (tstamps "8a755021-df65-56fd-9a59-f573b1f8d2e9"))
     (comp
       (ref "SW1")
       (value "FM")
@@ -3412,7 +3513,7 @@
         (field
           (name "SKiDL Tag") "SW1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:705"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:803"))
       (libsource
         (lib "Switch")
         (part "SW_SPDT"))
@@ -3448,7 +3549,7 @@
         (field
           (name "SKiDL Tag") "SW2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:705"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:803"))
       (libsource
         (lib "Switch")
         (part "SW_SPDT"))
@@ -3484,7 +3585,7 @@
         (field
           (name "SKiDL Tag") "SW3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:725"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:899"))
       (libsource
         (lib "Switch")
         (part "SW_Push"))
@@ -3520,7 +3621,7 @@
         (field
           (name "SKiDL Tag") "TP1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3560,7 +3661,7 @@
         (field
           (name "SKiDL Tag") "TP2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3600,7 +3701,7 @@
         (field
           (name "SKiDL Tag") "TP3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3640,7 +3741,7 @@
         (field
           (name "SKiDL Tag") "TP4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3680,7 +3781,7 @@
         (field
           (name "SKiDL Tag") "TP5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3720,7 +3821,7 @@
         (field
           (name "SKiDL Tag") "TP6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3760,7 +3861,7 @@
         (field
           (name "SKiDL Tag") "TP7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3800,7 +3901,7 @@
         (field
           (name "SKiDL Tag") "TP8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3840,7 +3941,7 @@
         (field
           (name "SKiDL Tag") "TP9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3880,7 +3981,7 @@
         (field
           (name "SKiDL Tag") "TP_ACC")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3920,7 +4021,7 @@
         (field
           (name "SKiDL Tag") "TP_GND")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -3960,7 +4061,7 @@
         (field
           (name "SKiDL Tag") "TP_N12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -4000,7 +4101,7 @@
         (field
           (name "SKiDL Tag") "TP_P12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -4040,7 +4141,7 @@
         (field
           (name "SKiDL Tag") "TP_TRIG")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -4080,7 +4181,7 @@
         (field
           (name "SKiDL Tag") "TP_VCA")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:790"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:964"))
       (libsource
         (lib "Connector")
         (part "TestPoint"))
@@ -4118,7 +4219,7 @@
         (field
           (name "SKiDL Tag") "U1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:492"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:544"))
       (libsource
         (lib "Amplifier_Operational")
         (part "TL074"))
@@ -4152,7 +4253,7 @@
         (field
           (name "SKiDL Tag") "U2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:492"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:544"))
       (libsource
         (lib "Amplifier_Operational")
         (part "TL074"))
@@ -4184,7 +4285,7 @@
         (field
           (name "SKiDL Tag") "VD1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4216,7 +4317,7 @@
         (field
           (name "SKiDL Tag") "VD10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4248,7 +4349,7 @@
         (field
           (name "SKiDL Tag") "VD11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4280,7 +4381,7 @@
         (field
           (name "SKiDL Tag") "VD12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4312,7 +4413,7 @@
         (field
           (name "SKiDL Tag") "VD13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4344,7 +4445,7 @@
         (field
           (name "SKiDL Tag") "VD14")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4376,7 +4477,7 @@
         (field
           (name "SKiDL Tag") "VD15")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4408,7 +4509,7 @@
         (field
           (name "SKiDL Tag") "VD16")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4440,7 +4541,7 @@
         (field
           (name "SKiDL Tag") "VD17")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4472,7 +4573,7 @@
         (field
           (name "SKiDL Tag") "VD2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4504,7 +4605,7 @@
         (field
           (name "SKiDL Tag") "VD21")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4536,7 +4637,7 @@
         (field
           (name "SKiDL Tag") "VD22")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4568,7 +4669,7 @@
         (field
           (name "SKiDL Tag") "VD3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4600,7 +4701,7 @@
         (field
           (name "SKiDL Tag") "VD5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4632,7 +4733,7 @@
         (field
           (name "SKiDL Tag") "VD6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4666,7 +4767,7 @@
         (field
           (name "SKiDL Tag") "VD7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:360"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:369"))
       (libsource
         (lib "Device")
         (part "D_Schottky"))
@@ -4698,7 +4799,7 @@
         (field
           (name "SKiDL Tag") "VD8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
@@ -4732,7 +4833,7 @@
         (field
           (name "SKiDL Tag") "VD9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:360"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:369"))
       (libsource
         (lib "Device")
         (part "D_Schottky"))
@@ -4766,7 +4867,7 @@
         (field
           (name "SKiDL Tag") "VD_ACC")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:417"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:426"))
       (libsource
         (lib "Diode")
         (part "BAT54S"))
@@ -4800,7 +4901,7 @@
         (field
           (name "SKiDL Tag") "VD_DCV")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:417"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:426"))
       (libsource
         (lib "Diode")
         (part "BAT54S"))
@@ -4832,15 +4933,15 @@
         (field
           (name "SKiDL Tag") "VD_LED")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:404"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:413"))
       (libsource
         (lib "Device")
         (part "D"))
       (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
       (component_classes)
-      (tstamps "9d6ba5db-cb93-5477-b7f6-cde2852bd660"))
+      (tstamps "d360e61e-e099-5ecb-9349-8a906a97339b"))
     (comp
       (ref "VD_TCV")
       (value "BAT54S")
@@ -4866,7 +4967,7 @@
         (field
           (name "SKiDL Tag") "VD_TCV")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:417"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:426"))
       (libsource
         (lib "Diode")
         (part "BAT54S"))
@@ -4900,7 +5001,7 @@
         (field
           (name "SKiDL Tag") "VT1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:476"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:496"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC858"))
@@ -4934,7 +5035,7 @@
         (field
           (name "SKiDL Tag") "VT10")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -4968,7 +5069,7 @@
         (field
           (name "SKiDL Tag") "VT11")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -5002,7 +5103,7 @@
         (field
           (name "SKiDL Tag") "VT12")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -5036,7 +5137,7 @@
         (field
           (name "SKiDL Tag") "VT13")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:476"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:496"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC858"))
@@ -5047,6 +5148,40 @@
       (tstamps "f2f2bfba-a396-5298-8227-74be43b85ead"))
     (comp
       (ref "VT14")
+      (value "BC858B")
+      (description "0.1A Ic, 30V Vce, PNP Transistor, SOT-23")
+      (footprint "Package_TO_SOT_SMD:SOT-23")
+      (fields
+        (field
+          (name "LCSC") "C181148")
+        (field
+          (name "MPN") "BC858B")
+        (field
+          (name "Manufacturer") "Guangdong Hottech")
+        (field
+          (name "JLCPCB_Class") "Extended")
+        (field
+          (name "Notes") "Explicit B gain bin")
+        (field
+          (name "Description") "0.1A Ic, 30V Vce, PNP Transistor, SOT-23")
+        (field
+          (name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+        (field
+          (name "Datasheet") "https://www.onsemi.com/pub/Collateral/BC860-D.pdf")
+        (field
+          (name "SKiDL Tag") "VT14")
+        (field
+          (name "SKiDL Line") "../../shared/circuits/parts.py:496"))
+      (libsource
+        (lib "Transistor_BJT")
+        (part "BC858"))
+      (sheetpath
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
+      (component_classes)
+      (tstamps "77f22d6b-e669-5cf2-bb43-ca62e5f3ec1e"))
+    (comp
+      (ref "VT15")
       (value "BC848B")
       (description "0.1A Ic, 30V Vce, NPN Transistor, SOT-23")
       (footprint "Package_TO_SOT_SMD:SOT-23")
@@ -5068,17 +5203,17 @@
         (field
           (name "Datasheet") "http://www.infineon.com/dgdl/Infineon-BC847SERIES_BC848SERIES_BC849SERIES_BC850SERIES-DS-v01_01-en.pdf?fileId=db3a304314dca389011541d4630a1657")
         (field
-          (name "SKiDL Tag") "VT14")
+          (name "SKiDL Tag") "VT15")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
       (sheetpath
-        (names "/fm_drum_voice/fm_led_driver/")
-        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/"))
+        (names "/fm_drum_voice/fm_led_driver/led_indicator/")
+        (tstamps "/ac4870e2-97d1-5a00-8b7a-5d9a888f0b86/7b89aba8-b80c-5dcd-8683-91fe5d171844/af19eb8e-0ded-549f-b4cd-d9abbbaaa50e/"))
       (component_classes)
-      (tstamps "9a844e7c-5bcb-509a-952a-36210257d860"))
+      (tstamps "ddce6dc0-e511-573c-877e-656d74bd7585"))
     (comp
       (ref "VT2")
       (value "BC848B")
@@ -5104,7 +5239,7 @@
         (field
           (name "SKiDL Tag") "VT2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -5138,7 +5273,7 @@
         (field
           (name "SKiDL Tag") "VT3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -5172,7 +5307,7 @@
         (field
           (name "SKiDL Tag") "VT4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:476"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:496"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC858"))
@@ -5206,7 +5341,7 @@
         (field
           (name "SKiDL Tag") "VT5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:476"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:496"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC858"))
@@ -5240,7 +5375,7 @@
         (field
           (name "SKiDL Tag") "VT6")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -5274,7 +5409,7 @@
         (field
           (name "SKiDL Tag") "VT7")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -5308,7 +5443,7 @@
         (field
           (name "SKiDL Tag") "VT8")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:439"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:459"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC848"))
@@ -5342,7 +5477,7 @@
         (field
           (name "SKiDL Tag") "VT9")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:476"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:496"))
       (libsource
         (lib "Transistor_BJT")
         (part "BC858"))
@@ -5378,7 +5513,7 @@
         (field
           (name "SKiDL Tag") "XS1")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:679"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -5414,7 +5549,7 @@
         (field
           (name "SKiDL Tag") "XS2")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:679"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -5450,7 +5585,7 @@
         (field
           (name "SKiDL Tag") "XS3")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:679"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -5486,7 +5621,7 @@
         (field
           (name "SKiDL Tag") "XS4")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:679"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -5522,7 +5657,7 @@
         (field
           (name "SKiDL Tag") "XS5")
         (field
-          (name "SKiDL Line") "../../shared/circuits/parts.py:581"))
+          (name "SKiDL Line") "../../shared/circuits/parts.py:679"))
       (libsource
         (lib "Connector_Audio")
         (part "AudioJack2_SwitchT"))
@@ -5553,6 +5688,10 @@
         (pin "1")
         (pintype "PASSIVE"))
       (node
+        (ref "C_LED")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
         (ref "R2")
         (pin "3")
         (pintype "PASSIVE"))
@@ -5573,7 +5712,15 @@
         (pin "1")
         (pintype "PASSIVE"))
       (node
-        (ref "R_LED_C")
+        (ref "R_LED_BC")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R_LED_DIS")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "R_LED_E")
         (pin "1")
         (pintype "PASSIVE"))
       (node
@@ -5957,8 +6104,8 @@
         (pin "2")
         (pintype "PASSIVE"))
       (node
-        (ref "C_LED")
-        (pin "2")
+        (ref "D_TRIG")
+        (pin "1")
         (pintype "PASSIVE"))
       (node
         (ref "J_PWR")
@@ -6065,11 +6212,11 @@
         (pin "2")
         (pintype "PASSIVE"))
       (node
-        (ref "R_LED_BOT")
+        (ref "R_LED_BE")
         (pin "2")
         (pintype "PASSIVE"))
       (node
-        (ref "R_LED_E")
+        (ref "R_LED_BOT")
         (pin "2")
         (pintype "PASSIVE"))
       (node
@@ -6254,26 +6401,54 @@
         (pintype "PASSIVE")))
     (net
       (code 25)
-      (name "LED_BASE")
+      (name "LED_BUF_B")
       (class "Default")
       (node
         (ref "R_LED_BOT")
         (pin "1")
         (pintype "PASSIVE"))
       (node
-        (ref "R_LED_TOP")
+        (ref "R_LED_CHG")
         (pin "2")
         (pintype "PASSIVE"))
       (node
-        (ref "VT14")
+        (ref "VT15")
         (pin "1")
         (pintype "INPUT")))
     (net
       (code 26)
-      (name "LED_CATH")
+      (name "LED_BUF_C")
       (class "Default")
       (node
-        (ref "D_TRIG")
+        (ref "R_LED_BC")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VD_LED")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VT15")
+        (pin "3")
+        (pintype "PASSIVE")))
+    (net
+      (code 27)
+      (name "LED_BUF_E")
+      (class "Default")
+      (node
+        (ref "R_LED_BE")
+        (pin "1")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VT15")
+        (pin "2")
+        (pintype "PASSIVE")))
+    (net
+      (code 28)
+      (name "LED_COL")
+      (class "Default")
+      (node
+        (ref "R_LED_C")
         (pin "1")
         (pintype "PASSIVE"))
       (node
@@ -6281,47 +6456,39 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 27)
-      (name "LED_CHG")
-      (class "Default")
-      (node
-        (ref "R_LED_CHG")
-        (pin "2")
-        (pintype "PASSIVE"))
-      (node
-        (ref "VD_LED")
-        (pin "2")
-        (pintype "PASSIVE")))
-    (net
-      (code 28)
+      (code 29)
       (name "LED_EMIT")
       (class "Default")
       (node
         (ref "R_LED_E")
-        (pin "1")
+        (pin "2")
         (pintype "PASSIVE"))
       (node
         (ref "VT14")
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 29)
-      (name "LED_ENV")
+      (code 30)
+      (name "LED_ENV_HI")
       (class "Default")
       (node
         (ref "C_LED")
-        (pin "1")
+        (pin "2")
         (pintype "PASSIVE"))
       (node
-        (ref "R_LED_TOP")
-        (pin "1")
+        (ref "R_LED_DIS")
+        (pin "2")
         (pintype "PASSIVE"))
       (node
         (ref "VD_LED")
+        (pin "2")
+        (pintype "PASSIVE"))
+      (node
+        (ref "VT14")
         (pin "1")
-        (pintype "PASSIVE")))
+        (pintype "INPUT")))
     (net
-      (code 30)
+      (code 31)
       (name "PENV_CAP")
       (class "Default")
       (node
@@ -6345,7 +6512,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 31)
+      (code 32)
       (name "PENV_CHG")
       (class "Default")
       (node
@@ -6357,7 +6524,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 32)
+      (code 33)
       (name "PENV_DECAY_BOT")
       (class "Default")
       (node
@@ -6373,7 +6540,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 33)
+      (code 34)
       (name "PENV_DEPTH_IN")
       (class "Default")
       (node
@@ -6389,7 +6556,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 34)
+      (code 35)
       (name "PENV_DEPTH_OUT")
       (class "Default")
       (node
@@ -6401,7 +6568,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 35)
+      (code 36)
       (name "PULSE_OUT")
       (class "Default")
       (node
@@ -6413,7 +6580,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 36)
+      (code 37)
       (name "PWR_IN_NEG")
       (class "Default")
       (node
@@ -6429,7 +6596,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 37)
+      (code 38)
       (name "PWR_IN_POS")
       (class "Default")
       (node
@@ -6445,7 +6612,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 38)
+      (code 39)
       (name "PWR_PROT_NEG")
       (class "Default")
       (node
@@ -6457,7 +6624,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 39)
+      (code 40)
       (name "PWR_PROT_POS")
       (class "Default")
       (node
@@ -6469,7 +6636,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 40)
+      (code 41)
       (name "RM_BASE")
       (class "Default")
       (node
@@ -6481,7 +6648,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 41)
+      (code 42)
       (name "RM_BOT")
       (class "Default")
       (node
@@ -6497,7 +6664,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 42)
+      (code 43)
       (name "RM_OUT")
       (class "Default")
       (node
@@ -6517,7 +6684,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 43)
+      (code 44)
       (name "RM_TOP")
       (class "Default")
       (node
@@ -6533,7 +6700,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 44)
+      (code 45)
       (name "SHAPE_OUT")
       (class "Default")
       (node
@@ -6545,7 +6712,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 45)
+      (code 46)
       (name "SINE_OUT")
       (class "Default")
       (node
@@ -6577,7 +6744,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 46)
+      (code 47)
       (name "SW3_DIFF")
       (class "Default")
       (node
@@ -6593,7 +6760,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 47)
+      (code 48)
       (name "SW3_LIM")
       (class "Default")
       (node
@@ -6609,7 +6776,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 48)
+      (code 49)
       (name "SW3_OUT")
       (class "Default")
       (node
@@ -6621,7 +6788,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 49)
+      (code 50)
       (name "TIMBRE_BASE")
       (class "Default")
       (node
@@ -6633,7 +6800,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 50)
+      (code 51)
       (name "TIMBRE_COL")
       (class "Default")
       (node
@@ -6645,7 +6812,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 51)
+      (code 52)
       (name "TIMBRE_ENV")
       (class "Default")
       (node
@@ -6661,7 +6828,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 52)
+      (code 53)
       (name "TRIG_ACC_PULSE")
       (class "Default")
       (node
@@ -6689,7 +6856,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 53)
+      (code 54)
       (name "TRIG_DIFF")
       (class "Default")
       (node
@@ -6713,7 +6880,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 54)
+      (code 55)
       (name "TRIG_IN")
       (class "Default")
       (node
@@ -6729,7 +6896,7 @@
         (pin "T")
         (pintype "PASSIVE")))
     (net
-      (code 55)
+      (code 56)
       (name "TRIG_LEVEL")
       (class "Default")
       (node
@@ -6745,7 +6912,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 56)
+      (code 57)
       (name "TRIG_RAW")
       (class "Default")
       (node
@@ -6777,7 +6944,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 57)
+      (code 58)
       (name "TRIG_THRESH")
       (class "Default")
       (node
@@ -6793,7 +6960,7 @@
         (pin "2")
         (pintype "INPUT")))
     (net
-      (code 58)
+      (code 59)
       (name "TUNE1_BOT")
       (class "Default")
       (node
@@ -6805,7 +6972,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 59)
+      (code 60)
       (name "TUNE1_TOP")
       (class "Default")
       (node
@@ -6817,7 +6984,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 60)
+      (code 61)
       (name "TUNE1_WIPER")
       (class "Default")
       (node
@@ -6829,7 +6996,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 61)
+      (code 62)
       (name "TUNE2_BOT")
       (class "Default")
       (node
@@ -6841,7 +7008,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 62)
+      (code 63)
       (name "TUNE2_WIPER")
       (class "Default")
       (node
@@ -6857,7 +7024,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 63)
+      (code 64)
       (name "TUNE_CV_CLAMP")
       (class "Default")
       (node
@@ -6873,7 +7040,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 64)
+      (code 65)
       (name "TUNE_CV_IN")
       (class "Default")
       (node
@@ -6885,7 +7052,7 @@
         (pin "T")
         (pintype "PASSIVE")))
     (net
-      (code 65)
+      (code 66)
       (name "TUNE_CV_WIPER")
       (class "Default")
       (node
@@ -6897,7 +7064,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 66)
+      (code 67)
       (name "VCA_BASE")
       (class "Default")
       (node
@@ -6909,7 +7076,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 67)
+      (code 68)
       (name "VCA_IN")
       (class "Default")
       (node
@@ -6925,7 +7092,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 68)
+      (code 69)
       (name "VCA_OUT")
       (class "Default")
       (node
@@ -6945,7 +7112,7 @@
         (pin "14")
         (pintype "OUTPUT")))
     (net
-      (code 69)
+      (code 70)
       (name "VCA_SUM")
       (class "Default")
       (node
@@ -6965,7 +7132,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 70)
+      (code 71)
       (name "VCA_TRIM_WIPER")
       (class "Default")
       (node
@@ -6977,7 +7144,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 71)
+      (code 72)
       (name "VCO1_INT_INV")
       (class "Default")
       (node
@@ -7001,7 +7168,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 72)
+      (code 73)
       (name "VCO1_INT_POS")
       (class "Default")
       (node
@@ -7017,7 +7184,7 @@
         (pin "12")
         (pintype "INPUT")))
     (net
-      (code 73)
+      (code 74)
       (name "VCO1_PITCH_POS")
       (class "Default")
       (node
@@ -7033,7 +7200,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 74)
+      (code 75)
       (name "VCO1_PITCH_SUM")
       (class "Default")
       (node
@@ -7053,7 +7220,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 75)
+      (code 76)
       (name "VCO1_SCHMITT_POS")
       (class "Default")
       (node
@@ -7069,7 +7236,7 @@
         (pin "3")
         (pintype "INPUT")))
     (net
-      (code 76)
+      (code 77)
       (name "VCO1_SQR")
       (class "Default")
       (node
@@ -7097,7 +7264,7 @@
         (pin "1")
         (pintype "PASSIVE")))
     (net
-      (code 77)
+      (code 78)
       (name "VCO1_SW_BASE")
       (class "Default")
       (node
@@ -7109,7 +7276,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 78)
+      (code 79)
       (name "VCO1_SW_COL")
       (class "Default")
       (node
@@ -7121,7 +7288,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 79)
+      (code 80)
       (name "VCO1_SYNC_B")
       (class "Default")
       (node
@@ -7133,7 +7300,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 80)
+      (code 81)
       (name "VCO1_SYNC_E")
       (class "Default")
       (node
@@ -7145,7 +7312,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 81)
+      (code 82)
       (name "VCO1_TRI")
       (class "Default")
       (node
@@ -7177,7 +7344,7 @@
         (pin "2")
         (pintype "INPUT")))
     (net
-      (code 82)
+      (code 83)
       (name "VCO2_INT_INV")
       (class "Default")
       (node
@@ -7201,7 +7368,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 83)
+      (code 84)
       (name "VCO2_INT_POS")
       (class "Default")
       (node
@@ -7217,7 +7384,7 @@
         (pin "10")
         (pintype "INPUT")))
     (net
-      (code 84)
+      (code 85)
       (name "VCO2_SCHMITT_POS")
       (class "Default")
       (node
@@ -7233,7 +7400,7 @@
         (pin "5")
         (pintype "INPUT")))
     (net
-      (code 85)
+      (code 86)
       (name "VCO2_SQR")
       (class "Default")
       (node
@@ -7261,7 +7428,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 86)
+      (code 87)
       (name "VCO2_SW_BASE")
       (class "Default")
       (node
@@ -7273,7 +7440,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 87)
+      (code 88)
       (name "VCO2_SW_COL")
       (class "Default")
       (node
@@ -7285,7 +7452,7 @@
         (pin "3")
         (pintype "PASSIVE")))
     (net
-      (code 88)
+      (code 89)
       (name "VCO2_SYNC_B")
       (class "Default")
       (node
@@ -7297,7 +7464,7 @@
         (pin "1")
         (pintype "INPUT")))
     (net
-      (code 89)
+      (code 90)
       (name "VCO2_SYNC_E")
       (class "Default")
       (node
@@ -7309,7 +7476,7 @@
         (pin "2")
         (pintype "PASSIVE")))
     (net
-      (code 90)
+      (code 91)
       (name "VCO2_TRI")
       (class "Default")
       (node

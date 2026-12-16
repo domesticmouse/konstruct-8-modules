@@ -55,10 +55,9 @@ All improvements stay strictly within the preservation envelope—the six-oscill
      - `U1B` (`pins 5–7`): `TUNE` / `TUNE CV` differential amplifier (stock `DA1B`; rail-to-rail output extends `DD1_VDD_max` to `~10.1V` vs. `~8.7V`, widening the low-pitch end well inside `CD40106BM`'s `18V` max)
      - `U1C` (`pins 8–10`): 2nd-order Sallen-Key output HPF (`C23=C24=1nF`, `R44=R46=47k`, `R43=R45=100k`, `f_c ≈ 3.39 kHz`, `Gain = 2×`, `Q = 1.0`, stock `DA2A`)
      - `U1D` (`pins 12–14`): Trigger comparator (stock `DA2B`; drives `100k` `R35` `~115 µA` with `C17`/`C18` local decoupling right on pins 4 & 11)
-6. **Buffered Trigger / Accent Panel LED (`D_TRIG` via `VT7`)**:
-   - Tap `ENV_CHG` (`VT4.E`, `~1.8V` unaccented / `~5.8V` accented) through `R_LED_CHG` (`100Ω`) and `VD11` (`1N4148W`) into a fast-charge / `~30 ms`-decay pulse stretcher (`C_LED = 330nF` X7R || `R_LED_DIS = 330k` to `GND`; `τ_chg ≈ 33 µs` captures short `0.2 ms` `5V` triggers cleanly without loading `C22`).
-   - Drive `D_TRIG` (`3 mm` diffused THT LED) from `+12V` through `R_LED_C` (`330Ω`) into **`VT7` (`BC848B`) configured as an emitter-degenerated current sink** (`R_LED_E = 470Ω` to `GND`, input impedance `~120k`, effective decay `τ_dis ≈ 29 ms`).
-   - **Why common-emitter current sink instead of a simple emitter follower**: Guarantees both unaccented (`V_C ≈ 1.25V` → `I_LED ≈ 1.4 mA` soft visible flash) and accented (`V_C ≈ 5.15V` → `I_LED ≈ 9.7 mA` bright flash) hits light `D_TRIG` cleanly regardless of LED `V_F`, with zero op-amp channels and zero load on `C22`.
+6. **Buffered Trigger / Accent Panel LED (`D_TRIG` via `VT8`/`VT7`)**:
+   - Tap `TRIG_PULSE` (`VT4.E`) through a pre-buffered 2-BJT high-side peak detector: `R_LED_CHG` (`4.7k`) → `VT8` (`BC848B` degenerated-CE pre-buffer, `R_LED_BE = 47Ω`, `R_LED_BC = 470Ω` to `+12V`) → `VD11` (`1N4148WS`) → high-side stretcher (`C_LED = 100nF` Basic `0805` X7R `||` `R_LED_DIS = 1M` to `+12V`). Keeps `C22` peak attenuation `< 1.8%` across `+3.3 V`/`+5 V`/`+10 V` triggers (`0 mA` idle, zero reverse-`V_EBO` stress).
+   - Drive `D_TRIG` (`3 mm` diffused THT LED to `GND`) from `+12V` through **`VT7` (`BC858B` PNP current source)** (`R_LED_E = 1k` to `+12V`, `R_LED_C = 220Ω` to `D_TRIG.A`), delivering clean unaccented flashes (including `+3.3 V` triggers and classic `TL074` fallback) and `~7.6 mA` bright accented flashes (`~30–50 ms` visible decay) with zero op-amp channels.
 7. **Output Stage (`XS5`)**:
    - Preserve `U1C` 2nd-order Sallen-Key HPF (`Q = 1.0`, `f_c ≈ 3.39 kHz`) and `R47 = 1k` series output protection (`XS5` `OUT`, `TN` `NC`). Native audio output is AC-coupled by the HPF, centered at `0V` DC, `~6–10 Vpp` depending on `ACC` and `TONE`.
 
@@ -69,8 +68,8 @@ All improvements stay strictly within the preservation envelope—the six-oscill
 - **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
   - **Op-Amp (`U1`)**: `1× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
   - **Hex Schmitt Inverter (`DD1`)**: `1×` **TI `CD40106BM`** (`SOIC-14`, e.g., `CD40106BM` / `CD40106BM96`; explicitly prohibit `74HC14` and avoid unverified third-party hysteresis substitutes).
-  - **NPN Transistors (`VT1`, `VT2`, `VT4`, `VT6`, `VT7`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
-  - **PNP Transistors (`VT3`, `VT5`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
+  - **NPN Transistors (`VT1`, `VT2`, `VT4`, `VT6`, `VT8`)**: `BC848B` (`SOT-23`, explicit `B` gain bin, e.g., `BC848B,215` / `BC848BLT1G`).
+  - **PNP Transistors (`VT3`, `VT5`, `VT7`)**: `BC858B` (`SOT-23`, explicit `B` gain bin).
   - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD2`, `VD3`; `BAT54S` (`SOT-23`) for `VD5`, `VD7`, `VD_TCV`; `1N4148W` (`SOD-323`) for `VD1`, `VD4`, `VD6`, `VD8`–`VD11`.
 - **Capacitors**:
   - **6× CMOS Oscillator Timing (`C1–C6`)**: **`1206` `50V` C0G/NP0 (`5%`)** `0.1µF` (`100nF`) SMD MLCCs (preserves exact stock `R5–R10` values while eliminating X7R drift and microphonics).
@@ -78,7 +77,7 @@ All improvements stay strictly within the preservation envelope—the six-oscill
   - **VCA Audio Coupling (`C16`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (matches the manual's sole foil capacitor; marked `DNP` in JLCPCB CPL).
   - **Decay Envelope Timing (`C22`)**: **`1206` `50V` X7R** `470nF` SMD MLCC (DC-only `0–5.2V` envelope path with negligible bias loss on `50V` `1206` dielectric).
   - **Power Reservoirs (`C12`, `C13`)**: `47µF / 35V` THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch).
-  - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C8`, `C14`, `C15`, `C17`, `C18`) and `0805` `330nF 25V/50V X7R` (`C_LED`).
+  - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C8`, `C14`, `C15`, `C17`, `C18`) and `0805` `100nF 50V X7R` (`C_LED`, LCSC `C49678` Basic).
 - **Resistors**:
   - **General**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred; includes `R11 = 51k`, `R5–R10`, `R12–R26`, `R29–R50`, `R_LED_*`).
   - **Power Series (`R27`, `R28`)**: `1206` `10Ω` `0.25 W` SMD.
