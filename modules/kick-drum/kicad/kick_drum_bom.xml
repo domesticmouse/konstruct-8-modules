@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="D">
   <design>
-    <source>/Users/brett/.gemini/antigravity/worktrees/konstruct-8-rebuild/issue49_wayfinder/modules/kick-drum/circuit.py</source>
-    <date>12/16/2026 11:46 AM</date>
+    <source>/Users/brett/Documents/GitHub/konstruct-8-rebuild/modules/kick-drum/circuit.py</source>
+    <date>12/16/2026 12:11 PM</date>
     <tool>SKiDL (3.0.0)</tool>
   </design>
   <components>
@@ -417,15 +417,16 @@
       <libsource lib="Device" part=""R""/>
     </comp>
     <comp ref="VD14">
-      <value>"1N4148WS"</value>
+      <value>"BAT54WS"</value>
       <footprint>Diode_SMD:D_SOD-323</footprint>
       <fields>
-        (field (name "LCSC") "C2128")
-        (field (name "MPN") "1N4148WS")
-        (field (name "Manufacturer") "Jiangsu Changjing")
-        (field (name "JLCPCB_Class") "Basic")
+        (field (name "LCSC") "C12744")
+        (field (name "MPN") "LBAT54HT1G")
+        (field (name "Manufacturer") "LRC")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "30V 200mA small-signal SOD-323 Schottky (I_R ~0.05uA typ @ 5-12V); Alt: BAT54WS (C2919746)")
       </fields>
-      <libsource lib="Device" part=""D""/>
+      <libsource lib="Device" part=""D_Schottky""/>
     </comp>
     <comp ref="R13">
       <value>"100k"</value>
@@ -692,14 +693,14 @@
       <libsource lib="Transistor_BJT" part=""BC858""/>
     </comp>
     <comp ref="VD15">
-      <value>"B5819W"</value>
-      <footprint>Diode_SMD:D_SOD-123</footprint>
+      <value>"BAT54WS"</value>
+      <footprint>Diode_SMD:D_SOD-323</footprint>
       <fields>
-        (field (name "LCSC") "C8598")
-        (field (name "MPN") "B5819W SL")
-        (field (name "Manufacturer") "Jiangsu Changjing")
-        (field (name "JLCPCB_Class") "Basic")
-        (field (name "Notes") "Alt: D_SOD-323 B5819WS (C22624)")
+        (field (name "LCSC") "C12744")
+        (field (name "MPN") "LBAT54HT1G")
+        (field (name "Manufacturer") "LRC")
+        (field (name "JLCPCB_Class") "Extended")
+        (field (name "Notes") "30V 200mA small-signal SOD-323 Schottky (I_R ~0.05uA typ @ 5-12V); Alt: BAT54WS (C2919746)")
       </fields>
       <libsource lib="Device" part=""D_Schottky""/>
     </comp>
@@ -1124,9 +1125,9 @@
   <nets>
     <net code="0" name="+12V">
       <node ref="VT4" pin="3"/>
-      <node ref="VT2" pin="3"/>
       <node ref="C1" pin="1"/>
       <node ref="VD5" pin="2"/>
+      <node ref="VT2" pin="3"/>
       <node ref="R11" pin="1"/>
       <node ref="VD3" pin="2"/>
       <node ref="R36" pin="1"/>
@@ -1135,8 +1136,8 @@
       <node ref="R34" pin="2"/>
       <node ref="C14" pin="1"/>
       <node ref="C6" pin="1"/>
-      <node ref="SW2" pin="1"/>
       <node ref="U1" pin="4"/>
+      <node ref="SW2" pin="1"/>
       <node ref="R37" pin="1"/>
       <node ref="R14" pin="2"/>
       <node ref="C3" pin="1"/>
@@ -1150,10 +1151,10 @@
       <node ref="C4" pin="1"/>
     </net>
     <net code="2" name="GND">
-      <node ref="R5" pin="MP"/>
       <node ref="VD10" pin="2"/>
       <node ref="VD13" pin="2"/>
       <node ref="J_PWR" pin="7"/>
+      <node ref="R5" pin="MP"/>
       <node ref="XS3" pin="TN"/>
       <node ref="R31" pin="2"/>
       <node ref="C4" pin="2"/>
@@ -1301,8 +1302,8 @@
     </net>
     <net code="19" name="DIST_OUT">
       <node ref="R26" pin="1"/>
-      <node ref="VD8" pin="2"/>
       <node ref="C13" pin="2"/>
+      <node ref="VD8" pin="2"/>
       <node ref="R7" pin="2"/>
       <node ref="VD7" pin="1"/>
       <node ref="TP6" pin="1"/>

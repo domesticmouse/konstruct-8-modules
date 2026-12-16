@@ -808,6 +808,19 @@ def _place_zone_3_trigger_accent_led(
     b.wire(b.pin("R35", "2"), (124.46, 198.12), b.pin("R38", "1"))
     b.wire(b.pin("R38", "2"), (124.46, 219.71))
 
+    if getattr(b, "has_part", lambda _r: True)("VD13"):
+        b.place(
+            "VD13",
+            135.89,
+            212.09,
+            angle=270,
+            ref_offset=(2.54, -1.27),
+            val_offset=(2.54, 1.27),
+        )
+        b.power("GND", 135.89, 219.71, angle=0)
+        b.wire((124.46, 205.74), (135.89, 205.74), b.pin("VD13", "1"))
+        b.wire(b.pin("VD13", "2"), (135.89, 219.71))
+
     b.place(
         "VT4",
         132.08,
@@ -919,25 +932,56 @@ def _place_zone_3_trigger_accent_led(
     b.power("GND", 85.09, 248.92, angle=0)
     b.wire(b.pin("VT3", "3"), (85.09, 248.92))
 
-    b.place(
-        "R37",
-        96.52,
-        233.68,
-        angle=90,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire(b.pin("VT3", "2"), b.pin("R37", "1"))
-    b.wire(
-        b.pin("R37", "2"),
-        (100.33, 238.76),
-        (115.57, 238.76),
-        (115.57, 203.20),
-        (124.46, 203.20),
-        (124.46, 198.12),
-    )
+    if getattr(b, "has_part", lambda _r: True)("VD14"):
+        b.place(
+            "VD14",
+            93.98,
+            233.68,
+            angle=0,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.place(
+            "R37",
+            106.68,
+            233.68,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire(b.pin("VT3", "2"), b.pin("VD14", "1"))
+        b.wire(b.pin("VD14", "2"), b.pin("R37", "1"))
+        b.wire(
+            b.pin("R37", "2"),
+            (115.57, 233.68),
+            (115.57, 203.20),
+            (124.46, 203.20),
+            (124.46, 198.12),
+        )
+    else:
+        b.place(
+            "R37",
+            96.52,
+            233.68,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire(b.pin("VT3", "2"), b.pin("R37", "1"))
+        b.wire(
+            b.pin("R37", "2"),
+            (100.33, 238.76),
+            (115.57, 238.76),
+            (115.57, 203.20),
+            (124.46, 203.20),
+            (124.46, 198.12),
+        )
 
     # Pre-buffered 2-BJT high-side LED indicator (VT8 -> VD11 -> C_LED/R_LED_DIS -> VT7)
     b.place(
@@ -1185,15 +1229,35 @@ def _place_zone_4_decay_envelope(b: SchematicBuilder) -> None:
     b.power("GND", 228.60, 255.27, angle=0)
     b.wire(b.pin("VT5", "3"), (228.60, 255.27))
 
-    b.place(
-        "R41",
-        228.60,
-        228.60,
-        angle=0,
-        ref_offset=(2.54, -1.27),
-        val_offset=(2.54, 1.27),
-    )
-    b.wire(b.pin("VT5", "2"), (228.60, 240.03), b.pin("R41", "2"))
+    if getattr(b, "has_part", lambda _r: True)("VD15"):
+        b.place(
+            "R41",
+            228.60,
+            223.52,
+            angle=0,
+            ref_offset=(2.54, -1.27),
+            val_offset=(2.54, 1.27),
+        )
+        b.place(
+            "VD15",
+            228.60,
+            233.68,
+            angle=90,
+            ref_offset=(2.54, -1.27),
+            val_offset=(2.54, 1.27),
+        )
+        b.wire(b.pin("R41", "2"), b.pin("VD15", "2"))
+        b.wire(b.pin("VD15", "1"), (228.60, 240.03), b.pin("VT5", "2"))
+    else:
+        b.place(
+            "R41",
+            228.60,
+            228.60,
+            angle=0,
+            ref_offset=(2.54, -1.27),
+            val_offset=(2.54, 1.27),
+        )
+        b.wire(b.pin("VT5", "2"), (228.60, 240.03), b.pin("R41", "2"))
 
     b.place(
         "R4",

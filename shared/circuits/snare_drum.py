@@ -13,6 +13,7 @@ from .parts import (
     c_film_wima,
     d_1n4148w,
     d_bat54s,
+    d_schottky_bat54ws,
     jack_mono_switched,
     led_3mm,
     pot_9mm,
@@ -171,6 +172,7 @@ def snappy_vca_hpf(
     hpf_out: Net,
     noise_out: Net,
     *,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -211,7 +213,14 @@ def snappy_vca_hpf(
         tp6 = test_point("SNAPPY_ENV", ref=tp6_ref)
         tp6[1] += snappy_env
 
-    r29[1, 2] += snappy_env, snappy_emit
+    if protect_bjt_vebo:
+        snappy_emit_r = scoped_net("SNAPPY_EMIT_R", np)
+        vd15 = d_schottky_bat54ws(ref=r("vd15", "VD15"))
+        r29[1, 2] += snappy_env, snappy_emit_r
+        vd15["A"] += snappy_emit_r
+        vd15["K"] += snappy_emit
+    else:
+        r29[1, 2] += snappy_env, snappy_emit
     vt5["E"] += snappy_emit
     vt5["C"] += gnd
     vt5["B"] += snappy_cv_base
@@ -429,6 +438,7 @@ def snare_drum_voice(
     acc_tip_out: Net | None = None,
     audio_out_pre: Net | None = None,
     include_manual_button: bool = True,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -528,6 +538,7 @@ def snare_drum_voice(
         acc_norm_in=acc_norm_in,
         acc_tip_out=acc_tip_out,
         include_manual_button=include_manual_button,
+        protect_bjt_vebo=protect_bjt_vebo,
         ref_prefix=ref_prefix,
         net_prefix=np,
         refs=trigger_refs,
@@ -565,6 +576,7 @@ def snare_drum_voice(
         hp_in,
         hpf_out,
         noise_out,
+        protect_bjt_vebo=protect_bjt_vebo,
         ref_prefix=ref_prefix,
         net_prefix=np,
         refs=refs,

@@ -11,7 +11,7 @@ from .parts import (
     c_film_wima,
     d_1n4148w,
     d_bat54s,
-    d_schottky_b5819w,
+    d_schottky_bat54ws,
     jack_mono_switched,
     pot_9mm,
     q_bc848b,
@@ -30,7 +30,7 @@ def pitch_envelope(
     trig_pulse: Net,
     t_mid: Net,
     *,
-    protect_bjt_vebo: bool = False,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -77,7 +77,7 @@ def pitch_envelope(
     r5[3] += tune_decay_bot
     if protect_bjt_vebo:
         vt3_emit = scoped_net("VT3_EMIT", np)
-        vd15 = d_schottky_b5819w(ref=r("vd15", "VD15"))
+        vd15 = d_schottky_bat54ws(ref=r("vd15", "VD15"))
         vd15["A"] += tune_decay_bot
         vd15["K"] += vt3_emit
         vt3["E"] += vt3_emit
@@ -267,7 +267,7 @@ def kick_drum_voice(
     acc_tip_out: Net | None = None,
     audio_out_pre: Net | None = None,
     include_manual_button: bool = True,
-    protect_bjt_vebo: bool = False,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,

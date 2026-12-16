@@ -12,6 +12,7 @@ from .parts import (
     c_film_wima,
     d_1n4148w,
     d_bat54s,
+    d_schottky_bat54ws,
     jack_mono_switched,
     pot_9mm,
     q_bc848b,
@@ -48,6 +49,7 @@ def fm_trigger_accent(
     acc_norm_in: Net | None = None,
     acc_tip_out: Net | None = None,
     include_manual_button: bool = True,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -137,13 +139,24 @@ def fm_trigger_accent(
     vt4["B"] += acc_base
     vt4["C"] += gnd
     vt4["E"] += acc_emit
-    r22[1, 2] += acc_emit, trig_level
+    if protect_bjt_vebo:
+        acc_emit_r = scoped_net("ACC_EMIT_R", np)
+        vd24 = d_schottky_bat54ws(ref=r("vd24", "VD24"))
+        vd24["A"] += acc_emit_r
+        vd24["K"] += acc_emit
+        r22[1, 2] += acc_emit_r, trig_level
+    else:
+        r22[1, 2] += acc_emit, trig_level
 
     r20 = r_0603("10k", ref=r("r20", "R20"))
     vt6 = q_bc848b(ref=r("vt6", "VT6"))
     r27 = r_0603("100k", ref=r("r27", "R27"))
 
     r20[1, 2] += trig_raw, trig_level
+    if protect_bjt_vebo:
+        vd23 = d_1n4148w(ref=r("vd23", "VD23"))
+        vd23["A"] += gnd
+        vd23["K"] += trig_level
     vt6["B"] += trig_level
     vt6["C"] += vp
     vt6["E"] += trig_acc_pulse
@@ -608,6 +621,7 @@ def decay_vca_output(
     vca_sum: Net,
     vca_out: Net,
     *,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -651,7 +665,14 @@ def decay_vca_output(
     r6[2] += decay_disch
     r6[3] += decay_disch
     r55[1, 2] += decay_disch, gnd
-    r57[1, 2] += decay_disch, decay_emit
+    if protect_bjt_vebo:
+        decay_emit_r = scoped_net("DECAY_EMIT_R", np)
+        vd25 = d_schottky_bat54ws(ref=r("vd25", "VD25"))
+        r57[1, 2] += decay_disch, decay_emit_r
+        vd25["A"] += decay_emit_r
+        vd25["K"] += decay_emit
+    else:
+        r57[1, 2] += decay_disch, decay_emit
     vt13["E"] += decay_emit
     vt13["C"] += gnd
     vt13["B"] += decay_cv_base
@@ -726,6 +747,7 @@ def fm_drum_voice(
     acc_tip_out: Net | None = None,
     audio_out_pre: Net | None = None,
     include_manual_button: bool = True,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -821,6 +843,7 @@ def fm_drum_voice(
         acc_norm_in=acc_norm_in,
         acc_tip_out=acc_tip_out,
         include_manual_button=include_manual_button,
+        protect_bjt_vebo=protect_bjt_vebo,
         ref_prefix=ref_prefix,
         net_prefix=np,
         refs=refs,
@@ -907,6 +930,7 @@ def fm_drum_voice(
         decay_env_inv,
         vca_sum,
         vca_out,
+        protect_bjt_vebo=protect_bjt_vebo,
         ref_prefix=ref_prefix,
         net_prefix=np,
         refs=refs,

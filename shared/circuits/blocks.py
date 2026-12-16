@@ -10,6 +10,7 @@ from .parts import (
     d_1n4148w,
     d_bat54s,
     d_schottky_b5819w,
+    d_schottky_bat54ws,
     jack_mono_switched,
     led_3mm,
     power_header_2x5,
@@ -139,7 +140,7 @@ def trigger_accent(
     acc_norm_in: Net | None = None,
     acc_tip_out: Net | None = None,
     include_manual_button: bool = True,
-    protect_bjt_vebo: bool = False,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -231,7 +232,7 @@ def trigger_accent(
     vt1["E"] += acc_emit
     if protect_bjt_vebo:
         acc_emit_r = scoped_net("ACC_EMIT_R", np)
-        vd14 = d_1n4148w(ref=r("vd14", "VD14"))
+        vd14 = d_schottky_bat54ws(ref=r("vd14", "VD14"))
         vd14["A"] += acc_emit_r
         vd14["K"] += acc_emit
         r16[1, 2] += acc_emit_r, trig_level

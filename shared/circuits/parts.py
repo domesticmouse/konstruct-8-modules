@@ -421,6 +421,31 @@ def d_1n4148w(*, ref: str, tag: str = "") -> Part:
     return _apply_catalog(part, CatalogSpec("C2128", "1N4148WS", "Jiangsu Changjing", "Basic"))
 
 
+def d_schottky_bat54ws(*, ref: str, tag: str = "") -> Part:
+    """Instantiate a SOD-323 small-signal BAT54WS/LBAT54HT1G low-leakage Schottky diode."""
+    part = Part(
+        "Device",
+        "D_Schottky",
+        value="BAT54WS",
+        ref=ref,
+        footprint="Diode_SMD:D_SOD-323",
+        tag=tag or ref,
+    )
+    return _apply_catalog(
+        part,
+        CatalogSpec(
+            "C12744",
+            "LBAT54HT1G",
+            "LRC",
+            "Extended",
+            (
+                "30V 200mA small-signal SOD-323 Schottky"
+                " (I_R ~0.05uA typ @ 5-12V); Alt: BAT54WS (C2919746)"
+            ),
+        ),
+    )
+
+
 def d_bat54s(*, ref: str, preferred: bool = False, tag: str = "") -> Part:
     """Instantiate a SOT-23 BAT54S dual series Schottky clamp."""
     part = Part(

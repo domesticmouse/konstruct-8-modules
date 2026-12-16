@@ -1,147 +1,1693 @@
 {
   "version": 1,
   "coordinate_system": "board-local mm relative to origin=(100.0, 50.0)",
-  "board_origin_mm": [100.0, 50.0],
-  "board_size_mm": [48.5, 108.0],
+  "board_origin_mm": [
+    100.0,
+    50.0
+  ],
+  "board_size_mm": [
+    48.5,
+    108.0
+  ],
   "qr_rects": [
-    {"layer": "B.SilkS", "x0": 19.0, "y0": 29.0, "x1": 29.5, "y1": 29.8, "filled": true, "width": 0.15},
-    {"layer": "F.SilkS", "x0": 21.75, "y0": 30.0, "x1": 26.75, "y1": 35.0, "filled": true, "width": 0.15}
+    {
+      "layer": "B.SilkS",
+      "x0": 19.0,
+      "y0": 29.0,
+      "x1": 29.5,
+      "y1": 29.8,
+      "filled": true,
+      "width": 0.15
+    },
+    {
+      "layer": "F.SilkS",
+      "x0": 21.75,
+      "y0": 30.0,
+      "x1": 26.75,
+      "y1": 35.0,
+      "filled": true,
+      "width": 0.15
+    }
   ],
   "dots": [],
   "segments": [],
   "board_texts": [
-    {"layer": "F.SilkS", "text": "Snare Drum v1.0", "x": 24.25, "y": 6.18, "deg": 0.0, "height": 1.0, "thickness": 0.18},
-    {"layer": "F.SilkS", "text": "github.com/domesticmouse/konstruct-8-modules", "x": 24.38, "y": 26.08, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+    {
+      "layer": "F.SilkS",
+      "text": "Snare Drum v1.0",
+      "x": 24.25,
+      "y": 6.18,
+      "deg": 0.0,
+      "height": 1.0,
+      "thickness": 0.18
+    },
+    {
+      "layer": "F.SilkS",
+      "text": "github.com/domesticmouse/konstruct-8-modules",
+      "x": 24.38,
+      "y": 26.08,
+      "deg": 0.0,
+      "height": 0.8,
+      "thickness": 0.15
+    }
   ],
   "footprints": {
-    "C1": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10nF", "x": 6.8, "y": 83.826, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C2": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100nF", "x": 24.05, "y": 73.599, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C3": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100nF", "x": 24.25, "y": 88.601, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C4": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100nF", "x": 24.25, "y": 53.801, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C5": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100nF", "x": 24.25, "y": 38.199, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C6": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "47uF/35V", "x": 16.6, "y": 6.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C7": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "47uF/35V", "x": 31.9, "y": 6.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C8": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100nF", "x": 2.8, "y": 17.599, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C9": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100nF", "x": 45.7, "y": 17.599, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C10": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1uF", "x": 17.97, "y": 65.53, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C11": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "33nF", "x": 8.0, "y": 23.599, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C12": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "33nF", "x": 33.5, "y": 49.201, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C13": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "33nF", "x": 14.0, "y": 23.599, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C14": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "470nF", "x": 43.5, "y": 27.5, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C15": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "2.2nF", "x": 38.5, "y": 53.226, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C16": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "2.2nF", "x": 43.2, "y": 53.374, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C17": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1nF", "x": 36.75, "y": 56.374, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C18": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "470nF", "x": 11.75, "y": 38.201, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C19": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1nF", "x": 36.75, "y": 60.174, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C20": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10nF", "x": 33.5, "y": 71.3, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C1B": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10nF", "x": 11.75, "y": 55.174, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "C_LED": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1uF", "x": 20.4, "y": 34.574, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "C1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10nF",
+          "x": 6.8,
+          "y": 83.826,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C2": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100nF",
+          "x": 24.05,
+          "y": 73.599,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C3": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100nF",
+          "x": 24.25,
+          "y": 88.601,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C4": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100nF",
+          "x": 24.25,
+          "y": 53.801,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C5": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100nF",
+          "x": 24.25,
+          "y": 38.199,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C6": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "47uF/35V",
+          "x": 16.6,
+          "y": 6.0,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C7": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "47uF/35V",
+          "x": 31.9,
+          "y": 6.0,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C8": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100nF",
+          "x": 2.8,
+          "y": 17.599,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C9": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100nF",
+          "x": 45.7,
+          "y": 17.599,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C10": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1uF",
+          "x": 15.046,
+          "y": 68.979,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C11": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "33nF",
+          "x": 8.0,
+          "y": 23.599,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C12": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "33nF",
+          "x": 33.5,
+          "y": 49.201,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C13": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "33nF",
+          "x": 14.0,
+          "y": 23.599,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C14": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "470nF",
+          "x": 42.748,
+          "y": 27.533,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C15": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "2.2nF",
+          "x": 38.5,
+          "y": 53.226,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C16": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "2.2nF",
+          "x": 43.2,
+          "y": 53.374,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C17": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1nF",
+          "x": 36.75,
+          "y": 56.374,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C18": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "470nF",
+          "x": 11.75,
+          "y": 38.201,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C19": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1nF",
+          "x": 36.75,
+          "y": 60.174,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C20": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10nF",
+          "x": 33.5,
+          "y": 71.3,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C1B": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10nF",
+          "x": 11.75,
+          "y": 55.174,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "C_LED": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1uF",
+          "x": 20.4,
+          "y": 34.574,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
     "D_TRIG": {
       "ref": null,
       "texts": [
-        {"layer": "F.SilkS", "text": "+", "x": 27.6, "y": 58.0, "deg": 0.0, "height": 1.0, "thickness": 0.18},
-        {"layer": "F.SilkS", "text": "TRIG LED", "x": 24.25, "y": 54.6, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+        {
+          "layer": "F.SilkS",
+          "text": "+",
+          "x": 27.6,
+          "y": 58.0,
+          "deg": 0.0,
+          "height": 1.0,
+          "thickness": 0.18
+        },
+        {
+          "layer": "F.SilkS",
+          "text": "TRIG LED",
+          "x": 24.25,
+          "y": 54.6,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
       ]
     },
-    "J_PWR": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "-12V / RED STRIPE", "x": 24.25, "y": 31.4, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R1": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "TUNE B1k", "x": 11.75, "y": 7.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R2": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "ATTACK B5k", "x": 11.75, "y": 29.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R3": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "DECAY B250k", "x": 36.75, "y": 7.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R4": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "TUNE CV B100k", "x": 36.75, "y": 51.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R5": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "SNAPPY A100k", "x": 36.75, "y": 29.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R6": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 6.8, "y": 79.114, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R7": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "39k", "x": 6.8, "y": 88.114, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R8": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "33k", "x": 5.6, "y": 94.786, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R9": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10R", "x": 3.0, "y": 9.601, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R10": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10R", "x": 45.5, "y": 9.601, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R11": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 5.6, "y": 98.986, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R12": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 13.8, "y": 102.386, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R13": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 13.8, "y": 90.386, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R14": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "22k", "x": 13.8, "y": 98.386, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R15": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 14.6, "y": 66.814, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R16": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "120k", "x": 13.8, "y": 94.386, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R17": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 10.6, "y": 67.186, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R19": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10k", "x": 9.6, "y": 31.186, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R20": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1M", "x": 16.5, "y": 73.586, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R21": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 14.0, "y": 31.186, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R22": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "910k", "x": 7.5, "y": 27.586, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R23": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "470k", "x": 42.5, "y": 23.186, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R24": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "330R", "x": 11.8, "y": 27.586, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R25": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "470R", "x": 16.0, "y": 27.586, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R26": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 44.8, "y": 37.886, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R27": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1M", "x": 38.5, "y": 48.814, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R28": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "47k", "x": 33.5, "y": 26.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R29": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "22k", "x": 38.0, "y": 31.214, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R30": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "47k", "x": 38.0, "y": 26.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R31": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "47k", "x": 17.0, "y": 48.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R32": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "27k", "x": 7.5, "y": 48.75, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R33": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 11.75, "y": 41.414, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R34": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 16.5, "y": 86.986, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R35": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "22k", "x": 45.0, "y": 60.614, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R36": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 16.5, "y": 77.786, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R37": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 45.0, "y": 64.614, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R39": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10k", "x": 31.6, "y": 75.886, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R40": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 31.6, "y": 79.886, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R41": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "33k", "x": 31.6, "y": 83.886, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R42": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 42.8, "y": 83.886, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R43": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 9.5, "y": 51.786, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R44": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 14.2, "y": 51.786, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R45": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 31.2, "y": 97.386, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R46": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "100k", "x": 44.6, "y": 31.886, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R18A": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10k", "x": 13.8, "y": 70.986, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "J_PWR": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "-12V / RED STRIPE",
+          "x": 24.25,
+          "y": 31.4,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "TUNE B1k",
+          "x": 11.75,
+          "y": 7.8,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R2": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "ATTACK B5k",
+          "x": 11.75,
+          "y": 29.8,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R3": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "DECAY B250k",
+          "x": 36.75,
+          "y": 7.8,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R4": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "TUNE CV B100k",
+          "x": 36.75,
+          "y": 51.8,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R5": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "SNAPPY A100k",
+          "x": 36.75,
+          "y": 29.8,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R6": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 6.8,
+          "y": 79.114,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R7": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "39k",
+          "x": 6.8,
+          "y": 88.114,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R8": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "33k",
+          "x": 5.6,
+          "y": 94.786,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R9": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10R",
+          "x": 3.0,
+          "y": 9.601,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R10": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10R",
+          "x": 45.5,
+          "y": 9.601,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R11": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 5.6,
+          "y": 98.986,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R12": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 13.8,
+          "y": 102.386,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R13": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 13.8,
+          "y": 90.386,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R14": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "22k",
+          "x": 13.8,
+          "y": 98.386,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R15": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 14.6,
+          "y": 66.814,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R16": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "120k",
+          "x": 13.201,
+          "y": 94.356,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R17": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 10.6,
+          "y": 67.186,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R19": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10k",
+          "x": 9.6,
+          "y": 31.186,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R20": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1M",
+          "x": 16.5,
+          "y": 73.586,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R21": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 14.0,
+          "y": 31.186,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R22": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "910k",
+          "x": 7.5,
+          "y": 27.586,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R23": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "470k",
+          "x": 42.5,
+          "y": 23.186,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R24": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "330R",
+          "x": 11.8,
+          "y": 27.586,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R25": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "470R",
+          "x": 16.0,
+          "y": 27.586,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R26": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 44.8,
+          "y": 37.886,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R27": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1M",
+          "x": 38.5,
+          "y": 48.814,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R28": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "47k",
+          "x": 33.5,
+          "y": 26.75,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R29": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "22k",
+          "x": 37.398,
+          "y": 27.946,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R30": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "47k",
+          "x": 41.394,
+          "y": 20.755,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R31": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "47k",
+          "x": 17.0,
+          "y": 48.75,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R32": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "27k",
+          "x": 7.5,
+          "y": 48.75,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R33": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 11.75,
+          "y": 41.414,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R34": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 16.5,
+          "y": 86.986,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R35": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "22k",
+          "x": 45.0,
+          "y": 60.614,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R36": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 16.5,
+          "y": 77.786,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R37": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 45.0,
+          "y": 64.614,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R39": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10k",
+          "x": 31.6,
+          "y": 75.886,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R40": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 31.6,
+          "y": 79.886,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R41": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "33k",
+          "x": 31.6,
+          "y": 83.886,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R42": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 42.8,
+          "y": 83.886,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R43": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 9.5,
+          "y": 51.786,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R44": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 14.2,
+          "y": 51.786,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R45": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 31.2,
+          "y": 97.386,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R46": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "100k",
+          "x": 44.6,
+          "y": 31.886,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R18A": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10k",
+          "x": 13.8,
+          "y": 70.986,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
     "RV_NOISE": {
       "ref": null,
       "texts": [
-        {"layer": "B.SilkS", "text": "CW+", "x": 7.17, "y": 69.509, "deg": 0.0, "height": 0.8, "thickness": 0.15},
-        {"layer": "B.SilkS", "text": "NOISE 50k", "x": 7.13, "y": 75.04, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+        {
+          "layer": "B.SilkS",
+          "text": "CW+",
+          "x": 7.17,
+          "y": 69.509,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        },
+        {
+          "layer": "B.SilkS",
+          "text": "NOISE 50k",
+          "x": 7.13,
+          "y": 75.04,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
       ]
     },
-    "R_LED": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "1k", "x": 24.5, "y": 62.786, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R_LED_DIS": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "33k", "x": 28.2, "y": 63.214, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R_LED_F": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "15k", "x": 28.2, "y": 52.786, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "R_LED_G": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "10k", "x": 28.2, "y": 56.386, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "SW1": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "TRIG", "x": 12.1, "y": 50.78, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "TP1": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "TRIG_COMP_OUT", "x": 2.6, "y": 88.75, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
-    "TP2": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BODY_OUT", "x": 2.65, "y": 29.97, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
-    "TP3": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "DECAY_FB_OUT", "x": 47.21, "y": 31.18, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
-    "TP4": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "NOISE_AMP_OUT", "x": 2.6, "y": 63.25, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
-    "TP5": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "TRIG_PULSE", "x": 2.71, "y": 52.7, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
-    "TP6": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "SNAPPY_ENV", "x": 46.05, "y": 52.92, "deg": 90.0, "height": 0.8, "thickness": 0.15}]},
-    "TP7": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "HPF_OUT", "x": 46.02, "y": 74.96, "deg": 270.0, "height": 0.8, "thickness": 0.15}]},
-    "TP_GND": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "GND", "x": 21.15, "y": 3.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "TP_N12": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "-12V", "x": 28.5, "y": 3.0, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "TP_P12": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "+12V", "x": 13.0, "y": 1.8, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "U1": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "TL074H", "x": 24.118, "y": 84.731, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "U2": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "TL074H", "x": 24.382, "y": 42.269, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD1": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "5819", "x": 2.84, "y": 5.291, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD2": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "5819", "x": 45.66, "y": 5.291, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD3": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "4148", "x": 5.44, "y": 90.259, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD4": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BAT54S", "x": 31.2, "y": 90.744, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD5": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "4148", "x": 33.04, "y": 31.541, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD6": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BAT54S", "x": 28.2, "y": 40.356, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD7": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "4148", "x": 43.34, "y": 49.459, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD8": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "4148", "x": 3.04, "y": 36.059, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD9": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "4148", "x": 21.24, "y": 63.341, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD10": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "4148", "x": 9.64, "y": 58.859, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD11": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "4148", "x": 14.04, "y": 58.859, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VD_TCV": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BAT54S", "x": 16.5, "y": 81.044, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VT1": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BC858B", "x": 19.2, "y": 97.349, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VT2": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BC848B", "x": 6.4, "y": 63.549, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VT3": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BC848B", "x": 19.2, "y": 90.849, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VT4": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BC848B", "x": 33.33, "y": 54.63, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VT5": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BC858B", "x": 36.75, "y": 33.349, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "VT6": {"ref": null, "texts": [{"layer": "B.SilkS", "text": "BC848B", "x": 12.5, "y": 50.051, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
+    "R_LED": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 24.5,
+          "y": 62.786,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R_LED_DIS": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "33k",
+          "x": 28.2,
+          "y": 63.214,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R_LED_F": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "15k",
+          "x": 28.2,
+          "y": 52.786,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R_LED_G": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "10k",
+          "x": 28.2,
+          "y": 56.386,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "SW1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "TRIG",
+          "x": 12.1,
+          "y": 50.78,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "TRIG_COMP_OUT",
+          "x": 2.6,
+          "y": 88.75,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP2": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BODY_OUT",
+          "x": 2.65,
+          "y": 29.97,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP3": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "DECAY_FB_OUT",
+          "x": 47.21,
+          "y": 31.18,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP4": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "NOISE_AMP_OUT",
+          "x": 2.6,
+          "y": 63.25,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP5": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "TRIG_PULSE",
+          "x": 2.71,
+          "y": 52.7,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP6": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "SNAPPY_ENV",
+          "x": 46.05,
+          "y": 52.92,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP7": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "HPF_OUT",
+          "x": 46.02,
+          "y": 74.96,
+          "deg": 270.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP_GND": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "GND",
+          "x": 21.15,
+          "y": 3.0,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP_N12": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "-12V",
+          "x": 28.5,
+          "y": 3.0,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "TP_P12": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "+12V",
+          "x": 13.0,
+          "y": 1.8,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "U1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "TL074H",
+          "x": 24.118,
+          "y": 84.731,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "U2": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "TL074H",
+          "x": 24.382,
+          "y": 42.269,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "5819",
+          "x": 2.84,
+          "y": 5.291,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD2": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "5819",
+          "x": 45.66,
+          "y": 5.291,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD3": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 5.44,
+          "y": 90.259,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD4": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BAT54S",
+          "x": 31.2,
+          "y": 90.744,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD5": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 30.796,
+          "y": 26.735,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD6": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BAT54S",
+          "x": 28.2,
+          "y": 40.356,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD7": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 43.34,
+          "y": 49.459,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD8": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 3.04,
+          "y": 36.059,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD9": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 21.209,
+          "y": 63.616,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD10": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 9.64,
+          "y": 58.859,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD11": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 14.04,
+          "y": 58.859,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD_TCV": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BAT54S",
+          "x": 16.5,
+          "y": 81.044,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VT1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BC858B",
+          "x": 16.381,
+          "y": 101.026,
+          "deg": 90.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VT2": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BC848B",
+          "x": 6.4,
+          "y": 63.549,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VT3": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BC848B",
+          "x": 19.2,
+          "y": 90.849,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VT4": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BC848B",
+          "x": 33.33,
+          "y": 54.63,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VT5": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BC858B",
+          "x": 36.75,
+          "y": 38.64,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VT6": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BC848B",
+          "x": 12.5,
+          "y": 50.051,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
     "VT2_THT": {
       "ref": null,
       "texts": [
-        {"layer": "B.SilkS", "text": "BC548B", "x": 28.81, "y": 72.4, "deg": 0.0, "height": 0.8, "thickness": 0.15},
-        {"layer": "B.SilkS", "text": "VT2_THT", "x": 30.1, "y": 65.83, "deg": 0.0, "height": 0.8, "thickness": 0.15}
+        {
+          "layer": "B.SilkS",
+          "text": "BC548B",
+          "x": 28.81,
+          "y": 72.4,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        },
+        {
+          "layer": "B.SilkS",
+          "text": "VT2_THT",
+          "x": 30.1,
+          "y": 65.83,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
       ]
     },
-    "XS1": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "ACC", "x": 24.25, "y": 106.4, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "XS2": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "TUNE CV", "x": 11.75, "y": 89.4, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "XS3": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "SNAPPY CV", "x": 36.75, "y": 89.4, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "XS4": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "TRIG", "x": 9.75, "y": 106.4, "deg": 0.0, "height": 0.8, "thickness": 0.15}]},
-    "XS5": {"ref": null, "texts": [{"layer": "F.SilkS", "text": "OUT", "x": 38.75, "y": 106.4, "deg": 0.0, "height": 0.8, "thickness": 0.15}]}
+    "XS1": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "ACC",
+          "x": 24.25,
+          "y": 106.4,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "XS2": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "TUNE CV",
+          "x": 11.75,
+          "y": 89.4,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "XS3": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "SNAPPY CV",
+          "x": 36.75,
+          "y": 89.4,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "XS4": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "TRIG",
+          "x": 9.75,
+          "y": 106.4,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "XS5": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "F.SilkS",
+          "text": "OUT",
+          "x": 38.75,
+          "y": 106.4,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "R_LED_CHG": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "1k",
+          "x": 18.1,
+          "y": 65.3,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD13": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "4148",
+          "x": 20.5,
+          "y": 96.25,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD14": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BAT54",
+          "x": 20.847,
+          "y": 106.17,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    },
+    "VD15": {
+      "ref": null,
+      "texts": [
+        {
+          "layer": "B.SilkS",
+          "text": "BAT54",
+          "x": 33.42,
+          "y": 32.8,
+          "deg": 0.0,
+          "height": 0.8,
+          "thickness": 0.15
+        }
+      ]
+    }
   }
 }

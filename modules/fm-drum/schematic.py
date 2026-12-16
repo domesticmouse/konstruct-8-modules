@@ -200,6 +200,21 @@ def _place_zone_1_trigger_accent_led(
     b.wire(b.pin("R20", "2"), (124.46, 60.96), b.pin("VT6", "1"))
     b.wire(b.pin("VT6", "3"), (134.62, 50.80))
 
+    if getattr(b, "has_part", lambda _r: True)("VD23"):
+        b.place(
+            "VD23",
+            124.46,
+            74.93,
+            angle=270,
+            ref_offset=(-2.54, -1.27),
+            val_offset=(-2.54, 1.27),
+            ref_justify="right",
+            val_justify="right",
+        )
+        b.power("GND", 124.46, 82.55, angle=0)
+        b.wire((124.46, 60.96), b.pin("VD23", "1"))
+        b.wire(b.pin("VD23", "2"), (124.46, 82.55))
+
     b.place(
         "R27",
         134.62,
@@ -315,23 +330,53 @@ def _place_zone_1_trigger_accent_led(
     b.power("GND", 85.09, 111.76, angle=0)
     b.wire(b.pin("VT4", "3"), (85.09, 111.76))
 
-    b.place(
-        "R22",
-        96.52,
-        96.52,
-        angle=90,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire(b.pin("VT4", "2"), b.pin("R22", "1"))
-    b.wire(
-        b.pin("R22", "2"),
-        (100.33, 101.60),
-        (124.46, 101.60),
-        (124.46, 60.96),
-    )
+    if getattr(b, "has_part", lambda _r: True)("VD24"):
+        b.place(
+            "VD24",
+            93.98,
+            96.52,
+            angle=0,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.place(
+            "R22",
+            106.68,
+            96.52,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire(b.pin("VT4", "2"), b.pin("VD24", "1"))
+        b.wire(b.pin("VD24", "2"), b.pin("R22", "1"))
+        b.wire(
+            b.pin("R22", "2"),
+            (115.57, 96.52),
+            (115.57, 60.96),
+            (124.46, 60.96),
+        )
+    else:
+        b.place(
+            "R22",
+            96.52,
+            96.52,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire(b.pin("VT4", "2"), b.pin("R22", "1"))
+        b.wire(
+            b.pin("R22", "2"),
+            (100.33, 101.60),
+            (124.46, 101.60),
+            (124.46, 60.96),
+        )
 
     # Pre-buffered 2-BJT high-side LED driver (VT15 -> VD_LED -> C_LED/R_LED_DIS -> VT14)
     b.place(
@@ -1603,31 +1648,68 @@ def _place_zone_4_decay_vca_output(
     b.wire(b.pin("R6", "3"), (196.85, 186.69), b.pin("R55", "1"))
     b.wire(b.pin("R55", "2"), (196.85, 200.66))
 
-    b.place(
-        "R57",
-        207.01,
-        186.69,
-        angle=90,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire((196.85, 186.69), b.pin("R57", "1"))
+    if getattr(b, "has_part", lambda _r: True)("VD25"):
+        b.place(
+            "R57",
+            203.20,
+            186.69,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire((196.85, 186.69), b.pin("R57", "1"))
+        b.place(
+            "VD25",
+            213.36,
+            186.69,
+            angle=180,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire(b.pin("R57", "2"), b.pin("VD25", "2"))
+        b.place(
+            "VT13",
+            222.25,
+            196.85,
+            angle=180,
+            ref_offset=(2.54, -5.08),
+            val_offset=(2.54, -2.54),
+            ref_justify="left",
+            val_justify="left",
+        )
+        b.wire(b.pin("VD25", "1"), (219.71, 186.69), b.pin("VT13", "2"))
+        b.power("GND", 219.71, 204.47, angle=0)
+        b.wire(b.pin("VT13", "3"), (219.71, 204.47))
+    else:
+        b.place(
+            "R57",
+            207.01,
+            186.69,
+            angle=90,
+            ref_offset=(0.0, -3.81),
+            val_offset=(0.0, 3.81),
+            ref_justify="center",
+            val_justify="center",
+        )
+        b.wire((196.85, 186.69), b.pin("R57", "1"))
 
-    b.place(
-        "VT13",
-        215.90,
-        196.85,
-        angle=180,
-        ref_offset=(2.54, -5.08),
-        val_offset=(2.54, -2.54),
-        ref_justify="left",
-        val_justify="left",
-    )
-    b.wire(b.pin("R57", "2"), (213.36, 186.69), b.pin("VT13", "2"))
-    b.power("GND", 213.36, 204.47, angle=0)
-    b.wire(b.pin("VT13", "3"), (213.36, 204.47))
+        b.place(
+            "VT13",
+            215.90,
+            196.85,
+            angle=180,
+            ref_offset=(2.54, -5.08),
+            val_offset=(2.54, -2.54),
+            ref_justify="left",
+            val_justify="left",
+        )
+        b.wire(b.pin("R57", "2"), (213.36, 186.69), b.pin("VT13", "2"))
+        b.power("GND", 213.36, 204.47, angle=0)
+        b.wire(b.pin("VT13", "3"), (213.36, 204.47))
 
     # DECAY CV jack XS4 -> R59 -> VD_DCV -> VT13.1
     b.place(
@@ -1679,7 +1761,7 @@ def _place_zone_4_decay_vca_output(
         (209.55, 220.98),
         b.pin("VD_DCV", "3"),
     )
-    b.wire((209.55, 220.98), (223.52, 220.98), (223.52, 196.85), b.pin("VT13", "1"))
+    b.wire((209.55, 220.98), (229.87, 220.98), (229.87, 196.85), b.pin("VT13", "1"))
 
     # Bipolar +-DECAY_ENV_BUF null: U2B -> TP7 -> R66 -> U2C (R67) -> R61 -> R56 -> VCA_SUM
     b.place(

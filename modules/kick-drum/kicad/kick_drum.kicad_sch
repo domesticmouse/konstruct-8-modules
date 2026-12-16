@@ -3641,7 +3641,7 @@
     (property "SKiDL Tag" "SW2"
       (at 35.56 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:899"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:921"
       (at 35.56 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4010,7 +4010,7 @@
     (property "SKiDL Tag" "XS1"
       (at 27.94 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:679"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:701"
       (at 27.94 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -4385,7 +4385,7 @@
     (property "SKiDL Tag" "U1"
       (at 101.6 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:544"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:566"
       (at 101.6 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "12"
@@ -4588,7 +4588,7 @@
     (property "SKiDL Tag" "TP1"
       (at 111.76 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 111.76 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4831,7 +4831,7 @@
     (property "SKiDL Tag" "VT2"
       (at 130.81 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:459"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:481"
       (at 130.81 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4913,7 +4913,7 @@
     (property "SKiDL Tag" "TP5"
       (at 137.16 71.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 137.16 71.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4965,7 +4965,7 @@
     (property "SKiDL Tag" "XS2"
       (at 27.94 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:679"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:701"
       (at 27.94 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -5165,7 +5165,7 @@
     (property "SKiDL Tag" "VD3"
       (at 64.77 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:426"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:448"
       (at 64.77 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5272,7 +5272,7 @@
     (property "SKiDL Tag" "VT1"
       (at 81.28 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:496"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:518"
       (at 81.28 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5310,7 +5310,7 @@
       (uuid c06274d3-2fee-5a47-bbef-be5b66e2b811))
     (instances (project "kick_drum" (path "/2d862f5b-c444-56ce-acd9-69f14a5dfa2e" (reference "#PWR018") (unit 1)))))
   (symbol
-    (lib_id "Device:D")
+    (lib_id "Device:D_Schottky")
     (at 96.52 129.54 0)
     (unit 1)
     (exclude_from_sim no)
@@ -5321,7 +5321,7 @@
     (property "Reference" "VD14"
       (at 96.52 125.73 0)
       (effects (font (size 1.27 1.27))))
-    (property "Value" "1N4148WS"
+    (property "Value" "BAT54WS"
       (at 96.52 133.35 0)
       (effects (font (size 1.27 1.27))))
     (property "Footprint" "Diode_SMD:D_SOD-323"
@@ -5330,25 +5330,28 @@
     (property "Datasheet" ""
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Description" "Diode"
+    (property "Description" "Schottky diode"
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C2128"
+    (property "LCSC" "C12744"
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "1N4148WS"
+    (property "MPN" "LBAT54HT1G"
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "Jiangsu Changjing"
+    (property "Manufacturer" "LRC"
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Basic"
+    (property "JLCPCB_Class" "Extended"
+      (at 96.52 129.54 0)
+      (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Notes" "30V 200mA small-signal SOD-323 Schottky (I_R ~0.05uA typ @ 5-12V); Alt: BAT54WS (C2919746)"
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD14"
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:413"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:426"
       (at 96.52 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5569,7 +5572,7 @@
     (property "SKiDL Tag" "SW1"
       (at 196.85 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:803"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:825"
       (at 196.85 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5742,7 +5745,7 @@
     (property "SKiDL Tag" "R5"
       (at 217.17 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:737"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:759"
       (at 217.17 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5793,10 +5796,10 @@
     (property "Reference" "VD15"
       (at 219.71 90.17 270)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Value" "B5819W"
+    (property "Value" "BAT54WS"
       (at 219.71 92.71 270)
       (effects (font (size 1.27 1.27)) (justify left)))
-    (property "Footprint" "Diode_SMD:D_SOD-123"
+    (property "Footprint" "Diode_SMD:D_SOD-323"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" ""
@@ -5805,25 +5808,25 @@
     (property "Description" "Schottky diode"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "LCSC" "C8598"
+    (property "LCSC" "C12744"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "B5819W SL"
+    (property "MPN" "LBAT54HT1G"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Manufacturer" "Jiangsu Changjing"
+    (property "Manufacturer" "LRC"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "JLCPCB_Class" "Basic"
+    (property "JLCPCB_Class" "Extended"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Notes" "Alt: D_SOD-323 B5819WS (C22624)"
+    (property "Notes" "30V 200mA small-signal SOD-323 Schottky (I_R ~0.05uA typ @ 5-12V); Alt: BAT54WS (C2919746)"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "SKiDL Tag" "VD15"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:369"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:426"
       (at 217.17 91.44 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5874,7 +5877,7 @@
     (property "SKiDL Tag" "VT3"
       (at 214.63 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:496"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:518"
       (at 214.63 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5956,7 +5959,7 @@
     (property "SKiDL Tag" "XS3"
       (at 167.64 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:679"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:701"
       (at 167.64 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -6109,7 +6112,7 @@
     (property "SKiDL Tag" "VD5"
       (at 200.66 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:426"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:448"
       (at 200.66 132.08 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6216,7 +6219,7 @@
     (property "SKiDL Tag" "R3"
       (at 220.98 135.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:737"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:759"
       (at 220.98 135.89 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6324,7 +6327,7 @@
     (property "SKiDL Tag" "VT4"
       (at 226.06 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:459"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:481"
       (at 226.06 45.72 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6406,7 +6409,7 @@
     (property "SKiDL Tag" "TP4"
       (at 237.49 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 237.49 33.02 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6669,7 +6672,7 @@
     (property "SKiDL Tag" "VT5"
       (at 259.08 71.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:459"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:481"
       (at 259.08 71.12 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6768,7 +6771,7 @@
     (property "SKiDL Tag" "R4"
       (at 261.62 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:737"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:759"
       (at 261.62 101.6 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6877,7 +6880,7 @@
     (property "SKiDL Tag" "U1"
       (at 358.14 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:544"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:566"
       (at 358.14 58.42 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "5"
@@ -7050,7 +7053,7 @@
     (property "SKiDL Tag" "R1"
       (at 358.14 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:737"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:759"
       (at 358.14 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7134,7 +7137,7 @@
     (property "SKiDL Tag" "TP3"
       (at 375.92 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 375.92 50.8 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7351,7 +7354,7 @@
     (property "SKiDL Tag" "U1"
       (at 358.14 115.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:544"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:566"
       (at 358.14 115.57 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7547,7 +7550,7 @@
     (property "SKiDL Tag" "TP2"
       (at 386.08 107.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 386.08 107.95 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7595,7 +7598,7 @@
     (property "SKiDL Tag" "R2"
       (at 337.82 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:737"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:759"
       (at 337.82 129.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7750,7 +7753,7 @@
     (property "SKiDL Tag" "R6"
       (at 288.29 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:737"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:759"
       (at 288.29 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -7906,7 +7909,7 @@
     (property "SKiDL Tag" "U1"
       (at 325.12 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:544"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:566"
       (at 325.12 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "8"
@@ -8173,7 +8176,7 @@
     (property "SKiDL Tag" "R7"
       (at 327.66 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:737"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:759"
       (at 327.66 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8257,7 +8260,7 @@
     (property "SKiDL Tag" "TP6"
       (at 351.79 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 351.79 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8355,7 +8358,7 @@
     (property "SKiDL Tag" "XS4"
       (at 386.08 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:679"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:701"
       (at 386.08 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "S"
@@ -8438,7 +8441,7 @@
     (property "SKiDL Tag" "J_PWR"
       (at 30.48 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:659"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:681"
       (at 30.48 203.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -8782,7 +8785,7 @@
     (property "SKiDL Tag" "U1"
       (at 116.84 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:544"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:566"
       (at 116.84 210.82 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "4"
@@ -9342,7 +9345,7 @@
     (property "SKiDL Tag" "TP_P12"
       (at 35.56 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 35.56 261.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9420,7 +9423,7 @@
     (property "SKiDL Tag" "TP_N12"
       (at 60.96 256.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 60.96 256.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9498,7 +9501,7 @@
     (property "SKiDL Tag" "TP_GND"
       (at 86.36 256.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:986"
       (at 86.36 256.54 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -9647,7 +9650,7 @@
     (property "SKiDL Tag" "VT7"
       (at 190.5 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:459"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:481"
       (at 190.5 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10043,7 +10046,7 @@
     (property "SKiDL Tag" "VT6"
       (at 241.3 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:496"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:518"
       (at 241.3 213.36 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -10219,7 +10222,7 @@
     (property "SKiDL Tag" "D_TRIG"
       (at 243.84 243.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:919"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:941"
       (at 243.84 243.84 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"

@@ -13,6 +13,7 @@ from .parts import (
     c_film_wima,
     d_1n4148w,
     d_bat54s,
+    d_schottky_bat54ws,
     jack_mono_switched,
     pot_9mm,
     q_bc848b,
@@ -243,6 +244,7 @@ def decay_envelope(
     env_chg: Net,
     vca_out: Net,
     *,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -281,7 +283,14 @@ def decay_envelope(
     r4[1] += env_cap
     r4[2] += decay_pot_bot
     r4[3] += decay_pot_bot
-    r41[1, 2] += decay_pot_bot, decay_emit
+    if protect_bjt_vebo:
+        decay_emit_r = scoped_net("DECAY_EMIT_R", np)
+        vd15 = d_schottky_bat54ws(ref=r("vd15", "VD15"))
+        r41[1, 2] += decay_pot_bot, decay_emit_r
+        vd15["A"] += decay_emit_r
+        vd15["K"] += decay_emit
+    else:
+        r41[1, 2] += decay_pot_bot, decay_emit
     vt5["E"] += decay_emit
     vt5["C"] += gnd
     vt5["B"] += decay_cv_base
@@ -397,6 +406,7 @@ def hi_hat_voice(
     acc_tip_out: Net | None = None,
     audio_out_pre: Net | None = None,
     include_manual_button: bool = True,
+    protect_bjt_vebo: bool = True,
     ref_prefix: str = "",
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
@@ -470,6 +480,7 @@ def hi_hat_voice(
         acc_norm_in=acc_norm_in,
         acc_tip_out=acc_tip_out,
         include_manual_button=include_manual_button,
+        protect_bjt_vebo=protect_bjt_vebo,
         ref_prefix=ref_prefix,
         net_prefix=np,
         refs=trigger_refs,
@@ -522,6 +533,7 @@ def hi_hat_voice(
         gnd,
         trig_pulse,
         vca_out,
+        protect_bjt_vebo=protect_bjt_vebo,
         ref_prefix=ref_prefix,
         net_prefix=np,
         refs=refs,
