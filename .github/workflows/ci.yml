@@ -32,3 +32,148 @@ jobs:
 
       - name: Verify static verification site build
         run: python docs/verification/build_site.py --out _site
+
+  kicad-erc-drc:
+    name: KiCad 10 ERC & DRC
+    runs-on: ubuntu-latest
+    container:
+      image: kicad/kicad:10.0.1
+      # kicad/kicad defaults to UID 1000 (kicad), which cannot write to GitHub Actions'
+      # runner-owned (UID 1001) /__w/_temp/_runner_file_commands files.
+      options: --user 0:0
+      env:
+        # Preserve the image's pre-populated ~/.config/kicad/10.0 global sym/fp-lib-tables
+        # instead of GitHub Actions' empty /github/home.
+        HOME: /home/kicad
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify KiCad CLI version and global library tables
+        run: |
+          kicad-cli --version
+          cfg_dir="$HOME/.config/kicad/10.0"
+          mkdir -p "$cfg_dir"
+          for tbl in sym-lib-table fp-lib-table; do
+            if [ ! -f "$cfg_dir/$tbl" ] && [ -f "/usr/share/kicad/template/$tbl" ]; then
+              cp "/usr/share/kicad/template/$tbl" "$cfg_dir/$tbl"
+            fi
+          done
+          ls -la "$cfg_dir"
+
+      - name: Run ERC and DRC across all 8 KiCad projects
+        id: kicad_check
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          # Explicit (name, root_sch_or_None, pcb) list so hierarchical child sheets
+          # are never passed to `sch erc` and future panel PCBs can set sch=None.
+          PROJECTS = [
+              ("fm-drum", "modules/fm-drum/kicad/fm_drum.kicad_sch", "modules/fm-drum/kicad/fm_drum.kicad_pcb"),
+              ("kick-drum", "modules/kick-drum/kicad/kick_drum.kicad_sch", "modules/kick-drum/kicad/kick_drum.kicad_pcb"),
+              ("snare-drum", "modules/snare-drum/kicad/snare_drum.kicad_sch", "modules/snare-drum/kicad/snare_drum.kicad_pcb"),
+              ("hi-hat", "modules/hi-hat/kicad/hi_hat.kicad_sch", "modules/hi-hat/kicad/hi_hat.kicad_pcb"),
+              ("output-mixer-2", "modules/output-mixer-2/kicad/output_mixer_2.kicad_sch", "modules/output-mixer-2/kicad/output_mixer_2.kicad_pcb"),
+              ("combined-unit", "modules/combined-unit/kicad/combined_unit.kicad_sch", "modules/combined-unit/kicad/combined_unit.kicad_pcb"),
+              ("drum-sequencer", "modules/drum-sequencer/kicad/drum_sequencer.kicad_sch", "modules/drum-sequencer/kicad/drum_sequencer.kicad_pcb"),
+              ("drum-sequencer-riser", "modules/drum-sequencer/kicad_riser/drum_sequencer_riser.kicad_sch", "modules/drum-sequencer/kicad_riser/drum_sequencer_riser.kicad_pcb"),
+          ]
+
+          out_dir = Path("ci-kicad-reports")
+          out_dir.mkdir(exist_ok=True)
+
+          rows = [
+              "## KiCad 10 ERC & DRC Summary",
+              "",
+              "| Project | ERC Violations | DRC Violations | Unconnected | Status |",
+              "|---|---:|---:|---:|---|",
+          ]
+          failed = False
+
+          for name, sch, pcb in PROJECTS:
+              erc_count = "N/A"
+              erc_ok = True
+              if sch:
+                  erc_out = out_dir / f"{name}_erc.json"
+                  res = subprocess.run(
+                      [
+                          "kicad-cli", "sch", "erc",
+                          "--severity-all",
+                          "--exit-code-violations",
+                          "--format", "json",
+                          "--output", str(erc_out),
+                          sch,
+                      ],
+                      capture_output=True,
+                      text=True,
+                  )
+                  if res.returncode != 0:
+                      erc_ok = False
+                      failed = True
+                  if erc_out.is_file():
+                      data = json.loads(erc_out.read_text(encoding="utf-8"))
+                      violations = [v for s in data.get("sheets", []) for v in s.get("violations", [])]
+                      erc_count = str(len(violations))
+                      for v in violations[:10]:
+                          print(f"::error file={sch}::ERC [{v.get('severity')}] {v.get('type')}: {v.get('description')}")
+                  else:
+                      erc_count = f"err({res.returncode})"
+                      print(f"::error file={sch}::kicad-cli sch erc failed: {res.stderr.strip()}")
+
+              drc_out = out_dir / f"{name}_drc.json"
+              res = subprocess.run(
+                  [
+                      "kicad-cli", "pcb", "drc",
+                      "--severity-all",
+                      "--refill-zones",
+                      "--exit-code-violations",
+                      "--format", "json",
+                      "--output", str(drc_out),
+                      pcb,
+                  ],
+                  capture_output=True,
+                  text=True,
+              )
+              drc_ok = res.returncode == 0
+              if not drc_ok:
+                  failed = True
+              if drc_out.is_file():
+                  data = json.loads(drc_out.read_text(encoding="utf-8"))
+                  v_list = data.get("violations", [])
+                  u_list = data.get("unconnected_items", [])
+                  drc_count = str(len(v_list))
+                  unconn_count = str(len(u_list))
+                  for v in v_list[:10]:
+                      print(f"::error file={pcb}::DRC [{v.get('severity')}] {v.get('type')}: {v.get('description')}")
+                  for u in u_list[:10]:
+                      print(f"::error file={pcb}::DRC unconnected: {u.get('description')}")
+              else:
+                  drc_count = f"err({res.returncode})"
+                  unconn_count = "-"
+                  print(f"::error file={pcb}::kicad-cli pcb drc failed: {res.stderr.strip()}")
+
+              status = "PASS" if (erc_ok and drc_ok) else "FAIL"
+              rows.append(f"| `{name}` | {erc_count} | {drc_count} | {unconn_count} | **{status}** |")
+
+          summary_text = "\n".join(rows) + "\n"
+          print(summary_text)
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as fh:
+                  fh.write(summary_text)
+
+          sys.exit(1 if failed else 0)
+          PY
+
+      - name: Upload ERC/DRC JSON reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kicad-erc-drc-reports
+          path: ci-kicad-reports/
+          retention-days: 14
