@@ -38,6 +38,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: kicad/kicad:10.0.1
+      # kicad/kicad defaults to UID 1000 (kicad), which cannot write to GitHub Actions'
+      # runner-owned (UID 1001) /__w/_temp/_runner_file_commands files.
+      options: --user 0:0
       env:
         # Preserve the image's pre-populated ~/.config/kicad/10.0 global sym/fp-lib-tables
         # instead of GitHub Actions' empty /github/home.
