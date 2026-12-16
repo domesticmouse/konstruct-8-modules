@@ -333,110 +333,125 @@ def _place_zone_1_trigger_accent_led(
         (124.46, 60.96),
     )
 
-    # LED driver: TRIG_ACC_PULSE -> R_LED_CHG -> VD_LED -> C_LED / R_LED_TOP / R_LED_BOT -> VT14
-    b.wire((19.05, 127.00), (31.75, 127.00))
-    b.label("TRIG_ACC_PULSE", 19.05, 127.00, justify="left bottom")
-
+    # Pre-buffered 2-BJT high-side LED driver (VT15 -> VD_LED -> C_LED/R_LED_DIS -> VT14)
     b.place(
         "R_LED_CHG",
-        35.56,
-        127.00,
+        25.40,
+        132.08,
         angle=90,
         ref_offset=(0.0, -3.81),
         val_offset=(0.0, 3.81),
         ref_justify="center",
         val_justify="center",
     )
-    b.place(
-        "VD_LED",
-        46.99,
-        127.00,
-        angle=180,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire(b.pin("R_LED_CHG", "2"), b.pin("VD_LED", "2"))
-
-    b.place(
-        "C_LED",
-        55.88,
-        134.62,
-        angle=0,
-        ref_offset=(2.54, -1.27),
-        val_offset=(2.54, 1.27),
-    )
-    b.power("GND", 55.88, 140.97, angle=0)
-    b.wire(b.pin("VD_LED", "1"), (55.88, 127.00), b.pin("C_LED", "1"))
-    b.wire(b.pin("C_LED", "2"), (55.88, 140.97))
-
-    b.place(
-        "R_LED_TOP",
-        67.31,
-        127.00,
-        angle=90,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire((55.88, 127.00), b.pin("R_LED_TOP", "1"))
+    b.wire((19.05, 132.08), b.pin("R_LED_CHG", "1"))
+    b.label("TRIG_ACC_PULSE", 19.05, 132.08, justify="left bottom")
 
     b.place(
         "R_LED_BOT",
-        76.20,
-        134.62,
+        33.02,
+        138.43,
         angle=0,
-        ref_offset=(2.54, -1.27),
-        val_offset=(2.54, 1.27),
-    )
-    b.power("GND", 76.20, 140.97, angle=0)
-    b.wire(b.pin("R_LED_TOP", "2"), (76.20, 127.00), b.pin("R_LED_BOT", "1"))
-    b.wire(b.pin("R_LED_BOT", "2"), (76.20, 140.97))
-
-    b.place(
-        "VT14",
-        93.98,
-        127.00,
-        angle=0,
-        ref_offset=(-2.54, -6.35),
-        val_offset=(-2.54, -3.81),
+        ref_offset=(-2.54, -1.27),
+        val_offset=(-2.54, 1.27),
         ref_justify="right",
         val_justify="right",
     )
-    b.wire((76.20, 127.00), b.pin("VT14", "1"))
+    b.power("GND", 33.02, 143.51, angle=0)
+    b.wire(b.pin("R_LED_CHG", "2"), (33.02, 132.08), b.pin("R_LED_BOT", "1"))
+    b.wire(b.pin("R_LED_BOT", "2"), (33.02, 143.51))
 
-    b.place("R_LED_E", 96.52, 134.62, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    b.power("GND", 96.52, 140.97, angle=0)
-    b.wire(b.pin("VT14", "2"), b.pin("R_LED_E", "1"))
-    b.wire(b.pin("R_LED_E", "2"), (96.52, 140.97))
+    b.place(
+        "VT15",
+        43.18,
+        132.08,
+        angle=0,
+        ref_offset=(3.81, -1.27),
+        val_offset=(3.81, 1.27),
+    )
+    b.wire((33.02, 132.08), b.pin("VT15", "1"))
+
+    b.place("R_LED_BE", 45.72, 138.43, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 45.72, 143.51, angle=0)
+    b.wire(b.pin("VT15", "2"), b.pin("R_LED_BE", "1"))
+    b.wire(b.pin("R_LED_BE", "2"), (45.72, 143.51))
+
+    b.place(
+        "R_LED_BC",
+        45.72,
+        118.11,
+        angle=0,
+        ref_offset=(-2.54, -1.27),
+        val_offset=(-2.54, 1.27),
+        ref_justify="right",
+        val_justify="right",
+    )
+    b.power("+12V", 45.72, 111.76, angle=0)
+    b.wire((45.72, 111.76), b.pin("R_LED_BC", "1"))
+    b.wire(b.pin("R_LED_BC", "2"), b.pin("VT15", "3"))
+
+    b.place(
+        "VD_LED",
+        59.69,
+        125.73,
+        angle=0,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((45.72, 125.73), b.pin("VD_LED", "1"))
+
+    b.place("C_LED", 73.66, 118.11, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 73.66, 111.76, angle=0)
+    b.wire((73.66, 111.76), b.pin("C_LED", "1"))
+    b.wire(b.pin("VD_LED", "2"), (73.66, 125.73), b.pin("C_LED", "2"))
+
+    b.place("R_LED_DIS", 86.36, 118.11, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 86.36, 111.76, angle=0)
+    b.wire((86.36, 111.76), b.pin("R_LED_DIS", "1"))
+    b.wire((73.66, 125.73), (86.36, 125.73), b.pin("R_LED_DIS", "2"))
+
+    b.place(
+        "VT14",
+        99.06,
+        125.73,
+        mirror="x",
+        ref_offset=(3.81, -1.27),
+        val_offset=(3.81, 1.27),
+    )
+    b.wire((86.36, 125.73), b.pin("VT14", "1"))
+
+    b.place("R_LED_E", 101.60, 118.11, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 101.60, 111.76, angle=0)
+    b.wire((101.60, 111.76), b.pin("R_LED_E", "1"))
+    b.wire(b.pin("R_LED_E", "2"), b.pin("VT14", "2"))
+
+    b.place(
+        "R_LED_C",
+        114.30,
+        134.62,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire(b.pin("VT14", "3"), (101.60, 134.62), b.pin("R_LED_C", "1"))
 
     b.place(
         "D_TRIG",
-        121.92,
-        121.92,
-        angle=0,
+        129.54,
+        134.62,
+        angle=180,
         ref_offset=(0.0, -5.08),
         val_offset=(0.0, 3.81),
         ref_justify="center",
         val_justify="center",
     )
-    b.wire(b.pin("VT14", "3"), (96.52, 121.92), b.pin("D_TRIG", "1"))
-
-    b.place(
-        "R_LED_C",
-        134.62,
-        121.92,
-        angle=270,
-        ref_offset=(0.0, -3.81),
-        val_offset=(0.0, 3.81),
-        ref_justify="center",
-        val_justify="center",
-    )
-    b.wire(b.pin("D_TRIG", "2"), b.pin("R_LED_C", "2"))
-    b.power("+12V", 144.78, 115.57, angle=0)
-    b.wire(b.pin("R_LED_C", "1"), (144.78, 121.92), (144.78, 115.57))
+    b.power("GND", 139.70, 140.97, angle=0)
+    b.wire(b.pin("R_LED_C", "2"), b.pin("D_TRIG", "2"))
+    b.wire(b.pin("D_TRIG", "1"), (139.70, 134.62), (139.70, 140.97))
 
 
 def _place_zone_2_pitch_and_vcos(b: SchematicBuilder) -> None:

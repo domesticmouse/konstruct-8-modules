@@ -61,6 +61,9 @@ _HIHAT_TRIGGER_DEFAULTS: dict[str, str] = {
 
 _HIHAT_LED_DEFAULTS: dict[str, str] = {
     "r35": "R_LED_CHG",
+    "vt_buf": "VT8",
+    "r_buf_e": "R_LED_BE",
+    "r_buf_c": "R_LED_BC",
     "vd12": "VD11",
     "c14": "C_LED",
     "r36": "R_LED_DIS",
@@ -482,11 +485,6 @@ def hi_hat_voice(
         trig_pulse,
         vp,
         gnd,
-        c_led_val="330nF",
-        r_dis_val="330k",
-        r_col_val="330R",
-        r_emit_val="470R",
-        r_chg_val="100R",
         ref_prefix=ref_prefix,
         net_prefix=np,
         refs=led_refs,

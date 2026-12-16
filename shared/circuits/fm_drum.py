@@ -4,17 +4,15 @@ import builtins
 
 from skidl import Net, subcircuit
 
-from .blocks import resolve_ref, resolve_tp_ref, scoped_net
+from .blocks import led_indicator, resolve_ref, resolve_tp_ref, scoped_net
 from .parts import (
     c_0603_x7r,
     c_0805_c0g,
-    c_0805_x7r,
     c_1206_x7r,
     c_film_wima,
     d_1n4148w,
     d_bat54s,
     jack_mono_switched,
-    led_3mm,
     pot_9mm,
     q_bc848b,
     q_bc858b,
@@ -159,6 +157,22 @@ def fm_trigger_accent(
         tp_acc[1] += trig_acc_pulse
 
 
+_FM_LED_DEFAULTS: dict[str, str] = {
+    "r35": "R_LED_CHG",
+    "r_buf_b2": "R_LED_BOT",
+    "vt_buf": "VT15",
+    "r_buf_e": "R_LED_BE",
+    "r_buf_c": "R_LED_BC",
+    "vd12": "VD_LED",
+    "c14": "C_LED",
+    "r36": "R_LED_DIS",
+    "vt6": "VT14",
+    "r37": "R_LED_E",
+    "r38": "R_LED_C",
+    "d_trig": "D_TRIG",
+}
+
+
 @subcircuit
 def fm_led_driver(
     trig_acc_pulse: Net,
@@ -169,42 +183,29 @@ def fm_led_driver(
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
 ) -> None:
-    """Zero-load ~29 ms stretched VT14 BC848B current-sink Trigger/Accent LED driver."""
+    """Pre-buffered 2-BJT high-side Trigger/Accent LED stretcher (<0.4% TRIG_ACC_PULSE load)."""
     np = ref_prefix if net_prefix is None else net_prefix
-
-    def r(key: str, default_ref: str) -> str:
-        return resolve_ref(key, default_ref, ref_prefix=ref_prefix, refs=refs)
-
-    led_chg = scoped_net("LED_CHG", np)
-    led_env = scoped_net("LED_ENV", np)
-    led_base = scoped_net("LED_BASE", np)
-    led_emit = scoped_net("LED_EMIT", np)
-    led_cath = scoped_net("LED_CATH", np)
-    led_anode = scoped_net("LED_ANODE", np)
-
-    r_led_chg = r_0603("100R", ref=r("r_led_chg", "R_LED_CHG"))
-    vd_led = d_1n4148w(ref=r("vd_led", "VD_LED"))
-    c_led = c_0805_x7r("1uF", ref=r("c_led", "C_LED"))
-    r_led_top = r_0603("10k", ref=r("r_led_top", "R_LED_TOP"))
-    r_led_bot = r_0603("22k", ref=r("r_led_bot", "R_LED_BOT"))
-    vt14 = q_bc848b(ref=r("vt14", "VT14"))
-    r_led_e = r_0603("560R", ref=r("r_led_e", "R_LED_E"))
-    r_led_c = r_0603("220R", ref=r("r_led_c", "R_LED_C"))
-    d_trig = led_3mm("TRIG", ref=r("d_trig", "D_TRIG"))
-
-    r_led_chg[1, 2] += trig_acc_pulse, led_chg
-    vd_led["A"] += led_chg
-    vd_led["K"] += led_env
-    c_led[1, 2] += led_env, gnd
-    r_led_top[1, 2] += led_env, led_base
-    r_led_bot[1, 2] += led_base, gnd
-    vt14["B"] += led_base
-    vt14["E"] += led_emit
-    r_led_e[1, 2] += led_emit, gnd
-    vt14["C"] += led_cath
-    d_trig["K"] += led_cath
-    d_trig["A"] += led_anode
-    r_led_c[1, 2] += vp, led_anode
+    led_refs = {
+        key: resolve_ref(key, default_ref, ref_prefix=ref_prefix, refs=refs)
+        for key, default_ref in _FM_LED_DEFAULTS.items()
+    }
+    led_indicator(
+        trig_acc_pulse,
+        vp,
+        gnd,
+        r_b1_val="10k",
+        r_b2_val="22k",
+        r_buf_e_val="100R",
+        r_buf_c_val="560R",
+        c_led_val="100nF",
+        r_dis_val="1M",
+        r_emit_val="1k",
+        r_col_val="220R",
+        ref_prefix=ref_prefix,
+        net_prefix=np,
+        refs=led_refs,
+        tag=f"{np}led_indicator",
+    )
 
 
 @subcircuit

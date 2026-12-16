@@ -1938,7 +1938,7 @@
     (property "Footprint" "Connector_IDC:IDC-Header_2x05_P2.54mm_Vertical"
       (at 33.02 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 33.02 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Generic connector, double row, 02x05, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
@@ -1965,7 +1965,7 @@
     (property "SKiDL Tag" "J_PWR"
       (at 33.02 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:561"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:659"
       (at 33.02 76.2 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2034,7 +2034,7 @@
     (property "Footprint" "Diode_SMD:D_SMA"
       (at 58.42 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 58.42 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Schottky diode"
@@ -2058,7 +2058,7 @@
     (property "SKiDL Tag" "VD_PWR_POS"
       (at 58.42 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:382"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:391"
       (at 58.42 55.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2084,7 +2084,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -2108,7 +2108,7 @@
     (property "SKiDL Tag" "C_BULK_P"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:312"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:321"
       (at 74.93 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2161,7 +2161,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -2182,7 +2182,7 @@
     (property "SKiDL Tag" "C_ENT_P"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 88.9 66.04 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2262,7 +2262,7 @@
     (property "Footprint" "Diode_SMD:D_SMA"
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Schottky diode"
@@ -2286,7 +2286,7 @@
     (property "SKiDL Tag" "VD_PWR_NEG"
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:382"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:391"
       (at 58.42 114.3 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2312,7 +2312,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -2336,7 +2336,7 @@
     (property "SKiDL Tag" "C_BULK_N"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:312"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:321"
       (at 74.93 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2389,7 +2389,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -2410,7 +2410,7 @@
     (property "SKiDL Tag" "C_ENT_N"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 88.9 104.14 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2490,7 +2490,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 33.02 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 33.02 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -2517,7 +2517,7 @@
     (property "SKiDL Tag" "TP_P12_RAW"
       (at 33.02 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 33.02 154.94 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2541,7 +2541,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 33.02 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 33.02 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -2568,7 +2568,7 @@
     (property "SKiDL Tag" "TP_N12_RAW"
       (at 33.02 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 33.02 187.96 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2592,7 +2592,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 33.02 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 33.02 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -2619,7 +2619,7 @@
     (property "SKiDL Tag" "TP_GND_L"
       (at 33.02 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 33.02 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2697,7 +2697,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 76.2 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 76.2 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -2724,7 +2724,7 @@
     (property "SKiDL Tag" "TP_GND_R"
       (at 76.2 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 76.2 223.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2775,7 +2775,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 165.1 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 165.1 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -2799,7 +2799,7 @@
     (property "SKiDL Tag" "R_PWR_K_P"
       (at 165.1 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 165.1 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2825,7 +2825,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -2849,7 +2849,7 @@
     (property "SKiDL Tag" "C_PWR_K_P"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 182.88 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2902,7 +2902,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -2923,7 +2923,7 @@
     (property "SKiDL Tag" "C_DEC_K_P"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 199.39 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -2976,7 +2976,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 217.17 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 217.17 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -3003,7 +3003,7 @@
     (property "SKiDL Tag" "TP_P12_KICK"
       (at 217.17 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 217.17 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3054,7 +3054,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 165.1 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 165.1 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -3078,7 +3078,7 @@
     (property "SKiDL Tag" "R_PWR_K_N"
       (at 165.1 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 165.1 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3104,7 +3104,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -3128,7 +3128,7 @@
     (property "SKiDL Tag" "C_PWR_K_N"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 182.88 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3181,7 +3181,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -3202,7 +3202,7 @@
     (property "SKiDL Tag" "C_DEC_K_N"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 199.39 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3255,7 +3255,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 217.17 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 217.17 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -3282,7 +3282,7 @@
     (property "SKiDL Tag" "TP_N12_KICK"
       (at 217.17 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 217.17 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3333,7 +3333,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 165.1 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 165.1 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -3357,7 +3357,7 @@
     (property "SKiDL Tag" "R_PWR_S_P"
       (at 165.1 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 165.1 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3383,7 +3383,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -3407,7 +3407,7 @@
     (property "SKiDL Tag" "C_PWR_S_P"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 182.88 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3460,7 +3460,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -3481,7 +3481,7 @@
     (property "SKiDL Tag" "C_DEC_S_P"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 199.39 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3534,7 +3534,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 217.17 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 217.17 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -3561,7 +3561,7 @@
     (property "SKiDL Tag" "TP_P12_SNARE"
       (at 217.17 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 217.17 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3612,7 +3612,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 165.1 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 165.1 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -3636,7 +3636,7 @@
     (property "SKiDL Tag" "R_PWR_S_N"
       (at 165.1 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 165.1 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3662,7 +3662,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -3686,7 +3686,7 @@
     (property "SKiDL Tag" "C_PWR_S_N"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 182.88 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3739,7 +3739,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -3760,7 +3760,7 @@
     (property "SKiDL Tag" "C_DEC_S_N"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 199.39 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3813,7 +3813,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 217.17 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 217.17 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -3840,7 +3840,7 @@
     (property "SKiDL Tag" "TP_N12_SNARE"
       (at 217.17 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 217.17 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3891,7 +3891,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 165.1 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 165.1 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -3915,7 +3915,7 @@
     (property "SKiDL Tag" "R_PWR_H_P"
       (at 165.1 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 165.1 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -3941,7 +3941,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -3965,7 +3965,7 @@
     (property "SKiDL Tag" "C_PWR_H_P"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 182.88 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4018,7 +4018,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -4039,7 +4039,7 @@
     (property "SKiDL Tag" "C_DEC_H_P"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 199.39 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4092,7 +4092,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 217.17 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 217.17 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -4119,7 +4119,7 @@
     (property "SKiDL Tag" "TP_P12_HHAT"
       (at 217.17 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 217.17 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4170,7 +4170,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 165.1 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 165.1 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -4194,7 +4194,7 @@
     (property "SKiDL Tag" "R_PWR_H_N"
       (at 165.1 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 165.1 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4220,7 +4220,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -4244,7 +4244,7 @@
     (property "SKiDL Tag" "C_PWR_H_N"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 182.88 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4297,7 +4297,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -4318,7 +4318,7 @@
     (property "SKiDL Tag" "C_DEC_H_N"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 199.39 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4371,7 +4371,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 217.17 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 217.17 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -4398,7 +4398,7 @@
     (property "SKiDL Tag" "TP_N12_HHAT"
       (at 217.17 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 217.17 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4449,7 +4449,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 294.64 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 294.64 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -4473,7 +4473,7 @@
     (property "SKiDL Tag" "R_PWR_F_P"
       (at 294.64 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 294.64 31.75 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4499,7 +4499,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -4523,7 +4523,7 @@
     (property "SKiDL Tag" "C_PWR_F_P"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 312.42 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4576,7 +4576,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -4597,7 +4597,7 @@
     (property "SKiDL Tag" "C_DEC_F_P"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 328.93 40.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4650,7 +4650,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 346.71 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 346.71 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -4677,7 +4677,7 @@
     (property "SKiDL Tag" "TP_P12_FM"
       (at 346.71 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 346.71 25.4 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4728,7 +4728,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 294.64 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 294.64 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -4752,7 +4752,7 @@
     (property "SKiDL Tag" "R_PWR_F_N"
       (at 294.64 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 294.64 72.39 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4778,7 +4778,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -4802,7 +4802,7 @@
     (property "SKiDL Tag" "C_PWR_F_N"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 312.42 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4855,7 +4855,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -4876,7 +4876,7 @@
     (property "SKiDL Tag" "C_DEC_F_N"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 328.93 63.5 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -4929,7 +4929,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 346.71 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 346.71 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -4956,7 +4956,7 @@
     (property "SKiDL Tag" "TP_N12_FM"
       (at 346.71 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 346.71 78.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5007,7 +5007,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 294.64 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 294.64 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -5031,7 +5031,7 @@
     (property "SKiDL Tag" "R_PWR_M_P"
       (at 294.64 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 294.64 102.87 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5057,7 +5057,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -5081,7 +5081,7 @@
     (property "SKiDL Tag" "C_PWR_M_P"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 312.42 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5134,7 +5134,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -5155,7 +5155,7 @@
     (property "SKiDL Tag" "C_DEC_M_P"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 328.93 111.76 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5208,7 +5208,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 346.71 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 346.71 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -5235,7 +5235,7 @@
     (property "SKiDL Tag" "TP_P12_MIX"
       (at 346.71 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 346.71 96.52 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5286,7 +5286,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 294.64 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 294.64 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -5310,7 +5310,7 @@
     (property "SKiDL Tag" "R_PWR_M_N"
       (at 294.64 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 294.64 143.51 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5336,7 +5336,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -5360,7 +5360,7 @@
     (property "SKiDL Tag" "C_PWR_M_N"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 312.42 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5413,7 +5413,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -5434,7 +5434,7 @@
     (property "SKiDL Tag" "C_DEC_M_N"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 328.93 134.62 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5487,7 +5487,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 346.71 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 346.71 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -5514,7 +5514,7 @@
     (property "SKiDL Tag" "TP_N12_MIX"
       (at 346.71 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 346.71 149.86 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5565,7 +5565,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 294.64 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 294.64 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -5589,7 +5589,7 @@
     (property "SKiDL Tag" "R_PWR_HP_P"
       (at 294.64 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 294.64 173.99 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5615,7 +5615,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -5639,7 +5639,7 @@
     (property "SKiDL Tag" "C_PWR_HP_P"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 312.42 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5692,7 +5692,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -5713,7 +5713,7 @@
     (property "SKiDL Tag" "C_DEC_HP_P"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 328.93 182.88 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5766,7 +5766,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 346.71 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 346.71 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -5793,7 +5793,7 @@
     (property "SKiDL Tag" "TP_P12_HP"
       (at 346.71 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 346.71 167.64 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5844,7 +5844,7 @@
     (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
       (at 294.64 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 294.64 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Resistor"
@@ -5868,7 +5868,7 @@
     (property "SKiDL Tag" "R_PWR_HP_N"
       (at 294.64 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:178"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:187"
       (at 294.64 214.63 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5894,7 +5894,7 @@
     (property "Footprint" "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Polarized capacitor"
@@ -5918,7 +5918,7 @@
     (property "SKiDL Tag" "C_PWR_HP_N"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:291"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:300"
       (at 312.42 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -5971,7 +5971,7 @@
     (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "Unpolarized capacitor"
@@ -5992,7 +5992,7 @@
     (property "SKiDL Tag" "C_DEC_HP_N"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:203"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:212"
       (at 328.93 205.74 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"
@@ -6045,7 +6045,7 @@
     (property "Footprint" "TestPoint:TestPoint_Keystone_5000-5004_Miniature"
       (at 346.71 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "~"
+    (property "Datasheet" ""
       (at 346.71 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Description" "test point"
@@ -6072,7 +6072,7 @@
     (property "SKiDL Tag" "TP_N12_HP"
       (at 346.71 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "SKiDL Line" "../../shared/circuits/parts.py:790"
+    (property "SKiDL Line" "../../shared/circuits/parts.py:964"
       (at 346.71 220.98 0)
       (effects (font (size 1.27 1.27)) (hide yes)))
     (pin "1"

@@ -8,7 +8,6 @@ from .blocks import resolve_ref, resolve_tp_ref, scoped_net, trigger_accent
 from .parts import (
     c_0603_x7r,
     c_0805_c0g,
-    c_0805_x7r,
     c_1206_c0g,
     c_1206_x7r,
     c_film_wima,
@@ -73,23 +72,26 @@ def snare_led_driver(
     net_prefix: str | None = None,
     refs: dict[str, str] | None = None,
 ) -> None:
-    """U2B 2.5x non-inverting Trigger/Accent LED peak stretcher and panel indicator."""
+    """U2B 5.7x non-inverting Trigger/Accent LED peak stretcher (1k/15nF/1M, <2.1% load)."""
     np = ref_prefix if net_prefix is None else net_prefix
 
     def r(key: str, default_ref: str) -> str:
         return resolve_ref(key, default_ref, ref_prefix=ref_prefix, refs=refs)
 
+    led_chg = scoped_net("LED_CHG", np)
     led_anode = scoped_net("LED_ANODE", np)
 
+    r_led_chg = r_0603("1k", ref=r("r_led_chg", "R_LED_CHG"))
     vd9 = d_1n4148w(ref=r("vd9_led", "VD9"))
-    c_led = c_0805_x7r("1uF", ref=r("c_led", "C_LED"))
-    r_led_dis = r_0603("33k", ref=r("r_led_dis", "R_LED_DIS"))
+    c_led = c_0805_c0g("15nF", ref=r("c_led", "C_LED"))
+    r_led_dis = r_0603("1M", ref=r("r_led_dis", "R_LED_DIS"))
     r_led_g = r_0603("10k", ref=r("r_led_g", "R_LED_G"))
-    r_led_f = r_0603("15k", ref=r("r_led_f", "R_LED_F"))
+    r_led_f = r_0603("47k", ref=r("r_led_f", "R_LED_F"))
     r_led = r_0603("1k", ref=r("r_led", "R_LED"))
     d_trig = led_3mm("TRIG", ref=r("d_trig", "D_TRIG"))
 
-    vd9["A"] += trig_pulse
+    r_led_chg[1, 2] += trig_pulse, led_chg
+    vd9["A"] += led_chg
     vd9["K"] += led_env
     c_led[1, 2] += led_env, gnd
     r_led_dis[1, 2] += led_env, gnd

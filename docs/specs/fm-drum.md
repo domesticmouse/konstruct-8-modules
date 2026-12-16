@@ -62,9 +62,9 @@ All improvements remain strictly within the preservation envelope—both hard-sy
 5. **Bipolar Envelope-Tracking VCA DC-Offset Null (`R61`, `R56`, `VT12`, `U2D`)**:
    - Replace stock unipolar `2M` W205 trimmer with a standard **`100k` `B.Cu` SMD trimmer (`R61`, e.g., Bourns `TC33X-2-104E`)** connected across `+DECAY_ENV_BUF` (`U2B.7`) and `-DECAY_ENV_BUF` (`U2C.8`), with its wiper feeding `R56` (`1M`) into `VCA_SUM` (`U2D.13`).
    - Delivers symmetric `±10 µA` offset cancellation strictly proportional to `DECAY_ENV`, `0V` idle DC offset (both ends of `R61` sit at `0V` when `DECAY_ENV = 0V`), zero loading on `C19`, clean `0V` nulling for both positive and negative `U2D`/`VT12` offset polarities without swapping op-amps, and identical `VT12` (`BC848B`) VCA tone.
-6. **Buffered Trigger / Accent Panel LED (`D_TRIG` via `VT14`)**:
-   - Tap `TRIG_ACC_PULSE` (`VT6.E`, `~2.2V` unaccented / `~10.5V` accented) through `R_LED_CHG` (`100Ω`) and `VD_LED` (`1N4148W`) into a fast-charge / `~29 ms`-decay pulse stretcher (`C_LED = 1µF` `0805` `25V` X7R discharged through `R_LED_TOP = 10k` and `R_LED_BOT = 22k` divider to `GND`, `~0.655×` scaling, `τ_chg = 100 µs`).
-   - Drive `D_TRIG` (`3 mm` diffused THT LED) from `+12V` through `R_LED_C` (`220Ω`) into **`VT14` (`BC848B`) configured as an emitter-degenerated current sink** (`R_LED_E = 560Ω` to `GND`). Guarantees unsaturated active-region drive across any LED `V_F` (`1.9–3.0V`): `~1.0 mA` soft visible flash on unaccented hits (`~2.2V`) and `~10.4 mA` bright flash on accented hits (`~10.5V`), with zero loading on `C17` or `C19`.
+6. **Buffered Trigger / Accent Panel LED (`D_TRIG` via `VT15`/`VT14`)**:
+   - Tap `TRIG_ACC_PULSE` (`VT6.E`, `~2.2V` unaccented / `~10.5V` accented) through a pre-buffered 2-BJT high-side peak detector: `R_LED_CHG` (`10k`) / `R_LED_BOT` (`22k` to `GND`) → `VT15` (`BC848B` degenerated-CE pre-buffer, `R_LED_BE = 100Ω`, `R_LED_BC = 560Ω` to `+12V`) → `VD_LED` (`1N4148WS`) → high-side stretcher (`C_LED = 100nF` Basic `0805` X7R `||` `R_LED_DIS = 1M` to `+12V`). Keeps `C19` peak attenuation `< 0.4%` across `+3.3 V`/`+5 V`/`+10 V` triggers and keeps peak `VT6` collector current well within rating (`0 mA` idle, zero reverse-`V_EBO` stress).
+   - Drive `D_TRIG` (`3 mm` diffused THT LED to `GND`) from `+12V` through **`VT14` (`BC858B` PNP current source)** (`R_LED_E = 1k` to `+12V`, `R_LED_C = 220Ω` to `D_TRIG.A`), delivering `~0.8–1.8 mA` soft visible flash on `+3.3 V` unaccented hits (`~2.4–3.8 mA` at `+5 V`) and `~6.1–7.0 mA` bright flash (`~30–47 ms` visible decay) on accented hits across both `TL074H` and classic `TL074`.
 7. **Output Stage (`XS5`)**:
    - Preserve `U2D` transimpedance VCA amp (`R58 = 330k` feedback) and `R60 = 1k` series output protection (`XS5` `OUT`, `TN` `NC`). Native audio output is centered at `0V` DC after `R61` nulling, `~8–12 Vpp` depending on `SHAPE` and `ACC`.
 
@@ -74,15 +74,15 @@ All improvements remain strictly within the preservation envelope—both hard-sy
 
 - **Active Semiconductors (`B.Cu`, JLCPCB SMD PCBA)**:
   - **Op-Amps (`U1`, `U2`)**: `2× TL074H` (`SOIC-14`, TI `TL074HCDR` / `TL074HIDR`; standard `TL074` pin-compatible fallback).
-  - **NPN Transistors (`VT2`, `VT3`, `VT6`–`VT8`, `VT10`–`VT12`, `VT14`)**: `9×` **`BC848B`** (`SOT-23`, explicit `B` gain bin, e.g., Nexperia `BC848B,215` / ONSemi `BC848BLT1G`). *Explicitly flag `VT12` (`!! MUST BE BC548B !!` in `EDUFMD2.sch`): never substitute unbinned `BC848` or `C` bin.*
-  - **PNP Transistors (`VT1`, `VT4`, `VT5`, `VT9`, `VT13`)**: `5×` **`BC858B`** (`SOT-23`, explicit `B` gain bin).
+  - **NPN Transistors (`VT2`, `VT3`, `VT6`–`VT8`, `VT10`–`VT12`, `VT15`)**: `9×` **`BC848B`** (`SOT-23`, explicit `B` gain bin, e.g., Nexperia `BC848B,215` / ONSemi `BC848BLT1G`). *Explicitly flag `VT12` (`!! MUST BE BC548B !!` in `EDUFMD2.sch`): never substitute unbinned `BC848` or `C` bin.*
+  - **PNP Transistors (`VT1`, `VT4`, `VT5`, `VT9`, `VT13`, `VT14`)**: `6×` **`BC858B`** (`SOT-23`, explicit `B` gain bin).
   - **Diodes**: `SS14` / `B5819W` (`SOD-123`) for `VD7`, `VD9`; `BAT54S` (`SOT-23`) for `VD_ACC`, `VD_DCV`, `VD_TCV`; `1N4148W` (`SOD-323`) for `VD1`–`VD3`, `VD5`, `VD6`, `VD8`, `VD10`–`VD17`, `VD21`, `VD22`, `VD_LED`.
 - **Capacitors**:
   - **VCO Cores / HPF / Sine Shaper / Differentiators (`<= 15 nF`)**: **`0805` `50V` `5%` C0G/NP0** SMD MLCCs for `C8` (`330pF`), `C11` (`470pF`), `C16` (`470pF`), `C2` (`2.2nF`), `C17` (`5.6nF`), `C1` (`10nF`), `C1B` (`10nF`), and `C18` (`15nF`) — eliminates DC-bias collapse, drift, and piezoelectric microphonics.
   - **Pitch-Sweep Envelope Timing (`C3`)**: **`1206` `50V` X7R** `470nF` SMD MLCC (DC-only path with negligible bias loss on `50V` `1206` dielectric).
   - **Main VCA Decay Envelope (`C19`)**: **`1× 1µF` THT `5.0 mm` box film (`WIMA MKS2 1µF 63V 5%`, Tayda `A-933` / alt `A-3290`)** mounted on `B.Cu` (marked `DNP` in JLCPCB CPL).
   - **Power Reservoirs (`C4`, `C5`)**: `47µF / 35V` THT radial aluminum electrolytic (`B.Cu`, Tayda `A-6764`, `5 × 11 mm`, `2.0 mm` pitch).
-  - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C6`, `C7`, `C9`, `C10`, `C12`, `C13`) and `0805` `1µF 25V/50V X7R` (`C_LED`).
+  - **Decoupling & LED Stretcher**: `0603` `100nF 50V X7R` (`C6`, `C7`, `C9`, `C10`, `C12`, `C13`) and `0805` `100nF 50V X7R` (`C_LED`, LCSC `C49678` Basic).
 - **Resistors & Trimmer**:
   - **General & `1%` VCO Cores**: `0603` `1%` thick-film SMD (JLCPCB Basic preferred, including VCO core `100k`/`51k`, `R22 = 3.3k`, and `U2C` `100k`/`100k`).
   - **Power Series (`R34`, `R35`)**: `1206` `10Ω` `0.25 W` SMD.

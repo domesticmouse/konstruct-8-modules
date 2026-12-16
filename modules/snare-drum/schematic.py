@@ -307,10 +307,23 @@ def _place_zone_1_trigger_accent_led(
         (121.92, 69.85),
     )
 
-    # U2B 2.5x Trigger/Accent LED driver: TRIG_PULSE -> VD9 -> C_LED/R_LED_DIS -> U2B -> D_TRIG
+    # U2B 5.7x Trigger/Accent LED driver: TRIG_PULSE -> R_LED_CHG -> VD9 -> C_LED/R_LED_DIS -> U2B
+    b.place(
+        "R_LED_CHG",
+        30.48,
+        149.86,
+        angle=90,
+        ref_offset=(0.0, -3.81),
+        val_offset=(0.0, 3.81),
+        ref_justify="center",
+        val_justify="center",
+    )
+    b.wire((19.05, 149.86), b.pin("R_LED_CHG", "1"))
+    b.label("TRIG_PULSE", 19.05, 149.86, justify="left bottom")
+
     b.place(
         "VD9",
-        38.10,
+        41.91,
         149.86,
         angle=180,
         ref_offset=(0.0, -3.81),
@@ -318,12 +331,11 @@ def _place_zone_1_trigger_accent_led(
         ref_justify="center",
         val_justify="center",
     )
-    b.wire((20.32, 149.86), b.pin("VD9", "2"))
-    b.label("TRIG_PULSE", 20.32, 149.86, justify="left bottom")
+    b.wire(b.pin("R_LED_CHG", "2"), b.pin("VD9", "2"))
 
     b.place(
         "C_LED",
-        46.99,
+        50.80,
         162.56,
         angle=0,
         ref_offset=(-3.81, -1.27),
@@ -331,9 +343,9 @@ def _place_zone_1_trigger_accent_led(
         ref_justify="right",
         val_justify="right",
     )
-    b.power("GND", 46.99, 170.18, angle=0)
-    b.wire(b.pin("VD9", "1"), (46.99, 149.86), b.pin("C_LED", "1"))
-    b.wire(b.pin("C_LED", "2"), (46.99, 170.18))
+    b.power("GND", 50.80, 170.18, angle=0)
+    b.wire(b.pin("VD9", "1"), (50.80, 149.86), b.pin("C_LED", "1"))
+    b.wire(b.pin("C_LED", "2"), (50.80, 170.18))
 
     b.place(
         "R_LED_DIS",
@@ -346,7 +358,7 @@ def _place_zone_1_trigger_accent_led(
         val_justify="right",
     )
     b.power("GND", 63.50, 170.18, angle=0)
-    b.wire((46.99, 149.86), (63.50, 149.86), b.pin("R_LED_DIS", "1"))
+    b.wire((50.80, 149.86), (63.50, 149.86), b.pin("R_LED_DIS", "1"))
     b.wire(b.pin("R_LED_DIS", "2"), (63.50, 170.18))
 
     b.place(

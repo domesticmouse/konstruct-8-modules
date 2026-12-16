@@ -1076,68 +1076,95 @@ def _place_zone_5_power_supply(b: SchematicBuilder) -> None:
 
 
 def _place_zone_6_led_indicator(b: SchematicBuilder) -> None:
-    """Zone 6: Zero-load ~30 ms buffered Trigger/Accent LED indicator."""
+    """Zone 6: Pre-buffered 2-BJT high-side Trigger/Accent LED indicator."""
     b.section_box("6. BUFFERED TRIGGER / ACCENT LED", 160.02, 160.02, 261.62, 276.86)
 
     b.place(
         "R35",
-        184.15,
-        228.60,
+        176.53,
+        223.52,
         angle=90,
         ref_offset=(0.0, -3.81),
         val_offset=(0.0, 3.81),
         ref_justify="center",
         val_justify="center",
     )
-    b.wire((163.83, 228.60), b.pin("R35", "1"))
-    b.label("TRIG_PULSE", 163.83, 228.60, justify="left bottom")
+    b.wire((163.83, 223.52), b.pin("R35", "1"))
+    b.label("TRIG_PULSE", 163.83, 223.52, justify="left bottom")
+
+    b.place(
+        "VT7",
+        190.50,
+        223.52,
+        angle=0,
+        ref_offset=(3.81, -1.27),
+        val_offset=(3.81, 1.27),
+    )
+    b.wire(b.pin("R35", "2"), b.pin("VT7", "1"))
+
+    b.place("R39", 193.04, 236.22, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("GND", 193.04, 243.84, angle=0)
+    b.wire(b.pin("VT7", "2"), b.pin("R39", "1"))
+    b.wire(b.pin("R39", "2"), (193.04, 243.84))
+
+    b.place("R40", 193.04, 200.66, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 193.04, 191.77, angle=0)
+    b.wire((193.04, 191.77), b.pin("R40", "1"))
+    b.wire(b.pin("R40", "2"), b.pin("VT7", "3"))
 
     b.place(
         "VD12",
-        196.85,
-        228.60,
-        angle=180,
+        204.47,
+        213.36,
+        angle=0,
         ref_offset=(0.0, -3.81),
         val_offset=(0.0, 3.81),
         ref_justify="center",
         val_justify="center",
     )
-    b.wire(b.pin("R35", "2"), b.pin("VD12", "2"))
+    b.wire((193.04, 213.36), b.pin("VD12", "1"))
 
     b.place(
         "C14",
-        208.28,
-        241.30,
+        215.90,
+        200.66,
         angle=0,
         ref_offset=(-3.81, -1.27),
         val_offset=(-3.81, 1.27),
         ref_justify="right",
         val_justify="right",
     )
-    b.power("GND", 208.28, 248.92, angle=0)
-    b.wire(b.pin("VD12", "1"), (208.28, 228.60), b.pin("C14", "1"))
-    b.wire(b.pin("C14", "2"), (208.28, 248.92))
+    b.power("+12V", 215.90, 191.77, angle=0)
+    b.wire((215.90, 191.77), b.pin("C14", "1"))
+    b.wire(b.pin("VD12", "2"), (215.90, 213.36), b.pin("C14", "2"))
 
-    b.place("R36", 219.71, 241.30, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    b.power("GND", 219.71, 248.92, angle=0)
-    b.wire((208.28, 228.60), (219.71, 228.60), b.pin("R36", "1"))
-    b.wire(b.pin("R36", "2"), (219.71, 248.92))
+    b.place("R36", 227.33, 200.66, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 227.33, 191.77, angle=0)
+    b.wire((227.33, 191.77), b.pin("R36", "1"))
+    b.wire((215.90, 213.36), (227.33, 213.36), b.pin("R36", "2"))
 
-    b.place("VT6", 237.49, 228.60, angle=0, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
-    b.wire((219.71, 228.60), b.pin("VT6", "1"))
+    b.place(
+        "VT6",
+        241.30,
+        213.36,
+        mirror="x",
+        ref_offset=(3.81, -1.27),
+        val_offset=(3.81, 1.27),
+    )
+    b.wire((227.33, 213.36), b.pin("VT6", "1"))
 
-    b.place("R37", 240.03, 242.57, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    b.power("GND", 240.03, 250.19, angle=0)
-    b.wire(b.pin("VT6", "2"), b.pin("R37", "1"))
-    b.wire(b.pin("R37", "2"), (240.03, 250.19))
+    b.place("R37", 243.84, 200.66, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.power("+12V", 243.84, 191.77, angle=0)
+    b.wire((243.84, 191.77), b.pin("R37", "1"))
+    b.wire(b.pin("R37", "2"), b.pin("VT6", "2"))
 
-    b.place("D_TRIG", 240.03, 212.09, angle=90, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
-    b.wire(b.pin("VT6", "3"), b.pin("D_TRIG", "1"))
+    b.place("R38", 243.84, 228.60, angle=0, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
+    b.wire(b.pin("VT6", "3"), b.pin("R38", "1"))
 
-    b.place("R38", 240.03, 195.58, angle=180, ref_offset=(2.54, -1.27), val_offset=(2.54, 1.27))
-    b.power("+12V", 240.03, 184.15, angle=0)
-    b.wire(b.pin("D_TRIG", "2"), b.pin("R38", "1"))
-    b.wire(b.pin("R38", "2"), (240.03, 184.15))
+    b.place("D_TRIG", 243.84, 243.84, angle=90, ref_offset=(3.81, -1.27), val_offset=(3.81, 1.27))
+    b.power("GND", 243.84, 252.73, angle=0)
+    b.wire(b.pin("R38", "2"), b.pin("D_TRIG", "2"))
+    b.wire(b.pin("D_TRIG", "1"), (243.84, 252.73))
 
 
 def build_kick_drum_schematic(out_dir: Path, base_name: str = "kick_drum") -> Path:
